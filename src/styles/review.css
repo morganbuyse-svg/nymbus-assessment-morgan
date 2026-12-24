@@ -58,6 +58,49 @@
 .review-card--current {
   box-shadow: var(--raise-card), var(--canvas) 0 0 0 4px;
 }
+.review-card--current {
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+  transition: transform var(--time-exit) var(--ease-exit), filter var(--time-exit) var(--ease-exit);
+}
+.review-card--current .review-card__shape {
+  transition: transform var(--time-exit) var(--ease-exit);
+}
+.review-card--dragging {
+  cursor: grabbing;
+  transition: none;
+}
+.review-card--dragging .review-card__shape {
+  transition: none;
+}
+.review-card__label {
+  position: absolute;
+  top: 46%;
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: 10px 18px 10px 14px;
+  border-radius: var(--radius-full);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 22px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+}
+.review-card__label--worth-it {
+  left: var(--space-20);
+  background: var(--worth-it);
+}
+.review-card__label--not-worth-it {
+  right: var(--space-20);
+  background: var(--not-worth-it);
+}
+.review-card__label--leave-out {
+  left: var(--space-20);
+  background: var(--surface);
+}
 .review-card--current:focus-visible {
   outline: 3px solid var(--ink);
   outline-offset: 3px;
@@ -184,6 +227,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .review-card--current,
+  .review-card--current .review-card__shape {
+    transition: none;
+  }
   .rating-button {
     transition: none;
   }

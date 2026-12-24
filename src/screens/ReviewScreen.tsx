@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useRef, useState, type Dispatch } from "react";
+import { useEffect, useMemo, useRef, useState, type Dispatch, type PointerEvent as ReactPointerEvent } from "react";
 import { categoryLabel, categoryToken } from "../domain/categories";
+import { classifyDrag, shapeTransform } from "../domain/drag";
 import { progress } from "../domain/progress";
 import { formatMoney } from "../domain/stats";
 import type { Action, Purchase, Rating, ReviewState } from "../domain/types";
@@ -46,10 +47,20 @@ export function formatDate(iso: string): string {
 interface CardProps {
   purchase: Purchase;
   kind: "current" | "next";
+  onRate?: (rating: Rating) => void;
 }
 
-function ReviewCard({ purchase, kind }: CardProps) {
+/** Pointer movement under this many px is a tap, not a drag. */
+const DRAG_START = 6;
+/** Distance down over which the card turns fully grey. */
+const GREY_DISTANCE = 70;
+/** Distance sideways at which a rating label is fully shown. */
+const LABEL_DISTANCE = 80;
+const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
+function ReviewCard({ purchase, kind, onRate }: CardProps) {
   const ref = useRef<HTMLDivElement>(null);
+  const start = useRef<{ x: number; y: number; id: number } | null>(null);
+  const [pos, setDrag] = useState<{ dx: number; dy: number; active: boolean }>({ dx: 0, dy: 0, active: false });
   const current = kind === "current";
   // Move focus to a new current card when it appears (on open and after each change).
   useEffect(() => {
@@ -61,11 +72,20 @@ function ReviewCard({ purchase, kind }: CardProps) {
     current ? "review-card--current" : "review-card--next",
     LIGHT_TEXT.has(purchase.category) ? "review-card--light-text" : "",
   ].join(" ");
+  const { dx, dy, active } = pos;
+  const horizontal = Math.abs(dx) >= dy;
+  const down = !horizontal ? clamp01(dy / GREY_DISTANCE) : 0;
+  const worthOpacity = horizontal && dx > 0 ? clamp01(dx / LABEL_DISTANCE) : 0;
+  const notWorthOpacity = horizontal && dx < 0 ? clamp01(-dx / LABEL_DISTANCE) : 0;
   const label = categoryLabel(purchase.category);
   const body = (
     <>
       <span className="review-card__sheen" aria-hidden="true" />
-      <span className="review-card__shape" aria-hidden="true">
+      <span
+        className="review-card__shape"
+        aria-hidden="true"
+        style={active || dx !== 0 || dy !== 0 ? { transform: shapeTransform(dx, dy) } : undefined}
+      >
         <CategoryShape category={purchase.category} />
       </span>
       <div className="review-card__top">
@@ -79,6 +99,22 @@ function ReviewCard({ purchase, kind }: CardProps) {
           {formatDate(purchase.date)} · Card {purchase.account}
         </span>
       </div>
+      {current ? (
+        <>
+          <span className="review-card__label review-card__label--worth-it" aria-hidden="true" style={{ opacity: worthOpacity }}>
+            <CheckIcon size={24} strokeWidth={3} />
+            Worth it
+          </span>
+          <span className="review-card__label review-card__label--not-worth-it" aria-hidden="true" style={{ opacity: notWorthOpacity }}>
+            <CrossIcon size={24} strokeWidth={3} />
+            Not worth it
+          </span>
+          <span className="review-card__label review-card__label--leave-out" aria-hidden="true" style={{ opacity: down }}>
+            <LeaveOutIcon size={24} strokeWidth={3} />
+            Leave out
+          </span>
+        </>
+      ) : null}
     </>
   );
   const style = { "--card-color": `var(${categoryToken(purchase.category)})` } as React.CSSProperties;
@@ -89,11 +125,53 @@ function ReviewCard({ purchase, kind }: CardProps) {
       </div>
     );
   }
+  const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    start.current = { x: e.clientX, y: e.clientY, id: e.pointerId };
+  };
+  const onPointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const from = start.current;
+    if (!from || from.id !== e.pointerId) return;
+    const mx = e.clientX - from.x;
+    const my = e.clientY - from.y;
+    if (!active) {
+      if (Math.hypot(mx, my) < DRAG_START) return;
+      e.currentTarget.setPointerCapture?.(e.pointerId);
+    }
+    setDrag({ dx: mx, dy: my, active: true });
+  };
+  const finish = (e: ReactPointerEvent<HTMLDivElement>, cancelled: boolean) => {
+    const from = start.current;
+    if (!from || from.id !== e.pointerId) return;
+    start.current = null;
+    if (e.currentTarget.hasPointerCapture?.(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId);
+    if (!active) return;
+    const rating = cancelled ? null : classifyDrag(e.clientX - from.x, e.clientY - from.y);
+    if (rating && onRate) {
+      onRate(rating);
+    } else {
+      setDrag({ dx: 0, dy: 0, active: false });
+    }
+  };
+  const moved = dx !== 0 || dy !== 0;
+  const dragStyle: React.CSSProperties = {
+    ...style,
+    ...(moved
+      ? {
+          transform: `translate(${dx}px, ${dy}px) rotate(${(dx / 20).toFixed(1)}deg)`,
+          filter: down > 0 ? `grayscale(${down})` : undefined,
+        }
+      : null),
+  };
   return (
     <div
       ref={ref}
-      className={classes}
-      style={style}
+      className={active ? `${classes} review-card--dragging` : classes}
+      style={dragStyle}
+      onPointerDown={onPointerDown}
+      onPointerMove={onPointerMove}
+      onPointerUp={(e) => finish(e, false)}
+      onPointerCancel={(e) => finish(e, true)}
       tabIndex={0}
       role="group"
       aria-label={`${purchase.store}, ${formatMoney(purchase.amount)}, ${label}. Right arrow for worth it, left arrow for not worth it, down arrow to leave out.`}
@@ -184,7 +262,7 @@ export function ReviewScreen({ state, dispatch, purchases }: ReviewScreenProps) 
       </div>
       <div className="review__stack">
         {next ? <ReviewCard key={next.id} purchase={next} kind="next" /> : null}
-        <ReviewCard key={current.id} purchase={current} kind="current" />
+        <ReviewCard key={current.id} purchase={current} kind="current" onRate={rate} />
       </div>
       <div className="review__buttons">
         <button type="button" className="rating-button rating-button--not-worth-it" onClick={() => rate("not-worth-it")}>
