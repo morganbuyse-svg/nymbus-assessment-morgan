@@ -1,0 +1,83 @@
+<!doctype html>
+<!--
+  Screen 18: Manage bank
+  Reference only. Copy values and proportions from here, not the markup.
+  What it does and where each button goes: ../screens.md
+  Picture: 18-manage-bank.png
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=390">
+  <title>Manage bank</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&amp;display=swap">
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../motion.css">
+  <style>body { margin: 0; }</style>
+</head>
+<body>
+  <div style="position: relative; width: 390px; height: 844px; overflow: hidden; box-sizing: border-box; display: flex; flex-direction: column; background: var(--canvas); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.35; font-variant-numeric: tabular-nums">
+    <div aria-live="polite" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)"></div>
+    <div style="flex: 1; min-height: 0; display: flex; flex-direction: column">
+      <div style="position: relative; height: 306px; flex: none; background: var(--category-dining); border-radius: 0 0 var(--radius-36) var(--radius-36); overflow: hidden">
+        <span aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: var(--streak), linear-gradient(rgb(255 255 255 / 20%), rgb(255 255 255 / 0%) 45%)"></span>
+        <div style="position: absolute; left: 36px; top: 70px; transform: rotate(-7deg); width: 236px; height: 142px; border-radius: var(--radius-22); background: linear-gradient(112deg, rgb(255 255 255 / 0%) 30%, rgb(255 255 255 / 35%) 44%, rgb(255 255 255 / 0%) 56%), var(--category-rides); box-shadow: rgb(18 20 19 / 60%) 0 14px 24px -14px; padding: 16px 18px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; color: var(--ink)">
+          <span style="font-weight: 600">Checking</span>
+          <span style="font-size: 24px; font-weight: 700">••42</span>
+        </div>
+        <div style="position: absolute; left: 120px; top: 128px; transform: rotate(5deg); width: 236px; height: 142px; border-radius: var(--radius-22); background: linear-gradient(112deg, rgb(255 255 255 / 0%) 30%, rgb(255 255 255 / 35%) 44%, rgb(255 255 255 / 0%) 56%), var(--category-coffee); box-shadow: rgb(18 20 19 / 60%) 0 14px 24px -14px; padding: 16px 18px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; color: var(--ink)">
+          <span style="font-weight: 600">Card</span>
+          <span style="font-size: 24px; font-weight: 700">••17</span>
+        </div>
+        <div data-part="menu-row" style="position: absolute; left: 12px; right: 12px; top: 6px; height: 56px; flex: none; display: flex; align-items: center; justify-content: space-between">
+          <div style="display: flex; min-width: 44px">
+            <button class="button" type="button" aria-label="Back to All" style="width: 44px; height: 44px; border-radius: 50%; background: rgb(255 255 255 / 55%); color: var(--ink); display: grid; place-items: center; flex: none">
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none">
+                <path d="m15 18-6-6 6-6"></path>
+              </svg>
+            </button>
+          </div>
+          <div style="display: flex; align-items: center; gap: 12px; min-width: 44px; justify-content: flex-end"></div>
+        </div>
+      </div>
+      <div style="flex: 1; padding: 24px 24px 28px; display: flex; flex-direction: column; gap: 18px">
+        <div>
+          <h1 style="margin: 0; font-size: 31px; line-height: 1.08; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance">First Platypus Bank</h1>
+          <p style="margin: 6px 0 0; color: var(--ink-muted)">Read-only, through Plaid. Updated today.</p>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+          <section style="background: #DDF6EA; border-radius: 24px; padding: 16px 14px 8px">
+            <span aria-hidden="true" style="width: 34px; height: 34px; border-radius: 12px; background: var(--category-going-out); color: var(--ink); display: grid; place-items: center">
+              <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none">
+                <path d="M20 6 9 17l-5-5"></path>
+              </svg>
+            </span>
+            <h2 style="margin: 10px 0 6px; font-size: 17px; line-height: 1.2; font-weight: 600">We keep</h2>
+            <ul style="list-style: none; margin: 0; padding: 0">
+              <li style="padding: 9px 0; border-top: 1px solid rgb(18 20 19 / 14%); font-size: 15px; line-height: 1.25">Store name</li>
+              <li style="padding: 9px 0; border-top: 1px solid rgb(18 20 19 / 14%); font-size: 15px; line-height: 1.25">Amount</li>
+              <li style="padding: 9px 0; border-top: 1px solid rgb(18 20 19 / 14%); font-size: 15px; line-height: 1.25">Date</li>
+              <li style="padding: 9px 0; border-top: 1px solid rgb(18 20 19 / 14%); font-size: 15px; line-height: 1.25">Category</li>
+            </ul>
+          </section>
+          <section style="background: var(--surface); border-radius: 24px; padding: 16px 14px 8px">
+            <span aria-hidden="true" style="width: 34px; height: 34px; border-radius: 12px; background: var(--ink); color: var(--surface); display: grid; place-items: center">
+              <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none">
+                <path d="M18 6 6 18M6 6l12 12"></path>
+              </svg>
+            </span>
+            <h2 style="margin: 10px 0 6px; font-size: 17px; line-height: 1.2; font-weight: 600">We never keep</h2>
+            <ul style="list-style: none; margin: 0; padding: 0">
+              <li style="padding: 9px 0; border-top: 1px solid rgb(18 20 19 / 14%); font-size: 15px; line-height: 1.25">Bank login</li>
+              <li style="padding: 9px 0; border-top: 1px solid rgb(18 20 19 / 14%); font-size: 15px; line-height: 1.25">Full account numbers</li>
+              <li style="padding: 9px 0; border-top: 1px solid rgb(18 20 19 / 14%); font-size: 15px; line-height: 1.25">Store locations</li>
+            </ul>
+          </section>
+        </div>
+        <div style="flex: 1"></div>
+        <button class="button button-secondary" type="button" style="width: 100%; min-height: 50px; padding: 0 20px; border-radius: var(--radius-full); background: none; box-shadow: var(--line-strong) 0 0 0 1.5px inset; color: var(--ink); font-weight: 600">Disconnect and delete</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

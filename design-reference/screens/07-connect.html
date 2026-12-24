@@ -1,0 +1,106 @@
+<!doctype html>
+<!--
+  Screen 07: Connect
+  Reference only. Copy values and proportions from here, not the markup.
+  What it does and where each button goes: ../screens.md
+  Picture: 07-connect.png
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=390">
+  <title>Connect</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&amp;display=swap">
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../motion.css">
+  <style>body { margin: 0; }</style>
+</head>
+<body>
+  <div style="position: relative; width: 390px; height: 844px; overflow: hidden; box-sizing: border-box; display: flex; flex-direction: column; background: var(--canvas); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.35; font-variant-numeric: tabular-nums">
+    <div style="flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 6px 20px 8px; gap: 12px">
+      <div data-part="menu-row" style="margin: 0 -8px; height: 56px; flex: none; display: flex; align-items: center; justify-content: space-between">
+        <div style="display: flex; min-width: 44px">
+          <button class="button" type="button" aria-label="Back to step 2" style="width: 44px; height: 44px; border-radius: 50%; background: var(--fill); color: var(--ink); display: grid; place-items: center; flex: none">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none">
+              <path d="m15 18-6-6 6-6"></path>
+            </svg>
+          </button>
+        </div>
+        <div style="display: flex; align-items: center; gap: 12px; min-width: 44px; justify-content: flex-end"></div>
+      </div>
+      <span style="align-self: flex-start; display: inline-block; padding: 4px 14px; border-radius: var(--radius-full); font-weight: 600; font-size: 15px; background: var(--streak-tag), var(--sheen-worth-it); box-shadow: var(--gloss-edge), var(--raise-counter)">Step 3 of 3</span>
+      <h1 style="margin: 0; font-size: 34px; line-height: 1.08; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance">Connect with Plaid</h1>
+      <p style="margin: 0; color: var(--ink-muted); font-size: 16px; line-height: 1.4">Bring in your week, history and transactions, using our secure integration partner, Plaid. Your bank login never reaches this app.</p>
+      <div style="position: relative; flex: 1; min-height: 0; margin: 0 -20px">
+        <svg aria-hidden="true" viewBox="0 0 390 440" preserveAspectRatio="xMidYMax meet" style="position: absolute; inset: 0; width: 100%; height: 100%">
+          <defs>
+            <linearGradient id="bkG" gradientUnits="userSpaceOnUse" x1="20" y1="90" x2="190" y2="260">
+              <stop offset="0" stop-color="#8FC4FF"></stop>
+              <stop offset=".38" stop-color="#257de0"></stop>
+              <stop offset=".46" stop-color="#7DB6F7"></stop>
+              <stop offset=".56" stop-color="#257de0"></stop>
+              <stop offset="1" stop-color="#7C64E8"></stop>
+            </linearGradient>
+          </defs>
+          <g class="motion-once" style="transform-origin: 128px 380px; animation: card-from-bank 0.9s var(--ease-settle) 0.75s backwards">
+            <g transform="translate(318 92) rotate(12)">
+              <rect x="-46.0" y="-61.0" width="92" height="122" rx="12.9" fill="var(--category-coffee)"></rect>
+              <polygon points="-1.8,-61.0 22.1,-61.0 -5.5,61.0 -29.4,61.0" fill="var(--surface)" fill-opacity=".26"></polygon>
+              <circle cx="-25.8" cy="-41.5" r="8.3" fill="var(--ink)"></circle>
+              <rect x="-34.0" y="19.5" width="47.8" height="10.4" rx="4.9" fill="var(--ink)"></rect>
+              <rect x="-34.0" y="36.6" width="31.3" height="6.1" rx="3.1" fill="var(--ink)" fill-opacity=".5"></rect>
+            </g>
+          </g>
+          <g class="motion-once" style="transform-origin: 128px 380px; animation: card-from-bank 0.9s var(--ease-settle) 0.55s backwards">
+            <g transform="translate(318 214) rotate(-9)">
+              <rect x="-39.0" y="-52.0" width="78" height="104" rx="10.9" fill="var(--category-shopping)"></rect>
+              <polygon points="-1.6,-52.0 18.7,-52.0 -4.7,52.0 -25.0,52.0" fill="var(--surface)" fill-opacity=".26"></polygon>
+              <circle cx="-21.8" cy="-35.4" r="7.0" fill="var(--ink)"></circle>
+              <rect x="-28.9" y="16.6" width="40.6" height="8.8" rx="4.2" fill="var(--ink)"></rect>
+              <rect x="-28.9" y="31.2" width="26.5" height="5.2" rx="2.6" fill="var(--ink)" fill-opacity=".5"></rect>
+            </g>
+          </g>
+          <g class="motion-once" style="transform-origin: 128px 380px; animation: card-from-bank 0.9s var(--ease-settle) 0.35s backwards">
+            <g transform="translate(286 312) rotate(8)">
+              <rect x="-31.0" y="-41.0" width="62" height="82" rx="8.7" fill="var(--category-rides)"></rect>
+              <polygon points="-1.2,-41.0 14.9,-41.0 -3.7,41.0 -19.8,41.0" fill="var(--surface)" fill-opacity=".26"></polygon>
+              <circle cx="-17.4" cy="-27.9" r="5.6" fill="var(--ink)"></circle>
+              <rect x="-22.9" y="13.1" width="32.2" height="7.0" rx="3.3" fill="var(--ink)"></rect>
+              <rect x="-22.9" y="24.6" width="21.1" height="4.1" rx="2.1" fill="var(--ink)" fill-opacity=".5"></rect>
+            </g>
+          </g>
+          <g class="motion-once" style="transform-origin: 128px 380px; animation: card-from-bank 0.9s var(--ease-settle) 0.15s backwards">
+            <g transform="translate(254 388) rotate(-12)">
+              <rect x="-23.0" y="-30.0" width="46" height="60" rx="6.4" fill="var(--worth-it)"></rect>
+              <polygon points="-0.9,-30.0 11.0,-30.0 -2.8,30.0 -14.7,30.0" fill="var(--surface)" fill-opacity=".26"></polygon>
+              <circle cx="-12.9" cy="-20.4" r="4.1" fill="var(--ink)"></circle>
+              <rect x="-17.0" y="9.6" width="23.9" height="5.1" rx="2.4" fill="var(--ink)"></rect>
+              <rect x="-17.0" y="18.0" width="15.6" height="3.0" rx="1.5" fill="var(--ink)" fill-opacity=".5"></rect>
+            </g>
+          </g>
+          <g transform="translate(8 145) scale(1.1)">
+            <g>
+              <polygon points="24,150 108,92 192,150" fill="url(#bkG)"></polygon>
+              <circle cx="108" cy="130" r="9" fill="var(--ink)"></circle>
+              <rect x="30" y="156" width="156" height="16" rx="5" fill="url(#bkG)"></rect>
+              <rect x="42" y="178" width="20" height="58" rx="5" fill="url(#bkG)"></rect>
+              <rect x="78" y="178" width="20" height="58" rx="5" fill="url(#bkG)"></rect>
+              <rect x="118" y="178" width="20" height="58" rx="5" fill="url(#bkG)"></rect>
+              <rect x="154" y="178" width="20" height="58" rx="5" fill="url(#bkG)"></rect>
+              <rect x="22" y="242" width="172" height="18" rx="6" fill="var(--ink)"></rect>
+            </g>
+          </g>
+        </svg>
+        <ul aria-label="How your data is protected" style="list-style: none; margin: 0; padding: 0">
+          <li class="motion-once" style="position: absolute; left: 20px; top: 10px; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px 0 7px; border-radius: var(--radius-full); background: var(--surface); color: var(--ink); font-weight: 600; font-size: 16px; white-space: nowrap; box-shadow: rgb(18 20 19 / 55%) 0 10px 18px -10px; animation: shape-pop-in 0.5s var(--ease-settle) 0.95s backwards"><span style="width: 32px; height: 32px; border-radius: 50%; background: var(--category-going-out); display: grid; place-items: center; flex: none"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6"></path></svg></span>Read-only</li>
+          <li class="motion-once" style="position: absolute; left: 20px; top: 64px; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px 0 7px; border-radius: var(--radius-full); background: var(--surface); color: var(--ink); font-weight: 600; font-size: 16px; white-space: nowrap; box-shadow: rgb(18 20 19 / 55%) 0 10px 18px -10px; animation: shape-pop-in 0.5s var(--ease-settle) 1.1s backwards"><span style="width: 32px; height: 32px; border-radius: 50%; background: var(--category-rides); display: grid; place-items: center; flex: none"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"></path></svg></span>Masked accounts</li>
+          <li class="motion-once" style="position: absolute; left: 20px; top: 118px; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px 0 7px; border-radius: var(--radius-full); background: var(--surface); color: var(--ink); font-weight: 600; font-size: 16px; white-space: nowrap; box-shadow: rgb(18 20 19 / 55%) 0 10px 18px -10px; animation: shape-pop-in 0.5s var(--ease-settle) 1.25s backwards"><span style="width: 32px; height: 32px; border-radius: 50%; background: var(--category-coffee); display: grid; place-items: center; flex: none"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15"></path></svg></span>Yours to delete</li>
+        </ul>
+      </div>
+      <button class="button button-primary" type="button" aria-busy="false" style="width: 100%; min-height: 54px; padding: 0 20px; border-radius: var(--radius-full); background: var(--ink); color: var(--surface); font-weight: 600; font-size: 17px">Choose my bank</button>
+      <button class="button button-tertiary" type="button" style="margin: -12px 0 0; align-self: center; min-height: 44px; padding: 0 8px; background: none; font-weight: 600; font-size: 15px; color: var(--ink); text-decoration: underline; text-underline-offset: 4px">Try sample data</button>
+    </div>
+    <div aria-live="polite" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)"></div>
+  </div>
+</body>
+</html>

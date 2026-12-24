@@ -1,0 +1,247 @@
+<!doctype html>
+<!--
+  Screen 12: Dashboard
+  Reference only. Copy values and proportions from here, not the markup.
+  What it does and where each button goes: ../screens.md
+  Picture: 12-dashboard.png
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=390">
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&amp;display=swap">
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../motion.css">
+  <style>body { margin: 0; }</style>
+</head>
+<body>
+  <div style="position: relative; width: 390px; height: 844px; overflow: hidden; box-sizing: border-box; display: flex; flex-direction: column; background: var(--canvas); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.35; font-variant-numeric: tabular-nums">
+    <div style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; padding: 0 20px 24px; gap: 16px; background: var(--surface)">
+      <section aria-label="Worth-it rate" style="background: var(--surface); margin: 0 -20px; padding: 6px 20px 8px; display: flex; flex-direction: column; gap: 12px; flex: none">
+        <div data-part="menu-row" style="margin: 0 -8px; height: 56px; flex: none; display: flex; align-items: center; justify-content: space-between">
+          <div style="display: flex; min-width: 44px"></div>
+          <div style="display: flex; align-items: center; gap: 12px; min-width: 44px; justify-content: flex-end"></div>
+        </div>
+        <div style="margin-top: -14px">
+          <div data-part="worth-it-gauge" tabindex="0" role="slider" aria-label="Worth-it gauge. Use the arrow keys to look at each purchase." aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" aria-valuetext="90% worth-it rate" style="position: relative; width: 320px; height: 183px; margin: 0 auto; touch-action: pan-y; user-select: none; cursor: pointer">
+            <svg aria-hidden="true" viewBox="0 0 300 172" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; filter: drop-shadow(rgb(18 20 19 / 16%) 0 5px 5px)">
+              <path d="M23.68 136.83A127 127 0 0 1 155.17 23.11L153.26 39.05A111 111 0 0 0 39.74 137.24Z" fill="url(#gLime)" stroke="url(#gLime)" stroke-width="20.00" stroke-linejoin="round" opacity="1"></path>
+            </svg>
+            <svg aria-hidden="true" viewBox="0 0 300 172" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; filter: drop-shadow(rgb(18 20 19 / 16%) 0 5px 5px)">
+              <path d="M181.23 26.90A127 127 0 0 1 232.27 53.25L220.94 64.63A111 111 0 0 0 178.51 42.72Z" fill="url(#gLime)" stroke="url(#gLime)" stroke-width="20.00" stroke-linejoin="round" opacity="1"></path>
+            </svg>
+            <svg aria-hidden="true" viewBox="0 0 300 172" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; filter: drop-shadow(rgb(18 20 19 / 16%) 0 5px 5px)">
+              <path d="M250.46 72.30A127 127 0 0 1 265.86 97.98L250.74 103.39A111 111 0 0 0 238.57 83.09Z" fill="url(#gLime)" stroke="url(#gLime)" stroke-width="20.00" stroke-linejoin="round" opacity="1"></path>
+            </svg>
+            <svg aria-hidden="true" viewBox="0 0 300 172" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; filter: drop-shadow(rgb(18 20 19 / 16%) 0 5px 5px)">
+              <path d="M274.09 122.99A127 127 0 0 1 275.50 130.52L259.49 131.73A111 111 0 0 0 258.72 127.63Z" fill="url(#gLav)" stroke="url(#gLav)" stroke-width="20.00" stroke-linejoin="round" opacity="1"></path>
+            </svg>
+            <svg aria-hidden="true" viewBox="0 0 300 172" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; filter: drop-shadow(rgb(18 20 19 / 16%) 0 5px 5px)">
+              <path d="M285.46 145.70A135.527320723895 135.527320723895 0 0 1 285.50 147.51L252.45 147.76A102.47267927610501 102.47267927610501 0 0 0 252.43 147.11Z" fill="url(#gLav)" stroke="url(#gLav)" stroke-width="2.95" stroke-linejoin="round" opacity="1"></path>
+            </svg>
+            <svg aria-hidden="true" viewBox="0 0 300 172" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible">
+              <defs>
+                <linearGradient id="gLime" gradientUnits="userSpaceOnUse" x1="20" y1="60" x2="280" y2="150">
+                  <stop offset="0" stop-color="#D9F553"></stop>
+                  <stop offset=".3" stop-color="#C6F16C"></stop>
+                  <stop offset=".42" stop-color="#F6FFD9"></stop>
+                  <stop offset=".5" stop-color="#BDF07A"></stop>
+                  <stop offset="1" stop-color="#86E6C0"></stop>
+                </linearGradient>
+                <linearGradient id="gLav" gradientUnits="userSpaceOnUse" x1="60" y1="20" x2="280" y2="150">
+                  <stop offset="0" stop-color="#B7A6FF"></stop>
+                  <stop offset=".45" stop-color="#A08BF5"></stop>
+                  <stop offset=".6" stop-color="#C9BDFF"></stop>
+                  <stop offset=".75" stop-color="#9C87F3"></stop>
+                  <stop offset="1" stop-color="#8F7BE8"></stop>
+                </linearGradient>
+              </defs>
+              <g class="motion-once" style="transform-origin: 150px 150px; transform: rotate(161.8deg); transition: transform 0.5s var(--ease-settle); animation: gauge-knob-sweep 0.9s var(--ease-settle) 0.5s backwards">
+                <circle cx="30" cy="150" r="17" fill="var(--surface)" stroke="var(--ink)" stroke-width="6"></circle>
+              </g>
+            </svg>
+            <div style="position: absolute; left: 52px; right: 52px; bottom: 16px; text-align: center; pointer-events: none">
+              <h1 style="margin: 0; font-weight: 600; line-height: 1"><span style="display: block; font-size: 76px; line-height: 1; font-weight: 700; letter-spacing: -0.05em">90%</span><span style="display: block; font-size: 17px; line-height: 1.2; margin-top: 4px">worth-it rate</span></h1>
+            </div>
+          </div>
+        </div>
+        <div style="display: flex; justify-content: center; gap: 20px; font-size: 15px">
+          <span style="display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 18px; height: 18px; border-radius: 6px; background: var(--sheen-worth-it)"></span>Worth it</span>
+          <span style="display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 18px; height: 18px; border-radius: 6px; background: var(--not-worth-it-data)"></span>Not worth it</span>
+        </div>
+        <button class="button" type="button" aria-expanded="false" aria-controls="purchase-details" style="align-self: center; min-height: 44px; margin: -8px 0; padding: 0 8px; background: none; display: flex; align-items: center; gap: 6px; font-weight: 600; font-size: 15px">
+          <span style="text-decoration: underline; text-underline-offset: 4px">Purchase details</span>
+          <span aria-hidden="true" style="display: grid; transform: rotate(90deg)">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex: none">
+              <path d="m9 18 6-6-6-6"></path>
+            </svg>
+          </span>
+        </button>
+        <button class="button button-primary" type="button" style="width: 100%; min-height: 54px; padding: 0 20px; border-radius: var(--radius-full); background: var(--ink); color: var(--surface); font-weight: 600; font-size: 17px; flex: none">Review 5 more</button>
+      </section>
+      <div class="motion-once" style="background: var(--streak-tag), var(--sheen-worth-it); box-shadow: var(--gloss-edge), var(--raise-counter); border-radius: var(--radius-26); padding: 22px 20px 20px; display: flex; flex-direction: column; flex: none; animation: rise-in 0.45s ease-out 0.35s both">
+        <span style="font-size: 64px; line-height: 1; font-weight: 700; letter-spacing: -0.05em">$408</span>
+        <div style="display: flex; flex-direction: column; gap: 4px; margin-top: 10px">
+          <span style="font-size: 19px; line-height: 1.2; font-weight: 600">you’d happily spend again</span>
+        </div>
+      </div>
+      <div style="background: var(--canvas); border-radius: var(--radius-26); padding: 20px 20px 22px; flex: none; display: flex; flex-direction: column; gap: 16px; min-width: 0">
+        <h2 style="margin: 0; font-size: 19px; line-height: 1.2; font-weight: 600">Share you’d repeat</h2>
+        <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px">
+          <li style="display: flex; align-items: center; gap: 12px">
+            <span aria-hidden="true" style="flex: none; width: 44px; height: 44px">
+              <svg aria-hidden="true" viewBox="0 0 100 100" style="display: block; width: 44px; height: 44px; overflow: visible">
+                <defs>
+                  <linearGradient id="bG0" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#FFFFFF" stop-opacity=".6"></stop>
+                    <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop>
+                  </linearGradient>
+                </defs>
+                <use href="#shape-shopping" fill="var(--category-shopping)"></use>
+                <use href="#shape-shopping" fill="url(#bG0)"></use>
+                <g transform="translate(23.0 23.0) scale(2.25)">
+                  <use href="#icon-shopping" fill="none" stroke="var(--ink)" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"></use>
+                </g>
+              </svg>
+            </span>
+            <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+              <span style="display: flex; justify-content: space-between; gap: 6px; font-size: 16px; line-height: 1.2">
+                <span style="font-weight: 500">Shopping</span>
+                <span style="font-weight: 600">100%</span>
+              </span>
+              <span aria-hidden="true" style="display: block; height: 18px; border-radius: 7px; background: #FDE0D1; overflow: hidden">
+                <span class="motion-once" style="display: block; height: 100%; width: 100%; border-radius: 7px; background: linear-gradient(112deg, rgb(255 255 255 / 0%) 0%, rgb(255 255 255 / 4.7%) 11%, rgb(255 255 255 / 16%) 22%, rgb(255 255 255 / 30%) 33%, rgb(255 255 255 / 40%) 44%, rgb(255 255 255 / 30%) 55%, rgb(255 255 255 / 16%) 66%, rgb(255 255 255 / 4.7%) 77%, rgb(255 255 255 / 0%) 88%), linear-gradient(135deg, #F6915E, var(--category-shopping)); transform-origin: left center; animation: bar-grow 0.6s var(--ease-settle) 0.55s both"></span>
+              </span>
+            </span>
+          </li>
+          <li style="display: flex; align-items: center; gap: 12px">
+            <span aria-hidden="true" style="flex: none; width: 44px; height: 44px">
+              <svg aria-hidden="true" viewBox="0 0 100 100" style="display: block; width: 44px; height: 44px; overflow: visible">
+                <defs>
+                  <linearGradient id="bG1" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#FFFFFF" stop-opacity=".6"></stop>
+                    <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop>
+                  </linearGradient>
+                </defs>
+                <use href="#shape-going-out" fill="var(--category-going-out)"></use>
+                <use href="#shape-going-out" fill="url(#bG1)"></use>
+                <g transform="translate(23.0 23.0) scale(2.25)">
+                  <use href="#icon-going-out" fill="none" stroke="var(--ink)" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"></use>
+                </g>
+              </svg>
+            </span>
+            <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+              <span style="display: flex; justify-content: space-between; gap: 6px; font-size: 16px; line-height: 1.2">
+                <span style="font-weight: 500">Going out</span>
+                <span style="font-weight: 600">100%</span>
+              </span>
+              <span aria-hidden="true" style="display: block; height: 18px; border-radius: 7px; background: #C7EFE7; overflow: hidden">
+                <span class="motion-once" style="display: block; height: 100%; width: 100%; border-radius: 7px; background: linear-gradient(112deg, rgb(255 255 255 / 0%) 0%, rgb(255 255 255 / 4.7%) 11%, rgb(255 255 255 / 16%) 22%, rgb(255 255 255 / 30%) 33%, rgb(255 255 255 / 40%) 44%, rgb(255 255 255 / 30%) 55%, rgb(255 255 255 / 16%) 66%, rgb(255 255 255 / 4.7%) 77%, rgb(255 255 255 / 0%) 88%), linear-gradient(135deg, #38C8AC, var(--category-going-out)); transform-origin: left center; animation: bar-grow 0.6s var(--ease-settle) 0.62s both"></span>
+              </span>
+            </span>
+          </li>
+          <li style="display: flex; align-items: center; gap: 12px">
+            <span aria-hidden="true" style="flex: none; width: 44px; height: 44px">
+              <svg aria-hidden="true" viewBox="0 0 100 100" style="display: block; width: 44px; height: 44px; overflow: visible">
+                <defs>
+                  <linearGradient id="bG2" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#FFFFFF" stop-opacity=".6"></stop>
+                    <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop>
+                  </linearGradient>
+                </defs>
+                <use href="#shape-dining" fill="var(--category-dining)"></use>
+                <use href="#shape-dining" fill="url(#bG2)"></use>
+                <g transform="translate(23.0 23.0) scale(2.25)">
+                  <use href="#icon-dining" fill="none" stroke="var(--ink)" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"></use>
+                </g>
+              </svg>
+            </span>
+            <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+              <span style="display: flex; justify-content: space-between; gap: 6px; font-size: 16px; line-height: 1.2">
+                <span style="font-weight: 500">Dining out</span>
+                <span style="font-weight: 600">100%</span>
+              </span>
+              <span aria-hidden="true" style="display: block; height: 18px; border-radius: 7px; background: #CFE2F8; overflow: hidden">
+                <span class="motion-once" style="display: block; height: 100%; width: 100%; border-radius: 7px; background: linear-gradient(112deg, rgb(255 255 255 / 0%) 0%, rgb(255 255 255 / 4.7%) 11%, rgb(255 255 255 / 16%) 22%, rgb(255 255 255 / 30%) 33%, rgb(255 255 255 / 40%) 44%, rgb(255 255 255 / 30%) 55%, rgb(255 255 255 / 16%) 66%, rgb(255 255 255 / 4.7%) 77%, rgb(255 255 255 / 0%) 88%), linear-gradient(135deg, #559AE7, var(--category-dining)); transform-origin: left center; animation: bar-grow 0.6s var(--ease-settle) 0.69s both"></span>
+              </span>
+            </span>
+          </li>
+          <li style="display: flex; align-items: center; gap: 12px">
+            <span aria-hidden="true" style="flex: none; width: 44px; height: 44px">
+              <svg aria-hidden="true" viewBox="0 0 100 100" style="display: block; width: 44px; height: 44px; overflow: visible">
+                <defs>
+                  <linearGradient id="bG3" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#FFFFFF" stop-opacity=".6"></stop>
+                    <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop>
+                  </linearGradient>
+                </defs>
+                <use href="#shape-rides" fill="var(--category-rides)"></use>
+                <use href="#shape-rides" fill="url(#bG3)"></use>
+                <g transform="translate(23.0 23.0) scale(2.25)">
+                  <use href="#icon-rides" fill="none" stroke="var(--ink)" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"></use>
+                </g>
+              </svg>
+            </span>
+            <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+              <span style="display: flex; justify-content: space-between; gap: 6px; font-size: 16px; line-height: 1.2">
+                <span style="font-weight: 500">Rides</span>
+                <span style="font-weight: 600">0%</span>
+              </span>
+              <span aria-hidden="true" style="display: block; height: 18px; border-radius: 7px; background: #FCEBC7; overflow: hidden">
+                <span class="motion-once" style="display: block; height: 100%; width: 0%; border-radius: 7px; background: linear-gradient(112deg, rgb(255 255 255 / 0%) 0%, rgb(255 255 255 / 4.7%) 11%, rgb(255 255 255 / 16%) 22%, rgb(255 255 255 / 30%) 33%, rgb(255 255 255 / 40%) 44%, rgb(255 255 255 / 30%) 55%, rgb(255 255 255 / 16%) 66%, rgb(255 255 255 / 4.7%) 77%, rgb(255 255 255 / 0%) 88%), linear-gradient(135deg, #F5BA38, var(--category-rides)); transform-origin: left center; animation: bar-grow 0.6s var(--ease-settle) 0.76s both"></span>
+              </span>
+            </span>
+          </li>
+          <li style="display: flex; align-items: center; gap: 12px">
+            <span aria-hidden="true" style="flex: none; width: 44px; height: 44px">
+              <svg aria-hidden="true" viewBox="0 0 100 100" style="display: block; width: 44px; height: 44px; overflow: visible">
+                <defs>
+                  <linearGradient id="bG4" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#FFFFFF" stop-opacity=".6"></stop>
+                    <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop>
+                  </linearGradient>
+                </defs>
+                <use href="#shape-coffee" fill="var(--category-coffee)"></use>
+                <use href="#shape-coffee" fill="url(#bG4)"></use>
+                <g transform="translate(23.0 23.0) scale(2.25)">
+                  <use href="#icon-coffee" fill="none" stroke="var(--ink)" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"></use>
+                </g>
+              </svg>
+            </span>
+            <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+              <span style="display: flex; justify-content: space-between; gap: 6px; font-size: 16px; line-height: 1.2">
+                <span style="font-weight: 500">Coffee</span>
+                <span style="font-weight: 600">0%</span>
+              </span>
+              <span aria-hidden="true" style="display: block; height: 18px; border-radius: 7px; background: #FBE3ED; overflow: hidden">
+                <span class="motion-once" style="display: block; height: 100%; width: 0%; border-radius: 7px; background: linear-gradient(112deg, rgb(255 255 255 / 0%) 0%, rgb(255 255 255 / 4.7%) 11%, rgb(255 255 255 / 16%) 22%, rgb(255 255 255 / 30%) 33%, rgb(255 255 255 / 40%) 44%, rgb(255 255 255 / 30%) 55%, rgb(255 255 255 / 16%) 66%, rgb(255 255 255 / 4.7%) 77%, rgb(255 255 255 / 0%) 88%), linear-gradient(135deg, #F29BBE, var(--category-coffee)); transform-origin: left center; animation: bar-grow 0.6s var(--ease-settle) 0.83s both"></span>
+              </span>
+            </span>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <nav data-part="tab-bar" aria-label="Main" style="flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 8px 12px 14px; border-top: 1px solid var(--line); background: var(--canvas)">
+      <button class="button" type="button" style="background: none; min-height: 50px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: var(--ink); font-size: 13px; font-weight: 600"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"></path></svg>Review</button>
+      <button class="button" type="button" style="background: none; min-height: 50px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: var(--ink-muted); font-size: 13px; font-weight: 600"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M21 12A9 9 0 1 1 12 3v9zM16 3.500A9 9 0 0 1 20.500 8H16z"></path></svg>Spending</button>
+      <button class="button" type="button" style="background: none; min-height: 50px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: var(--ink-muted); font-size: 13px; font-weight: 600"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path></svg>All</button>
+    </nav>
+    <div aria-live="polite" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)"></div>
+  </div>
+
+  <!-- Icons and category shapes used on this screen -->
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+    <path id="icon-coffee" d="M3 8h14v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5zM17 9h1a3.5 3.5 0 0 1 0 7h-1M6 2v3M10 2v3M14 2v3"/>
+    <path id="icon-dining" d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/>
+    <path id="icon-going-out" d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2zM13 5v2M13 17v2M13 11v2"/>
+    <path id="icon-rides" d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11M3 11h18v6H3zM6 17v2M18 17v2M7 14h.01M17 14h.01"/>
+    <path id="icon-shopping" d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/>
+    <path id="shape-coffee" d="M50.0 3.0L54.0 3.7L57.8 5.8L61.1 8.7L63.9 11.8L66.5 14.6L69.3 16.6L72.4 18.0L76.1 18.9L80.2 19.8L84.4 21.1L88.0 23.4L90.7 26.5L92.1 30.4L92.2 34.6L91.3 38.9L90.0 42.9L89.0 46.6L88.5 50.0L89.0 53.4L90.0 57.1L91.3 61.1L92.2 65.4L92.1 69.6L90.7 73.5L88.0 76.6L84.4 78.9L80.2 80.2L76.1 81.1L72.4 82.0L69.3 83.4L66.5 85.4L63.9 88.2L61.1 91.3L57.8 94.2L54.0 96.3L50.0 97.0L46.0 96.3L42.2 94.2L38.9 91.3L36.1 88.2L33.5 85.4L30.7 83.4L27.6 82.0L23.9 81.1L19.8 80.2L15.6 78.9L12.0 76.6L9.3 73.5L7.9 69.6L7.8 65.4L8.7 61.1L10.0 57.1L11.0 53.4L11.5 50.0L11.0 46.6L10.0 42.9L8.7 38.9L7.8 34.6L7.9 30.4L9.3 26.5L12.0 23.4L15.6 21.1L19.8 19.8L23.9 18.9L27.6 18.0L30.7 16.6L33.5 14.6L36.1 11.8L38.9 8.7L42.2 5.8L46.0 3.7L50.0 3.0Z"/>
+    <path id="shape-dining" d="M50.0 3.0L54.0 3.8L57.8 6.0L61.1 8.7L64.2 11.0L67.6 12.4L71.4 13.0L75.6 13.4L79.8 14.5L83.2 16.8L85.5 20.2L86.6 24.4L87.0 28.6L87.6 32.4L89.0 35.8L91.3 38.9L94.0 42.2L96.2 46.0L97.0 50.0L96.2 54.0L94.0 57.8L91.3 61.1L89.0 64.2L87.6 67.6L87.0 71.4L86.6 75.6L85.5 79.8L83.2 83.2L79.8 85.5L75.6 86.6L71.4 87.0L67.6 87.6L64.2 89.0L61.1 91.3L57.8 94.0L54.0 96.2L50.0 97.0L46.0 96.2L42.2 94.0L38.9 91.3L35.8 89.0L32.4 87.6L28.6 87.0L24.4 86.6L20.2 85.5L16.8 83.2L14.5 79.8L13.4 75.6L13.0 71.4L12.4 67.6L11.0 64.2L8.7 61.1L6.0 57.8L3.8 54.0L3.0 50.0L3.8 46.0L6.0 42.2L8.7 38.9L11.0 35.8L12.4 32.4L13.0 28.6L13.4 24.4L14.5 20.2L16.8 16.8L20.2 14.5L24.4 13.4L28.6 13.0L32.4 12.4L35.8 11.0L38.9 8.7L42.2 6.0L46.0 3.8L50.0 3.0Z"/>
+    <path id="shape-going-out" d="M50.0 3.0L54.1 3.7L57.8 5.7L61.1 8.6L63.8 12.1L66.1 15.4L68.2 18.4L70.5 20.7L73.2 22.4L76.4 23.6L80.2 24.7L84.3 26.0L88.3 27.9L91.7 30.6L94.1 34.0L95.2 37.9L95.0 42.1L93.6 46.2L91.4 50.0L88.8 53.4L86.5 56.4L84.7 59.3L83.6 62.2L83.3 65.5L83.4 69.3L83.5 73.4L83.2 77.8L82.1 82.1L80.0 85.7L76.9 88.5L73.1 90.0L68.8 90.4L64.5 89.8L60.3 88.5L56.6 87.2L53.2 86.1L50.0 85.7L46.8 86.1L43.4 87.2L39.7 88.5L35.5 89.8L31.2 90.4L26.9 90.0L23.1 88.5L20.0 85.7L17.9 82.1L16.8 77.8L16.5 73.4L16.6 69.3L16.7 65.5L16.4 62.2L15.3 59.3L13.5 56.4L11.2 53.4L8.6 50.0L6.4 46.2L5.0 42.1L4.8 37.9L5.9 34.0L8.3 30.6L11.7 27.9L15.7 26.0L19.8 24.7L23.6 23.6L26.8 22.4L29.5 20.7L31.8 18.4L33.9 15.4L36.2 12.1L38.9 8.6L42.2 5.7L45.9 3.7L50.0 3.0Z"/>
+    <path id="shape-rides" d="M50.0 3.0L54.1 3.3L58.1 4.3L61.8 5.9L65.3 8.0L68.4 10.6L71.1 13.4L73.6 16.3L75.7 19.4L77.6 22.4L79.3 25.4L80.9 28.3L82.6 31.2L84.2 34.0L85.9 36.9L87.6 39.9L89.3 43.1L90.9 46.4L92.3 50.0L93.4 53.8L94.0 57.8L94.1 61.8L93.6 65.9L92.5 69.8L90.7 73.5L88.4 76.9L85.5 79.8L82.3 82.3L78.7 84.2L75.0 85.6L71.1 86.6L67.4 87.2L63.7 87.5L60.1 87.6L56.6 87.6L53.3 87.6L50.0 87.6L46.7 87.6L43.4 87.6L39.9 87.6L36.3 87.5L32.6 87.2L28.8 86.6L25.0 85.6L21.3 84.2L17.7 82.3L14.5 79.8L11.6 76.9L9.3 73.5L7.5 69.8L6.4 65.9L5.9 61.8L6.0 57.8L6.6 53.8L7.7 50.0L9.1 46.4L10.7 43.1L12.4 39.9L14.1 36.9L15.8 34.0L17.4 31.2L19.1 28.3L20.7 25.4L22.4 22.4L24.3 19.4L26.4 16.3L28.8 13.4L31.6 10.6L34.7 8.0L38.2 5.9L41.9 4.3L45.9 3.3L50.0 3.0Z"/>
+    <path id="shape-shopping" d="M50.0 3.0L54.1 3.4L58.0 4.7L61.6 6.6L64.9 9.1L67.8 11.9L70.3 14.8L72.7 17.6L74.9 20.3L77.3 22.7L79.7 25.1L82.4 27.3L85.2 29.7L88.1 32.2L90.9 35.1L93.4 38.4L95.3 42.0L96.6 45.9L97.0 50.0L96.6 54.1L95.3 58.0L93.4 61.6L90.9 64.9L88.1 67.8L85.2 70.3L82.4 72.7L79.7 74.9L77.3 77.3L74.9 79.7L72.7 82.4L70.3 85.2L67.8 88.1L64.9 90.9L61.6 93.4L58.0 95.3L54.1 96.6L50.0 97.0L45.9 96.6L42.0 95.3L38.4 93.4L35.1 90.9L32.2 88.1L29.7 85.2L27.3 82.4L25.1 79.7L22.7 77.3L20.3 74.9L17.6 72.7L14.8 70.3L11.9 67.8L9.1 64.9L6.6 61.6L4.7 58.0L3.4 54.1L3.0 50.0L3.4 45.9L4.7 42.0L6.6 38.4L9.1 35.1L11.9 32.2L14.8 29.7L17.6 27.3L20.3 25.1L22.7 22.7L25.1 20.3L27.3 17.6L29.7 14.8L32.2 11.9L35.1 9.1L38.4 6.6L42.0 4.7L45.9 3.4L50.0 3.0Z"/>
+  </svg>
+</body>
+</html>

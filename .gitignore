@@ -1,0 +1,29 @@
+# macOS
+.DS_Store
+
+# Secrets and local config: never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+credentials*.json
+
+# Dependencies and build output
+node_modules/
+dist/
+build/
+coverage/
+
+# Editor and local tool state
+.vscode/
+.idea/
+.kiro/settings/
+
+# Local hook trace (run times only, no prompt text)
+.kiro/ai-log-trace.log
+
+.env

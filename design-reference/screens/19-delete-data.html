@@ -1,0 +1,123 @@
+<!doctype html>
+<!--
+  Screen 19: Delete data
+  Reference only. Copy values and proportions from here, not the markup.
+  What it does and where each button goes: ../screens.md
+  Picture: 19-delete-data.png
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=390">
+  <title>Delete data</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&amp;display=swap">
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../motion.css">
+  <style>body { margin: 0; }</style>
+</head>
+<body>
+  <div style="position: relative; width: 390px; height: 844px; overflow: hidden; box-sizing: border-box; display: flex; flex-direction: column; background: var(--canvas); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.35; font-variant-numeric: tabular-nums">
+    <div aria-live="polite" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)"></div>
+    <div style="flex: 1; min-height: 0; display: flex; flex-direction: column">
+      <div style="position: relative; height: 306px; flex: none; background: var(--category-dining); border-radius: 0 0 var(--radius-36) var(--radius-36); overflow: hidden">
+        <span aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: var(--streak), linear-gradient(rgb(255 255 255 / 20%), rgb(255 255 255 / 0%) 45%)"></span>
+        <div style="position: absolute; left: 36px; top: 70px; transform: rotate(-7deg); width: 236px; height: 142px; border-radius: var(--radius-22); background: linear-gradient(112deg, rgb(255 255 255 / 0%) 30%, rgb(255 255 255 / 35%) 44%, rgb(255 255 255 / 0%) 56%), var(--category-rides); box-shadow: rgb(18 20 19 / 60%) 0 14px 24px -14px; padding: 16px 18px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; color: var(--ink)">
+          <span style="font-weight: 600">Checking</span>
+          <span style="font-size: 24px; font-weight: 700">••42</span>
+        </div>
+        <div style="position: absolute; left: 120px; top: 128px; transform: rotate(5deg); width: 236px; height: 142px; border-radius: var(--radius-22); background: linear-gradient(112deg, rgb(255 255 255 / 0%) 30%, rgb(255 255 255 / 35%) 44%, rgb(255 255 255 / 0%) 56%), var(--category-coffee); box-shadow: rgb(18 20 19 / 60%) 0 14px 24px -14px; padding: 16px 18px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; color: var(--ink)">
+          <span style="font-weight: 600">Card</span>
+          <span style="font-size: 24px; font-weight: 700">••17</span>
+        </div>
+        <div data-part="menu-row" style="position: absolute; left: 12px; right: 12px; top: 6px; height: 56px; flex: none; display: flex; align-items: center; justify-content: space-between">
+          <div style="display: flex; min-width: 44px">
+            <button class="button" type="button" aria-label="Back to All" style="width: 44px; height: 44px; border-radius: 50%; background: rgb(255 255 255 / 55%); color: var(--ink); display: grid; place-items: center; flex: none">
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none">
+                <path d="m15 18-6-6 6-6"></path>
+              </svg>
+            </button>
+          </div>
+          <div style="display: flex; align-items: center; gap: 12px; min-width: 44px; justify-content: flex-end"></div>
+        </div>
+      </div>
+      <div style="flex: 1; padding: 24px 24px 28px; display: flex; flex-direction: column; gap: 18px">
+        <div>
+          <h1 style="margin: 0; font-size: 31px; line-height: 1.08; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance">First Platypus Bank</h1>
+          <p style="margin: 6px 0 0; color: var(--ink-muted)">Read-only, through Plaid. Updated today.</p>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+          <section style="background: #DDF6EA; border-radius: 24px; padding: 16px 14px 8px">
+            <span aria-hidden="true" style="width: 34px; height: 34px; border-radius: 12px; background: var(--category-going-out); color: var(--ink); display: grid; place-items: center">
+              <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none">
+                <path d="M20 6 9 17l-5-5"></path>
+              </svg>
+            </span>
+            <h2 style="margin: 10px 0 6px; font-size: 17px; line-height: 1.2; font-weight: 600">We keep</h2>
+            <ul style="list-style: none; margin: 0; padding: 0">
+              <li style="padding: 9px 0; border-top: 1px solid rgb(18 20 19 / 14%); font-size: 15px; line-height: 1.25">Store name</li>
+              <li style="padding: 9px 0; border-top: 1px solid rgb(18 20 19 / 14%); font-size: 15px; line-height: 1.25">Amount</li>
+              <li style="padding: 9px 0; border-top: 1px solid rgb(18 20 19 / 14%); font-size: 15px; line-height: 1.25">Date</li>
+              <li style="padding: 9px 0; border-top: 1px solid rgb(18 20 19 / 14%); font-size: 15px; line-height: 1.25">Category</li>
+            </ul>
+          </section>
+          <section style="background: var(--surface); border-radius: 24px; padding: 16px 14px 8px">
+            <span aria-hidden="true" style="width: 34px; height: 34px; border-radius: 12px; background: var(--ink); color: var(--surface); display: grid; place-items: center">
+              <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none">
+                <path d="M18 6 6 18M6 6l12 12"></path>
+              </svg>
+            </span>
+            <h2 style="margin: 10px 0 6px; font-size: 17px; line-height: 1.2; font-weight: 600">We never keep</h2>
+            <ul style="list-style: none; margin: 0; padding: 0">
+              <li style="padding: 9px 0; border-top: 1px solid rgb(18 20 19 / 14%); font-size: 15px; line-height: 1.25">Bank login</li>
+              <li style="padding: 9px 0; border-top: 1px solid rgb(18 20 19 / 14%); font-size: 15px; line-height: 1.25">Full account numbers</li>
+              <li style="padding: 9px 0; border-top: 1px solid rgb(18 20 19 / 14%); font-size: 15px; line-height: 1.25">Store locations</li>
+            </ul>
+          </section>
+        </div>
+        <div style="flex: 1"></div>
+        <button class="button button-secondary" type="button" style="width: 100%; min-height: 50px; padding: 0 20px; border-radius: var(--radius-full); background: none; box-shadow: var(--line-strong) 0 0 0 1.5px inset; color: var(--ink); font-weight: 600">Disconnect and delete</button>
+      </div>
+    </div>
+    <div style="position: absolute; inset: 0; background: rgb(8 12 20 / 60%); z-index: 5"></div>
+    <div role="dialog" aria-modal="true" aria-label="Delete your data" style="position: absolute; left: 0; right: 0; bottom: 0; z-index: 6; background: var(--surface); border-radius: 36px 36px 0 0; overflow: hidden; display: flex; flex-direction: column">
+      <div style="position: relative; height: 196px; background: var(--category-coffee); overflow: hidden">
+        <svg aria-hidden="true" viewBox="0 0 342 176" preserveAspectRatio="xMidYMid meet" style="position: absolute; inset: 0; width: 100%; height: 100%">
+          <g transform="translate(171 40) rotate(0)">
+            <rect x="-56.0" y="-75.0" width="112" height="150" rx="15.7" fill="var(--category-dining)"></rect>
+            <polygon points="-2.2,-75.0 26.9,-75.0 -6.7,75.0 -35.8,75.0" fill="var(--surface)" fill-opacity=".26"></polygon>
+            <circle cx="-31.4" cy="-51.0" r="10.1" fill="var(--ink)"></circle>
+            <rect x="-41.4" y="24.0" width="58.2" height="12.8" rx="6.0" fill="var(--ink)"></rect>
+            <rect x="-41.4" y="45.0" width="38.1" height="7.5" rx="3.8" fill="var(--ink)" fill-opacity=".5"></rect>
+          </g>
+          <rect x="60" y="72" width="222" height="120" fill="var(--category-coffee)"></rect>
+          <rect x="117" y="88" width="13" height="52" rx="3" fill="var(--category-dining)"></rect>
+          <rect x="136" y="88" width="13" height="68" rx="3" fill="var(--category-dining)"></rect>
+          <rect x="155" y="88" width="13" height="44" rx="3" fill="var(--category-dining)"></rect>
+          <rect x="174" y="88" width="13" height="74" rx="3" fill="var(--category-dining)"></rect>
+          <rect x="193" y="88" width="13" height="56" rx="3" fill="var(--category-dining)"></rect>
+          <rect x="212" y="88" width="13" height="64" rx="3" fill="var(--category-dining)"></rect>
+          <rect x="66" y="66" width="210" height="30" rx="15" fill="var(--ink)"></rect>
+          <circle cx="252" cy="81" r="5" fill="var(--worth-it)"></circle>
+        </svg>
+        <span aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: var(--streak), linear-gradient(rgb(255 255 255 / 20%), rgb(255 255 255 / 0%) 45%)"></span>
+        <div data-part="menu-row" style="position: absolute; left: 12px; right: 12px; top: 6px; height: 56px; flex: none; display: flex; align-items: center; justify-content: space-between">
+          <div style="display: flex; min-width: 44px"></div>
+          <div style="display: flex; align-items: center; gap: 12px; min-width: 44px; justify-content: flex-end">
+            <button class="button" type="button" aria-label="Close" style="width: 44px; height: 44px; border-radius: 50%; background: rgb(255 255 255 / 55%); color: var(--ink); display: grid; place-items: center; flex: none">
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none">
+                <path d="M18 6 6 18M6 6l12 12"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div style="padding: 24px 24px 28px; display: flex; flex-direction: column; gap: 14px">
+        <h1 style="margin: 0; font-size: 31px; line-height: 1.08; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance">Delete everything?</h1>
+        <p style="margin: 0; color: var(--ink-muted)">This ends the bank connection and removes your purchases, categories and ratings. It can’t be undone.</p>
+        <button class="button button-primary" type="button" style="width: 100%; min-height: 54px; padding: 0 20px; border-radius: var(--radius-full); background: var(--ink); color: var(--surface); font-weight: 600; font-size: 17px">Yes, delete my data</button>
+        <button class="button button-secondary" type="button" style="width: 100%; min-height: 50px; padding: 0 20px; border-radius: var(--radius-full); background: none; box-shadow: var(--line-strong) 0 0 0 1.5px inset; color: var(--ink); font-weight: 600">Keep my data</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

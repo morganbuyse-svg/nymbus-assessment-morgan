@@ -1,0 +1,47 @@
+<!doctype html>
+<!--
+  Screen 22: Bank slow
+  Reference only. Copy values and proportions from here, not the markup.
+  What it does and where each button goes: ../screens.md
+  Picture: 22-bank-slow.png
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=390">
+  <title>Bank slow</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&amp;display=swap">
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../motion.css">
+  <style>body { margin: 0; }</style>
+</head>
+<body>
+  <div style="position: relative; width: 390px; height: 844px; overflow: hidden; box-sizing: border-box; display: flex; flex-direction: column; background: var(--canvas); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.35; font-variant-numeric: tabular-nums">
+    <div aria-live="polite" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)"></div>
+    <div style="flex: 1; min-height: 0; display: flex; flex-direction: column">
+      <div data-part="picture-standard" style="position: relative; height: 460px; flex: none; background: #B9A8FF; border-radius: 0 0 var(--radius-36) var(--radius-36); overflow: hidden">
+        <span aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: var(--streak), linear-gradient(rgb(255 255 255 / 20%), rgb(255 255 255 / 0%) 45%)"></span>
+        <svg aria-hidden="true" viewBox="0 0 390 380" preserveAspectRatio="xMidYMid meet" style="position: absolute; inset: 0; width: 100%; height: 100%">
+          <rect x="24" y="302" width="342" height="12" rx="6" fill="var(--ink)" fill-opacity=".22"></rect>
+          <path d="M303 150 292 106M318 150 334 108" stroke="var(--category-shopping)" stroke-width="10" stroke-linecap="round"></path>
+          <circle cx="291" cy="102" r="12" fill="var(--ink)"></circle>
+          <circle cx="336" cy="104" r="12" fill="var(--ink)"></circle>
+          <path d="M62 304c0-26 30-40 70-40h118c20 0 32-10 32-32v-58a31 31 0 0 1 62 0v78c0 34-20 52-54 52z" fill="var(--category-shopping)"></path>
+          <circle cx="180" cy="186" r="98" fill="var(--category-dining)"></circle>
+          <path d="M180 186a18 18 0 0 1 36 0 36 36 0 0 1-72 0 54 54 0 0 1 108 0 72 72 0 0 1-144 0" fill="none" stroke="var(--ink)" stroke-width="13" stroke-linecap="round"></path>
+          <path d="M112 150a78 78 0 0 1 46-38" fill="none" stroke="var(--surface)" stroke-opacity=".7" stroke-width="10" stroke-linecap="round"></path>
+          <path d="M312 190q9 9 19 1" fill="none" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"></path>
+        </svg>
+      </div>
+      <div style="flex: 1; min-height: 0; box-sizing: border-box; padding: 26px 24px 28px; display: flex; flex-direction: column; gap: 12px">
+        <h1 style="margin: 0; font-size: 34px; line-height: 1.08; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance">Your bank is taking its time</h1>
+        <p style="margin: 0; color: var(--ink-muted); font-size: 17px">You’re connected. Some banks need a few minutes to send purchases, and there’s no need to log in again.</p>
+        <div style="display: flex; flex-direction: column; gap: 10px; margin-top: auto">
+          <button class="button button-primary" type="button" style="width: 100%; min-height: 54px; padding: 0 20px; border-radius: var(--radius-full); background: var(--ink); color: var(--surface); font-weight: 600; font-size: 17px">Try again</button>
+          <button class="button button-secondary" type="button" style="width: 100%; min-height: 50px; padding: 0 20px; border-radius: var(--radius-full); background: none; box-shadow: var(--line-strong) 0 0 0 1.5px inset; color: var(--ink); font-weight: 600">Try sample data</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

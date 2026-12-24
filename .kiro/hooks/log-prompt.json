@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Log prompt to AI log",
+      "trigger": "UserPromptSubmit",
+      "timeout": 15,
+      "description": "Appends the owner's exact prompt to docs/ai-log/YYYY-MM-DD.md, with secrets replaced by [REDACTED: secret] before writing.",
+      "action": {
+        "type": "command",
+        "command": "bash .kiro/scripts/redact-and-log.sh"
+      }
+    }
+  ]
+}

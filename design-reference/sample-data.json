@@ -1,0 +1,48 @@
+{
+  "about": "Made-up purchases behind every screen picture. Positive amounts are money spent, and a negative amount is a refund. \"today\" is the date the screens assume. Ratings are the state after the first review.",
+  "today": "2026-12-23",
+  "accounts": [
+    { "name": "Checking", "mask": "42" },
+    { "name": "Card", "mask": "17" }
+  ],
+  "categories": [
+    { "id": "dining", "name": "Dining out", "colorToken": "category-dining", "discretionaryInSample": true },
+    { "id": "shopping", "name": "Shopping", "colorToken": "category-shopping", "discretionaryInSample": true },
+    { "id": "going-out", "name": "Going out", "colorToken": "category-going-out", "discretionaryInSample": true },
+    { "id": "rides", "name": "Rides", "colorToken": "category-rides", "discretionaryInSample": true },
+    { "id": "coffee", "name": "Coffee", "colorToken": "category-coffee", "discretionaryInSample": true },
+    { "id": "subscriptions", "name": "Subscriptions", "colorToken": "category-subscriptions", "discretionaryInSample": true },
+    { "id": "housing", "name": "Housing", "colorToken": "category-housing", "discretionaryInSample": false },
+    { "id": "groceries", "name": "Groceries", "colorToken": "category-groceries", "discretionaryInSample": false },
+    { "id": "utilities", "name": "Utilities", "colorToken": "category-utilities", "discretionaryInSample": false },
+    { "id": "transit", "name": "Transit", "colorToken": "category-transit", "discretionaryInSample": false }
+  ],
+  "purchases": [
+    { "id": "p1", "store": "Taverna Nine", "category": "dining", "amount": 72, "date": "2026-12-22", "status": "pending" },
+    { "id": "t3", "store": "Corner Espresso", "category": "coffee", "amount": 7.25, "date": "2026-12-21", "status": "posted" },
+    { "id": "t1", "store": "Night Owl Ramen", "category": "dining", "amount": 64.2, "date": "2026-12-19", "status": "posted" },
+    { "id": "t4", "store": "Rideline", "category": "rides", "amount": 38.75, "date": "2026-12-19", "status": "posted" },
+    { "id": "t5", "store": "The Blue Room", "category": "going-out", "amount": 96, "date": "2026-12-18", "status": "posted" },
+    { "id": "t2", "store": "Field Study Coats", "category": "shopping", "amount": 248, "date": "2026-12-17", "status": "posted" },
+    { "id": "g1", "store": "Greenpoint Grocer", "category": "groceries", "amount": 112.35, "date": "2026-12-14", "status": "posted" },
+    { "id": "t6", "store": "Little Fig", "category": "dining", "amount": 88.5, "date": "2026-12-13", "status": "posted" },
+    { "id": "t10", "store": "Corner Espresso", "category": "coffee", "amount": 6.75, "date": "2026-12-12", "status": "posted" },
+    { "id": "u1", "store": "SQ MKT 4471", "category": null, "amount": 27.5, "date": "2026-12-11", "status": "posted" },
+    { "id": "r1", "store": "Paper & Pine", "category": "shopping", "amount": -24, "date": "2026-12-09", "status": "refund" },
+    { "id": "t8", "store": "Streamhouse", "category": "subscriptions", "amount": 18.99, "date": "2026-12-08", "status": "posted" },
+    { "id": "t7", "store": "Paper & Pine", "category": "shopping", "amount": 52.4, "date": "2026-12-06", "status": "posted" },
+    { "id": "t9", "store": "Rideline", "category": "rides", "amount": 22.1, "date": "2026-12-05", "status": "posted" },
+    { "id": "e1", "store": "City Electric", "category": "utilities", "amount": 71.8, "date": "2026-12-03", "status": "posted" },
+    { "id": "m1", "store": "Transit card", "category": "transit", "amount": 34, "date": "2026-12-02", "status": "posted" },
+    { "id": "h1", "store": "Rent", "category": "housing", "amount": 3150, "date": "2026-12-01", "status": "posted" }
+  ],
+  "firstReview": [
+    "t3",
+    "t1",
+    "t4",
+    "t5",
+    "t2"
+  ],
+  "ratingsAfterFirstReview": { "t3": "not-worth-it", "t1": "worth-it", "t4": "not-worth-it", "t5": "worth-it", "t2": "worth-it" },
+  "expectedTotals": { "worthIt": 408.2, "ratedTotal": 454.2, "worthItRatePercent": 90, "discretionary": 642.94, "notOnYourList": 3368.15, "needsACategory": 27.5, "refunds": 24, "pending": 72, "purchasesInLastWeek": 6 }
+}

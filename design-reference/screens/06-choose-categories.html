@@ -1,0 +1,202 @@
+<!doctype html>
+<!--
+  Screen 06: Choose categories
+  Reference only. Copy values and proportions from here, not the markup.
+  What it does and where each button goes: ../screens.md
+  Picture: 06-choose-categories.png
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=390">
+  <title>Choose categories</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&amp;display=swap">
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../motion.css">
+  <style>body { margin: 0; }</style>
+</head>
+<body>
+  <div style="position: relative; width: 390px; height: 844px; overflow: hidden; box-sizing: border-box; display: flex; flex-direction: column; background: var(--canvas); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.35; font-variant-numeric: tabular-nums">
+    <div style="flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 6px 20px 24px; gap: 12px">
+      <div data-part="menu-row" style="margin: 0 -8px; height: 56px; flex: none; display: flex; align-items: center; justify-content: space-between">
+        <div style="display: flex; min-width: 44px">
+          <button class="button" type="button" aria-label="Back to values" style="width: 44px; height: 44px; border-radius: 50%; background: var(--fill); color: var(--ink); display: grid; place-items: center; flex: none">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none">
+              <path d="m15 18-6-6 6-6"></path>
+            </svg>
+          </button>
+        </div>
+        <div style="display: flex; align-items: center; gap: 12px; min-width: 44px; justify-content: flex-end"></div>
+      </div>
+      <span style="align-self: flex-start; display: inline-block; padding: 4px 14px; border-radius: var(--radius-full); font-weight: 600; font-size: 15px; background: var(--streak-tag), var(--sheen-worth-it); box-shadow: var(--gloss-edge), var(--raise-counter)">Step 2 of 3</span>
+      <h1 style="margin: 0; font-size: 34px; line-height: 1.08; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance">Which of these feel like a choice?</h1>
+      <p style="margin: 0; color: var(--ink-muted)">You’ll only review the ones you pick. Rent stays out of it.</p>
+      <div style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 14px; align-content: start; padding: 8px 8px 28px; margin: -4px -8px -12px; mask-image: linear-gradient(#000000 calc(100% - 28px), transparent)">
+        <button class="button" type="button" aria-pressed="true" style="position: relative; height: 118px; flex: none; border-radius: 24px; padding: 14px 14px 15px; background: linear-gradient(112deg, rgb(255 255 255 / 0%) 0%, rgb(255 255 255 / 3%) 11%, rgb(255 255 255 / 10.6%) 22%, rgb(255 255 255 / 19.6%) 33%, rgb(255 255 255 / 26%) 44%, rgb(255 255 255 / 19.6%) 55%, rgb(255 255 255 / 10.6%) 66%, rgb(255 255 255 / 3%) 77%, rgb(255 255 255 / 0%) 88%), linear-gradient(135deg, #599CE7, #3989E3); color: var(--ink); box-shadow: var(--raise-picked), rgb(255 255 255 / 60%) 0 1.5px 0 inset; transform: scale(1.03); z-index: 1; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1), box-shadow 0.25s; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; font-weight: 600; font-size: 16px; line-height: 1.15; text-align: left">
+          <span aria-hidden="true" style="position: relative; width: 42px; height: 42px; display: grid; place-items: center">
+            <svg viewBox="0 0 100 100" style="position: absolute; inset: 0; width: 42px; height: 42px"><use href="#shape-dining" fill="rgba(255,255,255,.5)"></use></svg>
+            <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: relative"><use href="#icon-dining"></use></svg>
+          </span>
+          <span>Dining out</span>
+          <span aria-hidden="true" style="position: absolute; top: 10px; right: 10px">
+            <span style="width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: var(--surface); display: grid; place-items: center">
+              <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none">
+                <path d="M20 6 9 17l-5-5"></path>
+              </svg>
+            </span>
+          </span>
+        </button>
+        <button class="button" type="button" aria-pressed="true" style="position: relative; height: 118px; flex: none; border-radius: 24px; padding: 14px 14px 15px; background: linear-gradient(112deg, rgb(255 255 255 / 0%) 0%, rgb(255 255 255 / 3%) 11%, rgb(255 255 255 / 10.6%) 22%, rgb(255 255 255 / 19.6%) 33%, rgb(255 255 255 / 26%) 44%, rgb(255 255 255 / 19.6%) 55%, rgb(255 255 255 / 10.6%) 66%, rgb(255 255 255 / 3%) 77%, rgb(255 255 255 / 0%) 88%), linear-gradient(135deg, #F68951, var(--category-shopping)); color: var(--ink); box-shadow: var(--raise-picked), rgb(255 255 255 / 60%) 0 1.5px 0 inset; transform: scale(1.03); z-index: 1; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1), box-shadow 0.25s; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; font-weight: 600; font-size: 16px; line-height: 1.15; text-align: left">
+          <span aria-hidden="true" style="position: relative; width: 42px; height: 42px; display: grid; place-items: center">
+            <svg viewBox="0 0 100 100" style="position: absolute; inset: 0; width: 42px; height: 42px"><use href="#shape-shopping" fill="rgba(255,255,255,.5)"></use></svg>
+            <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: relative"><use href="#icon-shopping"></use></svg>
+          </span>
+          <span>Shopping</span>
+          <span aria-hidden="true" style="position: absolute; top: 10px; right: 10px">
+            <span style="width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: var(--surface); display: grid; place-items: center">
+              <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none">
+                <path d="M20 6 9 17l-5-5"></path>
+              </svg>
+            </span>
+          </span>
+        </button>
+        <button class="button" type="button" aria-pressed="true" style="position: relative; height: 118px; flex: none; border-radius: 24px; padding: 14px 14px 15px; background: linear-gradient(112deg, rgb(255 255 255 / 0%) 0%, rgb(255 255 255 / 3%) 11%, rgb(255 255 255 / 10.6%) 22%, rgb(255 255 255 / 19.6%) 33%, rgb(255 255 255 / 26%) 44%, rgb(255 255 255 / 19.6%) 55%, rgb(255 255 255 / 10.6%) 66%, rgb(255 255 255 / 3%) 77%, rgb(255 255 255 / 0%) 88%), linear-gradient(135deg, #29C3A5, var(--category-going-out)); color: var(--ink); box-shadow: var(--raise-picked), rgb(255 255 255 / 60%) 0 1.5px 0 inset; transform: scale(1.03); z-index: 1; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1), box-shadow 0.25s; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; font-weight: 600; font-size: 16px; line-height: 1.15; text-align: left">
+          <span aria-hidden="true" style="position: relative; width: 42px; height: 42px; display: grid; place-items: center">
+            <svg viewBox="0 0 100 100" style="position: absolute; inset: 0; width: 42px; height: 42px"><use href="#shape-going-out" fill="rgba(255,255,255,.5)"></use></svg>
+            <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: relative"><use href="#icon-going-out"></use></svg>
+          </span>
+          <span>Going out</span>
+          <span aria-hidden="true" style="position: absolute; top: 10px; right: 10px">
+            <span style="width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: var(--surface); display: grid; place-items: center">
+              <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none">
+                <path d="M20 6 9 17l-5-5"></path>
+              </svg>
+            </span>
+          </span>
+        </button>
+        <button class="button" type="button" aria-pressed="true" style="position: relative; height: 118px; flex: none; border-radius: 24px; padding: 14px 14px 15px; background: linear-gradient(112deg, rgb(255 255 255 / 0%) 0%, rgb(255 255 255 / 3%) 11%, rgb(255 255 255 / 10.6%) 22%, rgb(255 255 255 / 19.6%) 33%, rgb(255 255 255 / 26%) 44%, rgb(255 255 255 / 19.6%) 55%, rgb(255 255 255 / 10.6%) 66%, rgb(255 255 255 / 3%) 77%, rgb(255 255 255 / 0%) 88%), linear-gradient(135deg, #F4B429, var(--category-rides)); color: var(--ink); box-shadow: var(--raise-picked), rgb(255 255 255 / 60%) 0 1.5px 0 inset; transform: scale(1.03); z-index: 1; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1), box-shadow 0.25s; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; font-weight: 600; font-size: 16px; line-height: 1.15; text-align: left">
+          <span aria-hidden="true" style="position: relative; width: 42px; height: 42px; display: grid; place-items: center">
+            <svg viewBox="0 0 100 100" style="position: absolute; inset: 0; width: 42px; height: 42px"><use href="#shape-rides" fill="rgba(255,255,255,.5)"></use></svg>
+            <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: relative"><use href="#icon-rides"></use></svg>
+          </span>
+          <span>Rides</span>
+          <span aria-hidden="true" style="position: absolute; top: 10px; right: 10px">
+            <span style="width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: var(--surface); display: grid; place-items: center">
+              <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none">
+                <path d="M20 6 9 17l-5-5"></path>
+              </svg>
+            </span>
+          </span>
+        </button>
+        <button class="button" type="button" aria-pressed="true" style="position: relative; height: 118px; flex: none; border-radius: 24px; padding: 14px 14px 15px; background: linear-gradient(112deg, rgb(255 255 255 / 0%) 0%, rgb(255 255 255 / 3%) 11%, rgb(255 255 255 / 10.6%) 22%, rgb(255 255 255 / 19.6%) 33%, rgb(255 255 255 / 26%) 44%, rgb(255 255 255 / 19.6%) 55%, rgb(255 255 255 / 10.6%) 66%, rgb(255 255 255 / 3%) 77%, rgb(255 255 255 / 0%) 88%), linear-gradient(135deg, #F193B9, var(--category-coffee)); color: var(--ink); box-shadow: var(--raise-picked), rgb(255 255 255 / 60%) 0 1.5px 0 inset; transform: scale(1.03); z-index: 1; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1), box-shadow 0.25s; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; font-weight: 600; font-size: 16px; line-height: 1.15; text-align: left">
+          <span aria-hidden="true" style="position: relative; width: 42px; height: 42px; display: grid; place-items: center">
+            <svg viewBox="0 0 100 100" style="position: absolute; inset: 0; width: 42px; height: 42px"><use href="#shape-coffee" fill="rgba(255,255,255,.5)"></use></svg>
+            <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: relative"><use href="#icon-coffee"></use></svg>
+          </span>
+          <span>Coffee</span>
+          <span aria-hidden="true" style="position: absolute; top: 10px; right: 10px">
+            <span style="width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: var(--surface); display: grid; place-items: center">
+              <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none">
+                <path d="M20 6 9 17l-5-5"></path>
+              </svg>
+            </span>
+          </span>
+        </button>
+        <button class="button" type="button" aria-pressed="true" style="position: relative; height: 118px; flex: none; border-radius: 24px; padding: 14px 14px 15px; background: linear-gradient(112deg, rgb(255 255 255 / 0%) 0%, rgb(255 255 255 / 3%) 11%, rgb(255 255 255 / 10.6%) 22%, rgb(255 255 255 / 19.6%) 33%, rgb(255 255 255 / 26%) 44%, rgb(255 255 255 / 19.6%) 55%, rgb(255 255 255 / 10.6%) 66%, rgb(255 255 255 / 3%) 77%, rgb(255 255 255 / 0%) 88%), linear-gradient(135deg, #49AC5A, #269C3A); color: var(--ink); box-shadow: var(--raise-picked), rgb(255 255 255 / 60%) 0 1.5px 0 inset; transform: scale(1.03); z-index: 1; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1), box-shadow 0.25s; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; font-weight: 600; font-size: 16px; line-height: 1.15; text-align: left">
+          <span aria-hidden="true" style="position: relative; width: 42px; height: 42px; display: grid; place-items: center">
+            <svg viewBox="0 0 100 100" style="position: absolute; inset: 0; width: 42px; height: 42px"><use href="#shape-subscriptions" fill="rgba(255,255,255,.5)"></use></svg>
+            <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: relative"><use href="#icon-subscriptions"></use></svg>
+          </span>
+          <span>Subscriptions</span>
+          <span aria-hidden="true" style="position: absolute; top: 10px; right: 10px">
+            <span style="width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: var(--surface); display: grid; place-items: center">
+              <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none">
+                <path d="M20 6 9 17l-5-5"></path>
+              </svg>
+            </span>
+          </span>
+        </button>
+        <button class="button" type="button" aria-pressed="false" style="position: relative; height: 118px; flex: none; border-radius: 24px; padding: 14px 14px 15px; background: linear-gradient(112deg, rgb(255 255 255 / 0%) 0%, rgb(255 255 255 / 6%) 11%, rgb(255 255 255 / 20%) 22%, rgb(255 255 255 / 37.6%) 33%, rgb(255 255 255 / 50%) 44%, rgb(255 255 255 / 37.6%) 55%, rgb(255 255 255 / 20%) 66%, rgb(255 255 255 / 6%) 77%, rgb(255 255 255 / 0%) 88%), linear-gradient(135deg, #EEEFEE, #E1E3E2); color: var(--ink); box-shadow: #C7CBC8 0 0 0 1.5px inset; transform: none; z-index: 0; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1), box-shadow 0.25s; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; font-weight: 600; font-size: 16px; line-height: 1.15; text-align: left">
+          <span aria-hidden="true" style="position: relative; width: 42px; height: 42px; display: grid; place-items: center">
+            <svg viewBox="0 0 100 100" style="position: absolute; inset: 0; width: 42px; height: 42px"><use href="#shape-other" fill="#babfbc"></use></svg>
+            <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: relative"><use href="#icon-housing"></use></svg>
+          </span>
+          <span>Housing</span>
+          <span aria-hidden="true" style="position: absolute; top: 10px; right: 10px">
+            <span style="width: 28px; height: 28px; display: grid; place-items: center">
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex: none">
+                <path d="M12 5v14M5 12h14"></path>
+              </svg>
+            </span>
+          </span>
+        </button>
+        <button class="button" type="button" aria-pressed="false" style="position: relative; height: 118px; flex: none; border-radius: 24px; padding: 14px 14px 15px; background: linear-gradient(112deg, rgb(255 255 255 / 0%) 0%, rgb(255 255 255 / 6%) 11%, rgb(255 255 255 / 20%) 22%, rgb(255 255 255 / 37.6%) 33%, rgb(255 255 255 / 50%) 44%, rgb(255 255 255 / 37.6%) 55%, rgb(255 255 255 / 20%) 66%, rgb(255 255 255 / 6%) 77%, rgb(255 255 255 / 0%) 88%), linear-gradient(135deg, #F0F1F0, #E5E7E5); color: var(--ink); box-shadow: #CED2CF 0 0 0 1.5px inset; transform: none; z-index: 0; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1), box-shadow 0.25s; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; font-weight: 600; font-size: 16px; line-height: 1.15; text-align: left">
+          <span aria-hidden="true" style="position: relative; width: 42px; height: 42px; display: grid; place-items: center">
+            <svg viewBox="0 0 100 100" style="position: absolute; inset: 0; width: 42px; height: 42px"><use href="#shape-other" fill="#c3c7c4"></use></svg>
+            <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: relative"><use href="#icon-groceries"></use></svg>
+          </span>
+          <span>Groceries</span>
+          <span aria-hidden="true" style="position: absolute; top: 10px; right: 10px">
+            <span style="width: 28px; height: 28px; display: grid; place-items: center">
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex: none">
+                <path d="M12 5v14M5 12h14"></path>
+              </svg>
+            </span>
+          </span>
+        </button>
+        <button class="button" type="button" aria-pressed="false" style="position: relative; height: 118px; flex: none; border-radius: 24px; padding: 14px 14px 15px; background: linear-gradient(112deg, rgb(255 255 255 / 0%) 0%, rgb(255 255 255 / 6%) 11%, rgb(255 255 255 / 20%) 22%, rgb(255 255 255 / 37.6%) 33%, rgb(255 255 255 / 50%) 44%, rgb(255 255 255 / 37.6%) 55%, rgb(255 255 255 / 20%) 66%, rgb(255 255 255 / 6%) 77%, rgb(255 255 255 / 0%) 88%), linear-gradient(135deg, #EDEEEE, #E1E3E1); color: var(--ink); box-shadow: #C6CAC8 0 0 0 1.5px inset; transform: none; z-index: 0; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1), box-shadow 0.25s; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; font-weight: 600; font-size: 16px; line-height: 1.15; text-align: left">
+          <span aria-hidden="true" style="position: relative; width: 42px; height: 42px; display: grid; place-items: center">
+            <svg viewBox="0 0 100 100" style="position: absolute; inset: 0; width: 42px; height: 42px"><use href="#shape-other" fill="#babebb"></use></svg>
+            <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: relative"><use href="#icon-utilities"></use></svg>
+          </span>
+          <span>Utilities</span>
+          <span aria-hidden="true" style="position: absolute; top: 10px; right: 10px">
+            <span style="width: 28px; height: 28px; display: grid; place-items: center">
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex: none">
+                <path d="M12 5v14M5 12h14"></path>
+              </svg>
+            </span>
+          </span>
+        </button>
+        <button class="button" type="button" aria-pressed="false" style="position: relative; height: 118px; flex: none; border-radius: 24px; padding: 14px 14px 15px; background: linear-gradient(112deg, rgb(255 255 255 / 0%) 0%, rgb(255 255 255 / 6%) 11%, rgb(255 255 255 / 20%) 22%, rgb(255 255 255 / 37.6%) 33%, rgb(255 255 255 / 50%) 44%, rgb(255 255 255 / 37.6%) 55%, rgb(255 255 255 / 20%) 66%, rgb(255 255 255 / 6%) 77%, rgb(255 255 255 / 0%) 88%), linear-gradient(135deg, #F2F3F2, #E9EBE9); color: var(--ink); box-shadow: #D6D9D7 0 0 0 1.5px inset; transform: none; z-index: 0; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1), box-shadow 0.25s; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; font-weight: 600; font-size: 16px; line-height: 1.15; text-align: left">
+          <span aria-hidden="true" style="position: relative; width: 42px; height: 42px; display: grid; place-items: center">
+            <svg viewBox="0 0 100 100" style="position: absolute; inset: 0; width: 42px; height: 42px"><use href="#shape-other" fill="#ccd1ce"></use></svg>
+            <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: relative"><use href="#icon-transit"></use></svg>
+          </span>
+          <span>Transit</span>
+          <span aria-hidden="true" style="position: absolute; top: 10px; right: 10px">
+            <span style="width: 28px; height: 28px; display: grid; place-items: center">
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex: none">
+                <path d="M12 5v14M5 12h14"></path>
+              </svg>
+            </span>
+          </span>
+        </button>
+      </div>
+      <button class="button button-primary" type="button" style="width: 100%; min-height: 54px; padding: 0 20px; border-radius: var(--radius-full); background: var(--ink); color: var(--surface); font-weight: 600; font-size: 17px">Next, bring in purchases</button>
+    </div>
+    <div aria-live="polite" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)"></div>
+  </div>
+
+  <!-- Icons and category shapes used on this screen -->
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+    <path id="icon-coffee" d="M3 8h14v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5zM17 9h1a3.5 3.5 0 0 1 0 7h-1M6 2v3M10 2v3M14 2v3"/>
+    <path id="icon-dining" d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/>
+    <path id="icon-going-out" d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2zM13 5v2M13 17v2M13 11v2"/>
+    <path id="icon-groceries" d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L22 7H6M8 21h.01M18 21h.01"/>
+    <path id="icon-housing" d="m3 10 9-7 9 7v11H3zM9 21v-8h6v8"/>
+    <path id="icon-rides" d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11M3 11h18v6H3zM6 17v2M18 17v2M7 14h.01M17 14h.01"/>
+    <path id="icon-shopping" d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/>
+    <path id="icon-subscriptions" d="m17 2 4 4-4 4M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v1a4 4 0 0 1-4 4H3"/>
+    <path id="icon-transit" d="M5 3h14v13H5zM5 11h14M12 3v8M8 19l-2 3M18 22l-2-3M8 14h.01M16 14h.01"/>
+    <path id="icon-utilities" d="M13 2 3 14h9l-1 8 10-12h-9z"/>
+    <path id="shape-coffee" d="M50.0 3.0L54.0 3.7L57.8 5.8L61.1 8.7L63.9 11.8L66.5 14.6L69.3 16.6L72.4 18.0L76.1 18.9L80.2 19.8L84.4 21.1L88.0 23.4L90.7 26.5L92.1 30.4L92.2 34.6L91.3 38.9L90.0 42.9L89.0 46.6L88.5 50.0L89.0 53.4L90.0 57.1L91.3 61.1L92.2 65.4L92.1 69.6L90.7 73.5L88.0 76.6L84.4 78.9L80.2 80.2L76.1 81.1L72.4 82.0L69.3 83.4L66.5 85.4L63.9 88.2L61.1 91.3L57.8 94.2L54.0 96.3L50.0 97.0L46.0 96.3L42.2 94.2L38.9 91.3L36.1 88.2L33.5 85.4L30.7 83.4L27.6 82.0L23.9 81.1L19.8 80.2L15.6 78.9L12.0 76.6L9.3 73.5L7.9 69.6L7.8 65.4L8.7 61.1L10.0 57.1L11.0 53.4L11.5 50.0L11.0 46.6L10.0 42.9L8.7 38.9L7.8 34.6L7.9 30.4L9.3 26.5L12.0 23.4L15.6 21.1L19.8 19.8L23.9 18.9L27.6 18.0L30.7 16.6L33.5 14.6L36.1 11.8L38.9 8.7L42.2 5.8L46.0 3.7L50.0 3.0Z"/>
+    <path id="shape-dining" d="M50.0 3.0L54.0 3.8L57.8 6.0L61.1 8.7L64.2 11.0L67.6 12.4L71.4 13.0L75.6 13.4L79.8 14.5L83.2 16.8L85.5 20.2L86.6 24.4L87.0 28.6L87.6 32.4L89.0 35.8L91.3 38.9L94.0 42.2L96.2 46.0L97.0 50.0L96.2 54.0L94.0 57.8L91.3 61.1L89.0 64.2L87.6 67.6L87.0 71.4L86.6 75.6L85.5 79.8L83.2 83.2L79.8 85.5L75.6 86.6L71.4 87.0L67.6 87.6L64.2 89.0L61.1 91.3L57.8 94.0L54.0 96.2L50.0 97.0L46.0 96.2L42.2 94.0L38.9 91.3L35.8 89.0L32.4 87.6L28.6 87.0L24.4 86.6L20.2 85.5L16.8 83.2L14.5 79.8L13.4 75.6L13.0 71.4L12.4 67.6L11.0 64.2L8.7 61.1L6.0 57.8L3.8 54.0L3.0 50.0L3.8 46.0L6.0 42.2L8.7 38.9L11.0 35.8L12.4 32.4L13.0 28.6L13.4 24.4L14.5 20.2L16.8 16.8L20.2 14.5L24.4 13.4L28.6 13.0L32.4 12.4L35.8 11.0L38.9 8.7L42.2 6.0L46.0 3.8L50.0 3.0Z"/>
+    <path id="shape-going-out" d="M50.0 3.0L54.1 3.7L57.8 5.7L61.1 8.6L63.8 12.1L66.1 15.4L68.2 18.4L70.5 20.7L73.2 22.4L76.4 23.6L80.2 24.7L84.3 26.0L88.3 27.9L91.7 30.6L94.1 34.0L95.2 37.9L95.0 42.1L93.6 46.2L91.4 50.0L88.8 53.4L86.5 56.4L84.7 59.3L83.6 62.2L83.3 65.5L83.4 69.3L83.5 73.4L83.2 77.8L82.1 82.1L80.0 85.7L76.9 88.5L73.1 90.0L68.8 90.4L64.5 89.8L60.3 88.5L56.6 87.2L53.2 86.1L50.0 85.7L46.8 86.1L43.4 87.2L39.7 88.5L35.5 89.8L31.2 90.4L26.9 90.0L23.1 88.5L20.0 85.7L17.9 82.1L16.8 77.8L16.5 73.4L16.6 69.3L16.7 65.5L16.4 62.2L15.3 59.3L13.5 56.4L11.2 53.4L8.6 50.0L6.4 46.2L5.0 42.1L4.8 37.9L5.9 34.0L8.3 30.6L11.7 27.9L15.7 26.0L19.8 24.7L23.6 23.6L26.8 22.4L29.5 20.7L31.8 18.4L33.9 15.4L36.2 12.1L38.9 8.6L42.2 5.7L45.9 3.7L50.0 3.0Z"/>
+    <path id="shape-other" d="M50.0 3.0L54.0 3.8L57.8 5.8L61.1 8.6L64.1 11.3L67.1 13.4L70.4 14.6L74.3 15.3L78.5 16.1L82.6 17.4L86.0 19.8L88.2 23.2L89.3 27.3L89.4 31.6L89.1 35.8L89.2 39.5L90.0 42.9L91.7 46.4L93.7 50.0L95.4 54.0L96.1 58.1L95.3 62.1L93.1 65.7L89.9 68.6L86.4 71.0L83.4 73.4L81.0 76.0L79.3 79.3L77.7 83.0L75.9 86.9L73.3 90.3L69.9 92.6L65.8 93.4L61.5 93.0L57.4 91.9L53.6 90.9L50.0 90.4L46.4 90.9L42.6 91.9L38.5 93.0L34.2 93.4L30.1 92.6L26.7 90.3L24.1 86.9L22.3 83.0L20.7 79.3L19.0 76.0L16.6 73.4L13.6 71.0L10.1 68.6L6.9 65.7L4.7 62.1L3.9 58.1L4.6 54.0L6.3 50.0L8.3 46.4L10.0 42.9L10.8 39.5L10.9 35.8L10.6 31.6L10.7 27.3L11.8 23.2L14.0 19.8L17.4 17.4L21.5 16.1L25.7 15.3L29.6 14.6L32.9 13.4L35.9 11.3L38.9 8.6L42.2 5.8L46.0 3.8L50.0 3.0Z"/>
+    <path id="shape-rides" d="M50.0 3.0L54.1 3.3L58.1 4.3L61.8 5.9L65.3 8.0L68.4 10.6L71.1 13.4L73.6 16.3L75.7 19.4L77.6 22.4L79.3 25.4L80.9 28.3L82.6 31.2L84.2 34.0L85.9 36.9L87.6 39.9L89.3 43.1L90.9 46.4L92.3 50.0L93.4 53.8L94.0 57.8L94.1 61.8L93.6 65.9L92.5 69.8L90.7 73.5L88.4 76.9L85.5 79.8L82.3 82.3L78.7 84.2L75.0 85.6L71.1 86.6L67.4 87.2L63.7 87.5L60.1 87.6L56.6 87.6L53.3 87.6L50.0 87.6L46.7 87.6L43.4 87.6L39.9 87.6L36.3 87.5L32.6 87.2L28.8 86.6L25.0 85.6L21.3 84.2L17.7 82.3L14.5 79.8L11.6 76.9L9.3 73.5L7.5 69.8L6.4 65.9L5.9 61.8L6.0 57.8L6.6 53.8L7.7 50.0L9.1 46.4L10.7 43.1L12.4 39.9L14.1 36.9L15.8 34.0L17.4 31.2L19.1 28.3L20.7 25.4L22.4 22.4L24.3 19.4L26.4 16.3L28.8 13.4L31.6 10.6L34.7 8.0L38.2 5.9L41.9 4.3L45.9 3.3L50.0 3.0Z"/>
+    <path id="shape-shopping" d="M50.0 3.0L54.1 3.4L58.0 4.7L61.6 6.6L64.9 9.1L67.8 11.9L70.3 14.8L72.7 17.6L74.9 20.3L77.3 22.7L79.7 25.1L82.4 27.3L85.2 29.7L88.1 32.2L90.9 35.1L93.4 38.4L95.3 42.0L96.6 45.9L97.0 50.0L96.6 54.1L95.3 58.0L93.4 61.6L90.9 64.9L88.1 67.8L85.2 70.3L82.4 72.7L79.7 74.9L77.3 77.3L74.9 79.7L72.7 82.4L70.3 85.2L67.8 88.1L64.9 90.9L61.6 93.4L58.0 95.3L54.1 96.6L50.0 97.0L45.9 96.6L42.0 95.3L38.4 93.4L35.1 90.9L32.2 88.1L29.7 85.2L27.3 82.4L25.1 79.7L22.7 77.3L20.3 74.9L17.6 72.7L14.8 70.3L11.9 67.8L9.1 64.9L6.6 61.6L4.7 58.0L3.4 54.1L3.0 50.0L3.4 45.9L4.7 42.0L6.6 38.4L9.1 35.1L11.9 32.2L14.8 29.7L17.6 27.3L20.3 25.1L22.7 22.7L25.1 20.3L27.3 17.6L29.7 14.8L32.2 11.9L35.1 9.1L38.4 6.6L42.0 4.7L45.9 3.4L50.0 3.0Z"/>
+    <path id="shape-subscriptions" d="M50.0 3.0L54.0 4.0L57.7 6.4L61.0 8.8L64.5 10.1L68.5 10.3L72.9 10.3L76.9 11.5L79.9 14.4L81.6 18.4L82.8 22.5L84.7 25.7L87.7 28.3L91.2 30.8L94.0 34.0L95.1 37.9L94.4 42.2L93.0 46.2L92.3 50.0L93.0 53.8L94.4 57.8L95.1 62.1L94.0 66.0L91.2 69.2L87.7 71.7L84.7 74.3L82.8 77.5L81.6 81.6L79.9 85.6L76.9 88.5L72.9 89.7L68.5 89.7L64.5 89.9L61.0 91.2L57.7 93.6L54.0 96.0L50.0 97.0L46.0 96.0L42.3 93.6L39.0 91.2L35.5 89.9L31.5 89.7L27.1 89.7L23.1 88.5L20.1 85.6L18.4 81.6L17.2 77.5L15.3 74.3L12.3 71.7L8.8 69.2L6.0 66.0L4.9 62.1L5.6 57.8L7.0 53.8L7.7 50.0L7.0 46.2L5.6 42.2L4.9 37.9L6.0 34.0L8.8 30.8L12.3 28.3L15.3 25.7L17.2 22.5L18.4 18.4L20.1 14.4L23.1 11.5L27.1 10.3L31.5 10.3L35.5 10.1L39.0 8.8L42.3 6.4L46.0 4.0L50.0 3.0Z"/>
+  </svg>
+</body>
+</html>

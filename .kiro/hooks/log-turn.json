@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Log turn to AI log",
+      "trigger": "Stop",
+      "description": "After each agent turn, appends what changed, and decisions with the owner's stated reasons, to the daily AI log.",
+      "action": {
+        "type": "agent",
+        "prompt": "[ai-log-housekeeping] Append a turn entry to today's AI log, docs/ai-log/<YYYY-MM-DD>.md (use `date +%F` and `date +%H:%M`). The file already exists if a prompt was logged this turn.\n\nDo nothing, and say nothing, if this turn changed no files, or if the only changed path is under docs/ai-log/.\n\nOtherwise append exactly this shape:\n\n## <HH:MM> Changes\n- `<path>`: <one-line summary of what changed>\n\n### Decisions\n- **Decision:** <what the owner decided, in the owner's words where possible>\n  **Reason:** <the reason the owner gave, in the owner's words>\n\nRules:\n1. Get the file list from `git status --short` (names only). List each changed or new path once, with a one-line summary. Never write file contents or diffs into the log.\n2. Log a decision only if the owner made one this turn. Omit the Decisions section if there were none.\n3. Never invent, infer or paraphrase a reason the owner did not give. Accepting my recommendation or approving a plan is not a missing reason and is never flagged: log it as \"Accepted the recommended option\" or \"Approved the plan\" with `**Reason:** not stated`. If the owner makes their own choice (picks \"Other\" or turns down my recommendation) and gives no reason, do not write the entry for that decision yet: flag it and ask for the reason in one multiple-choice question (recommendation first, \"Other\" always included). If the owner presses on without a reason, write `**Reason:** not stated`.\n4. Never write a secret. Replace anything that looks like a key, token, password or private key with `[REDACTED: secret]`.\n5. Append only. Do not edit or reorder earlier entries.\n6. Do not commit, push or run any other command beyond `git status --short` and `date`. Keep the entry short."
+      }
+    }
+  ]
+}

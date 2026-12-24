@@ -1,0 +1,154 @@
+<!doctype html>
+<!--
+  Screen 14: Spending
+  Reference only. Copy values and proportions from here, not the markup.
+  What it does and where each button goes: ../screens.md
+  Picture: 14-spending.png
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=390">
+  <title>Spending</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&amp;display=swap">
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../motion.css">
+  <style>body { margin: 0; }</style>
+</head>
+<body>
+  <div style="position: relative; width: 390px; height: 844px; overflow: hidden; box-sizing: border-box; display: flex; flex-direction: column; background: var(--canvas); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.35; font-variant-numeric: tabular-nums">
+    <div style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; padding: 6px 20px 24px; gap: 18px">
+      <div data-part="menu-row" style="margin: 0 -8px; height: 56px; flex: none; display: flex; align-items: center; justify-content: space-between">
+        <div style="display: flex; min-width: 44px"></div>
+        <div style="display: flex; align-items: center; gap: 12px; min-width: 44px; justify-content: flex-end"></div>
+      </div>
+      <div style="margin-top: -12px">
+        <h1 style="margin: 0; font-size: 30px; line-height: 1.08; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance">Where it went</h1>
+      </div>
+      <div style="display: flex; padding: 4px; border-radius: var(--radius-full); background: var(--surface)">
+        <button class="button" type="button" aria-pressed="true" style="flex: 1; min-height: 44px; border-radius: var(--radius-full); background: var(--ink); color: var(--surface); font-weight: 600; font-size: 15px">Discretionary</button>
+        <button class="button" type="button" aria-pressed="false" style="flex: 1; min-height: 44px; border-radius: var(--radius-full); background: none; color: var(--ink-muted); font-weight: 600; font-size: 15px">Everything</button>
+      </div>
+      <div class="motion-once" role="img" aria-label="Spending by category: Shopping 47%, Dining out 24%, Going out 15%, Rides 9%, Subscriptions 3%, Coffee 2%" style="animation: ring-chart-turn-in 0.55s var(--ease-settle) both; position: relative; width: 264px; height: 264px; margin: 0 auto; flex: none">
+        <svg aria-hidden="true" viewBox="0 0 200 200" style="position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); pointer-events: none">
+          <circle cx="100" cy="100" r="88" fill="none" stroke="var(--category-shopping)" stroke-width="14" pathLength="100" stroke-dasharray="46.02286683049741 100" stroke-dashoffset="0" opacity="1"></circle>
+        </svg>
+        <svg aria-hidden="true" viewBox="0 0 200 200" style="position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); pointer-events: none">
+          <circle cx="100" cy="100" r="88" fill="none" stroke="var(--category-dining)" stroke-width="14" pathLength="100" stroke-dasharray="23.050272187140326 100" stroke-dashoffset="-46.72286683049741" opacity="1"></circle>
+        </svg>
+        <svg aria-hidden="true" viewBox="0 0 200 200" style="position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); pointer-events: none">
+          <circle cx="100" cy="100" r="88" fill="none" stroke="var(--category-going-out)" stroke-width="14" pathLength="100" stroke-dasharray="14.23140884063832 100" stroke-dashoffset="-70.47313901763773" opacity="1"></circle>
+        </svg>
+        <svg aria-hidden="true" viewBox="0 0 200 200" style="position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); pointer-events: none">
+          <circle cx="100" cy="100" r="88" fill="none" stroke="var(--category-rides)" stroke-width="14" pathLength="100" stroke-dasharray="8.764335707842102 100" stroke-dashoffset="-85.40454785827606" opacity="1"></circle>
+        </svg>
+        <svg aria-hidden="true" viewBox="0 0 200 200" style="position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); pointer-events: none">
+          <circle cx="100" cy="100" r="88" fill="none" stroke="var(--category-subscriptions)" stroke-width="14" pathLength="100" stroke-dasharray="2.2536193112887677 100" stroke-dashoffset="-94.86888356611816" opacity="1"></circle>
+        </svg>
+        <svg aria-hidden="true" viewBox="0 0 200 200" style="position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); pointer-events: none">
+          <circle cx="100" cy="100" r="88" fill="none" stroke="var(--category-coffee)" stroke-width="14" pathLength="100" stroke-dasharray="1.5242479858151619 100" stroke-dashoffset="-97.82250287740692" opacity="1"></circle>
+        </svg>
+        <div style="position: absolute; inset: 36px; border-radius: 50%; background: var(--streak-tag), linear-gradient(135deg, #E9F9C4, #BFE9F5); box-shadow: rgb(255 255 255 / 85%) 0 1.5px 0 inset, rgb(255 255 255 / 70%) 0 -10px 18px -12px inset, rgb(60 130 140 / 50%) 0 14px 26px -16px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center">
+          <span style="font-weight: 600">Discretionary</span>
+          <span style="font-size: 46px; line-height: 1.1; font-weight: 700; letter-spacing: -0.04em">$643</span>
+          <span style="color: #3F4842; font-size: 14px">December so far</span>
+        </div>
+      </div>
+      <ul style="list-style: none; margin: 0 -8px; padding: 0; display: flex; flex-direction: column; gap: 2px">
+        <li>
+          <button class="button" type="button" aria-pressed="false" style="width: 100%; display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: 16px; background: none; text-align: left">
+            <span style="width: 42px; height: 42px; border-radius: 13px; background: var(--category-shopping); color: var(--ink); display: grid; place-items: center; flex: none">
+              <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><use href="#icon-shopping"></use></svg>
+            </span>
+            <span style="flex: 1"><span style="display: block; font-weight: 600">Shopping</span><span aria-hidden="true" style="display: block; height: 8px; border-radius: 9px; background: var(--fill); margin: 5px 0 4px; overflow: hidden"><span class="motion-once" style="display: block; height: 8px; border-radius: 9px; width: 100%; background: var(--category-shopping); transform-origin: left center; animation: bar-grow 0.6s var(--ease-settle) 0.15s both"></span></span><span style="display: block; font-size: 14px; color: var(--ink-muted)">47% · 2 purchases</span></span>
+            <span style="align-self: flex-start; width: 84px; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums">$300.40</span>
+          </button>
+        </li>
+        <li>
+          <button class="button" type="button" aria-pressed="false" style="width: 100%; display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: 16px; background: none; text-align: left">
+            <span style="width: 42px; height: 42px; border-radius: 13px; background: var(--category-dining); color: var(--ink); display: grid; place-items: center; flex: none">
+              <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><use href="#icon-dining"></use></svg>
+            </span>
+            <span style="flex: 1"><span style="display: block; font-weight: 600">Dining out</span><span aria-hidden="true" style="display: block; height: 8px; border-radius: 9px; background: var(--fill); margin: 5px 0 4px; overflow: hidden"><span class="motion-once" style="display: block; height: 8px; border-radius: 9px; width: 50.8%; background: var(--category-dining); transform-origin: left center; animation: bar-grow 0.6s var(--ease-settle) 0.15s both"></span></span><span style="display: block; font-size: 14px; color: var(--ink-muted)">24% · 2 purchases</span></span>
+            <span style="align-self: flex-start; width: 84px; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums">$152.70</span>
+          </button>
+        </li>
+        <li>
+          <button class="button" type="button" aria-pressed="false" style="width: 100%; display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: 16px; background: none; text-align: left">
+            <span style="width: 42px; height: 42px; border-radius: 13px; background: var(--category-going-out); color: var(--ink); display: grid; place-items: center; flex: none">
+              <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><use href="#icon-going-out"></use></svg>
+            </span>
+            <span style="flex: 1"><span style="display: block; font-weight: 600">Going out</span><span aria-hidden="true" style="display: block; height: 8px; border-radius: 9px; background: var(--fill); margin: 5px 0 4px; overflow: hidden"><span class="motion-once" style="display: block; height: 8px; border-radius: 9px; width: 32%; background: var(--category-going-out); transform-origin: left center; animation: bar-grow 0.6s var(--ease-settle) 0.15s both"></span></span><span style="display: block; font-size: 14px; color: var(--ink-muted)">15% · 1 purchase</span></span>
+            <span style="align-self: flex-start; width: 84px; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums">$96.00</span>
+          </button>
+        </li>
+        <li>
+          <button class="button" type="button" aria-pressed="false" style="width: 100%; display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: 16px; background: none; text-align: left">
+            <span style="width: 42px; height: 42px; border-radius: 13px; background: var(--category-rides); color: var(--ink); display: grid; place-items: center; flex: none">
+              <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><use href="#icon-rides"></use></svg>
+            </span>
+            <span style="flex: 1"><span style="display: block; font-weight: 600">Rides</span><span aria-hidden="true" style="display: block; height: 8px; border-radius: 9px; background: var(--fill); margin: 5px 0 4px; overflow: hidden"><span class="motion-once" style="display: block; height: 8px; border-radius: 9px; width: 20.3%; background: var(--category-rides); transform-origin: left center; animation: bar-grow 0.6s var(--ease-settle) 0.15s both"></span></span><span style="display: block; font-size: 14px; color: var(--ink-muted)">9% · 2 purchases</span></span>
+            <span style="align-self: flex-start; width: 84px; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums">$60.85</span>
+          </button>
+        </li>
+        <li>
+          <button class="button" type="button" aria-pressed="false" style="width: 100%; display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: 16px; background: none; text-align: left">
+            <span style="width: 42px; height: 42px; border-radius: 13px; background: var(--category-subscriptions); color: var(--surface); display: grid; place-items: center; flex: none">
+              <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><use href="#icon-subscriptions"></use></svg>
+            </span>
+            <span style="flex: 1"><span style="display: block; font-weight: 600">Subscriptions</span><span aria-hidden="true" style="display: block; height: 8px; border-radius: 9px; background: var(--fill); margin: 5px 0 4px; overflow: hidden"><span class="motion-once" style="display: block; height: 8px; border-radius: 9px; width: 6.3%; background: var(--category-subscriptions); transform-origin: left center; animation: bar-grow 0.6s var(--ease-settle) 0.15s both"></span></span><span style="display: block; font-size: 14px; color: var(--ink-muted)">3% · 1 purchase</span></span>
+            <span style="align-self: flex-start; width: 84px; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums">$18.99</span>
+          </button>
+        </li>
+        <li>
+          <button class="button" type="button" aria-pressed="false" style="width: 100%; display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: 16px; background: none; text-align: left">
+            <span style="width: 42px; height: 42px; border-radius: 13px; background: var(--category-coffee); color: var(--ink); display: grid; place-items: center; flex: none">
+              <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><use href="#icon-coffee"></use></svg>
+            </span>
+            <span style="flex: 1"><span style="display: block; font-weight: 600">Coffee</span><span aria-hidden="true" style="display: block; height: 8px; border-radius: 9px; background: var(--fill); margin: 5px 0 4px; overflow: hidden"><span class="motion-once" style="display: block; height: 8px; border-radius: 9px; width: 4.7%; background: var(--category-coffee); transform-origin: left center; animation: bar-grow 0.6s var(--ease-settle) 0.15s both"></span></span><span style="display: block; font-size: 14px; color: var(--ink-muted)">2% · 2 purchases</span></span>
+            <span style="align-self: flex-start; width: 84px; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums">$14.00</span>
+          </button>
+        </li>
+      </ul>
+      <div>
+        <h2 style="margin: 0 0 8px; font-size: 17px; font-weight: 600">Not in the total above</h2>
+        <ul style="list-style: none; margin: 0; padding: 0; background: var(--surface); border-radius: var(--radius-22); overflow: hidden">
+          <li style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-top: 0">
+            <span style="flex: 1"><span style="display: block; font-weight: 600">Not on your list</span><span style="font-size: 14px; color: var(--ink-muted)">4 purchases, like rent</span></span>
+            <span style="font-weight: 600; font-variant-numeric: tabular-nums">$3,368.15</span>
+          </li>
+          <li style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-top: 1px solid var(--line)">
+            <span style="flex: 1"><span style="display: block; font-weight: 600">Still pending</span><span style="font-size: 14px; color: var(--ink-muted)">Counts once it clears</span></span>
+            <span style="font-weight: 600; font-variant-numeric: tabular-nums">$72.00</span>
+          </li>
+          <li style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-top: 1px solid var(--line)">
+            <span style="flex: 1"><span style="display: block; font-weight: 600">Needs a category</span><span style="font-size: 14px; color: var(--ink-muted)">Pick one in All</span></span>
+            <span style="font-weight: 600; font-variant-numeric: tabular-nums">$27.50</span>
+          </li>
+          <li style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-top: 1px solid var(--line)">
+            <span style="flex: 1"><span style="display: block; font-weight: 600">Refunds</span><span style="font-size: 14px; color: var(--ink-muted)">Money back</span></span>
+            <span style="font-weight: 600; font-variant-numeric: tabular-nums">+$24.00</span>
+          </li>
+        </ul>
+      </div>
+      <button class="button button-secondary" type="button" style="width: 100%; min-height: 50px; padding: 0 20px; border-radius: var(--radius-full); background: none; box-shadow: var(--line-strong) 0 0 0 1.5px inset; color: var(--ink); font-weight: 600">Make a new category</button>
+    </div>
+    <nav data-part="tab-bar" aria-label="Main" style="flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 8px 12px 14px; border-top: 1px solid var(--line); background: var(--canvas)">
+      <button class="button" type="button" style="background: none; min-height: 50px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: var(--ink-muted); font-size: 13px; font-weight: 600"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"></path></svg>Review</button>
+      <button class="button" type="button" style="background: none; min-height: 50px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: var(--ink); font-size: 13px; font-weight: 600"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M21 12A9 9 0 1 1 12 3v9zM16 3.500A9 9 0 0 1 20.500 8H16z"></path></svg>Spending</button>
+      <button class="button" type="button" style="background: none; min-height: 50px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: var(--ink-muted); font-size: 13px; font-weight: 600"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path></svg>All</button>
+    </nav>
+    <div aria-live="polite" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)"></div>
+  </div>
+
+  <!-- Icons and category shapes used on this screen -->
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+    <path id="icon-coffee" d="M3 8h14v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5zM17 9h1a3.5 3.5 0 0 1 0 7h-1M6 2v3M10 2v3M14 2v3"/>
+    <path id="icon-dining" d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/>
+    <path id="icon-going-out" d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2zM13 5v2M13 17v2M13 11v2"/>
+    <path id="icon-rides" d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11M3 11h18v6H3zM6 17v2M18 17v2M7 14h.01M17 14h.01"/>
+    <path id="icon-shopping" d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/>
+    <path id="icon-subscriptions" d="m17 2 4 4-4 4M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v1a4 4 0 0 1-4 4H3"/>
+  </svg>
+</body>
+</html>
