@@ -11,6 +11,8 @@ A public repository for cloning and launching. It holds a personal finance app, 
 | `design-reference/` | The wireframed design: tokens, motion, helpers, sample data, screen specs and pictures. Start with `START-HERE.md` |
 | `.kiro/steering/design-system.md` | Design rules that guide every Kiro chat |
 | `.kiro/steering/working-style.md` | How the owner likes to work with Kiro |
+| `.kiro/steering/architecture.md` | The approach: one small server, a swappable data source, and a masking gate |
+| `.kiro/steering/data-and-privacy.md` | The two sample files and the approved list of fields the browser may receive |
 | `.kiro/hooks/` | Kiro hooks that write the AI log |
 | `.kiro/scripts/` | Scripts the hooks and the pre-commit check run |
 
