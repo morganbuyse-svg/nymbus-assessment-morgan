@@ -1,0 +1,913 @@
+{
+  "about": "Cleaned copy of Plaid Sandbox transactions for the test user. Positive amounts are money spent, negative are refunds or money in. No Plaid ids, tokens, account ids or locations. Dates are as returned on the day it was pulled.",
+  "leftOutCounts": {
+    "income": 3,
+    "transfer": 1
+  },
+  "source": {
+    "provider": "plaid-sandbox",
+    "user": "user_yuppie",
+    "institution": "First Platypus Bank"
+  },
+  "today": "2026-12-24",
+  "accounts": [
+    {
+      "name": "Checking",
+      "type": "depository",
+      "subtype": "checking",
+      "mask": "7539"
+    }
+  ],
+  "purchases": [
+    {
+      "id": "s1",
+      "store": "MTA",
+      "category": "transit",
+      "plaidCategory": "TRANSPORTATION_PUBLIC_TRANSIT",
+      "amount": 2.9,
+      "date": "2026-12-24",
+      "status": "pending",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s2",
+      "store": "Storage",
+      "category": "everything-else",
+      "plaidCategory": "GENERAL_SERVICES_OTHER_GENERAL_SERVICES",
+      "amount": 2.99,
+      "date": "2026-12-24",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s3",
+      "store": "Rent ACH",
+      "category": "housing",
+      "plaidCategory": "RENT_AND_UTILITIES_RENT",
+      "amount": 3200,
+      "date": "2026-12-24",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s4",
+      "store": "Uber",
+      "category": null,
+      "plaidCategory": "ENTERTAINMENT_OTHER_ENTERTAINMENT",
+      "amount": 9.99,
+      "date": "2026-12-24",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s5",
+      "store": "Hulu",
+      "category": "subscriptions",
+      "plaidCategory": "ENTERTAINMENT_TV_AND_MOVIES",
+      "amount": 16.99,
+      "date": "2026-12-24",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s6",
+      "store": "NYCDEP WATER/SWR",
+      "category": "utilities",
+      "plaidCategory": "RENT_AND_UTILITIES_WATER",
+      "amount": 126.1,
+      "date": "2026-12-24",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s7",
+      "store": "Spectrum",
+      "category": "utilities",
+      "plaidCategory": "RENT_AND_UTILITIES_INTERNET_AND_CABLE",
+      "amount": 65,
+      "date": "2026-12-24",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s8",
+      "store": "Equinox",
+      "category": null,
+      "plaidCategory": "PERSONAL_CARE_GYMS_AND_FITNESS_CENTERS",
+      "amount": 166.06,
+      "date": "2026-12-24",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s9",
+      "store": "MTA",
+      "category": "transit",
+      "plaidCategory": "TRANSPORTATION_PUBLIC_TRANSIT",
+      "amount": 132,
+      "date": "2026-12-24",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s10",
+      "store": "Netflix",
+      "category": "subscriptions",
+      "plaidCategory": "ENTERTAINMENT_TV_AND_MOVIES",
+      "amount": 15.49,
+      "date": "2026-12-24",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s11",
+      "store": "Spotify",
+      "category": "subscriptions",
+      "plaidCategory": "ENTERTAINMENT_MUSIC_AND_AUDIO",
+      "amount": 10.99,
+      "date": "2026-12-24",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s12",
+      "store": "T-Mobile",
+      "category": "utilities",
+      "plaidCategory": "RENT_AND_UTILITIES_TELEPHONE",
+      "amount": 67,
+      "date": "2026-12-24",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s13",
+      "store": "Amazon",
+      "category": "shopping",
+      "plaidCategory": "GENERAL_MERCHANDISE_ONLINE_MARKETPLACES",
+      "amount": 14.99,
+      "date": "2026-12-24",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s14",
+      "store": "CITI BIKE DOCK QUEENS",
+      "category": null,
+      "plaidCategory": "TRANSPORTATION_BIKES_AND_SCOOTERS",
+      "amount": 4,
+      "date": "2026-12-22",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s15",
+      "store": "Amazon",
+      "category": "shopping",
+      "plaidCategory": "GENERAL_MERCHANDISE_ONLINE_MARKETPLACES",
+      "amount": 148.66,
+      "date": "2026-12-17",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s16",
+      "store": "Uber",
+      "category": "rides",
+      "plaidCategory": "TRANSPORTATION_TAXIS_AND_RIDE_SHARES",
+      "amount": 18.62,
+      "date": "2026-12-16",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s17",
+      "store": "Whole Foods",
+      "category": "groceries",
+      "plaidCategory": "FOOD_AND_DRINK_GROCERIES",
+      "amount": 80.92,
+      "date": "2026-12-14",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s18",
+      "store": "CARD DR DEAD RABBIT BAR WATER ST MANHATTAN",
+      "category": "going-out",
+      "plaidCategory": "FOOD_AND_DRINK_BEER_WINE_AND_LIQUOR",
+      "amount": 38.45,
+      "date": "2026-12-11",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s19",
+      "store": "Pizza",
+      "category": null,
+      "plaidCategory": "FOOD_AND_DRINK_RESTAURANT",
+      "amount": 45.59,
+      "date": "2026-12-09",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s20",
+      "store": "Shake Shack",
+      "category": "dining",
+      "plaidCategory": "FOOD_AND_DRINK_FAST_FOOD",
+      "amount": 54.32,
+      "date": "2026-12-07",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s21",
+      "store": "Starbucks",
+      "category": "coffee",
+      "plaidCategory": "FOOD_AND_DRINK_COFFEE",
+      "amount": 5.1,
+      "date": "2026-12-06",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s22",
+      "store": "Blue Bottle Coffee",
+      "category": "coffee",
+      "plaidCategory": "FOOD_AND_DRINK_COFFEE",
+      "amount": 6.23,
+      "date": "2026-12-04",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s23",
+      "store": "Card Dig Inn",
+      "category": null,
+      "plaidCategory": "FOOD_AND_DRINK_FAST_FOOD",
+      "amount": 17.11,
+      "date": "2026-12-03",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s24",
+      "store": "Sweetgreen",
+      "category": "dining",
+      "plaidCategory": "FOOD_AND_DRINK_RESTAURANT",
+      "amount": 15.3,
+      "date": "2026-12-01",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s25",
+      "store": "Blue Bottle Coffee",
+      "category": "coffee",
+      "plaidCategory": "FOOD_AND_DRINK_COFFEE",
+      "amount": 4.9,
+      "date": "2026-11-29",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s26",
+      "store": "Starbucks",
+      "category": "coffee",
+      "plaidCategory": "FOOD_AND_DRINK_COFFEE",
+      "amount": 5.87,
+      "date": "2026-11-26",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s27",
+      "store": "WEST ELM FURNISHINGS",
+      "category": "shopping",
+      "plaidCategory": "HOME_IMPROVEMENT_FURNITURE",
+      "amount": 150,
+      "date": "2026-11-24",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s28",
+      "store": "TBSP CAFE",
+      "category": null,
+      "plaidCategory": "FOOD_AND_DRINK_COFFEE",
+      "amount": 22,
+      "date": "2026-11-24",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s29",
+      "store": "BROADWAY 5th AVE TC",
+      "category": null,
+      "plaidCategory": "ENTERTAINMENT_SPORTING_EVENTS_AMUSEMENT_PARKS_AND_MUSEUMS",
+      "amount": 10,
+      "date": "2026-11-24",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s30",
+      "store": "Storage",
+      "category": "everything-else",
+      "plaidCategory": "GENERAL_SERVICES_OTHER_GENERAL_SERVICES",
+      "amount": 2.99,
+      "date": "2026-11-24",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s31",
+      "store": "Rent ACH",
+      "category": "housing",
+      "plaidCategory": "RENT_AND_UTILITIES_RENT",
+      "amount": 3200,
+      "date": "2026-11-24",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s32",
+      "store": "Uber",
+      "category": null,
+      "plaidCategory": "ENTERTAINMENT_OTHER_ENTERTAINMENT",
+      "amount": 9.99,
+      "date": "2026-11-24",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s33",
+      "store": "Hulu",
+      "category": "subscriptions",
+      "plaidCategory": "ENTERTAINMENT_TV_AND_MOVIES",
+      "amount": 16.99,
+      "date": "2026-11-24",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s34",
+      "store": "NYCDEP WATER/SWR",
+      "category": "utilities",
+      "plaidCategory": "RENT_AND_UTILITIES_WATER",
+      "amount": 126.1,
+      "date": "2026-11-24",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s35",
+      "store": "Spectrum",
+      "category": "utilities",
+      "plaidCategory": "RENT_AND_UTILITIES_INTERNET_AND_CABLE",
+      "amount": 65,
+      "date": "2026-11-24",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s36",
+      "store": "Equinox",
+      "category": null,
+      "plaidCategory": "PERSONAL_CARE_GYMS_AND_FITNESS_CENTERS",
+      "amount": 166.06,
+      "date": "2026-11-24",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s37",
+      "store": "MTA",
+      "category": "transit",
+      "plaidCategory": "TRANSPORTATION_PUBLIC_TRANSIT",
+      "amount": 132,
+      "date": "2026-11-24",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s38",
+      "store": "Netflix",
+      "category": "subscriptions",
+      "plaidCategory": "ENTERTAINMENT_TV_AND_MOVIES",
+      "amount": 15.49,
+      "date": "2026-11-24",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s39",
+      "store": "Spotify",
+      "category": "subscriptions",
+      "plaidCategory": "ENTERTAINMENT_MUSIC_AND_AUDIO",
+      "amount": 10.99,
+      "date": "2026-11-24",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s40",
+      "store": "T-Mobile",
+      "category": "utilities",
+      "plaidCategory": "RENT_AND_UTILITIES_TELEPHONE",
+      "amount": 67,
+      "date": "2026-11-24",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s41",
+      "store": "Amazon",
+      "category": "shopping",
+      "plaidCategory": "GENERAL_MERCHANDISE_ONLINE_MARKETPLACES",
+      "amount": 14.99,
+      "date": "2026-11-24",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s42",
+      "store": "Philz Coffee",
+      "category": "coffee",
+      "plaidCategory": "FOOD_AND_DRINK_COFFEE",
+      "amount": 5.5,
+      "date": "2026-11-20",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s43",
+      "store": "CVS",
+      "category": "health",
+      "plaidCategory": "MEDICAL_PHARMACIES_AND_SUPPLEMENTS",
+      "amount": 12,
+      "date": "2026-11-18",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s44",
+      "store": "STARZ PLAY",
+      "category": "subscriptions",
+      "plaidCategory": "ENTERTAINMENT_TV_AND_MOVIES",
+      "amount": 8.99,
+      "date": "2026-11-16",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s45",
+      "store": "Parking Meter Nyc",
+      "category": "transit",
+      "plaidCategory": "TRANSPORTATION_PARKING",
+      "amount": 3,
+      "date": "2026-11-16",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s46",
+      "store": "Target",
+      "category": "shopping",
+      "plaidCategory": "GENERAL_MERCHANDISE_SUPERSTORES",
+      "amount": 55,
+      "date": "2026-11-15",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s47",
+      "store": "Subway",
+      "category": "dining",
+      "plaidCategory": "FOOD_AND_DRINK_FAST_FOOD",
+      "amount": 2.9,
+      "date": "2026-11-14",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s48",
+      "store": "Joe's",
+      "category": "groceries",
+      "plaidCategory": "FOOD_AND_DRINK_GROCERIES",
+      "amount": 65.2,
+      "date": "2026-11-13",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s49",
+      "store": "DONATION *RED CROSS",
+      "category": "everything-else",
+      "plaidCategory": "GOVERNMENT_AND_NON_PROFIT_DONATIONS",
+      "amount": 25,
+      "date": "2026-11-11",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s50",
+      "store": "NYU BOOKSTORE",
+      "category": null,
+      "plaidCategory": "GENERAL_MERCHANDISE_BOOKSTORES_AND_NEWSSTANDS",
+      "amount": 45,
+      "date": "2026-11-08",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s51",
+      "store": "Soho House Nyc",
+      "category": null,
+      "plaidCategory": "FOOD_AND_DRINK_RESTAURANT",
+      "amount": 35,
+      "date": "2026-11-06",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s52",
+      "store": "Eats",
+      "category": null,
+      "plaidCategory": "FOOD_AND_DRINK_RESTAURANT",
+      "amount": 12.5,
+      "date": "2026-11-05",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s53",
+      "store": "McDonald's",
+      "category": "dining",
+      "plaidCategory": "FOOD_AND_DRINK_FAST_FOOD",
+      "amount": 8.2,
+      "date": "2026-11-01",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s54",
+      "store": "LinkedIn",
+      "category": "everything-else",
+      "plaidCategory": "GENERAL_SERVICES_OTHER_GENERAL_SERVICES",
+      "amount": 29.99,
+      "date": "2026-11-01",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s55",
+      "store": "Postmates",
+      "category": "dining",
+      "plaidCategory": "FOOD_AND_DRINK_RESTAURANT",
+      "amount": 18.6,
+      "date": "2026-10-31",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s56",
+      "store": "Urban Outfitters",
+      "category": "shopping",
+      "plaidCategory": "GENERAL_MERCHANDISE_CLOTHING_AND_ACCESSORIES",
+      "amount": 60,
+      "date": "2026-10-29",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s57",
+      "store": "ELECTRONICS B&H PHOTO",
+      "category": "shopping",
+      "plaidCategory": "GENERAL_MERCHANDISE_ELECTRONICS",
+      "amount": 199.99,
+      "date": "2026-10-28",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s58",
+      "store": "Barnes & Noble",
+      "category": "shopping",
+      "plaidCategory": "GENERAL_MERCHANDISE_BOOKSTORES_AND_NEWSSTANDS",
+      "amount": 27.9,
+      "date": "2026-10-25",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s59",
+      "store": "Of Modern Art",
+      "category": "going-out",
+      "plaidCategory": "ENTERTAINMENT_SPORTING_EVENTS_AMUSEMENT_PARKS_AND_MUSEUMS",
+      "amount": 25,
+      "date": "2026-10-24",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s60",
+      "store": "Starbucks",
+      "category": "coffee",
+      "plaidCategory": "FOOD_AND_DRINK_COFFEE",
+      "amount": 4.75,
+      "date": "2026-10-24",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s61",
+      "store": "Storage",
+      "category": "everything-else",
+      "plaidCategory": "GENERAL_SERVICES_OTHER_GENERAL_SERVICES",
+      "amount": 2.99,
+      "date": "2026-10-24",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s62",
+      "store": "Rent ACH",
+      "category": "housing",
+      "plaidCategory": "RENT_AND_UTILITIES_RENT",
+      "amount": 3200,
+      "date": "2026-10-24",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s63",
+      "store": "Uber",
+      "category": null,
+      "plaidCategory": "ENTERTAINMENT_OTHER_ENTERTAINMENT",
+      "amount": 9.99,
+      "date": "2026-10-24",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s64",
+      "store": "Hulu",
+      "category": "subscriptions",
+      "plaidCategory": "ENTERTAINMENT_TV_AND_MOVIES",
+      "amount": 16.99,
+      "date": "2026-10-24",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s65",
+      "store": "NYCDEP WATER/SWR",
+      "category": "utilities",
+      "plaidCategory": "RENT_AND_UTILITIES_WATER",
+      "amount": 126.1,
+      "date": "2026-10-24",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s66",
+      "store": "Spectrum",
+      "category": "utilities",
+      "plaidCategory": "RENT_AND_UTILITIES_INTERNET_AND_CABLE",
+      "amount": 65,
+      "date": "2026-10-24",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s67",
+      "store": "Equinox",
+      "category": null,
+      "plaidCategory": "PERSONAL_CARE_GYMS_AND_FITNESS_CENTERS",
+      "amount": 166.06,
+      "date": "2026-10-24",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s68",
+      "store": "MTA",
+      "category": "transit",
+      "plaidCategory": "TRANSPORTATION_PUBLIC_TRANSIT",
+      "amount": 132,
+      "date": "2026-10-24",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s69",
+      "store": "Netflix",
+      "category": "subscriptions",
+      "plaidCategory": "ENTERTAINMENT_TV_AND_MOVIES",
+      "amount": 15.49,
+      "date": "2026-10-24",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s70",
+      "store": "Spotify",
+      "category": "subscriptions",
+      "plaidCategory": "ENTERTAINMENT_MUSIC_AND_AUDIO",
+      "amount": 10.99,
+      "date": "2026-10-24",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s71",
+      "store": "T-Mobile",
+      "category": "utilities",
+      "plaidCategory": "RENT_AND_UTILITIES_TELEPHONE",
+      "amount": 67,
+      "date": "2026-10-24",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s72",
+      "store": "Amazon",
+      "category": "shopping",
+      "plaidCategory": "GENERAL_MERCHANDISE_ONLINE_MARKETPLACES",
+      "amount": 14.99,
+      "date": "2026-10-24",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s73",
+      "store": "REI",
+      "category": "shopping",
+      "plaidCategory": "GENERAL_MERCHANDISE_SPORTING_GOODS",
+      "amount": 120,
+      "date": "2026-10-21",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s74",
+      "store": "Petco",
+      "category": "shopping",
+      "plaidCategory": "GENERAL_MERCHANDISE_PET_SUPPLIES",
+      "amount": 42.3,
+      "date": "2026-10-19",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s75",
+      "store": "Gift Shoppe",
+      "category": "shopping",
+      "plaidCategory": "GENERAL_MERCHANDISE_GIFTS_AND_NOVELTIES",
+      "amount": 50,
+      "date": "2026-10-18",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s76",
+      "store": "Sephora",
+      "category": "health",
+      "plaidCategory": "PERSONAL_CARE_HAIR_AND_BEAUTY",
+      "amount": 75,
+      "date": "2026-10-18",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s77",
+      "store": "Airbnb",
+      "category": "travel",
+      "plaidCategory": "TRAVEL_LODGING",
+      "amount": 120,
+      "date": "2026-10-17",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s78",
+      "store": "Grubhub",
+      "category": "dining",
+      "plaidCategory": "FOOD_AND_DRINK_RESTAURANT",
+      "amount": 16.2,
+      "date": "2026-10-15",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s79",
+      "store": "Blue Bottle Coffee",
+      "category": "coffee",
+      "plaidCategory": "FOOD_AND_DRINK_COFFEE",
+      "amount": 6.75,
+      "date": "2026-10-13",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s80",
+      "store": "AMC Theatres",
+      "category": "subscriptions",
+      "plaidCategory": "ENTERTAINMENT_TV_AND_MOVIES",
+      "amount": 13.5,
+      "date": "2026-10-10",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s81",
+      "store": "CVS",
+      "category": "health",
+      "plaidCategory": "MEDICAL_PHARMACIES_AND_SUPPLEMENTS",
+      "amount": 18.45,
+      "date": "2026-10-09",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s82",
+      "store": "BP",
+      "category": "transit",
+      "plaidCategory": "TRANSPORTATION_GAS",
+      "amount": 40,
+      "date": "2026-10-08",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s83",
+      "store": "CITI BIKE TRIP",
+      "category": "rides",
+      "plaidCategory": "TRANSPORTATION_BIKES_AND_SCOOTERS",
+      "amount": 3,
+      "date": "2026-10-05",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s84",
+      "store": "ELECTRICITY PSEG LONG ISLAND",
+      "category": "utilities",
+      "plaidCategory": "RENT_AND_UTILITIES_GAS_AND_ELECTRICITY",
+      "amount": 68.2,
+      "date": "2026-10-05",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s85",
+      "store": "Apple Store",
+      "category": "going-out",
+      "plaidCategory": "ENTERTAINMENT_OTHER_ENTERTAINMENT",
+      "amount": 2.99,
+      "date": "2026-10-02",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s86",
+      "store": "Amazon",
+      "category": "shopping",
+      "plaidCategory": "GENERAL_MERCHANDISE_ONLINE_MARKETPLACES",
+      "amount": 45.99,
+      "date": "2026-09-30",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s87",
+      "store": "Lyft",
+      "category": "rides",
+      "plaidCategory": "TRANSPORTATION_TAXIS_AND_RIDE_SHARES",
+      "amount": 14.75,
+      "date": "2026-09-29",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s88",
+      "store": "Pizza Hut",
+      "category": "dining",
+      "plaidCategory": "FOOD_AND_DRINK_RESTAURANT",
+      "amount": 24.1,
+      "date": "2026-09-28",
+      "status": "posted",
+      "accountMask": "7539"
+    },
+    {
+      "id": "s89",
+      "store": "Whole Foods",
+      "category": "groceries",
+      "plaidCategory": "FOOD_AND_DRINK_GROCERIES",
+      "amount": 72.5,
+      "date": "2026-09-25",
+      "status": "posted",
+      "accountMask": "7539"
+    }
+  ]
+}
