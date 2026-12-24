@@ -1,5 +1,42 @@
 {
-  "pbtResults": {},
+  "pbtResults": {
+    "4.3 Write property test for review set selection": {
+      "status": "passed",
+      "lastRunTimestamp": 1798101322179
+    },
+    "4.5 Write property test for missing purchases": {
+      "status": "passed",
+      "lastRunTimestamp": 1798101325434
+    },
+    "4.12 Write property test for stats against a reference model": {
+      "status": "passed",
+      "lastRunTimestamp": 1798101342184
+    },
+    "4.13 Write property test for left-out purchases": {
+      "status": "passed",
+      "lastRunTimestamp": 1798101390850
+    },
+    "4.14 Write property test for gauge visibility and order": {
+      "status": "passed",
+      "lastRunTimestamp": 1798101398214
+    },
+    "4.16 Write property test for the gauge spoken value": {
+      "status": "passed",
+      "lastRunTimestamp": 1798101400148
+    },
+    "4.15 Write property test for the nice job copy": {
+      "status": "passed",
+      "lastRunTimestamp": 1798101402428
+    },
+    "4.7 Write property test for per-purchase ratings": {
+      "status": "passed",
+      "lastRunTimestamp": 1798101457473
+    },
+    "4.10 Write property test for screen routing": {
+      "status": "passed",
+      "lastRunTimestamp": 1798101555374
+    }
+  },
   "executionHistory": {
     "1.1 Create the app skeleton": [
       {
@@ -159,6 +196,16 @@
         "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
         "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
         "timestamp": 1798100608002
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798101083471
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798101144868
       }
     ],
     "4.1 Define the `Purchase`, `Rating`, `ReviewState` and action types, and the discretionary categories, with `dining` shown as \"Dining out\"": [
@@ -166,6 +213,16 @@
         "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
         "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
         "timestamp": 1798100608057
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798101154801
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798101188013
       }
     ],
     "4.2 Implement `selectReviewSet` for first and later reviews": [
@@ -173,6 +230,16 @@
         "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
         "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
         "timestamp": 1798100608100
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798101198711
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798101279856
       }
     ],
     "4.3 Write property test for review set selection": [
@@ -180,6 +247,16 @@
         "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
         "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
         "timestamp": 1798100608150
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798101302363
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798101367808
       }
     ],
     "4.4 Implement `progress`, with missing purchases counting as done": [
@@ -187,6 +264,16 @@
         "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
         "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
         "timestamp": 1798100608200
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798101204631
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798101280797
       }
     ],
     "4.5 Write property test for missing purchases": [
@@ -194,6 +281,16 @@
         "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
         "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
         "timestamp": 1798100608258
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798101307213
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798101364792
       }
     ],
     "4.6 Implement `reviewReducer` with the `rate`, `undo`, `back`, `startReview`, `continueReview`, `changeRating` and `finishNiceJob` actions": [
@@ -201,6 +298,16 @@
         "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
         "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
         "timestamp": 1798100608313
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798101296818
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798101363267
       }
     ],
     "4.7 Write property test for per-purchase ratings": [
@@ -208,6 +315,16 @@
         "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
         "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
         "timestamp": 1798100608357
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798101431298
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798101505184
       }
     ],
     "4.8 Write property test for the undo round trip": [
@@ -215,6 +332,16 @@
         "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
         "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
         "timestamp": 1798100608396
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798101438114
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798101507698
       }
     ],
     "4.9 Implement `currentScreen`, including the case with no purchases": [
@@ -222,6 +349,16 @@
         "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
         "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
         "timestamp": 1798100608443
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798101425747
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798101507959
       }
     ],
     "4.10 Write property test for screen routing": [
@@ -229,6 +366,16 @@
         "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
         "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
         "timestamp": 1798100608493
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798101517071
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798101872356
       }
     ],
     "4.11 Implement `computeStats`, `gaugeOrder`, `totalCopy`, `niceJobCopy` and `sliderLabel`": [
@@ -236,6 +383,16 @@
         "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
         "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
         "timestamp": 1798100608542
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798101214649
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798101282930
       }
     ],
     "4.12 Write property test for stats against a reference model": [
@@ -243,6 +400,16 @@
         "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
         "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
         "timestamp": 1798100608594
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798101313764
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798101368682
       }
     ],
     "4.13 Write property test for left-out purchases": [
@@ -250,6 +417,16 @@
         "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
         "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
         "timestamp": 1798100608643
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798101376076
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798101410540
       }
     ],
     "4.14 Write property test for gauge visibility and order": [
@@ -257,6 +434,16 @@
         "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
         "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
         "timestamp": 1798100608685
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798101381018
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798101411543
       }
     ],
     "4.15 Write property test for the nice job copy": [
@@ -264,6 +451,16 @@
         "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
         "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
         "timestamp": 1798100608753
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798101386001
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798101413018
       }
     ],
     "4.16 Write property test for the gauge spoken value": [
@@ -271,6 +468,16 @@
         "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
         "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
         "timestamp": 1798100608817
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798101389850
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798101414317
       }
     ],
     "4.17 Implement `serialize` and `deserialize`, with a version and a clean reset on bad data": [
@@ -278,6 +485,16 @@
         "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
         "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
         "timestamp": 1798100608867
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798101219766
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798101283410
       }
     ],
     "4.18 Write property test for the saved state round trip": [
@@ -285,6 +502,16 @@
         "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
         "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
         "timestamp": 1798100608916
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798101318885
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798101366275
       }
     ],
     "5.1 Implement `usePurchases` and `LoadState`": [
@@ -292,6 +519,16 @@
         "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
         "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
         "timestamp": 1798100608977
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798101525210
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798101873598
       }
     ],
     "5.2 Write tests for loading, failure and retry": [
@@ -467,6 +704,13 @@
         "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
         "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
         "timestamp": 1798101070420
+      }
+    ],
+    "4. Build the domain rules in `src/domain/`": [
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798101872411
       }
     ]
   }

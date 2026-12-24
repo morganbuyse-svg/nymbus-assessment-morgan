@@ -42,60 +42,60 @@ The plan builds the server and masking gate first, then the pure domain rules, t
     - Use an empty environment, check that only approved fields come out, that `/` serves the screens, that an unknown `DATA_SOURCE` fails safely, and that no store names are in the log
     - _Requirements: 15.2, 15.3, 15.4, 16.1, 16.8_
 
-- [~] 3. Checkpoint: the server runs from a fresh clone
+- [x] 3. Checkpoint: the server runs from a fresh clone
   - Ensure all tests pass, then ask the user if questions arise.
 
-- [ ] 4. Build the domain rules in `src/domain/`
-  - [~] 4.1 Define the `Purchase`, `Rating`, `ReviewState` and action types, and the discretionary categories, with `dining` shown as "Dining out"
+- [x] 4. Build the domain rules in `src/domain/`
+  - [x] 4.1 Define the `Purchase`, `Rating`, `ReviewState` and action types, and the discretionary categories, with `dining` shown as "Dining out"
     - _Requirements: 1.4, 1.8_
-  - [~] 4.2 Implement `selectReviewSet` for first and later reviews
+  - [x] 4.2 Implement `selectReviewSet` for first and later reviews
     - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 13.2, 13.3_
-  - [~] 4.3 Write property test for review set selection
+  - [x] 4.3 Write property test for review set selection
     - **Property 1: Review set selection**
     - **Validates: Requirements 1.1, 1.2, 1.3, 1.4, 1.5, 10.8, 13.2, 13.3**
-  - [~] 4.4 Implement `progress`, with missing purchases counting as done
+  - [x] 4.4 Implement `progress`, with missing purchases counting as done
     - _Requirements: 7.8, 7.9, 7.10_
-  - [~] 4.5 Write property test for missing purchases
+  - [x] 4.5 Write property test for missing purchases
     - **Property 14: Missing purchases never block a review**
     - **Validates: Requirements 7.8, 7.9, 7.10**
-  - [~] 4.6 Implement `reviewReducer` with the `rate`, `undo`, `back`, `startReview`, `continueReview`, `changeRating` and `finishNiceJob` actions
+  - [x] 4.6 Implement `reviewReducer` with the `rate`, `undo`, `back`, `startReview`, `continueReview`, `changeRating` and `finishNiceJob` actions
     - _Requirements: 4.2, 4.3, 4.4, 5.4, 6.2, 6.4, 8.9, 12.7, 13.2, 13.6, 13.7_
-  - [~] 4.7 Write property test for per-purchase ratings
+  - [x] 4.7 Write property test for per-purchase ratings
     - **Property 3: Ratings are per purchase**
     - **Validates: Requirements 5.4, 7.7**
-  - [~] 4.8 Write property test for the undo round trip
+  - [x] 4.8 Write property test for the undo round trip
     - **Property 6: Undo round trip**
     - **Validates: Requirements 6.2, 6.3, 6.4, 6.5, 8.9**
-  - [~] 4.9 Implement `currentScreen`, including the case with no purchases
+  - [x] 4.9 Implement `currentScreen`, including the case with no purchases
     - _Requirements: 7.6, 8.1, 8.10, 9.1, 9.2, 9.3, 9.4, 9.6, 13.8_
-  - [~] 4.10 Write property test for screen routing
+  - [x] 4.10 Write property test for screen routing
     - **Property 5: Screen routing follows state**
     - **Validates: Requirements 5.6, 7.6, 7.10, 8.1, 8.10, 9.1, 9.2, 9.3, 9.4, 9.6, 13.8**
-  - [~] 4.11 Implement `computeStats`, `gaugeOrder`, `totalCopy`, `niceJobCopy` and `sliderLabel`
+  - [x] 4.11 Implement `computeStats`, `gaugeOrder`, `totalCopy`, `niceJobCopy` and `sliderLabel`
     - _Requirements: 8.3, 8.4, 8.5, 8.6, 10.2, 10.4, 10.7, 10.9, 11.2, 12.9_
-  - [~] 4.12 Write property test for stats against a reference model
+  - [x] 4.12 Write property test for stats against a reference model
     - **Property 8: Stats match a reference model**
     - **Validates: Requirements 7.9, 10.2, 10.7, 10.9, 11.1, 11.2, 11.3, 12.7**
-  - [~] 4.13 Write property test for left-out purchases
+  - [x] 4.13 Write property test for left-out purchases
     - **Property 4: Left-out purchases are excluded from stats**
     - **Validates: Requirements 5.5, 10.2**
-  - [~] 4.14 Write property test for gauge visibility and order
+  - [x] 4.14 Write property test for gauge visibility and order
     - **Property 9: Gauge visibility and order**
     - **Validates: Requirements 10.3, 10.4, 10.5, 10.6, 12.5**
-  - [~] 4.15 Write property test for the nice job copy
+  - [x] 4.15 Write property test for the nice job copy
     - **Property 10: Nice job copy**
     - **Validates: Requirements 8.2, 8.3, 8.4, 8.5, 8.6**
-  - [~] 4.16 Write property test for the gauge spoken value
+  - [x] 4.16 Write property test for the gauge spoken value
     - **Property 12: Gauge spoken value**
     - **Validates: Requirements 12.9**
-  - [~] 4.17 Implement `serialize` and `deserialize`, with a version and a clean reset on bad data
+  - [x] 4.17 Implement `serialize` and `deserialize`, with a version and a clean reset on bad data
     - _Requirements: 7.1, 7.2, 7.3, 7.4, 7.5_
-  - [~] 4.18 Write property test for the saved state round trip
+  - [x] 4.18 Write property test for the saved state round trip
     - **Property 7: Saved state round trip**
     - **Validates: Requirements 7.1, 7.2, 7.3, 7.4, 7.5**
 
 - [ ] 5. Build the plain screens, wired end to end
-  - [~] 5.1 Implement `usePurchases` and `LoadState`
+  - [x] 5.1 Implement `usePurchases` and `LoadState`
     - Show the loading words, then on failure "We couldn't load your purchases. Your ratings are safe." with "Try again"
     - Use a 10-second timeout and a shape check, keep saved state untouched, and announce each state
     - _Requirements: 17.1, 17.2, 17.3, 17.4, 17.5_
