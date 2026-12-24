@@ -1,0 +1,57 @@
+/* Settings sheet. Values come from design-reference/tokens.css. */
+.settings-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: color-mix(in srgb, var(--ink) 55%, transparent);
+}
+.settings-sheet {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 430px;
+  padding: var(--space-16) var(--space-20) var(--space-28);
+  border-radius: var(--radius-22) var(--radius-22) 0 0;
+  background: var(--surface);
+  animation: settings-sheet-rise var(--time-enter) var(--ease-settle) both;
+}
+.settings-sheet__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+}
+.settings-sheet__head h2 {
+  font: var(--heading-2);
+  letter-spacing: var(--heading-2-spacing);
+}
+.settings-sheet__rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.settings-sheet__rows li + li {
+  border-top: 1px solid var(--line);
+}
+.settings-sheet__row {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 56px;
+  text-align: left;
+  font: var(--heading-3);
+}
+.settings-sheet__row:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: -3px;
+  border-radius: var(--radius-14);
+}
+@keyframes settings-sheet-rise {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}

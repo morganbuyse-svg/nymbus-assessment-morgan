@@ -1,0 +1,217 @@
+/* Screens 01 to 04: one continuous scene. Values come from design-reference/tokens.css. */
+.intro {
+  position: relative;
+  box-sizing: border-box;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--canvas);
+}
+.intro__picture {
+  position: relative;
+  height: var(--picture-poster);
+  flex: none;
+  border-radius: 0 0 var(--radius-36) var(--radius-36);
+  overflow: hidden;
+  background: var(--brand-violet);
+}
+.intro__bg {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity var(--time-carry) var(--ease-carry);
+}
+.intro__bg.is-on { opacity: 1; }
+.intro__bg--1 { background: var(--brand-violet); }
+.intro__bg--2 { background: var(--sheen-pink); }
+.intro__bg--3 { background: var(--category-rides); }
+.intro__bg--4 { background: var(--category-going-out); }
+.intro--still .intro__bg { transition: none; }
+.intro__gloss {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--streak), linear-gradient(rgb(255 255 255 / 20%), rgb(255 255 255 / 0%) 45%);
+}
+.intro__scene {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 390px;
+  height: var(--picture-poster);
+}
+.intro__origin {
+  position: absolute;
+  left: 195px;
+  top: 300px;
+  width: 0;
+  height: 0;
+}
+.intro__ring-wrap {
+  transition: transform var(--time-carry) var(--ease-carry), opacity var(--time-carry) var(--ease-carry);
+}
+.intro--still .intro__ring-wrap { transition: none; }
+.intro__ring-wrap--gather {
+  transition: transform var(--time-gather) var(--ease-gather), opacity var(--time-gather) var(--ease-gather);
+}
+.intro .ring-turn.is-flip { animation-name: intro-ring-turn-b; }
+@keyframes intro-ring-turn-b {
+  from { transform: rotate(var(--ring-angle)); }
+  to { transform: rotate(calc(var(--ring-angle) + 360deg)); }
+}
+.intro__ring-card {
+  position: absolute;
+  left: -46px;
+  top: -62px;
+  width: 92px;
+  height: 124px;
+}
+.intro__ring-card > span {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  background: var(--streak-small), var(--card-color);
+  box-shadow: var(--raise-small);
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+}
+.intro__big {
+  position: absolute;
+  left: -85px;
+  top: -115px;
+  width: 170px;
+  height: 230px;
+  border-radius: var(--radius-32);
+  background: var(--streak), var(--category-shopping);
+  box-shadow: var(--raise-card);
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+}
+.intro__pair {
+  position: absolute;
+  left: -70px;
+  top: -100px;
+  width: 140px;
+  height: 190px;
+  border-radius: 28px;
+  box-shadow: var(--raise-card);
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+}
+.intro__pair--no {
+  background: var(--streak), var(--category-coffee);
+  transform: translate(-62px, -6px) rotate(-6deg);
+}
+.intro__pair--yes {
+  background: var(--streak), var(--brand-sky);
+  transform: translate(62px, 22px) rotate(8deg);
+}
+.intro__stamp {
+  position: absolute;
+  right: -14px;
+  bottom: -14px;
+  width: 56px;
+  height: 56px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 5px solid var(--category-rides);
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+}
+.intro__pair--no .intro__stamp { left: -14px; right: auto; background: var(--not-worth-it); }
+.intro__pair--yes .intro__stamp { background: var(--worth-it); }
+.intro__big .intro__stamp { background: var(--worth-it); }
+.intro__deck {
+  position: absolute;
+  left: -55px;
+  top: -75px;
+  width: 110px;
+  height: 150px;
+  border-radius: 24px;
+  box-shadow: var(--raise-small);
+}
+.intro__deck--a { background: var(--streak-small), var(--category-coffee); transform: rotate(-10deg); }
+.intro__deck--b { background: var(--streak-small), var(--brand-sky); transform: rotate(9deg); }
+.intro__bloom-card {
+  position: absolute;
+  border-radius: 20px;
+  background: var(--streak-small), var(--bloom-color);
+  box-shadow: rgb(18 20 19 / 45%) 0 6px 14px -4px;
+}
+.intro__badge {
+  position: absolute;
+  left: -90px;
+  top: -90px;
+  width: 180px;
+  height: 180px;
+}
+.intro__badge svg { display: block; overflow: visible; }
+.intro__heart { animation: heart-beat 0.6s var(--ease-settle) 1.15s backwards; }
+.intro__glint {
+  fill: none;
+  stroke: var(--surface);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 12 88;
+  opacity: 0;
+  --glint-start: 12px;
+}
+.intro__grow {
+  position: absolute;
+  left: -90px;
+  top: -90px;
+  width: 180px;
+  height: 180px;
+  display: none;
+}
+.intro--launching .intro__grow {
+  display: block;
+  animation: launch-grow var(--time-launch) var(--ease-launch) both;
+}
+.intro--launching .intro__badge { visibility: hidden; }
+.intro__menu .icon-button,
+.intro__pause,
+.intro__skip {
+  background: rgb(255 255 255 / 55%);
+  color: var(--ink);
+}
+.intro__pause {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.intro__skip {
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: var(--radius-full);
+  font: var(--label);
+}
+.intro__pause:focus-visible,
+.intro__skip:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.intro__body {
+  flex: 1;
+  min-height: 0;
+  box-sizing: border-box;
+  padding: 24px var(--space-20) 28px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+.intro__heading {
+  font: var(--heading-1);
+  letter-spacing: var(--heading-1-spacing);
+  text-wrap: balance;
+}
+.intro__heading:focus { outline: none; }
+.intro__actions { margin-top: auto; }
+@media (prefers-reduced-motion: reduce) {
+  .intro__ring-wrap, .intro__ring-wrap--gather, .intro__bg { transition: none; }
+  .intro__heart, .intro--launching .intro__grow { animation: none; }
+}

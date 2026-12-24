@@ -7,13 +7,13 @@ type Raw = Record<string, unknown>;
 const isObject = (v: unknown): v is Raw => typeof v === "object" && v !== null && !Array.isArray(v);
 const isText = (v: unknown): v is string => typeof v === "string" && v.trim() !== "";
 
-/** Last two digits of the account number, or null if there are fewer than two digits. */
-function lastTwoDigits(raw: Raw): string | null {
+/** "••" plus the last two characters of the account mask, or "" when there is no usable mask. */
+function accountText(raw: Raw): string {
   const nested = isObject(raw.account) ? raw.account.mask : undefined;
   const source = raw.accountMask ?? nested;
-  if (typeof source !== "string") return null;
-  const digits = source.replace(/\D/g, "");
-  return digits.length >= 2 ? digits.slice(-2) : null;
+  if (typeof source !== "string") return "";
+  const mask = source.trim();
+  return mask.length >= 2 ? `••${mask.slice(-2)}` : "";
 }
 
 /**
@@ -37,9 +37,6 @@ export function maskPurchase(input: unknown): Purchase | null {
   else if (typeof input.pending === "boolean") pending = input.pending;
   else return null;
 
-  const last2 = lastTwoDigits(input);
-  if (last2 === null) return null;
-
   const cleanCategory = typeof category === "string" ? category.trim() : "";
 
   return {
@@ -51,6 +48,6 @@ export function maskPurchase(input: unknown): Purchase | null {
     isRefund: amount < 0,
     needsCategory: cleanCategory === "",
     pending,
-    account: `••${last2}`,
+    account: accountText(input),
   };
 }

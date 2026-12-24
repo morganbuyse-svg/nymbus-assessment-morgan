@@ -1,0 +1,39 @@
+/* Screen 07, Connect. Values come from design-reference/tokens.css. */
+.connect__picture {
+  position: relative;
+  box-sizing: border-box;
+  height: var(--picture-poster);
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, var(--import-top), var(--import-bottom));
+  border-radius: 0 0 var(--radius-36) var(--radius-36);
+  overflow: hidden;
+}
+.connect__points {
+  list-style: none;
+  margin: auto var(--space-20) var(--space-20);
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+.connect__points li {
+  padding: var(--space-4) 14px;
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  font: var(--label);
+}
+.connect__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding: var(--space-16) var(--space-20) var(--space-20);
+}
+.connect__body h1 { font: var(--heading-1); letter-spacing: var(--heading-1-spacing); }
+.connect__notice {
+  padding: var(--space-16);
+  border-radius: var(--radius-22);
+  background: var(--needs-you);
+  font: var(--body);
+}
+.connect__actions { display: flex; flex-direction: column; align-items: center; gap: var(--space-12); }

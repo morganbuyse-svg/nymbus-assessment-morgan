@@ -1,7 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
 import type { Purchase } from "../../shared/purchase";
 
-export type LoadStatus = "loading" | "ready" | "failed";
+import { API_TIMEOUT_MS, chooseSample, getPurchases, parsePurchases } from "../api/client";
+import { resolveNoSource } from "../setup/noSource";
+import { loadSetup, saveSetup } from "../setup/record";
+export { parsePurchases };
+/** "no-source": the server has no Source for this visitor. The setup logic takes over; this is not a load failure. */
+export type LoadStatus = "loading" | "ready" | "failed" | "no-source";
 
 export interface PurchasesState {
   status: LoadStatus;
@@ -9,85 +14,51 @@ export interface PurchasesState {
   retry: () => void;
 }
 
-export const LOAD_TIMEOUT_MS = 10_000;
-
-function isPurchase(value: unknown): value is Purchase {
-  if (typeof value !== "object" || value === null) return false;
-  const p = value as Record<string, unknown>;
-  return (
-    typeof p.id === "string" &&
-    p.id !== "" &&
-    typeof p.store === "string" &&
-    typeof p.amount === "number" &&
-    Number.isFinite(p.amount) &&
-    typeof p.date === "string" &&
-    typeof p.category === "string" &&
-    typeof p.isRefund === "boolean" &&
-    typeof p.needsCategory === "boolean" &&
-    typeof p.pending === "boolean" &&
-    typeof p.account === "string"
-  );
-}
-
-/** Returns the purchases (approved fields only, extras ignored) or null if the shape is wrong. */
-export function parsePurchases(body: unknown): Purchase[] | null {
-  if (typeof body !== "object" || body === null) return null;
-  const list = (body as Record<string, unknown>).purchases;
-  if (!Array.isArray(list) || !list.every(isPurchase)) return null;
-  return list.map((p) => ({
-    id: p.id,
-    store: p.store,
-    amount: p.amount,
-    date: p.date,
-    category: p.category,
-    isRefund: p.isRefund,
-    needsCategory: p.needsCategory,
-    pending: p.pending,
-    account: p.account,
-  }));
-}
+export const LOAD_TIMEOUT_MS = API_TIMEOUT_MS;
 
 /**
- * Loads purchases from /api/purchases. Aborts after 10 seconds.
- * Never touches saved ratings or reviews.
+ * Loads purchases through the API client (15-second timeout, shape checked).
+ * `no-source` goes to the setup logic: a Sample record sets the Source again and
+ * retries once, silently. Otherwise the record is reset to screen 07 and the
+ * status is "no-source". Never touches saved ratings or reviews.
  */
-export function usePurchases(): PurchasesState {
+export function usePurchases(enabled = true): PurchasesState {
   const [status, setStatus] = useState<LoadStatus>("loading");
   const [purchases, setPurchases] = useState<Purchase[]>([]);
   const [attempt, setAttempt] = useState(0);
-
   useEffect(() => {
+    if (!enabled) return;
+    setStatus("loading");
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), LOAD_TIMEOUT_MS);
     let current = true;
     (async () => {
-      try {
-        const res = await fetch("/api/purchases", { signal: controller.signal });
-        if (!res.ok) throw new Error("unexpected status");
-        const parsed = parsePurchases(await res.json());
-        if (!parsed) throw new Error("unexpected response shape");
-        if (!current) return;
-        setPurchases(parsed);
+      let result = await getPurchases(controller.signal);
+      if (result.ok === false && result.kind === "no-source") {
+        const outcome = resolveNoSource(loadSetup());
+        if (outcome.action === "resume-sample") {
+          const set = await chooseSample(controller.signal);
+          if (set.ok) result = await getPurchases(controller.signal);
+        } else {
+          saveSetup(outcome.record);
+        }
+      }
+      if (!current) return;
+      if (result.ok) {
+        setPurchases(result.data.purchases);
         setStatus("ready");
-      } catch {
-        if (!current) return;
+      } else {
         setPurchases([]);
-        setStatus("failed");
-      } finally {
-        clearTimeout(timer);
+        setStatus(result.kind === "no-source" ? "no-source" : "failed");
       }
     })();
     return () => {
       current = false;
-      clearTimeout(timer);
       controller.abort();
     };
-  }, [attempt]);
-
+  }, [attempt, enabled]);
   const retry = useCallback(() => {
     setStatus("loading");
     setAttempt((n) => n + 1);
   }, []);
-
   return { status, purchases, retry };
 }

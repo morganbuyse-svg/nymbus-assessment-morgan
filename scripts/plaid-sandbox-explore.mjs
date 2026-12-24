@@ -102,6 +102,8 @@ console.log('Pending linked to a posted one (pending_transaction_id):', added.fi
 // 4. Classify with the owner's rules (docs/plaid-category-rules.md).
 // Returns { leftOut: reason } for things that aren't purchases, or { category } where
 // category is null for "Needs a category".
+// The app's version lives in server/plaid/classify.ts (same rules, different result shape).
+// This copy stays because a plain .mjs script can't import TypeScript. Keep the two in step.
 function classify(t) {
   const pfc = t.personal_finance_category;
   const p = pfc?.primary;

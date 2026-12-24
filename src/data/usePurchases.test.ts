@@ -59,7 +59,7 @@ describe("usePurchases", () => {
     expect(result.current.purchases).toEqual([good]);
   });
 
-  it("fails after 10 seconds when fetch hangs", async () => {
+  it("fails after 15 seconds when fetch hangs", async () => {
     vi.stubGlobal("fetch", hangingFetch());
     const { result } = renderHook(() => usePurchases());
     await act(async () => {
@@ -112,5 +112,54 @@ describe("usePurchases", () => {
     await act(async () => {});
     expect(fetchMock).toHaveBeenCalledTimes(3);
     expect(result.current.status).toBe("ready");
+  });
+});
+
+describe("usePurchases with no Source", () => {
+  beforeEach(() => localStorage.clear());
+  afterEach(() => vi.unstubAllGlobals());
+  const setup = (source: "sample" | "bank") =>
+    localStorage.setItem(
+      "worth-it/setup",
+      JSON.stringify({ version: 1, introDone: true, values: ["a"], spendingTypes: ["dining"], source, importDone: true, lastWeekCount: 2, motionPaused: false }),
+    );
+  const noSource = () => ({ ok: false, status: 409, json: async () => ({ reason: "no-source" }) }) as Response;
+
+  it("sets Sample again and retries once, silently", async () => {
+    setup("sample");
+    const f = vi
+      .fn()
+      .mockResolvedValueOnce(noSource())
+      .mockResolvedValueOnce(jsonResponse({ ok: true }))
+      .mockResolvedValueOnce(jsonResponse({ purchases: [good] }));
+    vi.stubGlobal("fetch", f);
+    const { result } = renderHook(() => usePurchases());
+    await act(async () => {});
+    expect(f.mock.calls.map((c) => c[0])).toEqual(["/api/purchases", "/api/source/sample", "/api/purchases"]);
+    expect(result.current.status).toBe("ready");
+  });
+
+  it("with a Bank record, clears the source and goes to setup instead of the failure screen", async () => {
+    setup("bank");
+    vi.stubGlobal("fetch", vi.fn(async () => noSource()));
+    const { result } = renderHook(() => usePurchases());
+    await act(async () => {});
+    expect(result.current.status).toBe("no-source");
+    const saved = JSON.parse(localStorage.getItem("worth-it/setup")!);
+    expect(saved).toMatchObject({ source: null, importDone: false, values: ["a"], spendingTypes: ["dining"] });
+  });
+
+  it("does not loop when Sample is set again but the server still has no Source", async () => {
+    setup("sample");
+    const f = vi
+      .fn()
+      .mockResolvedValueOnce(noSource())
+      .mockResolvedValueOnce(jsonResponse({ ok: true }))
+      .mockResolvedValueOnce(noSource());
+    vi.stubGlobal("fetch", f);
+    const { result } = renderHook(() => usePurchases());
+    await act(async () => {});
+    expect(f).toHaveBeenCalledTimes(3);
+    expect(result.current.status).toBe("no-source");
   });
 });

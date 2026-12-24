@@ -31,7 +31,7 @@ npm start
 1. Copy `.env.example` to `.env` and fill in your own Plaid Sandbox keys. Never commit `.env`.
 2. Set `DATA_SOURCE=plaid`, `PLAID_ENV=sandbox`, `PLAID_CLIENT_ID` and `PLAID_SECRET`.
 3. Run `npm start`, then choose "Choose my bank".
-4. In Plaid's window, pick **First Platypus Bank** and log in as `user_yuppie` with `pass_good` (Plaid's [test credentials](https://plaid.com/docs/sandbox/test-credentials/); the persona users need a non-OAuth bank like this one). **TODO: confirm this works in the app.**
+4. In Plaid's window, pick **First Platypus Bank** and log in as `user_yuppie` with `pass_good`. Plaid's [test credentials page](https://plaid.com/docs/sandbox/test-credentials/) lists `user_yuppie` as a persona user with realistic transaction history and says to use a non-OAuth bank like this one. Any non-blank password works for the transaction test users. If that user doesn't work, `user_good` with `pass_good` is Plaid's basic test login. These are public test values, not secrets. **TODO: confirm this works in the app.**
 
 Only Sandbox is supported. The server refuses to start with any other Plaid environment.
 
@@ -102,12 +102,12 @@ Smaller choices Kiro made, such as time limits, one bank connection per visitor 
 **TODO: check this list against the finished app.**
 
 - Purchases with no category, or a low-confidence one, are skipped by the review, and nobody is asked about them yet. "Needs a category" comes in the next version.
-- A bank with purchases but none from the last 7 days shows screen 25, and you can't go on to review older purchases yet.
+- A bank with purchases but none from the last 7 days shows screen 25 ("Nothing from this week yet"), and you can't go on to review older purchases yet.
 - The values you pick on screen 05 are saved and shown back, but nothing else uses them yet.
 - Plaid Sandbox only. OAuth banks aren't supported.
 - Bank connections live in server memory, so a restart ends them. The app says so and offers to connect again.
 - Ratings live in this browser only. There are no app accounts or logins.
-- The server-not-answering screen (26) has no picture of its own yet. Icons are placeholders, and the final name isn't chosen.
+- The server-not-answering screen (26) reuses the picture from screen 21 and has no picture of its own yet. Icons are placeholders, and the final name isn't chosen.
 - Phone layout only. On a computer it's a centered phone-width column.
 
 ## What's next

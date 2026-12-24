@@ -83,6 +83,22 @@ describe("Dashboard", () => {
     expect(screen.getByRole("button", { name: "Review 5 more" })).toBeDisabled();
   });
 
+  it("empty state adds the extra line, a Settings button and a Change my spending types button (11.10)", async () => {
+    const onChange = vi.fn();
+    const dispatch = vi.fn<(a: Action) => void>();
+    render(<Dashboard state={initialState()} dispatch={dispatch} purchases={[mk("a", 5, "groceries")]} onChangeSpendingTypes={onChange} />);
+    expect(screen.getByText("Your recent purchases don't match the spending types you picked.")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Settings" })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Change my spending types" }));
+    expect(onChange).toHaveBeenCalledOnce();
+  });
+
+  it("shows the Settings button in the menu row when there is something to show (11.10)", () => {
+    const list = [mk("a", 10), mk("b", 20)];
+    show(done(list, ["worth-it", "not-worth-it"]), list);
+    expect(screen.getByRole("button", { name: "Settings" })).toBeInTheDocument();
+  });
+
   it("shows 'You're all caught up.' with a disabled button when everything is rated (13.4)", () => {
     const list = [mk("a", 10), mk("b", 20)];
     show(done(list, ["worth-it", "not-worth-it"]), list);

@@ -270,11 +270,11 @@ These rules cover 01 to 04.
 
 ## When something goes wrong
 
-These rules cover 20, 21, 22 and 25.
+These rules cover 20, 21, 22, 25 and 26.
 
 - The picture is `picture-standard`. The words say what happened, and the primary button always says "Try again".
 - Buttons stay at the bottom, whatever the length of the text.
-- "Try sample data" is always offered.
+- "Try sample data" is offered on every screen except 26.
 
 ### 20 Plaid closed
 
@@ -306,6 +306,22 @@ These rules cover 20, 21, 22 and 25.
 - **Words:** "Nothing from this week yet". Then "Your bank connected fine. New purchases will show up here as you spend."
 - **Buttons:** "Try again" checks again. "Connect a different bank" (secondary) opens Plaid's window. "Try sample data" is tertiary.
 
+### 26 Server not answering
+
+- **When:** our own server doesn't answer within 15 seconds, fails, or answers in a shape the app can't read, during setup or import.
+- **Words:** "We couldn't reach the app". Then "Nothing was imported, and your picks are saved on this device. Check your connection, then try again."
+- **Picture:** none of its own yet. It reuses the picture from screen 21.
+- **Buttons:** only "Try again", which repeats the action that failed. There is no "Try sample data", because sample data also comes from the server.
+
+---
+
+## Settings sheet
+
+- **For:** changing answers from setup, and starting over.
+- **Opens from:** the Settings button (44 x 44px, spoken label "Settings") in the dashboard's menu row.
+- **Sheet:** a close button and three rows: "Change my values", "Change my spending types" and "Start over".
+- **Rows:** "Change my values" opens screen 05 and "Change my spending types" opens screen 06, each with the saved picks already chosen. "Start over" opens 19.
+
 ---
 
 ## Not designed yet
@@ -313,7 +329,6 @@ These rules cover 20, 21, 22 and 25.
 Ask before building any of these.
 
 - The app's name, and the final icon set
-- Where people change their values later. Screen 05 promises they can
 - How the dashboard uses the chosen values, if it does
 - Whether leaving out covers one purchase, or every one from that store
 - Accounts or a login for the app itself

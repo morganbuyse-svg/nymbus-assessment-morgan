@@ -19,7 +19,9 @@ afterAll(() => rmSync(dist, { recursive: true, force: true }));
 describe("server integration", () => {
   it("serves purchases from sample data with an empty environment, approved fields only", async () => {
     const app = createApp(pickSource({}), () => {}, dist);
-    const res = await request(app).get("/api/purchases").expect(200);
+    const agent = request.agent(app);
+    await agent.post("/api/source/sample").set("Content-Type", "application/json").send({}).expect(200);
+    const res = await agent.get("/api/purchases").expect(200);
     const { purchases } = res.body as { purchases: Record<string, unknown>[] };
     expect(purchases.length).toBeGreaterThan(0);
     for (const p of purchases) {
@@ -53,7 +55,9 @@ describe("server integration", () => {
   it("logs paths, statuses and counts, with no store names", async () => {
     const lines: string[] = [];
     const app = createApp(pickSource({}), (l) => lines.push(l), dist);
-    const res = await request(app).get("/api/purchases?q=Starbucks").expect(200);
+    const agent = request.agent(app);
+    await agent.post("/api/source/sample").set("Content-Type", "application/json").send({}).expect(200);
+    const res = await agent.get("/api/purchases?q=Starbucks").expect(200);
     await new Promise((r) => setTimeout(r, 20));
     expect(lines.some((l) => /GET \/api\/purchases 200 purchases=\d+ dropped=\d+/.test(l))).toBe(true);
     const log = lines.join("\n");

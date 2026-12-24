@@ -1,0 +1,37 @@
+/* Problem screens 20, 21, 22, 25, 26. Values come from design-reference/tokens.css. */
+.problem { display: flex; flex-direction: column; min-height: 100%; }
+.problem__picture {
+  position: relative;
+  box-sizing: border-box;
+  height: var(--picture-standard);
+  flex: none;
+  background: var(--category-shopping);
+  border-radius: 0 0 var(--radius-36) var(--radius-36);
+  overflow: hidden;
+}
+.problem__picture[data-problem="closed"] { background: var(--category-coffee); }
+.problem__picture[data-problem="slow"] { background: #B9A8FF; }
+.problem__picture[data-problem="no-recent"] { background: var(--category-rides); }
+.problem__streak {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--streak), linear-gradient(rgb(255 255 255 / 20%), rgb(255 255 255 / 0%) 45%);
+}
+.problem__art { position: absolute; inset: 0; width: 100%; height: 100%; }
+.problem__body {
+  flex: 1;
+  min-height: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  padding: var(--space-28) var(--space-20);
+}
+.problem__body h1 { font: var(--heading-1); font-size: 34px; letter-spacing: var(--heading-1-spacing); text-wrap: balance; }
+.problem__body h1:focus { outline: none; }
+.problem__body h1:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.problem__body p { color: var(--ink-muted); font: var(--body); font-size: 17px; }
+.problem__actions { display: flex; flex-direction: column; align-items: stretch; gap: var(--space-12); margin-top: auto; }
+.problem__actions .button-tertiary { align-self: center; }
+.problem__announce { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

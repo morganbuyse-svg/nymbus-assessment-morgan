@@ -6,7 +6,22 @@ import { App } from "./App";
 import { maskPurchase } from "../server/mask";
 
 // A previous test's App can still save after afterEach runs, so clear before each test too.
-beforeEach(() => window.localStorage.clear());
+import { DISCRETIONARY } from "./domain/categories";
+import { clearSetupMemory, emptySetup, saveSetup } from "./setup/record";
+// These tests are about review and dashboard, so they start from a finished setup.
+beforeEach(() => {
+  window.localStorage.clear();
+  clearSetupMemory();
+  saveSetup({
+    ...emptySetup(),
+    introDone: true,
+    values: ["a"],
+    spendingTypes: [...DISCRETIONARY],
+    source: "sample",
+    importDone: true,
+    lastWeekCount: 5,
+  });
+});
 afterEach(() => {
   vi.unstubAllGlobals();
   window.localStorage.clear();
@@ -19,7 +34,7 @@ describe("App", () => {
       isRefund: false, needsCategory: false, pending: false, account: "••42",
     };
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: async () => ({ purchases: [purchase] }) }));
-    render(<App />);
+    render(<App firstReviewOpen />);
     expect(screen.getByText("Getting your purchases")).toBeInTheDocument();
     expect(await screen.findByRole("heading", { name: "Would you buy it again?" })).toBeInTheDocument();
   });
@@ -35,7 +50,7 @@ describe("App", () => {
     ];
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: async () => ({ purchases }) }));
     const user = userEvent.setup();
-    render(<App />);
+    render(<App firstReviewOpen />);
     await screen.findByRole("heading", { name: "Would you buy it again?" });
     await user.click(screen.getByRole("button", { name: "Worth it" }));
     await user.click(screen.getByRole("button", { name: "Not worth it" }));
@@ -51,9 +66,38 @@ describe("App", () => {
     expect(screen.getByText("You're all caught up.")).toBeInTheDocument();
   });
 
+  it("opens Settings from the dashboard and reaches Edit_Mode screens 05 and 06, closing back to the dashboard (11.10)", async () => {
+    const mk = (id: string, amount: number, category: string, day: string) => ({
+      id, store: `Store ${id}`, amount, date: `2026-01-${day}`, category,
+      isRefund: false, needsCategory: false, pending: false, account: "••42",
+    });
+    const purchases = [mk("a", 10, "coffee", "09"), mk("b", 20, "dining", "08")];
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: async () => ({ purchases }) }));
+    const user = userEvent.setup();
+    render(<App firstReviewOpen />);
+    await screen.findByRole("heading", { name: "Would you buy it again?" });
+    await user.click(screen.getByRole("button", { name: "Worth it" }));
+    await user.click(screen.getByRole("button", { name: "Worth it" }));
+    await user.click(await screen.findByRole("button", { name: "See my dashboard" }));
+    expect(screen.getByTestId("dashboard")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Settings" }));
+    await user.click(screen.getByRole("button", { name: "Change my values" }));
+    expect(screen.getByTestId("setup-screen-05")).toBeInTheDocument();
+    expect(screen.queryByText("Step 1 of 3")).toBeNull();
+    await user.click(screen.getByRole("button", { name: "Close" }));
+    expect(screen.getByTestId("dashboard")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Settings" }));
+    await user.click(screen.getByRole("button", { name: "Change my spending types" }));
+    expect(screen.getByTestId("setup-screen-06")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Close" }));
+    expect(screen.getByTestId("dashboard")).toBeInTheDocument();
+  });
+
   it("shows only the loading state while purchases load (17.1)", () => {
     vi.stubGlobal("fetch", vi.fn(() => new Promise(() => {})));
-    render(<App />);
+    render(<App firstReviewOpen />);
     expect(screen.getByText("Getting your purchases")).toBeInTheDocument();
     expect(screen.queryByTestId("review-screen")).toBeNull();
     expect(screen.queryByTestId("nice-job-screen")).toBeNull();
@@ -68,7 +112,7 @@ describe("App", () => {
     const user = userEvent.setup();
     const currentStore = () => screen.getByRole("group", { name: /Right arrow/ }).getAttribute("aria-label")!.split(",")[0];
 
-    const first = render(<App />);
+    const first = render(<App firstReviewOpen />);
     await screen.findByRole("heading", { name: "Would you buy it again?" });
     expect(currentStore()).toBe("Hulu");
     await user.click(screen.getByRole("button", { name: "Worth it" }));
@@ -80,7 +124,7 @@ describe("App", () => {
 
     // Reload partway through: a fresh App reads the saved state and resumes at the same card.
     first.unmount();
-    render(<App />);
+    render(<App firstReviewOpen />);
     await screen.findByRole("heading", { name: "Would you buy it again?" });
     expect(currentStore()).toBe("Dead Rabbit");
     expect(screen.getByText("4 of 5")).toBeInTheDocument();

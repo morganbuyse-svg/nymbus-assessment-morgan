@@ -173,7 +173,7 @@ The plan builds the server and masking gate first, then the pure domain rules, t
     - Scan all copy for "wasted" and "bad", check for no red in the rating colors, check that each rating color has a label or icon, check contrast with `contrast` from the helpers, and run an automated accessibility scan of each screen
     - _Requirements: 14.1, 14.2, 14.3, 14.4_
 
-- [~] 12. Final checkpoint
+- [x] 12. Final checkpoint
   - Ensure all tests pass. Run `npm start` from a fresh clone, then ask the user if questions arise.
 
 ## Notes

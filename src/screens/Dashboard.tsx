@@ -1,7 +1,8 @@
 import { useMemo, type CSSProperties, type Dispatch } from "react";
-import { DISCRETIONARY, categoryToken } from "../domain/categories";
+import { categoryToken } from "../domain/categories";
 import { dashboardMode, reviewButton } from "../domain/screen";
 import { selectReviewSet } from "../domain/selectReviewSet";
+import { savedDiscretionary } from "../setup/spendingTypes";
 import { computeStats, totalCopy } from "../domain/stats";
 import type { Action, Purchase, ReviewState } from "../domain/types";
 import "../../design-reference/motion.css";
@@ -12,11 +13,16 @@ import { CategoryBadge } from "../ui/CategoryBadge";
 import { MenuRow } from "../ui/MenuRow";
 import { softSheen, tintVar } from "../ui/color";
 import { PurchaseDetails } from "./PurchaseDetails";
+import { SettingsButton, useOpenSettings } from "./SettingsSheet";
 
 interface DashboardProps {
   state: ReviewState;
   dispatch: Dispatch<Action>;
   purchases: readonly Purchase[];
+  /** Spending types to review. Defaults to the saved setup. */
+  discretionary?: ReadonlySet<string>;
+  /** Opens screen 06 in Edit_Mode. The empty state shows its button only when this is given. */
+  onChangeSpendingTypes?: () => void;
 }
 
 /** Kiro's choice: kind, plain wording for the ratings still needed. */
@@ -26,19 +32,21 @@ function ratingsLeftText(left: number): string {
 
 const BAR_SHEEN = softSheen(0.4);
 
-export function Dashboard({ state, dispatch, purchases }: DashboardProps) {
+export function Dashboard({ state, dispatch, purchases, discretionary, onChangeSpendingTypes }: DashboardProps) {
+  const openSettings = useOpenSettings();
+  const disc = useMemo(() => discretionary ?? savedDiscretionary(), [discretionary]);
   const list = useMemo(() => [...purchases], [purchases]);
   const stats = useMemo(() => computeStats(list, state.ratings), [list, state.ratings]);
   const byId = useMemo(() => new Map(list.map((p) => [p.id, p])), [list]);
-  const mode = dashboardMode(state, list, DISCRETIONARY);
-  const button = reviewButton(state, list, DISCRETIONARY);
+  const mode = dashboardMode(state, list, disc);
+  const button = reviewButton(state, list, disc);
 
   const onReview = () => {
     if (button.disabled) return;
     if (button.label === "Continue review") {
       dispatch({ type: "continueReview" });
     } else {
-      const ids = selectReviewSet(list, state.ratings, DISCRETIONARY, "later");
+      const ids = selectReviewSet(list, state.ratings, disc, "later");
       dispatch({ type: "startReview", ids, kind: "later" });
     }
   };
@@ -52,12 +60,20 @@ export function Dashboard({ state, dispatch, purchases }: DashboardProps) {
     </>
   );
 
+  const settingsButton = <SettingsButton onOpen={openSettings} />;
+
   if (mode === "empty") {
     return (
       <div className="dashboard" data-testid="dashboard">
         <section className="dashboard__top" aria-label="Worth-it rate">
-          <MenuRow />
+          <MenuRow right={settingsButton} />
           <h1 className="dashboard__empty">There's nothing to review yet.</h1>
+          <p className="dashboard__message">Your recent purchases don't match the spending types you picked.</p>
+          {onChangeSpendingTypes && (
+            <button type="button" className="button-secondary" onClick={onChangeSpendingTypes}>
+              Change my spending types
+            </button>
+          )}
           {reviewControls}
         </section>
       </div>
@@ -69,7 +85,7 @@ export function Dashboard({ state, dispatch, purchases }: DashboardProps) {
   return (
     <div className="dashboard" data-testid="dashboard">
       <section className="dashboard__top" aria-label="Worth-it rate">
-        <MenuRow />
+        <MenuRow right={settingsButton} />
         {stats.showRate ? (
           <>
             <Gauge

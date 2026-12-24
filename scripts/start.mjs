@@ -23,6 +23,12 @@ if (!existsSync(join(root, "node_modules"))) {
   run(npm, ["install"]);
 }
 
+// Load .env when it exists. Variables already set in the environment win, so a host's settings are kept.
+// With no .env the server runs with DATA_SOURCE unset, which offers sample data only.
+const envFile = join(root, ".env");
+if (existsSync(envFile)) {
+  process.loadEnvFile(envFile);
+}
 console.log("Building the screens...");
 run(npm, ["run", "build"]);
 

@@ -1,0 +1,220 @@
+/* Importing (08) and Last week (09). Values come from design-reference/tokens.css. */
+.import-screen {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin: 0 calc(-1 * var(--space-20));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.import-screen--importing {
+  background: linear-gradient(var(--import-top) 0%, #F3F9FF 38%, var(--import-bottom) 100%);
+}
+.import-screen--last-week {
+  background: var(--worth-it);
+  border-radius: 0 0 var(--radius-36) var(--radius-36);
+}
+.import-screen__sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--streak), linear-gradient(rgb(255 255 255 / 20%), rgb(255 255 255 / 0%) 45%);
+}
+.import-screen__stage {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 390px;
+  height: 560px;
+  margin-left: -195px;
+}
+.import-screen > .menu-row {
+  z-index: 3;
+}
+.import-screen__pause {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #E3EEF9;
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+}
+.import-screen--last-week .import-screen__pause {
+  background: rgb(255 255 255 / 55%);
+}
+.import-screen__pause:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+.import-screen__body {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: 0 var(--space-20) var(--space-20);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+.import-screen__tag {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 14px 5px 10px;
+  border-radius: var(--radius-full);
+  background: var(--ink);
+  color: var(--surface);
+  font: var(--label);
+}
+.import-screen__heading {
+  font: var(--heading-1);
+  letter-spacing: var(--heading-1-spacing);
+  font-size: 32px;
+  text-wrap: balance;
+}
+
+/* Steps on a white card */
+.import-steps {
+  list-style: none;
+  margin: 2px 0 0;
+  padding: var(--space-16) var(--space-8) var(--space-12);
+  border-radius: var(--radius-26);
+  background: var(--surface);
+  display: flex;
+}
+.import-step {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font: var(--label);
+  color: var(--ink);
+}
+.import-step__icon {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+  background: var(--fill);
+}
+.import-step--done .import-step__icon {
+  background: var(--worth-it);
+}
+.import-step--active .import-step__icon {
+  background: #CFC2FF;
+  box-shadow: var(--ink) 0 0 0 3px;
+}
+.import-step__mark {
+  position: absolute;
+  right: -8px;
+  top: -8px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--surface);
+  display: grid;
+  place-items: center;
+}
+.import-step__state {
+  font: var(--caption);
+  color: var(--ink-muted);
+}
+
+/* Screen 08 picture */
+.lock-body {
+  position: absolute;
+  left: 49px;
+  top: 264px;
+  transform-origin: 50% 100%;
+  width: 292px;
+  height: 236px;
+  border-radius: 62px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(112deg, rgb(255 255 255 / 0%) 26%, rgb(255 255 255 / 45%) 42%, rgb(255 255 255 / 8%) 53%, rgb(255 255 255 / 0%) 54%), linear-gradient(rgb(255 255 255 / 22%), rgb(255 255 255 / 0%) 50%), #FFC93D;
+  box-shadow: var(--raise-card), rgb(18 20 19 / 12%) 0 -10px 0 inset;
+}
+.lock-shackle {
+  position: absolute;
+  left: 95px;
+  top: 112px;
+}
+.lock-card {
+  position: absolute;
+  left: 155px;
+  top: 170px;
+  opacity: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 7px;
+  box-sizing: border-box;
+  width: 80px;
+  height: 100px;
+  padding: var(--space-12);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--raise-small);
+}
+.lock-card i {
+  display: block;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--track);
+}
+.lock-sticker {
+  position: absolute;
+  filter: drop-shadow(rgb(18 20 19 / 28%) 0 8px 8px);
+}
+/* Finished picture: shackle down (locked), stickers out, cards gone. Also used for reduced motion. */
+.lock-sticker {
+  transform: rotate(var(--tilt));
+}
+
+/* Screen 09 picture */
+.last-week__badge {
+  position: absolute;
+  left: 50px;
+  top: 170px;
+  width: 290px;
+  height: 290px;
+  filter: drop-shadow(rgb(18 20 19 / 35%) 0 18px 22px);
+}
+.last-week__badge svg {
+  width: 290px;
+  height: 290px;
+  overflow: visible;
+}
+.last-week__badge-turn {
+  transform-origin: 100px 100px;
+}
+.last-week__words {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  margin-left: -145px;
+  top: 170px;
+  width: 290px;
+  height: 290px;
+  display: grid;
+  place-items: center;
+  padding: 0 56px;
+  box-sizing: border-box;
+  text-align: center;
+}
+.last-week__words .import-screen__heading {
+  font-size: 26px;
+  color: var(--surface);
+}
+.last-week__shape {
+  position: absolute;
+  filter: drop-shadow(rgb(18 20 19 / 30%) 0 8px 10px);
+}

@@ -13,6 +13,10 @@ describe("maskPurchase", () => {
       isRefund: false, needsCategory: false, pending: true, account: "••39",
     });
   });
+  it("gives an empty account, not null, when the mask is missing or too short", () => {
+    expect(maskPurchase({ ...base, accountMask: undefined })?.account).toBe("");
+    expect(maskPurchase({ ...base, accountMask: "7" })?.account).toBe("");
+  });
   it("keeps only the last two digits of a long account number", () => {
     expect(maskPurchase({ ...base, accountMask: undefined, account: { mask: "0000123442" } })?.account).toBe("••42");
   });
@@ -23,7 +27,6 @@ describe("maskPurchase", () => {
   it("returns null for missing or wrongly typed required values", () => {
     expect(maskPurchase({ ...base, amount: "2.9" })).toBeNull();
     expect(maskPurchase({ ...base, store: undefined })).toBeNull();
-    expect(maskPurchase({ ...base, accountMask: "7" })).toBeNull();
-    expect(maskPurchase(null)).toBeNull();
+        expect(maskPurchase(null)).toBeNull();
   });
 });
