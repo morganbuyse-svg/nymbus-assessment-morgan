@@ -3,29 +3,28 @@
 Working name: **Worth It**. Source: `docs/epics.md`, checked against `docs/product-context.md`, `design-reference/START-HERE.md`, `design-reference/screens.md` and the design system. Nothing is cut or merged.
 
 - **Decided** means the owner decided it: marked Mine in `epics.md`, or a suggestion the owner confirmed (marked *confirmed*).
-- **This version** is specs 1 to 3. **Next version** is spec 4. **Later** means not in either. The table at the end of `docs/epics.md` shows which spec covers each requirement.
+- **This version** is specs 1 and 2. **Next version** is spec 3. **Later** means not in either. The table at the end of `docs/epics.md` shows which spec covers each requirement.
 - Category mapping from Plaid: `docs/plaid-category-rules.md`.
 
 ## Build order
 
-This version:
+This version has two specs:
 1. **Review and dashboard** (`.kiro/specs/review-and-dashboard/`): the app and server, `/api/purchases` and the masking gate, the first review, nice job, the dashboard and later reviews, on `data/sample-transactions.json`.
-2. **Getting started:** intro, setup, the last week badge (screens 01 to 09), and a simple way to start over. Where start over goes is still to be asked.
-3. **Plaid connection:** connect the test bank through Plaid Sandbox, bring in purchases, recover when Plaid closes early or fails (screens 20, 21), and remove the connection. It adds the Plaid button on screen 07. "Try sample data" stays, so anyone who clones the repo can run it without keys.
+2. **Getting started** (`.kiro/specs/getting-started/`): intro, setup, bringing in purchases from sample data or a Plaid Sandbox test bank, the last week badge (screens 01 to 09), every problem screen (20, 21, 22, 25 and a new server-not-answering screen), and start over (19). People choose sample data or a bank inside the app. "Try sample data" stays, so anyone who clones the repo can run it without keys.
 
 Next version:
-4. **Spending and All tabs, changing a category, and the rest of the bank screens** (14 to 16, the tab bar, and 18, 19, 22, 23, 25).
+3. **Spending and All tabs, changing a category, and the rest of the bank screens** (14 to 16, the tab bar, 18 and 23).
 
 ## 1. Get started
 
 ### Decided
 1. Four short intro screens explain the value before setup, and people can skip them.
 2. Setup takes at most three active steps and ends with the option to connect a bank through Plaid.
-3. People choose up to five things they value, and can change them later. Changing them reopens the screen 05 tiles from the menu row of the Review tab.
+3. People choose up to five things they value, and can change them later. Changing them reopens the screen 05 tiles from the Settings sheet on the dashboard.
 4. People choose which types of spending are discretionary for them.
 5. After connecting, a badge shows how many purchases came in over the last week, before any rating is asked for.
 6. People can try the app with sample data, without connecting a bank. "Try sample data" loads `data/sample-transactions.json`, a cleaned copy of Plaid Sandbox's `user_yuppie`. *(confirmed)*
-7. If connecting fails or takes too long, the app says what happened and offers a retry. This covers screens 20 to 22 and 25, and the fresh login state on screen 23. *(confirmed. Screens 20 and 21 in spec 3, this version. Screens 22, 23 and 25 in spec 4, next version)*
+7. If connecting fails or takes too long, the app says what happened and offers a retry. This covers screens 20 to 22 and 25, and the fresh login state on screen 23. *(confirmed. Screens 20, 21, 22 and 25 in spec 2, this version. Screen 23 in spec 3, next version)*
 
 ## 2. Review purchases
 
@@ -71,7 +70,7 @@ Next version:
 ### Decided
 1. Personal information is masked, and collected only where needed. Accounts show the last two digits (••42).
 2. Plaid keys and access tokens stay on the server, out of the browser, logs and repository. *(confirmed)*
-3. People can delete their data, which also removes the bank connection. *(confirmed. Removing the connection is in spec 3 and starting over in spec 2, this version. Screens 18 and 19 are in spec 4, next version)*
+3. People can delete their data, which also removes the bank connection. *(confirmed. Start over, which removes the connection, is in spec 2 as screen 19, this version. Screen 18 is in spec 3, next version)*
 
 ## Scope and layout
 
@@ -111,11 +110,32 @@ Next version:
   - Working name "Worth It", placeholder icons kept.
   - Recurring charges in different categories: left as they are, "but still ask the person once when we're unsure of a category."
   - Rules missing from the sample data, such as credit card and loan payments: "use small made-up examples in the tests." Reason: "made-up rows in the Plaid sample would make it look like Plaid sent them."
-- **Plaid is in this version: people can connect a test bank through Plaid Sandbox (spec 3).** Reason: "a Plaid connection is a key part of the experience, like I said when we set the MVP." "Try sample data" stays, "so anyone who clones the repo can run it without keys."
+- **Plaid is in this version: people can connect a test bank through Plaid Sandbox (spec 2).** Reason: "a Plaid connection is a key part of the experience, like I said when we set the MVP." "Try sample data" stays, "so anyone who clones the repo can run it without keys."
 - **Spending and All tabs, changing a category, and the rest of the bank screens move to the next version.** Reason: "I want the main experience working well before I add more."
-- **A simple way to start over goes in spec 2.** Where it goes is to be asked then. Reason: not stated.
+- **A simple way to start over goes in spec 2.** Reason: not stated.
 - **Purchases without a category are skipped by the review in this version, and this is listed in the README as a known limit.** Reason: not stated.
+
+## Getting started (spec 2): decisions
+
+Owner's answers. Kiro's own choices are marked *(Kiro's)*, with the reason.
+
+- **Plaid and the remaining problem screens merge into one spec.** Screens 19, 22 and 25 move into this version. Reason: "once Plaid is real, a slow or empty bank can happen, and nobody should get stuck."
+- **"Choose my bank" with no Plaid keys shows a short notice on screen 07 and moves focus to "Try sample data".** Accepted the recommended option. Reason: not stated.
+- **"Change my values" and "Start over" live in a Settings button in the dashboard's menu row, opening a sheet.** Accepted the recommended option. Reason: not stated.
+- **People can change their spending types later too, with ratings kept.** Accepted the recommended option. Reason: not stated.
+- *(Kiro's)* **`DATA_SOURCE` becomes a server-wide limit, not the visitor's choice.** `sample` or unset means no bank is offered. `plaid` means each visitor chooses. Reason: the choice has to be made inside the app.
+- *(Kiro's)* **The server keeps each visitor's Plaid token in memory, found by an HttpOnly cookie.** Reason: keeps tokens out of the browser and one visitor away from another's data. A server restart ends bank connections, and the app says so.
+- *(Kiro's)* **One bank connection per visitor, replaced on a new one.** Reason: a second connection to the Sandbox test bank would show every purchase twice.
+- *(Kiro's)* **The source can change only before the first review starts, or through Start over.** Reason: ratings belong to purchases from one source.
+- *(Kiro's)* **A new screen, "We couldn't reach the app", covers our own server not answering, and it doesn't offer sample data.** Reason: sample data comes from the same server, so the button would fail the same way. It needs its own number and picture in the design.
+- *(Kiro's)* **The last week is the seven days ending today, counted without refunds and pending purchases.** Reason: pending purchases never count in totals and can change.
+- *(Kiro's)* **Slow bank means 30 seconds of checking every 3 seconds. Every server call times out at 15 seconds. Sample importing shows for at least 1.5 seconds.** Reason: no numbers were given, and the steps on screen 08 need time to be read.
+- *(Kiro's)* **Edit mode for screens 05 and 06 replaces the step tag with the count and the button with "Save".** Reason: "Step 1 of 3" would be wrong after setup.
+- *(Kiro's)* **Values are saved and shown back, and nothing else uses them yet.** Reason: `screens.md` lists how the dashboard uses them as not designed yet.
+- *(Kiro's)* **Plaid OAuth banks are not supported in this version.** Reason: Sandbox's test bank doesn't need it, and OAuth needs a redirect setup.
+- *(Kiro's)* **Idle visitor sessions end after 24 hours and their bank connection is removed at Plaid.** Reason: a hosted demo shouldn't keep old tokens.
 
 ## Open
 
 - The final app name and icon set. "Worth It" is the working name.
+- A person whose bank has purchases, but none from the last 7 days, reaches screen 25 and can only retry, connect a different bank or use sample data. Whether they should instead go on to review their older purchases is for the owner to decide.

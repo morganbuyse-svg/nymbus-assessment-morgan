@@ -32,6 +32,13 @@ if [ "$code" -eq 1 ] && ! grep -qF "$pw" <<<"$out"; then ok "catches password va
 printf 'password=[REDACTED: secret]\n' >"$TMP/redacted.md"
 if "$SCAN" "$TMP/redacted.md" >/dev/null 2>&1; then ok "redacted value passes"; else bad "redacted value passes"; fi
 
+# TypeScript type declarations are not secrets
+printf 'type C = { secret: string; accessToken: string };\nopen(linkToken: string): Promise<{ publicToken: string }>;\n' >"$TMP/types.ts"
+if "$SCAN" "$TMP/types.ts" >/dev/null 2>&1; then ok "type declarations pass"; else bad "type declarations pass"; fi
+# A real value that only starts with a type word is still caught
+lk="string""Hunter2Hunter2"
+printf 'password: %s\n' "$lk" >"$TMP/lookalike.md"
+if ! "$SCAN" "$TMP/lookalike.md" >/dev/null 2>&1; then ok "value starting with a type word still caught"; else bad "value starting with a type word still caught"; fi
 # Whole repo is clean right now
 if "$SCAN" >/dev/null 2>&1; then ok "repo scan clean"; else bad "repo scan clean"; fi
 

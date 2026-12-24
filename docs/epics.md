@@ -9,9 +9,8 @@ I wrote these with Claude Code while wireframing. They are input for the Kiro sp
 | # | Spec | When |
 |---|---|---|
 | 1 | Review and dashboard (`.kiro/specs/review-and-dashboard/`). Also sets up the app, the server, `/api/purchases` and the masking gate | This version, built first |
-| 2 | Getting started: intro, setup, the last week badge, and a simple way to start over | This version, built second |
-| 3 | Plaid connection: connect the test bank through Plaid Sandbox, bring in purchases, recover when Plaid closes early (screen 20) or fails (screen 21), and remove the connection. "Try sample data" stays | This version, built third |
-| 4 | Spending and All tabs, changing a category, and the rest of the bank screens: bank slow (22), needs login (23), no purchases (25), manage bank (18) and delete data (19) | Next version |
+| 2 | Getting started (`.kiro/specs/getting-started/`): intro, setup, bringing in purchases from sample data or a Plaid Sandbox test bank, the last week badge, every problem screen (20, 21, 22, 25 and a server-not-answering screen), and start over (19) | This version, built second |
+| 3 | Spending and All tabs, changing a category, manage bank (18) and needs login (23) | Next version |
 
 ## 1. Get started
 
@@ -75,13 +74,13 @@ This covers every requirement above that isn't marked Later. Where two specs sha
 | Epic | Requirement | Spec | When |
 |---|---|---|---|
 | 1 | Four skippable intro screens | 2 | This version |
-| 1 | Setup in at most three steps, ending with the option to connect through Plaid | 2. The Plaid button on screen 07 arrives with 3 | This version |
-| 1 | Choose up to five values, and change them later | 2, which also adds the way back in from the dashboard (built in spec 1) | This version |
-| 1 | Choose which spending is discretionary | 2, which replaces spec 1's fixed list | This version |
-| 1 | Badge with last week's purchases, before any rating | 2, after "Try sample data". 3, after connecting the test bank | This version |
+| 1 | Setup in at most three steps, ending with the option to connect through Plaid | 2 | This version |
+| 1 | Choose up to five values, and change them later | 2, which also adds the Settings sheet on the dashboard (built in spec 1) | This version |
+| 1 | Choose which spending is discretionary, and change it later | 2, which replaces spec 1's fixed list | This version |
+| 1 | Badge with last week's purchases, before any rating | 2, for sample data and for the Plaid Sandbox test bank | This version |
 | 1 | Try the app with sample data | 1 (the data, the server and `/api/purchases`) and 2 (the "Try sample data" choice) | This version |
-| 1 | Retry when Plaid closes early or connecting fails (screens 20, 21) | 3 | This version |
-| 1 | Retry when the bank is slow, or has no purchases (screens 22, 25) | 4 | Next version |
+| 1 | Retry when Plaid closes early or connecting fails (screens 20, 21) | 2 | This version |
+| 1 | Retry when the bank is slow, or has no purchases (screens 22, 25), and when our own server doesn't answer | 2 | This version |
 | 2 | Swipe right or left to rate | 1 | This version |
 | 2 | Leave a purchase out, with an accessible animation | 1 | This version |
 | 2 | First review of five from five categories, then nice job and the dashboard | 1 | This version |
@@ -89,18 +88,18 @@ This covers every requirement above that isn't marked Later. Where two specs sha
 | 2 | A button and an arrow key for every swipe, and undo | 1 | This version |
 | 2 | Later reviews of five | 1 | This version |
 | 2 | Ratings kept when leaving partway | 1 | This version |
-| 2 | Tab bar hidden until Spending and All are built | 1, 2 and 3 keep it hidden. 4 shows it | This version |
+| 2 | Tab bar hidden until Spending and All are built | 1 and 2 keep it hidden. 3 shows it | This version |
 | 3 | Stats feel rewarding, never punitive | 1 | This version |
 | 3 | Gauge, then total, then category bars | 1 | This version |
 | 3 | Purchase details stay closed until opened | 1 | This version |
 | 3 | Rate appears only after five ratings | 1 | This version |
 | 3 | Not worth it never red or "wasted" | 1 | This version |
-| 4 | Spending tab ring chart | 4 | Next version |
-| 4 | All tab with every purchase for the month | 4 | Next version |
-| 4 | Change a purchase's category, and "Needs a category" asked once | 4 | Next version |
-| 4 | Pending purchases and refunds listed separately. Income, transfers and card payments left out | 4 lists them. 1 keeps them out of the review and dashboard, 1 and 3 leave income and transfers out of the data | Next version, partly this version |
-| 5 | Personal information masked, and accounts shown as the last two digits | 1 (masking gate). 3 sends Plaid data through the same gate | This version |
-| 5 | Plaid keys and tokens stay on the server | 3 | This version |
-| 5 | Delete data and the bank connection | 3 removes the connection. 2 adds a simple way to start over. 4 adds manage bank (18) and delete data (19) | This version, partly next |
+| 4 | Spending tab ring chart | 3 | Next version |
+| 4 | All tab with every purchase for the month | 3 | Next version |
+| 4 | Change a purchase's category, and "Needs a category" asked once | 3 | Next version |
+| 4 | Pending purchases and refunds listed separately. Income, transfers and card payments left out | 3 lists them. 1 keeps them out of the review and dashboard, and 2 leaves income, transfers and card payments out of Plaid data | Next version, partly this version |
+| 5 | Personal information masked, and accounts shown as the last two digits | 1 (masking gate). 2 sends Plaid data through the same gate | This version |
+| 5 | Plaid keys and tokens stay on the server, and one visitor never sees another's data | 2 | This version |
+| 5 | Delete data and the bank connection | 2 (screen 19, from the dashboard's Settings sheet). 3 adds manage bank (18) | This version, partly next |
 
-**Known limit in this version:** purchases with no category, or a low-confidence one, are skipped by the review, and nobody is asked about them. "Needs a category" arrives with spec 4.
+**Known limit in this version:** purchases with no category, or a low-confidence one, are skipped by the review, and nobody is asked about them. "Needs a category" arrives with spec 3.

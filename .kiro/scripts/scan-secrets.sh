@@ -41,8 +41,9 @@ for f in "${files[@]}"; do
       ["Plaid token",          qr/\b(?:access|public|link|processor)-(?:sandbox|development|production)-[A-Za-z0-9-]{8,}/i],
       ["Bearer token",         qr/\bBearer\s+[A-Za-z0-9._~+\/=-]{16,}/i],
       ["URL credentials",      qr{://[^/\s:@]+:[^/\s@\[\$]{3,}@}],
+      # A bare TypeScript type after the name, such as "secret: string", is a declaration, not a value
       # A kebab-case value such as "category-dining" is a design token name, not a secret
-      ["secret-named value",   qr/\b[A-Za-z0-9_.-]*(?:password|passwd|pwd|secret|token|api[_-]?key|apikey|access[_-]?key|private[_-]?key)["\x27]?\s*[:=]\s*(?!"?[a-z]+(?:-[a-z]+)+["\x27,\s])(?:"[^"\n\[\$]{6,}"|\x27[^\x27\n\[\$]{6,}\x27|[^\s"\x27,;\[\$<{(]{6,})/i],
+      ["secret-named value",   qr/\b[A-Za-z0-9_.-]*(?:password|passwd|pwd|secret|token|api[_-]?key|apikey|access[_-]?key|private[_-]?key)["\x27]?\s*[:=]\s*(?!"?[a-z]+(?:-[a-z]+)+["\x27,\s])(?!(?:string|number|boolean|unknown|any|void|never|Promise|Record|Map|Set|Array|Readonly|Partial)\b)(?:"[^"\n\[\$]{6,}"|\x27[^\x27\n\[\$]{6,}\x27|[^\s"\x27,;\[\$<{(]{6,})/i],
     );
     while (my $line = <STDIN>) {
       for my $r (@rules) {
