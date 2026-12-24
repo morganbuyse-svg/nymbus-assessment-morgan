@@ -98,11 +98,11 @@ Working name: **Worth It**. Source: `docs/epics.md`, checked against `docs/produ
 - **Leaving out covers just that purchase.** Accepted the recommended option. Reason: "the same store can be worth it one time and not the next, so people should judge each purchase." Leaving out a whole store goes on the list for later.
 - Effect of the custom categories decision: screen 17 and the "Make a new category" buttons on screens 14 and 16 are out of the first version.
 - **Answered the open list together: "Yes to all your recommendations", with these changes.** Reasons not stated, except where quoted.
-  - Retry after a failed connection, and delete data: requirements, built "after the first review and dashboard work with sample data."
-  - Layout: "design for phones, and make it work at any phone width. On a computer, show the phone layout centered on the page."
+  - Retry after a failed connection, and delete data: requirements, built "after the first review and dashboard work with sample data." Reason: "the review and dashboard are the heart of the idea, so I want them working before I connect Plaid."
+  - Layout: "design for phones, and make it work at any phone width. On a computer, show the phone layout centered on the page." Reason: "people will use this on their phones, but someone reviewing it may open it on a computer."
   - Working name "Worth It", placeholder icons kept.
   - Recurring charges in different categories: left as they are, "but still ask the person once when we're unsure of a category."
-  - Rules missing from the sample data, such as credit card and loan payments: "use small made-up examples in the tests."
+  - Rules missing from the sample data, such as credit card and loan payments: "use small made-up examples in the tests." Reason: "made-up rows in the Plaid sample would make it look like Plaid sent them."
 
 ## Open
 
