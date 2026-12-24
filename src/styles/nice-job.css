@@ -77,6 +77,41 @@
 .nice-job__shape--1 { left: 14px; top: 104px; }
 .nice-job__shape--2 { left: 292px; top: 108px; }
 .nice-job__shape--3 { left: 10px; top: 362px; }
+.nice-job__confetti {
+  position: absolute;
+  inset: 0;
+}
+.nice-job__piece {
+  position: absolute;
+  border-radius: 6px;
+  transform: rotate(var(--piece-rotate));
+}
+/* Entrances play once and stop. The burst keyframes only name a start, so each piece ends at its own rotation. */
+.nice-job__piece.motion-once {
+  animation: var(--burst) 0.8s cubic-bezier(0.2, 0.8, 0.3, 1) 0.3s backwards;
+}
+.nice-job__piece--burst-1 { --burst: burst-in-1; }
+.nice-job__piece--burst-2 { --burst: burst-in-2; }
+.nice-job__piece--burst-3 { --burst: burst-in-3; }
+.nice-job__piece--burst-4 { --burst: burst-in-4; }
+.nice-job__badge.motion-once {
+  animation: badge-spin-in var(--time-badge) var(--ease-settle) 0.15s both;
+}
+.nice-job__shape.motion-once {
+  animation: shape-pop-in var(--time-enter) var(--ease-settle) var(--pop-delay) both;
+}
+.nice-job__shape--1 { --pop-delay: 0.75s; }
+.nice-job__shape--2 { --pop-delay: 0.84s; }
+.nice-job__shape--3 { --pop-delay: 0.93s; }
+.nice-job__badge-text.motion-once {
+  animation: rise-in 0.3s ease-out 0.55s both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nice-job .motion-once {
+    animation: none !important;
+  }
+}
+
 .nice-job__body {
   flex: 1;
   min-height: 0;

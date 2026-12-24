@@ -127,7 +127,7 @@ export function Gauge({ pieces, rate, purchases, selectedId, onSelect }: GaugePr
             <stop offset="1" style={{ stopColor: "var(--not-worth-it-data)" }} />
           </linearGradient>
         </defs>
-        <g className="gauge__knob" style={{ transform: `rotate(${((rate / 100) * 180).toFixed(1)}deg)` }}>
+        <g className="gauge__knob motion-once" style={{ transform: `rotate(${((rate / 100) * 180).toFixed(1)}deg)` }}>
           <circle cx="30" cy="150" r="17" fill="var(--surface)" stroke="var(--ink)" strokeWidth="6" />
         </g>
       </svg>

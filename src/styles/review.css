@@ -238,3 +238,89 @@
     transform: none;
   }
 }
+
+/* Card motion (task 10.1). Keyframes for the shape and shredder are in design-reference/motion.css. */
+.review-card__shape-motion {
+  display: block;
+}
+.review-card__shape-motion.motion-once {
+  animation: shape-pop-in var(--time-enter) var(--ease-settle) both, shape-breathe 2s ease-in-out 0.6s 2;
+}
+/* The rated card leaves toward its choice. It sits above the next card and never takes touches. */
+.review-leaving {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.review-leaving--shred {
+  filter: grayscale(1);
+}
+.review-leaving__mask {
+  position: absolute;
+  inset: -600px -60px -400px;
+}
+.review-leaving__inner {
+  position: absolute;
+  inset: 600px 60px 400px;
+}
+.review-card--leaving {
+  box-shadow: var(--raise-card), var(--canvas) 0 0 0 4px;
+}
+.review-card--exiting {
+  animation: review-card-exit var(--time-exit) var(--ease-exit) both;
+}
+.review-card--shredding {
+  animation: shred-feed var(--time-shred) var(--ease-shred) both;
+}
+@keyframes review-card-exit {
+  to {
+    transform: translate(var(--exit-x), 40px) rotate(var(--exit-rot));
+    opacity: 0;
+  }
+}
+/* Clippings pop up from the bottom edge of the card area and fall. */
+.review-clippings {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.review-clipping {
+  position: absolute;
+  bottom: 0;
+  border-radius: 2px;
+  background: var(--ink);
+  opacity: 0;
+  pointer-events: none;
+  animation: paper-clipping var(--time-clippings) ease-out both, review-clipping-fade var(--time-clippings) linear both;
+}
+.review-clipping--light {
+  background: var(--line-strong);
+}
+@keyframes review-clipping-fade {
+  0% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .review-card__shape-motion.motion-once,
+  .review-card--exiting,
+  .review-card--shredding,
+  .review-clipping {
+    animation: none !important;
+  }
+  .review-leaving,
+  .review-clippings {
+    display: none;
+  }
+}

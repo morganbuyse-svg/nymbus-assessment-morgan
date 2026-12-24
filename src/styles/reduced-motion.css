@@ -1,0 +1,16 @@
+/*
+  One global guard for reduced motion. Imported last in main.tsx so it wins over every screen's CSS
+  and over design-reference/motion.css.
+  With animation off, each element falls back to its base style, and every base style is the finished
+  state. Dragging a review card still follows the finger, because that is set by inline transform,
+  not by animation or transition.
+*/
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -816,6 +816,16 @@
         "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
         "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
         "timestamp": 1798100609994
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798103125342
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798103228833
       }
     ],
     "10.2 Add the nice job picture: the violet `picture-xl`, the lime badge, the worth-it shapes and one confetti burst": [
@@ -823,6 +833,16 @@
         "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
         "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
         "timestamp": 1798100610054
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798103134250
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798103230728
       }
     ],
     "10.3 Add the dashboard motion: the gauge knob sweeps, the total rises and fades in, then the bars grow": [
@@ -830,6 +850,16 @@
         "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
         "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
         "timestamp": 1798100610111
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798103141641
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798103231427
       }
     ],
     "10.4 Add reduced motion for every animation, so each screen shows its finished state straight away": [
@@ -837,6 +867,16 @@
         "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
         "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
         "timestamp": 1798100610162
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798103241369
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798103301945
       }
     ],
     "10.5 Write reduced motion tests, so the finished states show and no animation runs": [
@@ -844,6 +884,16 @@
         "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
         "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
         "timestamp": 1798100610224
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798103310406
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798103389919
       }
     ],
     "11.1 Write the tone and contrast tests": [
@@ -851,6 +901,16 @@
         "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
         "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
         "timestamp": 1798100610325
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798103319720
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798103391485
       }
     ],
     "12. Final checkpoint": [
@@ -900,6 +960,20 @@
         "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
         "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
         "timestamp": 1798102987579
+      }
+    ],
+    "10. Add the motion": [
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798103389996
+      }
+    ],
+    "11. Check tone and accessibility": [
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798103391519
       }
     ]
   }

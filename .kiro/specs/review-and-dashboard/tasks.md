@@ -155,21 +155,21 @@ The plan builds the server and masking gate first, then the pure domain rules, t
 - [x] 9. Checkpoint: everything works without motion
   - Ensure all tests pass, then ask the user if questions arise.
 
-- [ ] 10. Add the motion
-  - [~] 10.1 Add the card motion
+- [x] 10. Add the motion
+  - [x] 10.1 Add the card motion
     - The rated card leaves toward its choice, the new card's shape pops in and swells, and the left-out card goes through the shredder mask with clippings, using `motion.css`
     - _Requirements: 3.4, 5.3_
-  - [~] 10.2 Add the nice job picture: the violet `picture-xl`, the lime badge, the worth-it shapes and one confetti burst
+  - [x] 10.2 Add the nice job picture: the violet `picture-xl`, the lime badge, the worth-it shapes and one confetti burst
     - _Requirements: 8.11_
-  - [~] 10.3 Add the dashboard motion: the gauge knob sweeps, the total rises and fades in, then the bars grow
+  - [x] 10.3 Add the dashboard motion: the gauge knob sweeps, the total rises and fades in, then the bars grow
     - _Requirements: 11.4_
-  - [~] 10.4 Add reduced motion for every animation, so each screen shows its finished state straight away
+  - [x] 10.4 Add reduced motion for every animation, so each screen shows its finished state straight away
     - _Requirements: 5.7, 8.11, 11.5_
-  - [~] 10.5 Write reduced motion tests, so the finished states show and no animation runs
+  - [x] 10.5 Write reduced motion tests, so the finished states show and no animation runs
     - _Requirements: 5.7, 8.11, 11.5_
 
-- [ ] 11. Check tone and accessibility
-  - [~] 11.1 Write the tone and contrast tests
+- [x] 11. Check tone and accessibility
+  - [x] 11.1 Write the tone and contrast tests
     - Scan all copy for "wasted" and "bad", check for no red in the rating colors, check that each rating color has a label or icon, check contrast with `contrast` from the helpers, and run an automated accessibility scan of each screen
     - _Requirements: 14.1, 14.2, 14.3, 14.4_
 

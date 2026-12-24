@@ -29,6 +29,8 @@
 .gauge__knob {
   transform-origin: 150px 150px;
   transition: transform var(--time-enter) var(--ease-settle);
+  /* Sweeps from 0 to the rate once on mount, after the pieces settle. Only transform animates. */
+  animation: gauge-knob-sweep var(--time-gauge) var(--ease-settle) 0.5s backwards;
 }
 .gauge__rate {
   position: absolute;
