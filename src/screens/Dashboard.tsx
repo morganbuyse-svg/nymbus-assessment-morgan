@@ -1,0 +1,132 @@
+import { useMemo, type CSSProperties, type Dispatch } from "react";
+import { DISCRETIONARY, categoryToken } from "../domain/categories";
+import { dashboardMode, reviewButton } from "../domain/screen";
+import { selectReviewSet } from "../domain/selectReviewSet";
+import { computeStats, totalCopy } from "../domain/stats";
+import type { Action, Purchase, ReviewState } from "../domain/types";
+import "../../design-reference/motion.css";
+import "../styles/components.css";
+import "../styles/dashboard.css";
+import { CategoryBadge } from "../ui/CategoryBadge";
+import { MenuRow } from "../ui/MenuRow";
+import { softSheen, tintVar } from "../ui/color";
+
+interface DashboardProps {
+  state: ReviewState;
+  dispatch: Dispatch<Action>;
+  purchases: readonly Purchase[];
+}
+
+/** Kiro's choice: kind, plain wording for the ratings still needed. */
+function ratingsLeftText(left: number): string {
+  return left === 1 ? "1 more rating to see your rate" : `${left} more ratings to see your rate`;
+}
+
+const BAR_SHEEN = softSheen(0.4);
+
+export function Dashboard({ state, dispatch, purchases }: DashboardProps) {
+  const list = useMemo(() => [...purchases], [purchases]);
+  const stats = useMemo(() => computeStats(list, state.ratings), [list, state.ratings]);
+  const mode = dashboardMode(state, list, DISCRETIONARY);
+  const button = reviewButton(state, list, DISCRETIONARY);
+
+  const onReview = () => {
+    if (button.disabled) return;
+    if (button.label === "Continue review") {
+      dispatch({ type: "continueReview" });
+    } else {
+      const ids = selectReviewSet(list, state.ratings, DISCRETIONARY, "later");
+      dispatch({ type: "startReview", ids, kind: "later" });
+    }
+  };
+
+  const reviewControls = (
+    <>
+      <button type="button" className="button-primary" disabled={button.disabled} onClick={onReview}>
+        {button.label}
+      </button>
+      {button.message && <p className="dashboard__message">{button.message}</p>}
+    </>
+  );
+
+  if (mode === "empty") {
+    return (
+      <div className="dashboard" data-testid="dashboard">
+        <section className="dashboard__top" aria-label="Worth-it rate">
+          <MenuRow />
+          <h1 className="dashboard__empty">There's nothing to review yet.</h1>
+          {reviewControls}
+        </section>
+      </div>
+    );
+  }
+
+  const total = totalCopy(stats);
+
+  return (
+    <div className="dashboard" data-testid="dashboard">
+      <section className="dashboard__top" aria-label="Worth-it rate">
+        <MenuRow />
+        {stats.showRate ? (
+          /* Task 7.1: the Gauge replaces this plain number, and the "Purchase details" button goes below it. */
+          <h1 className="dashboard__rate">
+            <span className="dashboard__rate-number">{stats.rate}%</span>
+            <span className="dashboard__rate-label">worth-it rate</span>
+          </h1>
+        ) : (
+          <>
+            <h1 className="dashboard__left">{ratingsLeftText(stats.ratingsLeft)}</h1>
+            {stats.rows.length > 0 && (
+              <div className="dashboard__shapes" aria-hidden="true">
+                {stats.rows.map((row) => (
+                  <CategoryBadge key={row.category} category={row.category} size={56} />
+                ))}
+              </div>
+            )}
+          </>
+        )}
+        {reviewControls}
+      </section>
+
+      <div className="dashboard__total motion-once">
+        {total.amount !== null && <span className="dashboard__total-amount">{total.amount}</span>}
+        <span className="dashboard__total-text" style={total.amount !== null ? undefined : { marginTop: 0 }}>
+          {total.text}
+        </span>
+      </div>
+
+      {stats.showRate && stats.rows.length > 0 && (
+        <section className="dashboard__panel" aria-labelledby="dashboard-share">
+          <h2 id="dashboard-share">Share you'd repeat</h2>
+          <ul className="dashboard__rows">
+            {stats.rows.map((row, index) => {
+              const colorVar = categoryToken(row.category);
+              const style = { "--bar-delay": `${0.55 + index * 0.07}s` } as CSSProperties;
+              return (
+                <li key={row.category} className="dashboard__row">
+                  <CategoryBadge category={row.category} />
+                  <span className="dashboard__row-body">
+                    <span className="dashboard__row-head">
+                      <span className="dashboard__row-name">{row.label}</span>
+                      <span className="dashboard__row-percent">{row.percent}%</span>
+                    </span>
+                    <span className="dashboard__bar" aria-hidden="true" style={{ background: tintVar(colorVar, 0.78) }}>
+                      <span
+                        className="dashboard__bar-fill motion-once"
+                        style={{
+                          ...style,
+                          width: `${row.percent}%`,
+                          background: `${BAR_SHEEN}, linear-gradient(135deg, ${tintVar(colorVar, 0.22)}, var(${colorVar}))`,
+                        }}
+                      />
+                    </span>
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
+    </div>
+  );
+}

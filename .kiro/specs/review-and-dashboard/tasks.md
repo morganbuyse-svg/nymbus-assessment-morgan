@@ -94,40 +94,40 @@ The plan builds the server and masking gate first, then the pure domain rules, t
     - **Property 7: Saved state round trip**
     - **Validates: Requirements 7.1, 7.2, 7.3, 7.4, 7.5**
 
-- [ ] 5. Build the plain screens, wired end to end
+- [x] 5. Build the plain screens, wired end to end
   - [x] 5.1 Implement `usePurchases` and `LoadState`
     - Show the loading words, then on failure "We couldn't load your purchases. Your ratings are safe." with "Try again"
     - Use a 10-second timeout and a shape check, keep saved state untouched, and announce each state
     - _Requirements: 17.1, 17.2, 17.3, 17.4, 17.5_
-  - [~] 5.2 Write tests for loading, failure and retry
+  - [x] 5.2 Write tests for loading, failure and retry
     - Use a fetch that hangs, fails and returns bad JSON, then try again
     - _Requirements: 17.1, 17.2, 17.3, 17.4_
-  - [~] 5.3 Implement the review state store
+  - [x] 5.3 Implement the review state store
     - Use `useReducer` and save to `localStorage` after every action, keep working from memory if storage fails, and restore on start
     - _Requirements: 7.1, 7.5, 7.6_
-  - [~] 5.4 Build `ReviewScreen` with buttons and keys, without drag or motion
+  - [x] 5.4 Build `ReviewScreen` with buttons and keys, without drag or motion
     - Add the menu row, the "N of M" tag, the heading and hint, the progress steps, the card with its masked account and a plain category tag, the peeking next card, the three buttons, "Undo last" and the live region
     - Add the `window` arrow-key listener, with focus moving to the card on open and on each change. Leave out Skip and the tab bar. In a later review, Back goes to the dashboard
     - _Requirements: 1.6, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 4.10, 6.1, 6.3, 6.5, 13.7_
-  - [~] 5.5 Write example tests for the review screen
+  - [x] 5.5 Write example tests for the review screen
     - Check the text, tag, steps, card contents, no Skip, no tab bar, that the tag is not a button, the button order and size, the spoken labels, the live region, focus, that arrow keys work with no click, that keys and buttons give the same action, and Back in a later review
     - _Requirements: 1.6, 2.1-2.7, 4.1-4.10, 6.1, 13.7_
-  - [~] 5.6 Build `NiceJobScreen` without the picture motion
+  - [x] 5.6 Build `NiceJobScreen` without the picture motion
     - Add the tag, the badge and heading from `niceJobCopy`, the text, "See my dashboard", and Back, which removes the last rating
     - _Requirements: 8.1, 8.2, 8.3, 8.4, 8.5, 8.6, 8.7, 8.8, 8.9, 8.10_
-  - [~] 5.7 Build a plain `Dashboard`
+  - [x] 5.7 Build a plain `Dashboard`
     - Add the total card from `totalCopy` and the "Share you'd repeat" rows with static bars
     - Show the state before five ratings with the rated shapes and the number of ratings left, and the empty state "There's nothing to review yet."
     - Add the review button ("Review 5 more", "Continue review", or disabled with "You're all caught up.")
     - _Requirements: 9.4, 9.5, 10.1, 10.5, 10.6, 10.7, 10.8, 10.9, 11.1, 11.2, 11.3, 13.1, 13.4, 13.5, 13.6_
-  - [~] 5.8 Write property test for the review button state
+  - [x] 5.8 Write property test for the review button state
     - **Property 11: Review button state**
     - **Validates: Requirements 9.5, 13.1, 13.4, 13.5, 13.6**
-  - [~] 5.9 Write example tests for the nice job screen and the dashboard
+  - [x] 5.9 Write example tests for the nice job screen and the dashboard
     - Check the copy variants, Back, the dashboard order, the kind total sentence, the empty state and the caught-up state
     - _Requirements: 8.1-8.10, 9.4, 10.1, 10.5, 10.7, 10.9, 13.4_
 
-- [~] 6. Checkpoint: the review works from start to finish on sample data
+- [x] 6. Checkpoint: the review works from start to finish on sample data
   - Ensure all tests pass. Then run `npm start`, do the first review with buttons and keys, see nice job and the dashboard, reload partway through, and start a later review. Ask the user if questions arise.
 
 - [ ] 7. Add the gauge and purchase details

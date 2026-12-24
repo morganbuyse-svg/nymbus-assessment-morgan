@@ -1,0 +1,99 @@
+/* Nice job screen (screen 11). Values come from design-reference/tokens.css. */
+.nice-job {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+/* The picture runs edge to edge, past the screen margins. */
+.nice-job__picture {
+  position: relative;
+  flex: none;
+  height: var(--picture-xl);
+  margin: 0 calc(-1 * var(--space-20));
+  background: var(--brand-violet);
+  border-radius: 0 0 var(--radius-36) var(--radius-36);
+  overflow: hidden;
+}
+.nice-job__sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--streak), linear-gradient(rgb(255 255 255 / 20%), rgb(255 255 255 / 0%) 45%);
+}
+/* A 390px stage, centered, so the badge and shapes keep the design's positions on wider screens. */
+.nice-job__stage {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 390px;
+  height: 100%;
+  transform: translateX(-50%);
+}
+.nice-job__badge {
+  position: absolute;
+  left: 50px;
+  top: 130px;
+  width: 290px;
+  height: 290px;
+}
+.nice-job__badge svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(rgb(18 20 19 / 35%) 0 18px 22px);
+}
+.nice-job__badge-text {
+  position: absolute;
+  left: 75px;
+  top: 185px;
+  width: 240px;
+  height: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--ink);
+}
+.nice-job__badge-number {
+  font: var(--number-badge);
+  letter-spacing: var(--number-badge-spacing);
+}
+.nice-job__badge-words {
+  width: 150px;
+  margin-top: var(--space-12);
+  font-size: 20px;
+  line-height: 1.15;
+  font-weight: 600;
+}
+.nice-job__shape {
+  position: absolute;
+  width: 84px;
+  height: 84px;
+  filter: drop-shadow(rgb(18 20 19 / 30%) 0 8px 10px);
+}
+.nice-job__shape--1 { left: 14px; top: 104px; }
+.nice-job__shape--2 { left: 292px; top: 108px; }
+.nice-job__shape--3 { left: 10px; top: 362px; }
+.nice-job__body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding: var(--space-28) 0 var(--space-28);
+}
+.nice-job__heading {
+  font: var(--heading-1);
+  letter-spacing: var(--heading-1-spacing);
+  text-wrap: balance;
+}
+.nice-job__text {
+  color: var(--ink-muted);
+  font: var(--button-text);
+}
+.nice-job__actions {
+  margin-top: auto;
+}

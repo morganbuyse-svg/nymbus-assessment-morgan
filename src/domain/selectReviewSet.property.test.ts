@@ -53,7 +53,7 @@ const scenarioArb = purchasesArb.chain((purchases) =>
 function reference(purchases: Purchase[], ratings: Ratings, kind: "first" | "later"): string[] {
   const ranked = purchases
     .map((p, index) => ({ p, index }))
-    .filter(({ p }) => !p.pending && !p.isRefund && p.category !== "" && DISCRETIONARY.has(p.category) && !(p.id in ratings))
+    .filter(({ p }) => !p.pending && !p.isRefund && p.category !== "" && DISCRETIONARY.has(p.category) && !Object.hasOwn(ratings, p.id))
     .sort((a, b) => (a.p.date === b.p.date ? a.index - b.index : a.p.date < b.p.date ? 1 : -1));
   if (kind === "later") return ranked.slice(0, 5).map((r) => r.p.id);
   const leaders = ranked.filter((r) => ranked.find((o) => o.p.category === r.p.category) === r).slice(0, 5);
@@ -73,13 +73,13 @@ describe("Feature: review-and-dashboard, Property 1: Review set selection", () =
 
         const byId = new Map(purchases.map((p, i) => [p.id, { p, i }]));
         const eligible = purchases.filter(
-          (p) => !p.pending && !p.isRefund && p.category !== "" && DISCRETIONARY.has(p.category) && !(p.id in ratings),
+          (p) => !p.pending && !p.isRefund && p.category !== "" && DISCRETIONARY.has(p.category) && !Object.hasOwn(ratings, p.id),
         );
         if (result.length !== Math.min(5, eligible.length)) return false;
         if (new Set(result).size !== result.length) return false;
         for (const id of result) {
           const p = byId.get(id)!.p;
-          if (p.pending || p.isRefund || p.category === "" || !DISCRETIONARY.has(p.category) || id in ratings) return false;
+          if (p.pending || p.isRefund || p.category === "" || !DISCRETIONARY.has(p.category) || Object.hasOwn(ratings, id)) return false;
         }
         for (let k = 1; k < result.length; k++) {
           const a = byId.get(result[k - 1])!;

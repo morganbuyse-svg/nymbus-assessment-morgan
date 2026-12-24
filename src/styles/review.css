@@ -1,0 +1,193 @@
+/* Review screen (screen 10). Values come from design-reference/tokens.css. */
+.review {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-28);
+  padding: 6px 0 var(--space-12);
+}
+.review__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  margin-top: -20px;
+}
+.review__heading {
+  font: var(--heading-1);
+  letter-spacing: var(--heading-1-spacing);
+  text-wrap: balance;
+}
+
+/* Progress steps */
+.review__steps {
+  display: flex;
+  gap: 6px;
+}
+.review__step {
+  flex: 1;
+  height: 7px;
+  border-radius: 9px;
+  background: var(--track);
+}
+.review__step--done {
+  background: var(--worth-it-data);
+}
+
+/* Card stack: the card fills the space between the header and the buttons. */
+.review__stack {
+  position: relative;
+  flex: 1;
+  min-height: 240px;
+}
+.review-card {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  border-radius: var(--radius-32);
+  padding: 22px 24px 26px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--card-color);
+  color: var(--ink);
+}
+.review-card--light-text {
+  color: var(--surface);
+}
+.review-card--current {
+  box-shadow: var(--raise-card), var(--canvas) 0 0 0 4px;
+}
+.review-card--current:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+.review-card--next {
+  transform: scale(0.94) translateY(28px);
+}
+.review-card__sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: var(--radius-32);
+  background: var(--streak), linear-gradient(rgb(255 255 255 / 20%), rgb(255 255 255 / 0%) 40%);
+  box-shadow: rgb(255 255 255 / 60%) 0 1.5px 0 inset;
+}
+.review-card__shape {
+  position: absolute;
+  right: -14px;
+  top: 36px;
+  width: 178px;
+  height: 178px;
+  pointer-events: none;
+}
+.review-card__top {
+  position: relative;
+  display: flex;
+}
+/* Plain label: not a button, no arrow. */
+.review-card__category {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: var(--radius-full);
+  background: rgb(18 20 19 / 92%);
+  color: var(--surface);
+  font: var(--label);
+}
+.review-card__spacer {
+  flex: 1;
+}
+.review-card__bottom {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.review-card__store {
+  font: var(--title-card);
+}
+.review-card__amount {
+  font: var(--number-card);
+  letter-spacing: var(--number-card-spacing);
+}
+.review-card__meta {
+  margin-top: 6px;
+  font-weight: 500;
+}
+
+/* Rating buttons: not worth it, leave out, worth it. */
+.review__buttons {
+  display: grid;
+  grid-template-columns: 1fr 84px 1fr;
+  gap: var(--space-12);
+  margin-top: var(--space-16);
+}
+.rating-button {
+  min-height: 68px;
+  min-width: 44px;
+  border-radius: var(--radius-22);
+  color: var(--ink);
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  transition: transform var(--time-press) var(--ease-settle);
+}
+.rating-button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.rating-button--not-worth-it {
+  background: var(--not-worth-it);
+}
+.rating-button--worth-it {
+  background: var(--worth-it);
+}
+.rating-button--leave-out {
+  background: var(--fill);
+  font-size: 14px;
+  gap: var(--space-4);
+}
+
+/* Hint, or "Undo last" in its place once a rating exists. */
+.review__aside {
+  height: 44px;
+  margin: calc(-1 * var(--space-8)) 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.review__hint {
+  color: var(--ink-muted);
+  font: var(--support);
+}
+.review__undo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: 44px;
+  padding: 0 var(--space-16);
+  font-weight: 600;
+  border-radius: var(--radius-full);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rating-button {
+    transition: none;
+  }
+  .rating-button:active:not(:disabled) {
+    transform: none;
+  }
+}

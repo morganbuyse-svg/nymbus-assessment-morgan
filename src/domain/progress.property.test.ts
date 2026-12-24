@@ -53,7 +53,7 @@ describe("Feature: review-and-dashboard, Property 14: Missing purchases never bl
     fc.assert(
       fc.property(scenarioArb, ({ ids, purchases, ratings, present }) => {
         const p = progress({ ids }, purchases, ratings);
-        const allDone = ids.every((id) => !present.has(id) || id in ratings);
+        const allDone = ids.every((id) => !present.has(id) || Object.hasOwn(ratings, id));
         expect(p.complete).toBe(allDone);
         if (allDone) {
           expect(p.current).toBeNull();

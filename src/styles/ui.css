@@ -1,0 +1,45 @@
+/* Shared screen parts: menu row and tag. Values come from design-reference/tokens.css. */
+
+/* Menu row: 56px, left and right slots, keeps its space when empty. */
+.menu-row {
+  box-sizing: border-box;
+  height: 56px;
+  flex: none;
+  margin: 0 calc(-1 * var(--space-8));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.menu-row__slot {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  min-width: 44px;
+}
+.menu-row__slot--right {
+  justify-content: flex-end;
+}
+/* On a picture screen the row floats over the picture and its buttons are translucent white. */
+.menu-row--over-picture {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 0 var(--space-12);
+  z-index: 1;
+}
+.menu-row--over-picture .icon-button {
+  background: rgb(255 255 255 / 55%);
+}
+
+/* Tag: glossy pill above a heading. */
+.tag {
+  align-self: flex-start;
+  display: inline-block;
+  padding: var(--space-4) 14px;
+  border-radius: var(--radius-full);
+  font: var(--label);
+  background: var(--streak-tag), var(--sheen-worth-it);
+  box-shadow: var(--gloss-edge), var(--raise-counter);
+}

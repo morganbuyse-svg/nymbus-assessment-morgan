@@ -61,9 +61,9 @@ describe("Feature: review-and-dashboard, Property 7: Saved state round trip", ()
         const review = restored.review as Review;
         const purchases = review.ids.map((id) => ({ id }));
         const p = progress(review, purchases, restored.ratings);
-        const firstUnrated = review.ids.find((id) => !(id in restored.ratings)) ?? null;
+        const firstUnrated = review.ids.find((id) => !Object.hasOwn(restored.ratings, id)) ?? null;
         expect(p.current).toBe(firstUnrated);
-        expect(p.reviewedCount).toBe(review.ids.filter((id) => id in restored.ratings).length);
+        expect(p.reviewedCount).toBe(review.ids.filter((id) => Object.hasOwn(restored.ratings, id)).length);
       }),
       { numRuns: 100 },
     );
