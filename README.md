@@ -7,6 +7,9 @@ A public repository for cloning and launching. It holds a personal finance app, 
 | Path | What it is |
 |---|---|
 | `docs/product-context.md` | Problem, audience, assumptions, scope, privacy rules and open questions |
+| `docs/epics.md` | The requirements, and which spec covers each one |
+| `docs/requirements.md` | The decided requirements, the build order and the owner's reasons |
+| `.kiro/specs/` | The Kiro specs: requirements, design and tasks for each one |
 | `docs/ai-log/` | A running log of how we work together: one file per day, with exact prompts, what changed, and decisions with reasons |
 | `design-reference/` | The wireframed design: tokens, motion, helpers, sample data, screen specs and pictures. Start with `START-HERE.md` |
 | `.kiro/steering/design-system.md` | Design rules that guide every Kiro chat |
@@ -23,6 +26,10 @@ Kiro hooks write `docs/ai-log/YYYY-MM-DD.md` automatically.
 - Prompts are logged exactly as written. A detected secret is replaced with `[REDACTED: secret]` before anything reaches disk.
 - Each turn lists changed file names with a one-line summary. File contents and diffs are never logged.
 - Decisions are logged with the reason the owner gave. If none was given, the log says `Reason: not stated`. Reasons are never invented.
+
+## Known limits
+
+- Purchases with no category, or a low-confidence one, are skipped by the review, and nobody is asked about them yet. Asking once ("Needs a category") arrives in the next version.
 
 ## Secrets
 

@@ -2,9 +2,9 @@
 
 ## Introduction
 
-Worth It lets someone decide whether each discretionary purchase was worth it to them, then shows where their money matches what they value. The person reviews their 5 most recent discretionary purchases one at a time, by swiping or with buttons, then sees a "nice job" reward and a dashboard. The experience is rewarding and never punitive.
+Worth It lets someone decide whether each discretionary purchase was worth it to them, then shows where their money matches what they value. In the first review, the person goes through five recent discretionary purchases from five different categories (the newest from each), one at a time, by swiping or with buttons, then sees a "nice job" reward and a dashboard. The experience is rewarding and never punitive.
 
-This spec covers epics 2 and 3 in `docs/epics.md`, and screens 10, 11, 12, 13 and 24 in `design-reference/screens.md`. It runs on sample data (`data/sample-transactions.json`). Intro, setup, Plaid, the Spending tab, the All tab and changing a purchase's category are covered elsewhere. Until the Spending and All tabs are built, the tab bar is hidden everywhere, so nothing on screen leads nowhere.
+This spec covers epics 2 and 3 in `docs/epics.md`, and screens 10, 11, 12, 13 and 24 in `design-reference/screens.md`. It also sets up the app and its small server, `/api/purchases` and the masking gate, so it runs from a fresh clone on sample data (`data/sample-transactions.json`) with no keys. Intro, setup, Plaid, the Spending tab, the All tab and changing a purchase's category are covered elsewhere. Until the Spending and All tabs are built, the tab bar is hidden everywhere, so nothing on screen leads nowhere.
 
 ## Glossary
 
@@ -27,7 +27,11 @@ This spec covers epics 2 and 3 in `docs/epics.md`, and screens 10, 11, 12, 13 an
 - **Rating_Store**: The browser storage that keeps Ratings and Review_Sets. The server stores no personal data.
 - **Sample_Data**: The purchases in `data/sample-transactions.json`, served through `/api/purchases`.
 - **Reduced_Motion**: The person's operating system setting to reduce motion.
-- **System**: The Worth It app, including its screens and `/api/purchases`.
+- **Server**: The one small Node app that serves the built screens and the `/api` routes.
+- **Masking_Gate**: The one server function every purchase passes through before it leaves the Server.
+- **Approved_Fields**: `id`, `store`, `amount`, `date`, `category`, `isRefund`, `needsCategory`, `pending` and `account`, as listed in the data and privacy steering rules.
+- **Missing_Purchase**: A purchase ID saved in a Review_Set that is not in the latest purchase list from `/api/purchases`.
+- **System**: The Worth It app, including its screens and the Server.
 
 ## Requirements
 
@@ -42,10 +46,9 @@ This spec covers epics 2 and 3 in `docs/epics.md`, and screens 10, 11, 12, 13 an
 3. WHEN two Discretionary_Purchases have the same date, THE System SHALL order them by their position in the Sample_Data file.
 4. THE System SHALL exclude pending purchases, refunds, purchases that need a category, and purchases outside the Discretionary_Categories from the Review_Set.
 5. IF fewer than five Discretionary_Purchases exist, THEN THE System SHALL build the Review_Set from all of them.
-6. THE System SHALL load Sample_Data without any API keys.
-7. THE Review_Screen SHALL NOT offer a Skip action.
-8. THE System SHALL read purchases only through `/api/purchases`, using only the approved fields in the data and privacy steering rules.
-9. THE System SHALL show the category `dining` as "Dining out".
+6. THE Review_Screen SHALL NOT offer a Skip action.
+7. THE System SHALL read purchases only through `/api/purchases`, using only the approved fields in the data and privacy steering rules.
+8. THE System SHALL show the category `dining` as "Dining out".
 
 ### Requirement 2: Show one purchase at a time
 
@@ -87,6 +90,8 @@ This spec covers epics 2 and 3 in `docs/epics.md`, and screens 10, 11, 12, 13 an
 6. THE Review_Screen SHALL give every button a spoken label.
 7. WHEN a Rating is recorded or undone, THE Review_Screen SHALL announce it in a polite live region, such as "Corner Espresso, worth it".
 8. WHEN the current Review_Card changes, THE System SHALL move keyboard focus to the new current Review_Card.
+9. WHEN the Review_Screen opens, THE System SHALL accept the right, left and down arrow keys straight away, without the person clicking or tabbing to the Review_Card first.
+10. WHEN the Review_Screen opens, THE System SHALL move keyboard focus to the current Review_Card.
 
 ### Requirement 5: Leave a purchase out
 
@@ -127,6 +132,9 @@ This spec covers epics 2 and 3 in `docs/epics.md`, and screens 10, 11, 12, 13 an
 5. WHEN a person closes the app partway through a review and opens it again, THE Review_Screen SHALL show the same purchase that was current when the app closed, with the same tag and progress.
 6. WHEN a person closes the app partway through the First_Review and opens it again, THE System SHALL show the Review_Screen and not the Dashboard.
 7. THE System SHALL keep the same purchase and its Rating together when the purchase's source ID changes, by using the stable `id` from `/api/purchases`.
+8. THE System SHALL treat a Missing_Purchase as gone through everywhere: in deciding whether a review is complete, in the "N of M" tag, in the progress steps, in choosing the current card, and in the count of purchases reviewed on the Nice_Job_Screen.
+9. THE System SHALL NOT show a Missing_Purchase as a Review_Card, and SHALL NOT count it in the Worth_It_Rate, the Worth_It_Total, the Gauge or any category row.
+10. WHEN every purchase in a Review_Set is rated, left out or a Missing_Purchase, THE System SHALL treat that review as complete.
 
 ### Requirement 8: Finish the first review with a reward
 
@@ -171,8 +179,9 @@ This spec covers epics 2 and 3 in `docs/epics.md`, and screens 10, 11, 12, 13 an
 4. THE Gauge SHALL show one piece for each Rated_Purchase, sized by amount, with Worth it pieces first, then Not worth it pieces, and each group ordered largest first.
 5. IF fewer than five Rated_Purchases exist, THEN THE Dashboard SHALL show the rated category shapes, the Worth_It_Total card and how many ratings are left, in place of the Gauge, and SHALL NOT show the "Purchase details" button.
 6. IF fewer than five Rated_Purchases exist, THEN THE Dashboard SHALL NOT show a percentage.
-7. THE Dashboard SHALL show the Worth_It_Total rounded to the nearest whole dollar with the words "you'd happily spend again", and no other number in that card.
+7. WHEN at least one Rated_Purchase is rated Worth it, THE Dashboard SHALL show the Worth_It_Total rounded to the nearest whole dollar with the words "you'd happily spend again", and no other number in that card.
 8. THE Dashboard SHALL exclude pending purchases and refunds from every figure.
+9. IF at least one Rated_Purchase exists and none is rated Worth it, THEN THE Worth_It_Total card SHALL show "Nothing felt worth it this time, and that's useful to know." in place of the amount and "you'd happily spend again".
 
 ### Requirement 11: Show the share by category
 
@@ -227,3 +236,54 @@ This spec covers epics 2 and 3 in `docs/epics.md`, and screens 10, 11, 12, 13 an
 2. THE System SHALL pair every use of color for a Rating with a label, an icon or a number.
 3. THE System SHALL NOT use the words "wasted" or "bad" to describe a purchase.
 4. THE System SHALL give text in every state a contrast ratio of at least 4.5 to 1.
+
+### Requirement 15: Run the app from a fresh clone
+
+**User Story:** As someone reviewing this project, I want one command that runs everything from a fresh clone, so that I can try the app without setup or keys.
+
+#### Acceptance Criteria
+
+1. WHEN a person runs `npm start` in a fresh clone with Node installed, THE System SHALL install dependencies if they are missing, build the screens, and start the Server.
+2. THE Server SHALL serve the built screens and `/api/purchases` from one address, on the port in the `PORT` environment variable, or 3000 when it is not set.
+3. WHEN `DATA_SOURCE` is not set or is `sample`, THE Server SHALL read purchases from Sample_Data without any API keys.
+4. IF `DATA_SOURCE` is set to a value that has no data source yet, THEN THE Server SHALL refuse to start and print a message naming the value and the supported ones, with no secret in it.
+5. THE System SHALL provide `npm run dev` for local work, with the screens reloading on change and `/api` calls reaching the Server.
+6. THE System SHALL provide `npm test`, which runs every automated test.
+
+### Requirement 16: Serve purchases through the masking gate
+
+**User Story:** As someone trusting the app with my spending, I want only the details the screens need to reach the browser, so that my personal information stays private.
+
+#### Acceptance Criteria
+
+1. WHEN the screens request `/api/purchases`, THE Server SHALL respond with JSON of the form `{ "purchases": [...] }`, where every purchase has passed through the Masking_Gate.
+2. THE Masking_Gate SHALL output only the Approved_Fields, and SHALL drop every other field, including fields it has never seen.
+3. THE Masking_Gate SHALL output `account` as "••" followed by the last two digits of the account number, and no other digits of it.
+4. THE Masking_Gate SHALL set `isRefund` to true exactly when `amount` is negative, `needsCategory` to true exactly when there is no category, and `pending` to true exactly when the purchase is pending.
+5. THE Masking_Gate SHALL keep each purchase's `id` the same between requests, and SHALL NOT use a Plaid transaction ID as `id`.
+6. IF a source purchase is missing a required value or has one of the wrong type, THEN THE Masking_Gate SHALL leave that purchase out rather than send a partial one.
+7. THE System SHALL include a test that feeds the Masking_Gate messy Plaid-shaped data, including account IDs, full account numbers, locations, raw Plaid categories, tokens and unknown fields, and checks that only the Approved_Fields come out.
+8. THE Server SHALL NOT write purchase details or secrets to its logs.
+
+### Requirement 17: Load purchases, and recover when loading fails
+
+**User Story:** As a reviewer, I want to know when purchases are loading and to try again if they fail, so that a hiccup never leaves me stuck or worried.
+
+#### Acceptance Criteria
+
+1. WHILE `/api/purchases` has not responded, THE System SHALL show a loading state with the words "Getting your purchases", and SHALL NOT show a Review_Card, the Nice_Job_Screen or Dashboard figures.
+2. IF `/api/purchases` fails, times out after 10 seconds, or returns data that is not in the expected shape, THEN THE System SHALL show "We couldn't load your purchases. Your ratings are safe." and a primary button "Try again".
+3. WHEN a person activates "Try again", THE System SHALL request `/api/purchases` again and show the loading state.
+4. WHEN loading fails, THE System SHALL keep every saved Rating and Review_Set in the Rating_Store unchanged.
+5. THE System SHALL announce the loading and failure states to screen readers.
+
+### Requirement 18: Fit any phone, and center on a computer
+
+**User Story:** As someone using the app on my phone, or reviewing it on a computer, I want the layout to fit my screen, so that it always looks as designed.
+
+#### Acceptance Criteria
+
+1. WHILE the viewport is from 320px to 430px wide, THE System SHALL fill the width with 20px side margins and no sideways scrolling.
+2. WHILE the viewport is wider than 430px, THE System SHALL show the phone layout as a column 430px wide, centered on the page.
+3. THE System SHALL keep every tap target at least 44px at every supported width.
+

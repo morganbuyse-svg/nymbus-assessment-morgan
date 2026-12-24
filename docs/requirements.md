@@ -3,13 +3,18 @@
 Working name: **Worth It**. Source: `docs/epics.md`, checked against `docs/product-context.md`, `design-reference/START-HERE.md`, `design-reference/screens.md` and the design system. Nothing is cut or merged.
 
 - **Decided** means the owner decided it: marked Mine in `epics.md`, or a suggestion the owner confirmed (marked *confirmed*).
-- **Later** means not in the first version.
+- **This version** is specs 1 to 3. **Next version** is spec 4. **Later** means not in either. The table at the end of `docs/epics.md` shows which spec covers each requirement.
 - Category mapping from Plaid: `docs/plaid-category-rules.md`.
 
 ## Build order
 
-1. Intro, setup, sample data, first review, nice job, dashboard, Spending and All tabs, using `data/sample-transactions.json`.
-2. Then the Plaid connection, its error and retry screens (20 to 23, 25), and delete data (18, 19).
+This version:
+1. **Review and dashboard** (`.kiro/specs/review-and-dashboard/`): the app and server, `/api/purchases` and the masking gate, the first review, nice job, the dashboard and later reviews, on `data/sample-transactions.json`.
+2. **Getting started:** intro, setup, the last week badge (screens 01 to 09), and a simple way to start over. Where start over goes is still to be asked.
+3. **Plaid connection:** connect the test bank through Plaid Sandbox, bring in purchases, recover when Plaid closes early or fails (screens 20, 21), and remove the connection. It adds the Plaid button on screen 07. "Try sample data" stays, so anyone who clones the repo can run it without keys.
+
+Next version:
+4. **Spending and All tabs, changing a category, and the rest of the bank screens** (14 to 16, the tab bar, and 18, 19, 22, 23, 25).
 
 ## 1. Get started
 
@@ -20,7 +25,7 @@ Working name: **Worth It**. Source: `docs/epics.md`, checked against `docs/produ
 4. People choose which types of spending are discretionary for them.
 5. After connecting, a badge shows how many purchases came in over the last week, before any rating is asked for.
 6. People can try the app with sample data, without connecting a bank. "Try sample data" loads `data/sample-transactions.json`, a cleaned copy of Plaid Sandbox's `user_yuppie`. *(confirmed)*
-7. If connecting fails or takes too long, the app says what happened and offers a retry. This covers screens 20 to 22 and 25, and the fresh login state on screen 23. *(confirmed, build second)*
+7. If connecting fails or takes too long, the app says what happened and offers a retry. This covers screens 20 to 22 and 25, and the fresh login state on screen 23. *(confirmed. Screens 20 and 21 in spec 3, this version. Screens 22, 23 and 25 in spec 4, next version)*
 
 ## 2. Review purchases
 
@@ -66,7 +71,7 @@ Working name: **Worth It**. Source: `docs/epics.md`, checked against `docs/produ
 ### Decided
 1. Personal information is masked, and collected only where needed. Accounts show the last two digits (••42).
 2. Plaid keys and access tokens stay on the server, out of the browser, logs and repository. *(confirmed)*
-3. People can delete their data, which also removes the bank connection. *(confirmed, build second)*
+3. People can delete their data, which also removes the bank connection. *(confirmed. Removing the connection is in spec 3 and starting over in spec 2, this version. Screens 18 and 19 are in spec 4, next version)*
 
 ## Scope and layout
 
@@ -106,6 +111,10 @@ Working name: **Worth It**. Source: `docs/epics.md`, checked against `docs/produ
   - Working name "Worth It", placeholder icons kept.
   - Recurring charges in different categories: left as they are, "but still ask the person once when we're unsure of a category."
   - Rules missing from the sample data, such as credit card and loan payments: "use small made-up examples in the tests." Reason: "made-up rows in the Plaid sample would make it look like Plaid sent them."
+- **Plaid is in this version: people can connect a test bank through Plaid Sandbox (spec 3).** Reason: "a Plaid connection is a key part of the experience, like I said when we set the MVP." "Try sample data" stays, "so anyone who clones the repo can run it without keys."
+- **Spending and All tabs, changing a category, and the rest of the bank screens move to the next version.** Reason: "I want the main experience working well before I add more."
+- **A simple way to start over goes in spec 2.** Where it goes is to be asked then. Reason: not stated.
+- **Purchases without a category are skipped by the review in this version, and this is listed in the README as a known limit.** Reason: not stated.
 
 ## Open
 

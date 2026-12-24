@@ -2,7 +2,7 @@
 
 ## Overview
 
-This feature adds the review flow (screens 10, 24, 11) and the Review-tab dashboard (screens 12, 13) to Worth It. It runs on sample data served by the existing server through `/api/purchases`.
+This feature sets up Worth It from nothing: the app, a small Node server with `/api/purchases` and the masking gate, the review flow (screens 10, 24, 11) and the dashboard (screens 12, 13). It runs from a fresh clone on sample data with one command, `npm start`, and no keys.
 
 Key decisions:
 
@@ -13,13 +13,20 @@ Key decisions:
 - **Stats are always recomputed from ratings**, never stored, so editing a rating on the dashboard cannot leave a stale number.
 - **The tab bar is not rendered** in this feature, because the Spending and All tabs don't exist yet.
 - **Reuse `design-reference/helpers.js`** (`ratingFromDrag`, `shapeTransform`, `gaugePiece`, `categoryShape`, `tint`) ported to TypeScript with the same numbers. Tokens come from `design-reference/tokens.css`.
-- **Stack:** React, Vite and TypeScript, as set in the architecture rules. Tests use Vitest, React Testing Library and fast-check.
+- **Stack:** React, Vite and TypeScript, as set in the architecture rules. The server is Express on Node 20 or later, also in TypeScript. Tests use Vitest, React Testing Library and fast-check.
+- **One package, one server.** The repo root holds one `package.json`. In production the server serves the built screens from `dist/` and the `/api` routes from the same address. In development, Vite serves the screens and proxies `/api` to the server.
+- **The masking gate is an allow-list.** It builds each output object field by field from the approved list, so a field it has never seen cannot get through.
+- **Missing purchases count as gone through everywhere.** One helper, `progress`, decides what is done in a review, and every screen and stat uses it.
+- **Layout:** one app frame, full width up to 430px with 20px side margins, and a centered 430px column on anything wider.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-  API["/api/purchases (masked)"] --> Load[usePurchases]
+  File[data/sample-transactions.json] --> Src[sampleSource]
+  Src --> Gate[maskPurchase]
+  Gate --> API["/api/purchases"]
+  API --> Load[usePurchases]
   Load --> Sel[selectReviewSet]
   Store[(localStorage)] <--> Red[reviewReducer]
   Sel --> Red
@@ -49,7 +56,29 @@ stateDiagram-v2
 
 `currentScreen(state)` is a pure function, so reopening the app lands on the right screen. It takes the eligible purchase count: with none and the first review pending, it returns `dashboard` in its empty state.
 
+Repo layout:
+
+```
+package.json         npm start, npm run dev, npm test, npm run build
+scripts/start.mjs    installs if node_modules is missing, builds, starts the server (Node built-ins only)
+server/              index.ts (Express app), sources/sample.ts, mask.ts
+src/                 main.tsx, App.tsx, domain/, screens/, styles/ (imports design-reference/tokens.css)
+data/                sample-transactions.json (unchanged location)
+```
+
 ## Components and Interfaces
+
+Server (`server/`):
+
+```ts
+interface DataSource { list(): Promise<unknown[]> }       // raw purchases, any shape
+sampleSource(path = "data/sample-transactions.json"): DataSource
+pickSource(env: NodeJS.ProcessEnv): DataSource            // DATA_SOURCE unset or "sample"; anything else throws with a safe message
+maskPurchase(raw: unknown): Purchase | null               // allow-list; null when a required value is missing or the wrong type
+createApp(source: DataSource): Express                    // GET /api/purchases -> { purchases }, static dist/, SPA fallback
+```
+
+`maskPurchase` reads, from the sample shape: `id` (kept, since the sample ids are already opaque and stable), `store`, `amount`, `date`, `category`, `status === "pending"`, and `accountMask` or `account.mask`. It outputs `account` as `"••" + last two digits`, `isRefund` as `amount < 0`, and `needsCategory` as `category` empty. A Plaid data source added later must supply its own opaque, stable `id`. The server logs only the request path, status and purchase count.
 
 Domain layer (`src/domain/`):
 
@@ -62,19 +91,23 @@ selectReviewSet(purchases: Purchase[], ratings: Ratings, discretionary: Set<stri
 // first: newest purchase from each category, top five by recency, then fill with next most recent. later: plain recency.
 classifyDrag(dx: number, dy: number): Rating | null;      // 80px sideways, 90px down and longer than sideways
 reviewReducer(state: ReviewState, action: Action): ReviewState;
-currentScreen(state: ReviewState): "review" | "nice-job" | "dashboard";
+progress(review, purchases, ratings): { done: string[]; current: string | null; complete: boolean };  // missing ids count as done
+currentScreen(state: ReviewState, purchases: Purchase[]): "review" | "nice-job" | "dashboard";
 computeStats(purchases: Purchase[], ratings: Ratings): Stats;
 gaugeOrder(purchases: Purchase[], ratings: Ratings): string[];  // ids
-niceJobCopy(stats: Stats): { badge: string; heading: string };
+niceJobCopy(stats: Stats, reviewedCount: number): { badge: string; heading: string };
+totalCopy(stats: Stats): { amount: string | null; text: string };  // null amount when nothing rated worth it
 sliderLabel(p: Purchase, r: Rating): string;
 serialize(state): string; deserialize(text: string): ReviewState;
 ```
 
 Actions: `rate(rating)`, `undo`, `back`, `startReview`, `continueReview`, `changeRating(id, rating)`, `finishNiceJob`.
 
-React components (`src/screens/`): `ReviewScreen`, `ReviewCard`, `ProgressSteps`, `RatingButtons`, `ShredMask` and clippings, `NiceJobScreen`, `Dashboard`, `Gauge`, `PurchaseDetails`, `CategoryRows`. Each takes domain output as props.
+React components (`src/screens/`): `AppFrame` (layout), `LoadState` (loading and failure), `ReviewScreen`, `ReviewCard`, `ProgressSteps`, `RatingButtons`, `ShredMask` and clippings, `NiceJobScreen`, `Dashboard`, `Gauge`, `PurchaseDetails`, `CategoryRows`. Each takes domain output as props.
 
-Input handling: pointer events drive the drag and call `classifyDrag` on release. A key handler on the card maps right, left and down arrows. The three buttons and the keys dispatch the same `rate` action. A polite `aria-live` region announces each rating and undo. After each card change, focus moves to the new card.
+`usePurchases()` returns `{ status: "loading" | "ready" | "failed", purchases, retry }`. It aborts after 10 seconds and checks the response shape before using it.
+
+Input handling: pointer events drive the drag and call `classifyDrag` on release. While the review screen is mounted, a `keydown` listener on `window` maps the right, left and down arrows, so they work without clicking first. It ignores keys with a modifier held, keys while a sheet is open, and repeats while a card is leaving. On open, focus moves to the current card. The three buttons and the keys dispatch the same `rate` action. A polite `aria-live` region announces each rating and undo. After each card change, focus moves to the new card.
 
 Reduced motion: components read `prefers-reduced-motion`. When on, the card swap, shredder, confetti, gauge sweep and bar growth are skipped and the finished state shows.
 
@@ -104,16 +137,20 @@ Copy rules:
 - Worth it count ≥ 1: badge "N purchase(s) worth it to you", heading "Nice job! $X went to things you value."
 - No worth it, including all left out: badge "N purchase(s) reviewed" with N the review size, heading "Nice job! You're getting clear on what's worth it to you."
 - Singular when N is 1.
+- Total card: "$X you'd happily spend again" when anything is worth it. When something is rated but nothing is worth it: "Nothing felt worth it this time, and that's useful to know." with no number.
+- Loading: "Getting your purchases". Failure: "We couldn't load your purchases. Your ratings are safe." with "Try again".
 - `dining` displays as "Dining out".
 
 ## Error Handling
 
-- **`/api/purchases` fails or returns no purchases:** show the existing problem screens from the connection spec when they exist. Until then, show a calm message "We couldn't load purchases. Nothing was lost." with a "Try again" button. The review never starts with an empty set.
+- **`/api/purchases` fails, times out or returns the wrong shape:** show the failure state with "Try again". Saved ratings are not touched. The review never starts from a failed load.
 - **No eligible purchases when the first review would start:** open the dashboard with the message "There's nothing to review yet." in place of the gauge, total and category rows, with the review button disabled and no nice job screen. The first review stays pending, so it starts as soon as eligible purchases exist.
 - **Corrupt or unknown saved state:** discard it and start clean, without an error screen.
-- **Saved review ids that no longer exist in the purchase list:** keep the saved ratings, and skip those ids when rendering cards. They still count as gone through.
+- **Saved review ids that no longer exist in the purchase list:** `progress` counts them as done, so the review can always finish. They are not drawn as cards and are left out of every stat, since their amounts are unknown.
 - **`localStorage` unavailable or full:** keep working from memory and show nothing alarming.
 - **Unknown fields** from the API are ignored. The client reads only approved fields.
+- **Bad source rows:** the masking gate drops the row and the server counts it in its log line, without the row's content.
+- **Unsupported `DATA_SOURCE`:** the server stops at start with a message naming the value and `sample`.
 
 ## Testing Strategy
 
@@ -129,7 +166,11 @@ Example tests (React Testing Library and Vitest) cover rendering and copy:
 
 Smoke and integration:
 
-- Server starts in sample mode with no keys, and `/api/purchases` returns only approved fields. The client test mounts the app against that endpoint.
+- The masking gate test feeds messy Plaid-shaped rows (account IDs, full account numbers, locations, raw categories, tokens, unknown and nested fields, wrong types) and checks the output keys and values.
+- A Supertest check starts `createApp(sampleSource())` with an empty environment and checks `/api/purchases` returns only approved fields, that `/` serves the screens, and that the log has no store names.
+- `npm start` is checked once by hand from a fresh clone.
+- Loading and failure: a mocked fetch that hangs, fails and returns bad JSON, then "Try again".
+- Layout: viewport widths 320, 390, 430 and 1280 checked for no sideways scroll and the centered column.
 
 Animation (card exit, shredder, confetti, gauge sweep, bar growth) is checked by hand against the screens, not by automated tests.
 
@@ -163,9 +204,9 @@ For a first review, the set has as many distinct categories as possible, up to f
 
 ### Property 5: Screen routing follows state
 
-*For any* reachable state, `currentScreen` returns `dashboard` only when the first review is done, or when no eligible purchases exist and the first review is pending. It returns `nice-job` only when the first review's last card has just been gone through and the person hasn't left that screen. A review is complete exactly when every id in its saved set has any rating, including left-out. A later review's completion returns `dashboard` and never `nice-job`. The nice job screen is reached once. A first review that is unfinished always routes to `review`.
+*For any* reachable state, `currentScreen` returns `dashboard` only when the first review is done, or when no eligible purchases exist and the first review is pending. It returns `nice-job` only when the first review's last card has just been gone through and the person hasn't left that screen. A review is complete exactly when every id in its saved set has any rating, including left-out, or is missing from the purchase list. A later review's completion returns `dashboard` and never `nice-job`. The nice job screen is reached once. A first review that is unfinished always routes to `review`.
 
-**Validates: Requirements 5.6, 7.6, 8.1, 8.10, 9.1, 9.2, 9.3, 9.4, 9.6, 13.8**
+**Validates: Requirements 5.6, 7.6, 7.10, 8.1, 8.10, 9.1, 9.2, 9.3, 9.4, 9.6, 13.8**
 
 ### Property 6: Undo round trip
 
@@ -181,9 +222,9 @@ For a first review, the set has as many distinct categories as possible, up to f
 
 ### Property 8: Stats match a reference model
 
-*For any* purchases and ratings, `computeStats` equals a straightforward reference model: rate is the worth-it amount over the rated amount, total is the worth-it amount rounded half up to whole dollars, and each category row is that category's worth-it amount over its rated amount, rounded to a whole percent, with a row only for categories that have a rated purchase. After any `changeRating`, the stats equal the stats recomputed from the final ratings alone.
+*For any* purchases and ratings, `computeStats` equals a straightforward reference model: rate is the worth-it amount over the rated amount, total is the worth-it amount rounded half up to whole dollars, and each category row is that category's worth-it amount over its rated amount, rounded to a whole percent, with a row only for categories that have a rated purchase. Purchases missing from the list contribute nothing. The total card shows the kind sentence and no number exactly when something is rated and nothing is worth it. After any `changeRating`, the stats equal the stats recomputed from the final ratings alone.
 
-**Validates: Requirements 10.2, 10.7, 11.1, 11.2, 11.3, 12.7**
+**Validates: Requirements 7.9, 10.2, 10.7, 10.9, 11.1, 11.2, 11.3, 12.7**
 
 ### Property 9: Gauge visibility and order
 
@@ -208,3 +249,16 @@ For a first review, the set has as many distinct categories as possible, up to f
 *For any* purchase and rating, `sliderLabel` contains the store name, the amount to two decimals with a dollar sign, and the rating in words.
 
 **Validates: Requirements 12.9**
+
+### Property 13: Masking gate allow-list
+
+*For any* object, including ones with extra, nested or wrongly typed fields, `maskPurchase` returns either null or an object whose keys are exactly the approved fields. `account` matches `••` followed by two digits, `isRefund` equals `amount < 0`, `needsCategory` equals an empty category, and `pending` equals a pending status. No output value contains a string that appears only in a non-approved input field.
+
+**Validates: Requirements 16.2, 16.3, 16.4, 16.6**
+
+### Property 14: Missing purchases never block a review
+
+*For any* saved review set and any purchase list, including lists that drop some or all of the saved ids, `progress` counts every missing id as done, never returns a missing id as the current card, and reports the review complete once every present id is rated or left out. The tag and progress steps use these counts, and the nice job reviewed count includes missing ids.
+
+**Validates: Requirements 7.8, 7.9, 7.10**
+

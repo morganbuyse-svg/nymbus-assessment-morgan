@@ -235,7 +235,7 @@ These rules cover 01 to 04.
 
 ### 17 New category
 
-- **For:** making a category of your own. **Whether this is in the first version is still open.**
+- **For:** making a category of your own. **Not in the first version. Custom categories come later.**
 - **Sheet:** a live preview, then Name, Color (12 swatches, or "Or choose any color"), and Icon.
 - **Buttons:** "Save category" creates it and gives it to the purchase that was open. It is disabled until there is a name. Back goes to 16.
 - **Color:** pick `ink` or white text, whichever has more contrast on the chosen color. Use `contrast` in `helpers.js`.

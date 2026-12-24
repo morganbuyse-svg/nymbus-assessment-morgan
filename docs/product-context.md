@@ -50,6 +50,8 @@ Nobody has been interviewed yet, so all of these are untested. Challenge them.
 3. **Dashboard:** a worth-it gauge, the total, and a bar for each category. The gauge and rate appear after five ratings.
 4. **Spending and All:** a pie chart by category, and every purchase for the month with a category people can change. Custom categories are not in the first version.
 
+This version builds 1 to 3, with "Try sample data" and a Plaid Sandbox test bank. Spending and All, changing a category, and the rest of the bank screens come in the next version. The plan is in `docs/epics.md`.
+
 Mood tracking, a CSV export and the 1 to 5 survey are not in the first version.
 
 ## Edge cases
