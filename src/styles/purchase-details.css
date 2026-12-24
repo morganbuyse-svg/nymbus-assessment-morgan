@@ -17,6 +17,7 @@
 }
 .purchase-details__chevron {
   display: grid;
+  transform: rotate(90deg);
   transition: transform var(--time-press) var(--ease-settle);
 }
 .purchase-details__toggle[aria-expanded="true"] .purchase-details__chevron {

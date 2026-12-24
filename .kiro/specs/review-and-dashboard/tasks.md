@@ -152,7 +152,7 @@ The plan builds the server and masking gate first, then the pure domain rules, t
     - The card and shape follow the finger, a short drag springs back, and a long one dispatches `rate`. The card turns grey with a "Leave out" label in the first 70px down
     - _Requirements: 3.1, 3.2, 3.3, 3.5, 5.1, 5.2_
 
-- [~] 9. Checkpoint: everything works without motion
+- [x] 9. Checkpoint: everything works without motion
   - Ensure all tests pass, then ask the user if questions arise.
 
 - [ ] 10. Add the motion
