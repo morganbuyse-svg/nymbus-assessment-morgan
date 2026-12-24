@@ -1,0 +1,29 @@
+/* Page background and the phone-width column. Values come from tokens.css. */
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+.app-frame {
+  min-height: 100dvh;
+  background: var(--canvas);
+  overflow-x: hidden;
+}
+
+/* 320px to 430px: fills the width. Wider: a centered 430px column. */
+.app-frame__column {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 430px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 0 var(--space-20);
+  display: flex;
+  flex-direction: column;
+  background: var(--canvas);
+}

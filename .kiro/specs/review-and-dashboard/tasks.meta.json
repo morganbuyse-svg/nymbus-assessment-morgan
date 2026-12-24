@@ -1,0 +1,473 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Create the app skeleton": [
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798100607127
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798100623240
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798100764170
+      }
+    ],
+    "1.2 Write `scripts/start.mjs` and `npm start`": [
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798100607477
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798100772782
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798100875352
+      }
+    ],
+    "1.3 Build `AppFrame` with the layout": [
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798100607555
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798100778700
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798100876410
+      }
+    ],
+    "1.4 Write layout tests at 320, 390, 430 and 1280px": [
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798100607614
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798100888680
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798101021204
+      }
+    ],
+    "2.1 Implement `maskPurchase` in `server/mask.ts`": [
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798100607663
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798100785523
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798100877450
+      }
+    ],
+    "2.2 Write property test for the masking gate allow-list": [
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798100607710
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798100894653
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798101022201
+      }
+    ],
+    "2.3 Write the messy Plaid-shaped data test for the masking gate": [
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798100607762
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798100900167
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798101023584
+      }
+    ],
+    "2.4 Implement `sampleSource`, `pickSource` and `createApp`": [
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798100607899
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798100907071
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798101024426
+      }
+    ],
+    "2.5 Write server integration tests with Supertest": [
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798100607946
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798101031794
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798101070312
+      }
+    ],
+    "3. Checkpoint: the server runs from a fresh clone": [
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798100608002
+      }
+    ],
+    "4.1 Define the `Purchase`, `Rating`, `ReviewState` and action types, and the discretionary categories, with `dining` shown as \"Dining out\"": [
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798100608057
+      }
+    ],
+    "4.2 Implement `selectReviewSet` for first and later reviews": [
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798100608100
+      }
+    ],
+    "4.3 Write property test for review set selection": [
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798100608150
+      }
+    ],
+    "4.4 Implement `progress`, with missing purchases counting as done": [
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798100608200
+      }
+    ],
+    "4.5 Write property test for missing purchases": [
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798100608258
+      }
+    ],
+    "4.6 Implement `reviewReducer` with the `rate`, `undo`, `back`, `startReview`, `continueReview`, `changeRating` and `finishNiceJob` actions": [
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798100608313
+      }
+    ],
+    "4.7 Write property test for per-purchase ratings": [
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798100608357
+      }
+    ],
+    "4.8 Write property test for the undo round trip": [
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798100608396
+      }
+    ],
+    "4.9 Implement `currentScreen`, including the case with no purchases": [
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798100608443
+      }
+    ],
+    "4.10 Write property test for screen routing": [
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798100608493
+      }
+    ],
+    "4.11 Implement `computeStats`, `gaugeOrder`, `totalCopy`, `niceJobCopy` and `sliderLabel`": [
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798100608542
+      }
+    ],
+    "4.12 Write property test for stats against a reference model": [
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798100608594
+      }
+    ],
+    "4.13 Write property test for left-out purchases": [
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798100608643
+      }
+    ],
+    "4.14 Write property test for gauge visibility and order": [
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798100608685
+      }
+    ],
+    "4.15 Write property test for the nice job copy": [
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798100608753
+      }
+    ],
+    "4.16 Write property test for the gauge spoken value": [
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798100608817
+      }
+    ],
+    "4.17 Implement `serialize` and `deserialize`, with a version and a clean reset on bad data": [
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798100608867
+      }
+    ],
+    "4.18 Write property test for the saved state round trip": [
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798100608916
+      }
+    ],
+    "5.1 Implement `usePurchases` and `LoadState`": [
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798100608977
+      }
+    ],
+    "5.2 Write tests for loading, failure and retry": [
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798100609024
+      }
+    ],
+    "5.3 Implement the review state store": [
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798100609084
+      }
+    ],
+    "5.4 Build `ReviewScreen` with buttons and keys, without drag or motion": [
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798100609153
+      }
+    ],
+    "5.5 Write example tests for the review screen": [
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798100609225
+      }
+    ],
+    "5.6 Build `NiceJobScreen` without the picture motion": [
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798100609279
+      }
+    ],
+    "5.7 Build a plain `Dashboard`": [
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798100609342
+      }
+    ],
+    "5.8 Write property test for the review button state": [
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798100609409
+      }
+    ],
+    "5.9 Write example tests for the nice job screen and the dashboard": [
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798100609477
+      }
+    ],
+    "6. Checkpoint: the review works from start to finish on sample data": [
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798100609547
+      }
+    ],
+    "7.1 Build a static `Gauge`": [
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798100609605
+      }
+    ],
+    "7.2 Build `PurchaseDetails`": [
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798100609662
+      }
+    ],
+    "7.3 Write example tests for the gauge and purchase details": [
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798100609708
+      }
+    ],
+    "8.1 Port `ratingFromDrag` and `shapeTransform` as `classifyDrag` and `shapeTransform`": [
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798100609759
+      }
+    ],
+    "8.2 Write property test for drag classification": [
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798100609805
+      }
+    ],
+    "8.3 Add pointer dragging to `ReviewCard`": [
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798100609849
+      }
+    ],
+    "9. Checkpoint: everything works without motion": [
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798100609896
+      }
+    ],
+    "10.1 Add the card motion": [
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798100609994
+      }
+    ],
+    "10.2 Add the nice job picture: the violet `picture-xl`, the lime badge, the worth-it shapes and one confetti burst": [
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798100610054
+      }
+    ],
+    "10.3 Add the dashboard motion: the gauge knob sweeps, the total rises and fades in, then the bars grow": [
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798100610111
+      }
+    ],
+    "10.4 Add reduced motion for every animation, so each screen shows its finished state straight away": [
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798100610162
+      }
+    ],
+    "10.5 Write reduced motion tests, so the finished states show and no animation runs": [
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798100610224
+      }
+    ],
+    "11.1 Write the tone and contrast tests": [
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798100610325
+      }
+    ],
+    "12. Final checkpoint": [
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798100610371
+      }
+    ],
+    "1. Set up the project and the one-command start": [
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798101021260
+      }
+    ],
+    "2. Build the server, the masking gate and `/api/purchases`": [
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798101070420
+      }
+    ]
+  }
+}
