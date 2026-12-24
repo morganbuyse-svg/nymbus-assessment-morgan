@@ -63,9 +63,9 @@ export function usePurchases(): PurchasesState {
     (async () => {
       try {
         const res = await fetch("/api/purchases", { signal: controller.signal });
-        if (!res.ok) throw new Error("bad status");
+        if (!res.ok) throw new Error("unexpected status");
         const parsed = parsePurchases(await res.json());
-        if (!parsed) throw new Error("bad shape");
+        if (!parsed) throw new Error("unexpected response shape");
         if (!current) return;
         setPurchases(parsed);
         setStatus("ready");
