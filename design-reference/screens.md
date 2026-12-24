@@ -132,7 +132,7 @@ These rules cover 01 to 04.
 - **For:** judging one purchase at a time.
 - **Tag:** "1 of 5", with five progress steps below the heading.
 - **Words:** "Would you buy it again?" At the bottom: "Swipe the card, or use the buttons".
-- **What's in it:** the 5 most recent discretionary purchases, newest first. No pending purchases, refunds or uncategorized ones. With fewer than five, use however many there are.
+- **What's in it:** the first review is the newest purchase from each of five different discretionary categories, newest first. If there are fewer than five categories, fill in with the next most recent purchases. No pending purchases, refunds or uncategorized ones. With fewer than five purchases, use however many there are. Later reviews take the five most recent unrated purchases, with no category rule.
 - **Rating:**
 
 | Rating | Swipe | Key | Button |

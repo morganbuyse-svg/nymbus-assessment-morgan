@@ -136,7 +136,29 @@ const scrub = (name) =>
     .join(' ')
     .trim();
 
-const maskById = Object.fromEntries(accounts.map((a) => [a.account_id, a.mask]));
+// Names that read badly on a card. Street and city names come out.
+const NAME_FIXES = {
+  'Rent ACH': 'Rent',
+  'NYCDEP WATER/SWR': 'Water & Sewer',
+  'CITI BIKE DOCK QUEENS': 'Citi Bike',
+  'CITI BIKE TRIP': 'Citi Bike',
+  'CARD DR DEAD RABBIT BAR WATER ST MANHATTAN': 'Dead Rabbit',
+  'Card Dig Inn': 'Dig Inn',
+  'TBSP CAFE': 'TBSP Cafe',
+  'WEST ELM FURNISHINGS': 'West Elm',
+  'Parking Meter Nyc': 'Parking Meter',
+  'DONATION *RED CROSS': 'Red Cross',
+  'STARZ PLAY': 'Starz Play',
+  'NYU BOOKSTORE': 'NYU Bookstore',
+  'Soho House Nyc': 'Soho House',
+  'ELECTRONICS B&H PHOTO': 'B&H Photo',
+  'ELECTRICITY PSEG LONG ISLAND': 'PSEG',
+  'BROADWAY 5th AVE TC': 'Broadway',
+  'Of Modern Art': 'Museum of Modern Art'
+};
+
+// Keep only the last two digits of the account number.
+const maskById = Object.fromEntries(accounts.map((a) => [a.account_id, a.mask.slice(-2)]));
 const sorted = [...added].sort((a, b) => b.date.localeCompare(a.date));
 const leftOutCounts = {};
 const needsWhy = {};
@@ -150,7 +172,7 @@ for (const t of sorted) {
   if (c.category === null) needsWhy[c.why] = (needsWhy[c.why] ?? 0) + 1;
   purchases.push({
     id: `s${purchases.length + 1}`,
-    store: scrub(t.merchant_name ?? t.name),
+    store: NAME_FIXES[scrub(t.merchant_name ?? t.name)] ?? scrub(t.merchant_name ?? t.name),
     category: c.category,
     plaidCategory: t.personal_finance_category?.detailed ?? null,
     amount: t.amount,
@@ -179,7 +201,7 @@ writeFileSync(
       leftOutCounts,
       source: { provider: 'plaid-sandbox', user: SANDBOX_USER, institution: 'First Platypus Bank' },
       today: new Date().toISOString().slice(0, 10), // the date the app treats as today when it loads this file
-      accounts: accounts.map((a) => ({ name: a.name, type: a.type, subtype: a.subtype, mask: a.mask })),
+      accounts: accounts.map((a) => ({ name: a.name, type: a.type, subtype: a.subtype, mask: a.mask.slice(-2) })),
       purchases,
     },
     null,

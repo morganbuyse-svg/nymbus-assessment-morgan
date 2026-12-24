@@ -27,10 +27,12 @@ Working name: **Worth It**. Source: `docs/epics.md`, checked against `docs/produ
 ### Decided
 1. People swipe left or right to rate each discretionary purchase worth it or not worth it.
 2. People can swipe down, or take another action, to leave a purchase out, with an accessible animation. Leaving out covers that one purchase only.
-3. The first review covers the 5 most recent discretionary purchases, then shows a nice job screen and opens the dashboard. It has no Skip. Leaving a purchase out counts as going through it.
-4. The nice job screen has a badge with how many purchases were worth it.
-5. Every swipe also has a button and an arrow key, and the last rating can be undone. *(confirmed)*
-6. Later reviews are also five purchases. *(confirmed)*
+3. The first review is five purchases from five different discretionary categories: the newest from each, newest first. With fewer than five categories, it fills in with the next most recent purchases. Then it shows a nice job screen and opens the dashboard. It has no Skip. Leaving a purchase out counts as going through it.
+4. The nice job screen has a badge with how many purchases were worth it. If none were, or every purchase was left out, the badge says how many were reviewed and the heading stays kind: "Nice job! You're getting clear on what's worth it to you."
+5. Every swipe also has a button and an arrow key, and the last rating can be undone, one at a time back to the start of the review. *(confirmed)*
+6. Later reviews are also five purchases, the most recent unrated ones, with no category rule. "Continue review" picks up an unfinished one, and Back returns to the dashboard with ratings kept. *(confirmed)*
+7. Ratings are kept if someone leaves partway, and the review resumes at the same purchase.
+8. The tab bar stays hidden until the Spending and All tabs are built. Reason: "nothing on screen should lead nowhere."
 
 ### Later
 - Leaving out every purchase from a store.
@@ -75,6 +77,7 @@ Working name: **Worth It**. Source: `docs/epics.md`, checked against `docs/produ
 
 ## Sample data and tests
 
+- Store names are cleaned to read well on a card, with street and city names removed, and the account is kept as its last two digits only (`NAME_FIXES` in the script). "BROADWAY 5th AVE TC" became "Broadway" and "Of Modern Art" became "Museum of Modern Art", the owner's choices.
 - `data/sample-transactions.json` comes from `scripts/plaid-sandbox-explore.mjs` (`node --env-file=.env scripts/plaid-sandbox-explore.mjs`). It has no ids, tokens or locations.
 - Dates are frozen, with a `today` value in the file, as in `design-reference/sample-data.json`.
 - One account. Shown as its last two digits.

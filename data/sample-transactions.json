@@ -15,7 +15,7 @@
       "name": "Checking",
       "type": "depository",
       "subtype": "checking",
-      "mask": "7539"
+      "mask": "39"
     }
   ],
   "purchases": [
@@ -27,7 +27,7 @@
       "amount": 2.9,
       "date": "2026-12-24",
       "status": "pending",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s2",
@@ -37,17 +37,17 @@
       "amount": 2.99,
       "date": "2026-12-24",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s3",
-      "store": "Rent ACH",
+      "store": "Rent",
       "category": "housing",
       "plaidCategory": "RENT_AND_UTILITIES_RENT",
       "amount": 3200,
       "date": "2026-12-24",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s4",
@@ -57,7 +57,7 @@
       "amount": 9.99,
       "date": "2026-12-24",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s5",
@@ -67,17 +67,17 @@
       "amount": 16.99,
       "date": "2026-12-24",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s6",
-      "store": "NYCDEP WATER/SWR",
+      "store": "Water & Sewer",
       "category": "utilities",
       "plaidCategory": "RENT_AND_UTILITIES_WATER",
       "amount": 126.1,
       "date": "2026-12-24",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s7",
@@ -87,7 +87,7 @@
       "amount": 65,
       "date": "2026-12-24",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s8",
@@ -97,7 +97,7 @@
       "amount": 166.06,
       "date": "2026-12-24",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s9",
@@ -107,7 +107,7 @@
       "amount": 132,
       "date": "2026-12-24",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s10",
@@ -117,7 +117,7 @@
       "amount": 15.49,
       "date": "2026-12-24",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s11",
@@ -127,7 +127,7 @@
       "amount": 10.99,
       "date": "2026-12-24",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s12",
@@ -137,7 +137,7 @@
       "amount": 67,
       "date": "2026-12-24",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s13",
@@ -147,17 +147,17 @@
       "amount": 14.99,
       "date": "2026-12-24",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s14",
-      "store": "CITI BIKE DOCK QUEENS",
+      "store": "Citi Bike",
       "category": null,
       "plaidCategory": "TRANSPORTATION_BIKES_AND_SCOOTERS",
       "amount": 4,
       "date": "2026-12-22",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s15",
@@ -167,7 +167,7 @@
       "amount": 148.66,
       "date": "2026-12-17",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s16",
@@ -177,7 +177,7 @@
       "amount": 18.62,
       "date": "2026-12-16",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s17",
@@ -187,17 +187,17 @@
       "amount": 80.92,
       "date": "2026-12-14",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s18",
-      "store": "CARD DR DEAD RABBIT BAR WATER ST MANHATTAN",
+      "store": "Dead Rabbit",
       "category": "going-out",
       "plaidCategory": "FOOD_AND_DRINK_BEER_WINE_AND_LIQUOR",
       "amount": 38.45,
       "date": "2026-12-11",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s19",
@@ -207,7 +207,7 @@
       "amount": 45.59,
       "date": "2026-12-09",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s20",
@@ -217,7 +217,7 @@
       "amount": 54.32,
       "date": "2026-12-07",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s21",
@@ -227,7 +227,7 @@
       "amount": 5.1,
       "date": "2026-12-06",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s22",
@@ -237,17 +237,17 @@
       "amount": 6.23,
       "date": "2026-12-04",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s23",
-      "store": "Card Dig Inn",
+      "store": "Dig Inn",
       "category": null,
       "plaidCategory": "FOOD_AND_DRINK_FAST_FOOD",
       "amount": 17.11,
       "date": "2026-12-03",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s24",
@@ -257,7 +257,7 @@
       "amount": 15.3,
       "date": "2026-12-01",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s25",
@@ -267,7 +267,7 @@
       "amount": 4.9,
       "date": "2026-11-29",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s26",
@@ -277,37 +277,37 @@
       "amount": 5.87,
       "date": "2026-11-26",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s27",
-      "store": "WEST ELM FURNISHINGS",
+      "store": "West Elm",
       "category": "shopping",
       "plaidCategory": "HOME_IMPROVEMENT_FURNITURE",
       "amount": 150,
       "date": "2026-11-24",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s28",
-      "store": "TBSP CAFE",
+      "store": "TBSP Cafe",
       "category": null,
       "plaidCategory": "FOOD_AND_DRINK_COFFEE",
       "amount": 22,
       "date": "2026-11-24",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s29",
-      "store": "BROADWAY 5th AVE TC",
+      "store": "Broadway",
       "category": null,
       "plaidCategory": "ENTERTAINMENT_SPORTING_EVENTS_AMUSEMENT_PARKS_AND_MUSEUMS",
       "amount": 10,
       "date": "2026-11-24",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s30",
@@ -317,17 +317,17 @@
       "amount": 2.99,
       "date": "2026-11-24",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s31",
-      "store": "Rent ACH",
+      "store": "Rent",
       "category": "housing",
       "plaidCategory": "RENT_AND_UTILITIES_RENT",
       "amount": 3200,
       "date": "2026-11-24",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s32",
@@ -337,7 +337,7 @@
       "amount": 9.99,
       "date": "2026-11-24",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s33",
@@ -347,17 +347,17 @@
       "amount": 16.99,
       "date": "2026-11-24",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s34",
-      "store": "NYCDEP WATER/SWR",
+      "store": "Water & Sewer",
       "category": "utilities",
       "plaidCategory": "RENT_AND_UTILITIES_WATER",
       "amount": 126.1,
       "date": "2026-11-24",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s35",
@@ -367,7 +367,7 @@
       "amount": 65,
       "date": "2026-11-24",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s36",
@@ -377,7 +377,7 @@
       "amount": 166.06,
       "date": "2026-11-24",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s37",
@@ -387,7 +387,7 @@
       "amount": 132,
       "date": "2026-11-24",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s38",
@@ -397,7 +397,7 @@
       "amount": 15.49,
       "date": "2026-11-24",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s39",
@@ -407,7 +407,7 @@
       "amount": 10.99,
       "date": "2026-11-24",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s40",
@@ -417,7 +417,7 @@
       "amount": 67,
       "date": "2026-11-24",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s41",
@@ -427,7 +427,7 @@
       "amount": 14.99,
       "date": "2026-11-24",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s42",
@@ -437,7 +437,7 @@
       "amount": 5.5,
       "date": "2026-11-20",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s43",
@@ -447,27 +447,27 @@
       "amount": 12,
       "date": "2026-11-18",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s44",
-      "store": "STARZ PLAY",
+      "store": "Starz Play",
       "category": "subscriptions",
       "plaidCategory": "ENTERTAINMENT_TV_AND_MOVIES",
       "amount": 8.99,
       "date": "2026-11-16",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s45",
-      "store": "Parking Meter Nyc",
+      "store": "Parking Meter",
       "category": "transit",
       "plaidCategory": "TRANSPORTATION_PARKING",
       "amount": 3,
       "date": "2026-11-16",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s46",
@@ -477,7 +477,7 @@
       "amount": 55,
       "date": "2026-11-15",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s47",
@@ -487,7 +487,7 @@
       "amount": 2.9,
       "date": "2026-11-14",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s48",
@@ -497,37 +497,37 @@
       "amount": 65.2,
       "date": "2026-11-13",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s49",
-      "store": "DONATION *RED CROSS",
+      "store": "Red Cross",
       "category": "everything-else",
       "plaidCategory": "GOVERNMENT_AND_NON_PROFIT_DONATIONS",
       "amount": 25,
       "date": "2026-11-11",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s50",
-      "store": "NYU BOOKSTORE",
+      "store": "NYU Bookstore",
       "category": null,
       "plaidCategory": "GENERAL_MERCHANDISE_BOOKSTORES_AND_NEWSSTANDS",
       "amount": 45,
       "date": "2026-11-08",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s51",
-      "store": "Soho House Nyc",
+      "store": "Soho House",
       "category": null,
       "plaidCategory": "FOOD_AND_DRINK_RESTAURANT",
       "amount": 35,
       "date": "2026-11-06",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s52",
@@ -537,7 +537,7 @@
       "amount": 12.5,
       "date": "2026-11-05",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s53",
@@ -547,7 +547,7 @@
       "amount": 8.2,
       "date": "2026-11-01",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s54",
@@ -557,7 +557,7 @@
       "amount": 29.99,
       "date": "2026-11-01",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s55",
@@ -567,7 +567,7 @@
       "amount": 18.6,
       "date": "2026-10-31",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s56",
@@ -577,17 +577,17 @@
       "amount": 60,
       "date": "2026-10-29",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s57",
-      "store": "ELECTRONICS B&H PHOTO",
+      "store": "B&H Photo",
       "category": "shopping",
       "plaidCategory": "GENERAL_MERCHANDISE_ELECTRONICS",
       "amount": 199.99,
       "date": "2026-10-28",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s58",
@@ -597,17 +597,17 @@
       "amount": 27.9,
       "date": "2026-10-25",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s59",
-      "store": "Of Modern Art",
+      "store": "Museum of Modern Art",
       "category": "going-out",
       "plaidCategory": "ENTERTAINMENT_SPORTING_EVENTS_AMUSEMENT_PARKS_AND_MUSEUMS",
       "amount": 25,
       "date": "2026-10-24",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s60",
@@ -617,7 +617,7 @@
       "amount": 4.75,
       "date": "2026-10-24",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s61",
@@ -627,17 +627,17 @@
       "amount": 2.99,
       "date": "2026-10-24",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s62",
-      "store": "Rent ACH",
+      "store": "Rent",
       "category": "housing",
       "plaidCategory": "RENT_AND_UTILITIES_RENT",
       "amount": 3200,
       "date": "2026-10-24",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s63",
@@ -647,7 +647,7 @@
       "amount": 9.99,
       "date": "2026-10-24",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s64",
@@ -657,17 +657,17 @@
       "amount": 16.99,
       "date": "2026-10-24",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s65",
-      "store": "NYCDEP WATER/SWR",
+      "store": "Water & Sewer",
       "category": "utilities",
       "plaidCategory": "RENT_AND_UTILITIES_WATER",
       "amount": 126.1,
       "date": "2026-10-24",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s66",
@@ -677,7 +677,7 @@
       "amount": 65,
       "date": "2026-10-24",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s67",
@@ -687,7 +687,7 @@
       "amount": 166.06,
       "date": "2026-10-24",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s68",
@@ -697,7 +697,7 @@
       "amount": 132,
       "date": "2026-10-24",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s69",
@@ -707,7 +707,7 @@
       "amount": 15.49,
       "date": "2026-10-24",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s70",
@@ -717,7 +717,7 @@
       "amount": 10.99,
       "date": "2026-10-24",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s71",
@@ -727,7 +727,7 @@
       "amount": 67,
       "date": "2026-10-24",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s72",
@@ -737,7 +737,7 @@
       "amount": 14.99,
       "date": "2026-10-24",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s73",
@@ -747,7 +747,7 @@
       "amount": 120,
       "date": "2026-10-21",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s74",
@@ -757,7 +757,7 @@
       "amount": 42.3,
       "date": "2026-10-19",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s75",
@@ -767,7 +767,7 @@
       "amount": 50,
       "date": "2026-10-18",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s76",
@@ -777,7 +777,7 @@
       "amount": 75,
       "date": "2026-10-18",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s77",
@@ -787,7 +787,7 @@
       "amount": 120,
       "date": "2026-10-17",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s78",
@@ -797,7 +797,7 @@
       "amount": 16.2,
       "date": "2026-10-15",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s79",
@@ -807,7 +807,7 @@
       "amount": 6.75,
       "date": "2026-10-13",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s80",
@@ -817,7 +817,7 @@
       "amount": 13.5,
       "date": "2026-10-10",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s81",
@@ -827,7 +827,7 @@
       "amount": 18.45,
       "date": "2026-10-09",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s82",
@@ -837,27 +837,27 @@
       "amount": 40,
       "date": "2026-10-08",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s83",
-      "store": "CITI BIKE TRIP",
+      "store": "Citi Bike",
       "category": "rides",
       "plaidCategory": "TRANSPORTATION_BIKES_AND_SCOOTERS",
       "amount": 3,
       "date": "2026-10-05",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s84",
-      "store": "ELECTRICITY PSEG LONG ISLAND",
+      "store": "PSEG",
       "category": "utilities",
       "plaidCategory": "RENT_AND_UTILITIES_GAS_AND_ELECTRICITY",
       "amount": 68.2,
       "date": "2026-10-05",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s85",
@@ -867,7 +867,7 @@
       "amount": 2.99,
       "date": "2026-10-02",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s86",
@@ -877,7 +877,7 @@
       "amount": 45.99,
       "date": "2026-09-30",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s87",
@@ -887,7 +887,7 @@
       "amount": 14.75,
       "date": "2026-09-29",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s88",
@@ -897,7 +897,7 @@
       "amount": 24.1,
       "date": "2026-09-28",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     },
     {
       "id": "s89",
@@ -907,7 +907,7 @@
       "amount": 72.5,
       "date": "2026-09-25",
       "status": "posted",
-      "accountMask": "7539"
+      "accountMask": "39"
     }
   ]
 }
