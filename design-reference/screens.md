@@ -86,7 +86,7 @@ These rules cover 01 to 04.
 - **For:** letting people say which spending is a choice. The app doesn't assume.
 - **Tag:** "Step 2 of 3"
 - **Words:** "Which of these feel like a choice?" Then "You'll only review the ones you pick. Rent stays out of it."
-- **Choices:** Dining out, Shopping, Going out, Rides, Coffee, Subscriptions, Housing, Groceries, Utilities, Transit. The picture shows six picked.
+- **Choices:** Dining out, Shopping, Going out, Rides, Coffee, Subscriptions, Health, Travel, Housing, Groceries, Utilities, Transit, Everything else. The picture shows six picked.
 - **Button:** "Next, bring in purchases" goes to 07. Back goes to 05.
 - **States:** an unpicked card is a pale tint with a plus. A picked card takes full color, casts `raise-picked`, shows a dark check and grows 3% over 0.35s. It sets `aria-pressed`.
 - **Sizes:** cards are 118px tall in two columns, 16px between rows. The list scrolls, and its last 28px fade out to show there is more.
@@ -141,7 +141,7 @@ These rules cover 01 to 04.
 | Not worth it | Left | Left arrow | "Not worth it" |
 | Leave out | Down | Down arrow | "Leave out" |
 
-- **Other actions:** the category tag on the card opens 16. "Skip" goes to 12. "Undo last" appears after the first rating.
+- **Other actions:** the category tag on the card opens 16. There is no Skip. "Undo last" appears after the first rating.
 - **After the last card:** go to 11.
 - **Motion:** a rated card leaves toward its choice (`time-exit`, `ease-exit`). Leave out is screen 24.
 - **Spacing:** 28px between the header, steps and card. The next card peeks out behind, at least 28px clear of the buttons.
@@ -229,7 +229,7 @@ These rules cover 01 to 04.
 ### 16 Change category
 
 - **For:** fixing a category the app got wrong.
-- **Sheet:** "Change category", then the store and amount, then ten categories in two columns. The current one is outlined.
+- **Sheet:** "Change category", then the store and amount, then all 13 categories in two columns. The current one is outlined.
 - **Buttons:** picking a category saves it and closes the sheet. "Make a new category" opens 17. Close changes nothing.
 - **Result:** totals in every tab update straight away.
 

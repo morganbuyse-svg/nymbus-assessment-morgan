@@ -28,11 +28,14 @@
   --category-rides: #F2A600;
   --category-coffee: #EE7FAC;
   --category-subscriptions: #008A17; /* white text */
+  --category-health: #C06BD6;
+  --category-travel: #4E9CB8;
   --category-housing: #7E8781;
   --category-groceries: #919A94;
   --category-utilities: #6B746E;     /* white text */
   --category-transit: #A3ABA5;
-  --category-none: #B1B8B2;
+  --category-everything-else: #A8957A;
+  --category-none: #B1B8B2;      /* needs a category */
 
   /* Color: pictures */
   --brand-violet: #7C64E8;      /* welcome and nice job pictures */

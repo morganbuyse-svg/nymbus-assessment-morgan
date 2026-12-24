@@ -12,10 +12,13 @@
     { "id": "rides", "name": "Rides", "colorToken": "category-rides", "discretionaryInSample": true },
     { "id": "coffee", "name": "Coffee", "colorToken": "category-coffee", "discretionaryInSample": true },
     { "id": "subscriptions", "name": "Subscriptions", "colorToken": "category-subscriptions", "discretionaryInSample": true },
+    { "id": "health", "name": "Health", "colorToken": "category-health", "discretionaryInSample": false },
+    { "id": "travel", "name": "Travel", "colorToken": "category-travel", "discretionaryInSample": false },
     { "id": "housing", "name": "Housing", "colorToken": "category-housing", "discretionaryInSample": false },
     { "id": "groceries", "name": "Groceries", "colorToken": "category-groceries", "discretionaryInSample": false },
     { "id": "utilities", "name": "Utilities", "colorToken": "category-utilities", "discretionaryInSample": false },
-    { "id": "transit", "name": "Transit", "colorToken": "category-transit", "discretionaryInSample": false }
+    { "id": "transit", "name": "Transit", "colorToken": "category-transit", "discretionaryInSample": false },
+    { "id": "everything-else", "name": "Everything else", "colorToken": "category-everything-else", "discretionaryInSample": false }
   ],
   "purchases": [
     { "id": "p1", "store": "Taverna Nine", "category": "dining", "amount": 72, "date": "2026-12-22", "status": "pending" },
