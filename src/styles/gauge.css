@@ -1,0 +1,77 @@
+/* Gauge (screen 12). Values come from design-reference/tokens.css. */
+.gauge-frame {
+  position: relative;
+  width: 320px;
+  max-width: 100%;
+  aspect-ratio: 300 / 172;
+  margin: -14px auto 0;
+}
+.gauge {
+  position: absolute;
+  inset: 0;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: pointer;
+  border-radius: var(--radius-22);
+}
+.gauge__piece,
+.gauge__knob-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.gauge__piece {
+  filter: drop-shadow(0 5px 5px rgb(18 20 19 / 16%));
+}
+.gauge__knob {
+  transform-origin: 150px 150px;
+  transition: transform var(--time-enter) var(--ease-settle);
+}
+.gauge__rate {
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  bottom: 9%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  pointer-events: none;
+  margin: 0;
+}
+.gauge__rate-number {
+  display: block;
+  font: var(--number-hero);
+  letter-spacing: var(--number-hero-spacing);
+}
+.gauge__rate-label {
+  display: block;
+  margin-top: var(--space-4);
+  font: var(--heading-3);
+}
+.gauge-legend {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-20);
+  font: var(--label);
+  font-weight: 400;
+}
+.gauge-legend__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+.gauge-legend__swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 6px;
+}
+.gauge-legend__swatch--worth-it {
+  background: var(--sheen-worth-it);
+}
+.gauge-legend__swatch--not-worth-it {
+  background: var(--not-worth-it-data);
+}

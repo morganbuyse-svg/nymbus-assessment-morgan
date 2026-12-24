@@ -3,6 +3,7 @@ import type { CSSProperties } from "react";
 /** Icon paths on a 24px grid, copied from the design files. Drawn with a 2px rounded line. */
 export const ICON_PATHS = {
   back: "m15 18-6-6 6-6",
+  next: "m9 18 6-6-6-6",
   undo: "M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11",
   check: "M20 6 9 17l-5-5",
   cross: "M18 6 6 18M6 6l12 12",
@@ -63,6 +64,7 @@ function Icon({ d, size = 24, strokeWidth = 2, style }: IconProps & { d: string 
 }
 
 export const BackIcon = (p: IconProps) => <Icon d={ICON_PATHS.back} {...p} />;
+export const NextIcon = (p: IconProps) => <Icon d={ICON_PATHS.next} {...p} />;
 export const UndoIcon = (p: IconProps) => <Icon d={ICON_PATHS.undo} {...p} />;
 export const CheckIcon = (p: IconProps) => <Icon d={ICON_PATHS.check} {...p} />;
 export const CrossIcon = (p: IconProps) => <Icon d={ICON_PATHS.cross} {...p} />;

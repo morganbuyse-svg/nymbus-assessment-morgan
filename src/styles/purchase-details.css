@@ -1,0 +1,76 @@
+/* Purchase details (screen 13). Values come from design-reference/tokens.css. */
+.purchase-details__toggle {
+  align-self: center;
+  margin: -8px 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+}
+.purchase-details__toggle:hover:not(:disabled) {
+  text-decoration: none;
+}
+/* Underline the words only, as in the design. */
+.purchase-details__label {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.purchase-details__chevron {
+  display: grid;
+  transition: transform var(--time-press) var(--ease-settle);
+}
+.purchase-details__toggle[aria-expanded="true"] .purchase-details__chevron {
+  transform: rotate(-90deg);
+}
+.purchase-details {
+  position: relative;
+  margin-top: -4px;
+  padding: 14px var(--space-12) var(--space-12);
+  border-radius: 20px;
+  background: var(--canvas);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: rise-in 0.25s ease-out both;
+}
+.purchase-details[hidden] {
+  display: none;
+}
+.purchase-details__caret {
+  position: absolute;
+  left: 50%;
+  top: -7px;
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  border-radius: 3px;
+  background: var(--canvas);
+  transform: rotate(45deg);
+}
+.purchase-details__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+.purchase-details__info {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+.purchase-details__store,
+.purchase-details__amount {
+  display: block;
+}
+.purchase-details__store {
+  font: var(--heading-3);
+  line-height: 1.2;
+}
+.purchase-details__amount {
+  margin-top: 2px;
+  font: var(--support);
+  color: var(--ink-muted);
+}
+.purchase-details__mark {
+  min-height: 44px;
+  font: var(--label);
+}

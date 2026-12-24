@@ -7,9 +7,11 @@ import type { Action, Purchase, ReviewState } from "../domain/types";
 import "../../design-reference/motion.css";
 import "../styles/components.css";
 import "../styles/dashboard.css";
+import { Gauge, GaugeLegend } from "../ui/Gauge";
 import { CategoryBadge } from "../ui/CategoryBadge";
 import { MenuRow } from "../ui/MenuRow";
 import { softSheen, tintVar } from "../ui/color";
+import { PurchaseDetails } from "./PurchaseDetails";
 
 interface DashboardProps {
   state: ReviewState;
@@ -27,6 +29,7 @@ const BAR_SHEEN = softSheen(0.4);
 export function Dashboard({ state, dispatch, purchases }: DashboardProps) {
   const list = useMemo(() => [...purchases], [purchases]);
   const stats = useMemo(() => computeStats(list, state.ratings), [list, state.ratings]);
+  const byId = useMemo(() => new Map(list.map((p) => [p.id, p])), [list]);
   const mode = dashboardMode(state, list, DISCRETIONARY);
   const button = reviewButton(state, list, DISCRETIONARY);
 
@@ -68,11 +71,22 @@ export function Dashboard({ state, dispatch, purchases }: DashboardProps) {
       <section className="dashboard__top" aria-label="Worth-it rate">
         <MenuRow />
         {stats.showRate ? (
-          /* Task 7.1: the Gauge replaces this plain number, and the "Purchase details" button goes below it. */
-          <h1 className="dashboard__rate">
-            <span className="dashboard__rate-number">{stats.rate}%</span>
-            <span className="dashboard__rate-label">worth-it rate</span>
-          </h1>
+          <>
+            <Gauge
+              pieces={stats.gauge}
+              rate={stats.rate ?? 0}
+              purchases={byId}
+              selectedId={state.selectedId}
+              onSelect={(id) => dispatch({ type: "select", id })}
+            />
+            <GaugeLegend />
+            <PurchaseDetails
+              pieces={stats.gauge}
+              purchases={byId}
+              selectedId={state.selectedId}
+              dispatch={dispatch}
+            />
+          </>
         ) : (
           <>
             <h1 className="dashboard__left">{ratingsLeftText(stats.ratingsLeft)}</h1>

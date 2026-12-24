@@ -39,6 +39,10 @@
     "5.8 Write property test for the review button state": {
       "status": "passed",
       "lastRunTimestamp": 1798102311287
+    },
+    "8.2 Write property test for drag classification": {
+      "status": "passed",
+      "lastRunTimestamp": 1798102728615
     }
   },
   "executionHistory": {
@@ -693,6 +697,16 @@
         "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
         "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
         "timestamp": 1798100609605
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798102618627
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798102687762
       }
     ],
     "7.2 Build `PurchaseDetails`": [
@@ -700,6 +714,16 @@
         "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
         "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
         "timestamp": 1798100609662
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798102699887
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798102905229
       }
     ],
     "7.3 Write example tests for the gauge and purchase details": [
@@ -707,6 +731,16 @@
         "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
         "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
         "timestamp": 1798100609708
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798102926094
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798102987536
       }
     ],
     "8.1 Port `ratingFromDrag` and `shapeTransform` as `classifyDrag` and `shapeTransform`": [
@@ -714,6 +748,16 @@
         "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
         "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
         "timestamp": 1798100609759
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798102623328
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798102688479
       }
     ],
     "8.2 Write property test for drag classification": [
@@ -721,6 +765,16 @@
         "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
         "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
         "timestamp": 1798100609805
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798102713480
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798102906231
       }
     ],
     "8.3 Add pointer dragging to `ReviewCard`": [
@@ -728,6 +782,16 @@
         "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
         "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
         "timestamp": 1798100609849
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798102709855
+      },
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798102907099
       }
     ],
     "9. Checkpoint: everything works without motion": [
@@ -812,6 +876,20 @@
         "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
         "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
         "timestamp": 1798102460475
+      }
+    ],
+    "8. Add the drag": [
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798102907190
+      }
+    ],
+    "7. Add the gauge and purchase details": [
+      {
+        "executionId": "f0be1552-e66f-4910-9571-894e7748e313",
+        "chatSessionId": "sess_f3371aaa-0b95-4182-af28-52e73d6a2f53",
+        "timestamp": 1798102987579
       }
     ]
   }

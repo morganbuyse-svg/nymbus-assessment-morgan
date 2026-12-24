@@ -130,25 +130,25 @@ The plan builds the server and masking gate first, then the pure domain rules, t
 - [x] 6. Checkpoint: the review works from start to finish on sample data
   - Ensure all tests pass. Then run `npm start`, do the first review with buttons and keys, see nice job and the dashboard, reload partway through, and start a later review. Ask the user if questions arise.
 
-- [ ] 7. Add the gauge and purchase details
-  - [~] 7.1 Build a static `Gauge`
+- [x] 7. Add the gauge and purchase details
+  - [x] 7.1 Build a static `Gauge`
     - Draw the pieces with `gaugePiece` in `gaugeOrder`, with the knob at the rate, the legend, and a `slider` role with a spoken value. Arrow keys, taps and sliding select a purchase
     - _Requirements: 10.3, 10.4, 12.2, 12.9_
-  - [~] 7.2 Build `PurchaseDetails`
+  - [x] 7.2 Build `PurchaseDetails`
     - Add the "Purchase details" button with `aria-expanded`, the store, the amount and rating, previous and next in gauge order, "Mark worth it" or "Mark not worth it" updating everything straight away, the selected piece at 46px with the others faded, and Escape to close
     - Hide the button before five ratings
     - _Requirements: 10.5, 12.1, 12.3, 12.4, 12.5, 12.6, 12.7, 12.8_
-  - [~] 7.3 Write example tests for the gauge and purchase details
+  - [x] 7.3 Write example tests for the gauge and purchase details
     - Check opening, closing, Escape, `aria-expanded`, previous and next, and that changing a rating updates the figures
     - _Requirements: 12.1-12.9_
 
-- [ ] 8. Add the drag
-  - [~] 8.1 Port `ratingFromDrag` and `shapeTransform` as `classifyDrag` and `shapeTransform`
+- [x] 8. Add the drag
+  - [x] 8.1 Port `ratingFromDrag` and `shapeTransform` as `classifyDrag` and `shapeTransform`
     - _Requirements: 3.1, 3.2, 3.3, 5.2_
-  - [~] 8.2 Write property test for drag classification
+  - [x] 8.2 Write property test for drag classification
     - **Property 2: Drag classification**
     - **Validates: Requirements 3.1, 3.2, 3.3, 5.2**
-  - [~] 8.3 Add pointer dragging to `ReviewCard`
+  - [x] 8.3 Add pointer dragging to `ReviewCard`
     - The card and shape follow the finger, a short drag springs back, and a long one dispatches `rate`. The card turns grey with a "Leave out" label in the first 70px down
     - _Requirements: 3.1, 3.2, 3.3, 3.5, 5.1, 5.2_
 
