@@ -2,7 +2,7 @@
 
 ## Introduction
 
-Getting started takes someone new from "what is this?" to their first review. In a few taps they understand the value, say what they value, choose which spending is a choice for them, bring in purchases (sample data or a Plaid Sandbox test bank), see how many purchases came in over the last week, and land in the first review. They feel safe the whole way, and every problem screen gives them a way forward.
+Getting started takes someone new from "what is this?" to their first review. In a few taps they understand the value, say what they value, choose which spending feels most rewarding for them, bring in purchases (sample data or a Plaid Sandbox test bank), and land in their first review. They feel safe the whole way, and every problem screen gives them a way forward.
 
 This spec covers epic 1 and this version's part of epic 5 in `docs/epics.md`. Its screens are 01 to 09, 19, 20, 21, 22 and 25 in `design-reference/screens.md`, plus the settings sheet and one new problem screen (server not answering), both described below. Screens 19, 22 and 25 move into this version because, once Plaid is real, a slow or empty bank can happen and nobody should get stuck.
 
@@ -125,6 +125,8 @@ Not in this spec: the Spending and All tabs, changing a purchase's category, man
 ### Requirement 6: Make the first review work with any picks
 
 **User Story:** As a person with few or unusual picks, I want the first review to still work, so that I always get somewhere useful.
+
+
 
 #### Acceptance Criteria
 
