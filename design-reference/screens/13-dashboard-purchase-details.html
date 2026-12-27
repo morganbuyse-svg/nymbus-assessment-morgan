@@ -95,7 +95,35 @@
           </div>
           <button class="button" type="button" style="min-height: 44px; border-radius: var(--radius-full); background: none; box-shadow: #8A948B 0 0 0 1.5px inset; font-weight: 600; font-size: 15px">Mark not worth it</button>
         </div>
-        <button class="button button-primary" type="button" style="width: 100%; min-height: 54px; padding: 0 20px; border-radius: var(--radius-full); background: var(--ink); color: var(--surface); font-weight: 600; font-size: 17px; flex: none">Review 5 more</button>
+        <div class="motion-once next-cards" aria-hidden="true" style="position: relative; height: 158px; margin-bottom: -46px; flex: none; cursor: pointer; animation: rise-in 0.45s ease-out 0.1s both">
+          <div class="next-card" style="position: absolute; left: 0; right: 0; top: 0; height: 132px; box-sizing: border-box; border-radius: 28px; padding: 18px 20px; overflow: hidden; background: var(--category-subscriptions); color: var(--surface); transform: scaleX(0.84); box-shadow: var(--surface) 0 -1px 0 3px">
+            <span style="position: absolute; inset: 0; pointer-events: none; border-radius: 28px; background: var(--streak), linear-gradient(rgb(255 255 255 / 20%), rgb(255 255 255 / 0%) 40%); box-shadow: rgb(255 255 255 / 60%) 0 1.5px 0 inset"></span>
+          </div>
+          <div class="next-card" style="position: absolute; left: 0; right: 0; top: 13px; height: 132px; box-sizing: border-box; border-radius: 28px; padding: 18px 20px; overflow: hidden; background: var(--category-shopping); color: var(--ink); transform: scaleX(0.92); box-shadow: var(--surface) 0 -1px 0 3px">
+            <span style="position: absolute; inset: 0; pointer-events: none; border-radius: 28px; background: var(--streak), linear-gradient(rgb(255 255 255 / 20%), rgb(255 255 255 / 0%) 40%); box-shadow: rgb(255 255 255 / 60%) 0 1.5px 0 inset"></span>
+          </div>
+          <div class="next-card next-card-front" style="position: absolute; left: 0; right: 0; top: 26px; height: 132px; box-sizing: border-box; border-radius: 28px; padding: 18px 20px; overflow: hidden; background: #267EE0; color: var(--ink); transform: none; box-shadow: var(--surface) 0 -1px 0 3px">
+            <span style="position: absolute; inset: 0; pointer-events: none; border-radius: 28px; background: var(--streak), linear-gradient(rgb(255 255 255 / 20%), rgb(255 255 255 / 0%) 40%); box-shadow: rgb(255 255 255 / 60%) 0 1.5px 0 inset"></span>
+            <svg viewBox="0 0 100 100" style="position: absolute; right: 8px; top: -6px; width: 104px; height: 104px; overflow: visible">
+              <defs>
+                <linearGradient id="pkG" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"></stop>
+                  <stop offset="1" stop-color="#FFFFFF" stop-opacity=".32"></stop>
+                </linearGradient>
+              </defs>
+              <use href="#shape-dining" fill="#267EE0"></use>
+              <use href="#shape-dining" fill="url(#pkG)"></use>
+              <g transform="translate(29 29) scale(1.75)">
+                <use href="#icon-dining" fill="none" stroke="var(--ink)" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"></use>
+              </g>
+            </svg>
+            <span style="position: relative; display: flex; flex-direction: column; gap: 2px">
+              <span style="font-size: 19px; line-height: 1.2; font-weight: 600">Little Fig</span>
+              <span style="font-size: 36px; line-height: 1; font-weight: 700; letter-spacing: -0.04em">$88.50</span>
+            </span>
+          </div>
+        </div>
+        <button class="button button-primary" type="button" style="width: 100%; min-height: 54px; padding: 0 20px; border-radius: var(--radius-full); background: var(--ink); color: var(--surface); font-weight: 600; font-size: 17px; position: relative; box-shadow: var(--surface) 0 0 0 4px; flex: none">Review 5 more</button>
       </section>
       <div class="motion-once" style="background: var(--streak-tag), var(--sheen-worth-it); box-shadow: var(--gloss-edge), var(--raise-counter); border-radius: var(--radius-26); padding: 22px 20px 20px; display: flex; flex-direction: column; flex: none; animation: rise-in 0.45s ease-out 0.35s both">
         <span style="font-size: 64px; line-height: 1; font-weight: 700; letter-spacing: -0.05em">$408</span>

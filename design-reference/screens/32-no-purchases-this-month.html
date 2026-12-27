@@ -1,0 +1,174 @@
+<!doctype html>
+<!--
+  Screen 32: No purchases this month
+  Build the look from this page: copy its layout, styles, icons and drawings into your components.
+  What it does and where each button goes: ../screens.md
+  Picture: 32-no-purchases-this-month.png
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=390">
+  <title>No purchases this month</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&amp;display=swap">
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../motion.css">
+  <style>body { margin: 0; }</style>
+</head>
+<body>
+  <div style="position: relative; width: 390px; height: 844px; overflow: hidden; box-sizing: border-box; display: flex; flex-direction: column; background: var(--canvas); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.35; font-variant-numeric: tabular-nums">
+    <div class="spending-page" style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; padding: 6px 20px 24px; gap: 14px">
+      <div data-part="menu-row" style="margin: 0 -8px -8px; height: 56px; flex: none; display: flex; align-items: center; justify-content: space-between">
+        <div style="display: flex; min-width: 44px"></div>
+        <button class="button button-tertiary" type="button" style="background: none; min-height: 44px; padding: 0 8px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px">Manage</button>
+      </div>
+      <h1 style="margin: 0; font-size: 32px; line-height: 1.08; font-weight: 600; letter-spacing: -0.02em; flex: none">December spending</h1>
+      <div class="motion-once" style="flex: none; animation: rise-in 0.45s ease-out 0.05s both">
+        <div class="spending-carousel" role="region" aria-roledescription="carousel" aria-label="Spending graphs" tabindex="0" style="display: flex; gap: 10px; margin: 0 -20px; padding: 0 20px; scroll-padding: 0 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none">
+          <section aria-label="Spending by type" style="box-sizing: border-box; width: 326px; flex: none; scroll-snap-align: center; background: var(--surface); border-radius: var(--radius-26); padding: 16px 14px 18px; display: flex; flex-direction: column">
+            <h2 style="margin: 0 2px 10px; font-size: 17px; font-weight: 600">By type</h2>
+            <div style="flex: 1; display: flex; align-items: center; gap: 8px">
+              <div role="img" aria-label="Spending by category: " class="motion-once" style="position: relative; width: 134px; height: 134px; flex: none; animation: ring-chart-turn-in 0.55s var(--ease-settle) both">
+                <svg aria-hidden="true" viewBox="0 0 200 200" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible">
+                  <defs>
+                    <linearGradient id="spTL" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#D9F553"></stop>
+                      <stop offset="1" stop-color="#86E6C0"></stop>
+                    </linearGradient>
+                    <linearGradient id="spTG" x1="0" y1="0" x2="1" y2=".5">
+                      <stop offset=".3" stop-color="#FFFFFF" stop-opacity="0"></stop>
+                      <stop offset=".44" stop-color="#FFFFFF" stop-opacity=".5"></stop>
+                      <stop offset=".58" stop-color="#FFFFFF" stop-opacity="0"></stop>
+                    </linearGradient>
+                  </defs>
+                  <circle cx="100" cy="100" r="82" fill="none" stroke="var(--fill)" stroke-width="30"></circle>
+                </svg>
+                <svg aria-hidden="true" viewBox="0 0 200 200" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none">
+                  <circle cx="100" cy="100" r="82" fill="none" stroke="url(#spTG)" stroke-width="30"></circle>
+                </svg>
+                <div style="position: absolute; inset: 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center">
+                  <span style="font-size: 25px; line-height: 1.05; font-weight: 700; letter-spacing: -0.04em">$0</span>
+                  <span style="font-size: 13px; line-height: 1.15; color: #3F4842; margin-top: 3px">so far</span>
+                </div>
+              </div>
+              <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; margin-right: -8px">
+                <div aria-hidden="true" style="display: flex; flex-direction: column; gap: 14px; padding: 0 8px">
+                  <div style="display: flex; align-items: center; gap: 8px">
+                    <span style="width: 14px; height: 14px; border-radius: 5px; background: var(--fill)"></span>
+                    <span style="width: 92px; height: 10px; border-radius: 9px; background: var(--fill)"></span>
+                  </div>
+                  <div style="display: flex; align-items: center; gap: 8px">
+                    <span style="width: 14px; height: 14px; border-radius: 5px; background: var(--fill)"></span>
+                    <span style="width: 70px; height: 10px; border-radius: 9px; background: var(--fill)"></span>
+                  </div>
+                  <div style="display: flex; align-items: center; gap: 8px">
+                    <span style="width: 14px; height: 14px; border-radius: 5px; background: var(--fill)"></span>
+                    <span style="width: 82px; height: 10px; border-radius: 9px; background: var(--fill)"></span>
+                  </div>
+                  <div style="display: flex; align-items: center; gap: 8px">
+                    <span style="width: 14px; height: 14px; border-radius: 5px; background: var(--fill)"></span>
+                    <span style="width: 58px; height: 10px; border-radius: 9px; background: var(--fill)"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section aria-label="Worth it to you" style="box-sizing: border-box; width: 326px; flex: none; scroll-snap-align: center; background: var(--surface); border-radius: var(--radius-26); padding: 16px 14px 18px; display: flex; flex-direction: column">
+            <h2 style="margin: 0 2px 10px; font-size: 17px; font-weight: 600">Worth it to you</h2>
+            <div style="flex: 1; display: flex; align-items: center; gap: 8px">
+              <div role="img" aria-label="Worth-it mix: " class="motion-once" style="position: relative; width: 134px; height: 134px; flex: none; animation: ring-chart-turn-in 0.55s var(--ease-settle) both">
+                <svg aria-hidden="true" viewBox="0 0 200 200" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible">
+                  <defs>
+                    <linearGradient id="spWL" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#D9F553"></stop>
+                      <stop offset="1" stop-color="#86E6C0"></stop>
+                    </linearGradient>
+                    <linearGradient id="spWG" x1="0" y1="0" x2="1" y2=".5">
+                      <stop offset=".3" stop-color="#FFFFFF" stop-opacity="0"></stop>
+                      <stop offset=".44" stop-color="#FFFFFF" stop-opacity=".5"></stop>
+                      <stop offset=".58" stop-color="#FFFFFF" stop-opacity="0"></stop>
+                    </linearGradient>
+                  </defs>
+                  <circle cx="100" cy="100" r="82" fill="none" stroke="var(--fill)" stroke-width="30"></circle>
+                </svg>
+                <svg aria-hidden="true" viewBox="0 0 200 200" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none">
+                  <circle cx="100" cy="100" r="82" fill="none" stroke="url(#spWG)" stroke-width="30"></circle>
+                </svg>
+                <div style="position: absolute; inset: 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center">
+                  <span style="font-size: 25px; line-height: 1.05; font-weight: 700; letter-spacing: -0.04em">$0</span>
+                  <span style="font-size: 13px; line-height: 1.15; color: #3F4842; margin-top: 3px">worth it</span>
+                </div>
+              </div>
+              <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; margin-right: -8px">
+                <div aria-hidden="true" style="display: flex; flex-direction: column; gap: 14px; padding: 0 8px">
+                  <div style="display: flex; align-items: center; gap: 8px">
+                    <span style="width: 14px; height: 14px; border-radius: 5px; background: var(--fill)"></span>
+                    <span style="width: 74px; height: 10px; border-radius: 9px; background: var(--fill)"></span>
+                  </div>
+                  <div style="display: flex; align-items: center; gap: 8px">
+                    <span style="width: 14px; height: 14px; border-radius: 5px; background: var(--fill)"></span>
+                    <span style="width: 92px; height: 10px; border-radius: 9px; background: var(--fill)"></span>
+                  </div>
+                  <div style="display: flex; align-items: center; gap: 8px">
+                    <span style="width: 14px; height: 14px; border-radius: 5px; background: var(--fill)"></span>
+                    <span style="width: 64px; height: 10px; border-radius: 9px; background: var(--fill)"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+        <div role="group" aria-label="Graphs" style="display: flex; justify-content: center; height: 24px; margin: 8px 0 -4px">
+          <button class="button" type="button" aria-label="Spending by type" aria-current="true" style="background: none; padding: 0; width: 32px; height: 24px; display: grid; place-items: center">
+            <span style="display: block; height: 8px; border-radius: 9px; width: 24px; background: var(--ink); transition: width 0.25s, background-color 0.25s"></span>
+          </button>
+          <button class="button" type="button" aria-label="Worth it to you" aria-current="false" style="background: none; padding: 0; width: 32px; height: 24px; display: grid; place-items: center">
+            <span style="display: block; height: 8px; border-radius: 9px; width: 8px; background: #8E978F; transition: width 0.25s, background-color 0.25s"></span>
+          </button>
+        </div>
+      </div>
+      <div class="spending-list" style="flex: none; padding-top: 4px">
+        <h2 style="margin: 0 0 10px; font-size: 24px; line-height: 1.1; font-weight: 600; letter-spacing: -0.01em">Every purchase</h2>
+        <div style="background: var(--surface); border-radius: var(--radius-22); overflow: hidden; padding-bottom: 22px">
+          <ul aria-hidden="true" style="list-style: none; margin: 0; padding: 0">
+            <li style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-top: 0; opacity: 1">
+              <span style="width: 40px; height: 40px; border-radius: var(--radius-14); background: var(--fill); flex: none"></span>
+              <span style="flex: 1; display: flex; flex-direction: column; gap: 8px">
+                <span style="width: 128px; height: 11px; border-radius: 9px; background: var(--fill)"></span>
+                <span style="width: 84px; height: 9px; border-radius: 9px; background: #EEF1EC"></span>
+              </span>
+              <span style="width: 46px; height: 11px; border-radius: 9px; background: var(--fill)"></span>
+            </li>
+            <li style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-top: 1px solid #EEF1EC; opacity: 0.75">
+              <span style="width: 40px; height: 40px; border-radius: var(--radius-14); background: var(--fill); flex: none"></span>
+              <span style="flex: 1; display: flex; flex-direction: column; gap: 8px">
+                <span style="width: 96px; height: 11px; border-radius: 9px; background: var(--fill)"></span>
+                <span style="width: 104px; height: 9px; border-radius: 9px; background: #EEF1EC"></span>
+              </span>
+              <span style="width: 46px; height: 11px; border-radius: 9px; background: var(--fill)"></span>
+            </li>
+            <li style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-top: 1px solid #EEF1EC; opacity: 0.45">
+              <span style="width: 40px; height: 40px; border-radius: var(--radius-14); background: var(--fill); flex: none"></span>
+              <span style="flex: 1; display: flex; flex-direction: column; gap: 8px">
+                <span style="width: 142px; height: 11px; border-radius: 9px; background: var(--fill)"></span>
+                <span style="width: 72px; height: 9px; border-radius: 9px; background: #EEF1EC"></span>
+              </span>
+              <span style="width: 46px; height: 11px; border-radius: 9px; background: var(--fill)"></span>
+            </li>
+          </ul>
+          <div style="padding: 8px 24px 0; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px">
+            <h3 style="margin: 0; font-size: 19px; line-height: 1.2; font-weight: 600">No purchases yet this month</h3>
+            <p style="margin: 0; color: var(--ink-muted); font-size: 15px; text-wrap: balance">They show up here once your bank shares them.</p>
+            <button class="button button-secondary" type="button" style="margin: 10px 0 0; min-height: 48px; padding: 0 24px; border-radius: var(--radius-full); background: none; box-shadow: var(--line-strong) 0 0 0 1.5px inset; font-weight: 600">Check again</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <nav data-part="tab-bar" aria-label="Main" style="flex: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 8px 12px 14px; border-top: 1px solid var(--line); background: var(--canvas)">
+      <button class="button" type="button" style="background: none; min-height: 50px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: var(--ink-muted); font-size: 13px; font-weight: 600"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"></path></svg>Dashboard</button>
+      <button class="button" type="button" style="background: none; min-height: 50px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: var(--ink); font-size: 13px; font-weight: 600"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M21 12A9 9 0 1 1 12 3v9zM16 3.500A9 9 0 0 1 20.500 8H16z"></path></svg>Spending</button>
+    </nav>
+    <div aria-live="polite" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)"></div>
+  </div>
+</body>
+</html>

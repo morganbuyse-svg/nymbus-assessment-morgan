@@ -1242,7 +1242,7 @@
 
 /* ---------- Added December 26: shorter start, lock, finish ---------- */
 
-/* 04 Transform: the ring keeps turning from 01 while its cards gather. Replaces ring-speed-up-transform. */
+/* No longer used by 04, which follows 02 again. Use ring-speed-up-transform there. */
 @keyframes ring-gather {
   from {
     transform: rotate(-64deg);
@@ -1250,7 +1250,7 @@
   }
 }
 
-/* 08 to 09: when the purchases arrive, stop the loop, drop the shackle and settle the stickers. */
+/* Older version of 08 to 09. The running app may still use these, so remove them once the new 08 is built. */
 .is-ready .lock-loop {
   animation: none;
 }
@@ -1279,18 +1279,178 @@
   }
 }
 
+/* 10 to 11: the violet picture opens over the review. Use 0.7s, cubic-bezier(0.4, 0, 0.2, 1). */
+@keyframes finish-open {
+  from {
+    clip-path: circle(0% at 50% 50%);
+  }
+  to {
+    clip-path: circle(125% at 50% 50%);
+  }
+}
+
 /* 11 to 12: the violet picture closes into the gauge. Use 0.6s, cubic-bezier(0.5, 0, 0.3, 1). */
 @keyframes finish-close {
   from {
-    clip-path: circle(125% at 50% 23%);
+    clip-path: circle(125% at 50% 68%);
   }
   to {
-    clip-path: circle(0% at 50% 23%);
+    clip-path: circle(0% at 50% 68%);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .is-ready .lock-shackle, .is-ready .lock-sticker {
     animation: none;
+  }
+}
+
+
+/* ---------- Added December 26, later: intro is back, new sorting animation, purchase details ---------- */
+
+/* 12 and 29: the next cards rise a little under the pointer. */
+.next-card {
+  transition: top 0.25s var(--ease-settle);
+}
+.next-cards:hover .next-card-front {
+  top: 20px;
+}
+
+/* 08: category shapes circle the badge and stay upright. */
+.sort-orbit {
+  position: absolute;
+  inset: 0 auto auto 0;
+  animation: sort-orbit 44s linear infinite;
+}
+.sort-orbit-upright {
+  display: block;
+  animation: sort-orbit 44s linear infinite reverse;
+}
+@keyframes sort-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 08: one shape pops out from behind the badge. --shape-angle is its place on the circle, --shape-turn undoes that turn. */
+.sort-shape {
+  position: absolute;
+  inset: -46px auto auto -46px;
+  transform: rotate(var(--shape-angle)) translateY(-148px) rotate(var(--shape-turn));
+  animation: sort-shape-out 0.75s cubic-bezier(0.3, 1.45, 0.5, 1) both;
+}
+@keyframes sort-shape-out {
+  from {
+    transform: rotate(var(--shape-angle)) translateY(-20px) rotate(var(--shape-turn)) scale(0);
+  }
+}
+
+/* 08: a purchase card drops into the lock. Three cards share the 2.7s loop, 0.9s apart. */
+.sort-card {
+  position: absolute;
+  inset: -52px auto auto -40px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  box-sizing: border-box;
+  width: 80px;
+  height: 104px;
+  padding: 12px;
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: 0 12px 20px -8px rgb(18 20 19 / 50%);
+  animation: sort-card-in 2.7s linear infinite both;
+}
+@keyframes sort-card-in {
+  0% {
+    transform: translate(var(--card-start-x), -370px) rotate(var(--card-start-turn)) scale(1);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.45, 0.05, 0.7, 0.6);
+  }
+  38% {
+    transform: translate(0, -84px) rotate(0deg) scale(0.62);
+    opacity: 1;
+  }
+  46%, 100% {
+    transform: translate(0, -14px) scale(0.16);
+    opacity: 0;
+  }
+}
+
+/* 08: the lock swells as each card lands, and its open shackle bobs. */
+.sort-lock {
+  animation: sort-lock-swell 0.9s 0.1s ease-in-out infinite;
+}
+.sort-lock-shackle {
+  transform: translateY(-15px);
+  animation: sort-shackle-bob 1.8s ease-in-out infinite;
+}
+@keyframes sort-lock-swell {
+  0%, 26%, 80%, 100% {
+    transform: none;
+  }
+  46% {
+    transform: scale(1.08);
+  }
+}
+@keyframes sort-shackle-bob {
+  0%, 100% {
+    transform: translateY(-15px);
+  }
+  50% {
+    transform: translateY(-19px);
+  }
+}
+
+/* 08 to 09: add .is-sorted when the purchases are ready. The shackle shuts, then the lock shrinks away. */
+.sort-lock.is-sorted {
+  opacity: 0;
+  animation: sort-lock-done 0.9s cubic-bezier(0.4, 0, 0.4, 1) both;
+}
+.sort-lock.is-sorted .sort-lock-shackle {
+  transform: none;
+  animation: sort-shackle-shut 0.28s cubic-bezier(0.5, 0, 0.3, 1) both;
+}
+@keyframes sort-lock-done {
+  0% {
+    transform: none;
+    opacity: 1;
+  }
+  30% {
+    transform: scale(1.12);
+  }
+  58% {
+    transform: none;
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0);
+    opacity: 0;
+  }
+}
+@keyframes sort-shackle-shut {
+  from {
+    transform: translateY(-17px);
+  }
+}
+
+/* 31: purchase details slide in from the right. Use 0.28s, ease-settle. */
+@keyframes page-slide-in {
+  from {
+    transform: translateX(32px);
+    opacity: 0;
+  }
+}
+
+.is-paused .sort-orbit, .is-paused .sort-orbit-upright, .is-paused .sort-card, .is-paused .sort-lock, .is-paused .sort-lock-shackle {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sort-orbit, .sort-orbit-upright, .sort-shape, .sort-lock, .sort-lock-shackle {
+    animation: none;
+  }
+  .sort-card {
+    display: none;
   }
 }

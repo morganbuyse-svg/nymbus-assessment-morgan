@@ -17,20 +17,21 @@
 </head>
 <body>
   <div style="position: relative; width: 390px; height: 844px; overflow: hidden; box-sizing: border-box; display: flex; flex-direction: column; background: var(--canvas); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.35; font-variant-numeric: tabular-nums">
-    <div style="flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 6px 20px 24px; gap: 12px">
+    <div style="flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 6px 20px 40px; gap: 12px">
       <div data-part="menu-row" style="margin: 0 -8px; height: 56px; flex: none; display: flex; align-items: center; justify-content: space-between">
         <div style="display: flex; min-width: 44px">
-          <button class="button" type="button" aria-label="Back to step 1" style="width: 44px; height: 44px; border-radius: 50%; background: var(--fill); color: var(--ink); display: grid; place-items: center; flex: none">
+          <button class="button" type="button" aria-label="Back to step 2" style="width: 44px; height: 44px; border-radius: 50%; background: var(--fill); color: var(--ink); display: grid; place-items: center; flex: none">
             <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none">
               <path d="m15 18-6-6 6-6"></path>
             </svg>
           </button>
         </div>
-        <div role="img" aria-label="Step 2 of 2" style="flex: 1; display: flex; align-items: center; gap: 6px; margin: 0 14px">
+        <div role="img" aria-label="Step 3 of 3" style="flex: 1; display: flex; align-items: center; gap: 6px; margin: 0 14px">
+          <span style="flex: 1; height: 8px; border-radius: var(--radius-full); background: var(--ink)"></span>
           <span style="flex: 1; height: 8px; border-radius: var(--radius-full); background: var(--ink)"></span>
           <span style="flex: 1; height: 8px; border-radius: var(--radius-full); background: var(--ink)"></span>
         </div>
-        <span aria-hidden="true" style="font-weight: 600; font-size: 15px; padding-right: 8px">2 of 2</span>
+        <span aria-hidden="true" style="font-weight: 600; font-size: 15px; padding-right: 8px">3 of 3</span>
       </div>
       <h1 style="margin: 0; font-size: 32px; line-height: 1.08; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance">Connect with Plaid</h1>
       <p style="margin: 0; color: var(--ink-muted); font-size: 16px; line-height: 1.4">Bring in your purchases. Your bank login goes to Plaid, never to us.</p>
@@ -101,7 +102,7 @@
         </ul>
       </div>
       <button class="button button-primary" type="button" aria-busy="false" style="width: 100%; min-height: 54px; padding: 0 20px; border-radius: var(--radius-full); background: var(--ink); color: var(--surface); font-weight: 600; font-size: 17px">Choose my bank</button>
-      <button class="button button-tertiary" type="button" style="margin: -12px 0 0; align-self: center; min-height: 44px; padding: 0 8px; background: none; font-weight: 600; font-size: 15px; color: var(--ink); text-decoration: underline; text-underline-offset: 4px">Try sample data</button>
+      <button class="button button-tertiary" type="button" style="margin: 4px 0 0; align-self: center; min-height: 44px; padding: 0 8px; background: none; font-weight: 600; font-size: 15px; color: var(--ink); text-decoration: underline; text-underline-offset: 4px">Try sample data</button>
     </div>
     <div aria-live="polite" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)"></div>
   </div>

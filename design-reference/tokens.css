@@ -28,12 +28,23 @@
   --category-rides: #F2A600;
   --category-coffee: #EE7FAC;
   --category-subscriptions: #008A17; /* white text */
+  --category-fast-food: #E2483D;
+  --category-clothes: #7A3E9D;      /* white text */
+  --category-electronics: #16B5D8;
+  --category-books: #2F8F83;
+  --category-games: #57C785;
+  --category-fitness: #7F8F22;
+  --category-gas-and-parking: #9C5468; /* white text */
+  --category-personal-care: #F59B86;
+  --category-home-goods: #A0633A;   /* white text */
+  --category-pets: #4A5BA8;         /* white text */
+  --category-gifts: #C2347E;        /* white text */
   --category-health: #C06BD6;
   --category-travel: #4E9CB8;
-  --category-housing: #7E8781;
-  --category-groceries: #919A94;
-  --category-utilities: #6B746E;     /* white text */
-  --category-transit: #A3ABA5;
+  --category-housing: #7C64E8;
+  --category-groceries: #8DB32A;
+  --category-utilities: #E6D02A;
+  --category-transit: #D9606A;
   --category-everything-else: #A8957A;
   --category-none: #B1B8B2;      /* needs a category */
 
@@ -82,10 +93,11 @@
   --space-4: 4px;    /* label to detail */
   --space-8: 8px;    /* icon to text, chips */
   --space-12: 12px;  /* buttons side by side */
-  --space-16: 16px;  /* tag to heading, inside panels */
+  --space-16: 16px;  /* tag to heading, inside panels, above a tertiary button */
   --space-20: 20px;  /* screen margins */
-  --space-24: 24px;  /* below a picture, and under the last button */
+  --space-24: 24px;  /* below a picture, and under the last button when the tab bar shows */
   --space-28: 28px;  /* sections on the review screen */
+  --space-40: 40px;  /* under the last button on every other screen */
 
   /* Corners */
   --radius-14: 14px;    /* icon tiles */
@@ -127,7 +139,7 @@
   --time-clippings: 1.1s; /* paper clippings pop and fall */
   --time-carry: 1.6s;     /* ring speeds up between intro screens */
   --time-welcome: 2.7s;   /* spiral opens */
-  --time-finish: 2.9s;    /* nice job plays, then closes into the dashboard */
+  --time-finish: 3.2s;    /* nice job plays, then closes into the dashboard */
 }
 
 /* Base styles the screens rely on */
