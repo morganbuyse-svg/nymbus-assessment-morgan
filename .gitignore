@@ -27,3 +27,5 @@ coverage/
 .kiro/ai-log-trace.log
 
 .env
+
+tsconfig.tsbuildinfo

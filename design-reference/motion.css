@@ -461,7 +461,294 @@
   }
 }
 
-/* ---------- Importing: one 6.4s loop. Cards drop into the lock, stickers pop out, the lock shuts ---------- */
+/* ---------- Importing: one 6.4s loop. Cards glide into the lock and overlap, stickers float out, the lock closes softly ---------- */
+
+@keyframes lock-lift {
+  0% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1);
+  }
+  14.84% {
+    transform: translateY(-42px);
+    animation-timing-function: ease-in-out;
+  }
+  40.62% {
+    transform: translateY(-47px);
+    animation-timing-function: ease-in-out;
+  }
+  62.50% {
+    transform: translateY(-42px);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1);
+  }
+  78.12%, 100% {
+    transform: none;
+  }
+}
+
+@keyframes lock-breathe {
+  0% {
+    transform: none;
+    animation-timing-function: ease-in-out;
+  }
+  37.50% {
+    transform: translateY(5px) scale(1.012, 0.992);
+    animation-timing-function: ease-in-out;
+  }
+  65.62% {
+    transform: none;
+    animation-timing-function: ease-in-out;
+  }
+  76.56% {
+    transform: scale(1.022);
+    animation-timing-function: ease-in-out;
+  }
+  89.06%, 100% {
+    transform: none;
+  }
+}
+
+@keyframes lock-halo {
+  0%, 69.53% {
+    transform: scale(0.94);
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  75.78% {
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  95.31%, 100% {
+    transform: scale(1.2);
+    opacity: 0;
+  }
+}
+
+@keyframes lock-card-glide-1 {
+  0%, 3.91% {
+    transform: translate(-10px, -310px) rotate(-9deg);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.4, 0.05, 0.3, 1);
+  }
+  27.34% {
+    transform: translate(0px, 120px);
+    opacity: 1;
+  }
+  28.12%, 100% {
+    transform: translate(0px, 120px);
+    opacity: 0;
+  }
+}
+
+@keyframes lock-card-glide-2 {
+  0%, 11.72% {
+    transform: translate(12px, -310px) rotate(8deg);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.4, 0.05, 0.3, 1);
+  }
+  35.16% {
+    transform: translate(0px, 120px);
+    opacity: 1;
+  }
+  35.94%, 100% {
+    transform: translate(0px, 120px);
+    opacity: 0;
+  }
+}
+
+@keyframes lock-card-glide-3 {
+  0%, 19.53% {
+    transform: translate(-6px, -310px) rotate(-6deg);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.4, 0.05, 0.3, 1);
+  }
+  42.97% {
+    transform: translate(0px, 120px);
+    opacity: 1;
+  }
+  43.75%, 100% {
+    transform: translate(0px, 120px);
+    opacity: 0;
+  }
+}
+
+@keyframes lock-card-glide-4 {
+  0%, 27.34% {
+    transform: translate(8px, -310px) rotate(9deg);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.4, 0.05, 0.3, 1);
+  }
+  50.78% {
+    transform: translate(0px, 120px);
+    opacity: 1;
+  }
+  51.56%, 100% {
+    transform: translate(0px, 120px);
+    opacity: 0;
+  }
+}
+
+@keyframes lock-card-glide-5 {
+  0%, 35.16% {
+    transform: translate(-12px, -310px) rotate(-8deg);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.4, 0.05, 0.3, 1);
+  }
+  58.59% {
+    transform: translate(0px, 120px);
+    opacity: 1;
+  }
+  59.37%, 100% {
+    transform: translate(0px, 120px);
+    opacity: 0;
+  }
+}
+
+@keyframes lock-card-glide-6 {
+  0%, 42.97% {
+    transform: translate(6px, -310px) rotate(6deg);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.4, 0.05, 0.3, 1);
+  }
+  66.41% {
+    transform: translate(0px, 120px);
+    opacity: 1;
+  }
+  67.19%, 100% {
+    transform: translate(0px, 120px);
+    opacity: 0;
+  }
+}
+
+@keyframes lock-sticker-out-1 {
+  0%, 18.75% {
+    transform: translate(var(--start-x), var(--start-y)) rotate(0deg) scale(0.45);
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  23.44% {
+    opacity: 1;
+  }
+  39.84%, 91.41% {
+    transform: rotate(var(--tilt));
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  100% {
+    transform: rotate(var(--tilt)) translateY(-10px) scale(0.94);
+    opacity: 0;
+  }
+}
+
+@keyframes lock-sticker-out-2 {
+  0%, 26.56% {
+    transform: translate(var(--start-x), var(--start-y)) rotate(0deg) scale(0.45);
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  31.25% {
+    opacity: 1;
+  }
+  47.66%, 91.41% {
+    transform: rotate(var(--tilt));
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  100% {
+    transform: rotate(var(--tilt)) translateY(-10px) scale(0.94);
+    opacity: 0;
+  }
+}
+
+@keyframes lock-sticker-out-3 {
+  0%, 34.38% {
+    transform: translate(var(--start-x), var(--start-y)) rotate(0deg) scale(0.45);
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  39.06% {
+    opacity: 1;
+  }
+  55.47%, 91.41% {
+    transform: rotate(var(--tilt));
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  100% {
+    transform: rotate(var(--tilt)) translateY(-10px) scale(0.94);
+    opacity: 0;
+  }
+}
+
+@keyframes lock-sticker-out-4 {
+  0%, 42.19% {
+    transform: translate(var(--start-x), var(--start-y)) rotate(0deg) scale(0.45);
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  46.88% {
+    opacity: 1;
+  }
+  63.28%, 91.41% {
+    transform: rotate(var(--tilt));
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  100% {
+    transform: rotate(var(--tilt)) translateY(-10px) scale(0.94);
+    opacity: 0;
+  }
+}
+
+@keyframes lock-sticker-out-5 {
+  0%, 50.00% {
+    transform: translate(var(--start-x), var(--start-y)) rotate(0deg) scale(0.45);
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  54.69% {
+    opacity: 1;
+  }
+  71.09%, 91.41% {
+    transform: rotate(var(--tilt));
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  100% {
+    transform: rotate(var(--tilt)) translateY(-10px) scale(0.94);
+    opacity: 0;
+  }
+}
+
+@keyframes lock-sticker-out-6 {
+  0%, 57.81% {
+    transform: translate(var(--start-x), var(--start-y)) rotate(0deg) scale(0.45);
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  62.50% {
+    opacity: 1;
+  }
+  78.91%, 91.41% {
+    transform: rotate(var(--tilt));
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  100% {
+    transform: rotate(var(--tilt)) translateY(-10px) scale(0.94);
+    opacity: 0;
+  }
+}
+
+@keyframes lock-sticker-float {
+  from {
+    transform: translateY(4px) rotate(-1.5deg);
+  }
+  to {
+    transform: translateY(-5px) rotate(1.5deg);
+  }
+}
+
+/* ---------- Importing, earlier version: replaced by the softer lock above. Delete this section once screen 08 no longer uses it ---------- */
 
 @keyframes lock-shackle {
   0% {
@@ -840,6 +1127,74 @@
 @keyframes badge-turn {
   to {
     transform: rotate(360deg);
+  }
+}
+
+/* ---------- Practice card: plays once for 4.2s after a 0.5s wait, then rests. Stop it as soon as the person touches the card. Don't play it with reduced motion on ---------- */
+
+@keyframes practice-card-sway {
+  0%, 4% {
+    transform: none;
+  }
+  24%, 38% {
+    transform: translateX(74px) rotate(4deg);
+  }
+  58% {
+    transform: translateX(-10px);
+  }
+  72%, 86% {
+    transform: translateX(-74px) rotate(-4deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes practice-label-right {
+  0%, 10% {
+    opacity: 0;
+  }
+  22%, 38% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+@keyframes practice-label-left {
+  0%, 58% {
+    opacity: 0;
+  }
+  70%, 86% {
+    opacity: 1;
+  }
+  98%, 100% {
+    opacity: 0;
+  }
+}
+
+@keyframes practice-button-right {
+  0%, 12% {
+    transform: none;
+  }
+  24%, 38% {
+    transform: scale(1.05);
+  }
+  50%, 100% {
+    transform: none;
+  }
+}
+
+@keyframes practice-button-left {
+  0%, 60% {
+    transform: none;
+  }
+  72%, 86% {
+    transform: scale(1.05);
+  }
+  98%, 100% {
+    transform: none;
   }
 }
 

@@ -7,14 +7,14 @@ One section for each screen. The number matches the picture and the HTML file in
 | Introduction | 01 to 04 |
 | Setup | 05 to 07 |
 | Bringing in purchases | 08, 09 |
-| First review | 10, 11, 24 |
+| First review | 27, 10, 11, 24 |
 | Review tab (dashboard) | 12, 13 |
 | Spending tab | 14 |
 | All tab | 15 to 17, 23 |
 | Bank connection | 18, 19 |
 | When something goes wrong | 20 to 23, 25 |
 
-The usual path is 01, 02, 03, 04, 05, 06, 07, Plaid's window, 08, 09, 10, 11, 12.
+The usual path is 01, 02, 03, 04, 05, 06, 07, Plaid's window, 08, 09, 27, 10, 11, 12.
 
 ---
 
@@ -76,7 +76,7 @@ These rules cover 01 to 04.
 - **Button:** "Next, pick spending" goes to 06.
 - **States:**
   - Nothing is picked at the start, and the button is disabled until one is.
-  - A picked tile turns white, with a 2.5px `ink` outline and a check. It grows 5% and sets `aria-pressed`.
+  - A picked tile turns white, with a 2.5px `ink` outline and a check. It grows 3% and sets `aria-pressed`.
   - At five, the other tiles fade and are disabled until one is turned off.
   - Picks are kept when people go back.
 - **Sizes:** tiles are 66px tall, with a 14px label.
@@ -88,9 +88,11 @@ These rules cover 01 to 04.
 - **Words:** "Which of these feel like a choice?" Then "You'll only review the ones you pick. Rent stays out of it."
 - **Choices:** Dining out, Shopping, Going out, Rides, Coffee, Subscriptions, Health, Travel, Housing, Groceries, Utilities, Transit, Everything else. The picture shows six picked.
 - **Button:** "Next, bring in purchases" goes to 07. Back goes to 05.
-- **States:** an unpicked card is a pale tint with a plus. A picked card takes full color, casts `raise-picked`, shows a dark check and grows 3% over 0.35s. It sets `aria-pressed`.
-- **Sizes:** cards are 118px tall in two columns, 16px between rows. The list scrolls, and its last 28px fade out to show there is more.
-- **Color:** lighten each category color with `readableUnderInk`. Its sheen is `softSheen(0.26)`, wide and blurred with no hard edge.
+- **States:**
+  - Tiles are the same component as 05: the category's shape and icon, then its name. No limit on picks, so nothing fades.
+  - A picked tile turns white, with a 2.5px `ink` outline and a check. It grows 3% and sets `aria-pressed`.
+- **Sizes:** the same as 05: 66px tall, two columns, 14px label. The list scrolls, and its last 28px fade out to show there is more. The button stays in view.
+- **Color:** only the shape carries the category color.
 
 ### 07 Connect
 
@@ -112,7 +114,7 @@ These rules cover 01 to 04.
 - **Words:** "Categorizing your spending"
 - **Steps on a white card:** Connected, Collecting (then "Collected"), Sorting. Each is done, in progress or waiting, and that is also spoken.
 - **Buttons:** pause only. When the purchases are ready, go to 09. If the bank is slow, go to 22. If nothing came in, go to 25.
-- **Picture:** `picture-full`, white to pale blue. A yellow lock opens, masked purchase cards drop in, six category stickers pop out, and the lock shuts. One loop takes 6.4 seconds, and it repeats until the purchases are ready.
+- **Picture:** `picture-full`, white to pale blue. A yellow lock lifts open. Masked purchase cards glide in, each one starting before the last has landed. Six category stickers float out and keep drifting a little. The lock closes softly, and a pale blue glow fades out behind it. Everything eases in and out: no bounce, no squash, no slam. One loop takes 6.4 seconds, and it repeats until the purchases are ready.
 - **Reduced motion:** the finished, locked picture.
 
 ### 09 Last week
@@ -120,12 +122,23 @@ These rules cover 01 to 04.
 - **For:** giving people something before asking for anything.
 - **Words, on the badge:** "6 purchases in the last week". This is the screen's heading. Don't say that people chose them, because they haven't said so yet.
 - **Number:** every purchase from the last 7 days, except refunds.
-- **Button:** "Classify my choices" goes to 10. If there is nothing to review, it says "See my dashboard" and goes to 12.
+- **Button:** "Classify my choices" goes to 27 the first time, and to 10 after that. If there is nothing to review, it says "See my dashboard" and goes to 12.
 - **Picture:** `picture-full` in lime. A violet badge with 18 rounded spikes spins in once (`time-badge`). A light runs once around its edge and ends in a small sparkle. The badge then turns once every 60 seconds while its words stay still. It has a pause button.
 
 ---
 
 ## First review
+
+### 27 Practice card
+
+- **For:** teaching the swipe in a few seconds. It's shown once, just before the first review.
+- **Tag:** "Practice", with the same five steps below the heading, all empty.
+- **Words:** "Swipe right if it was worth it, left if not"
+- **Card:** the same card as 10, with a made-up purchase: "Movie night", "$24.00", and "This one doesn't count" in place of the date. The category tag is plain text here, with no arrow. A hand with two arrows sits bottom right. The first real purchase peeks out behind.
+- **Motion:** after half a second the card sways right with the "Worth it" label showing, then left with "Not worth it". The matching button grows 5% each time. It plays once, in 4.2 seconds, then rests. It stops as soon as the person touches the card.
+- **Moving on:** any swipe, button or arrow key goes to 10, with the same motion as a real rating. "Skip practice" (tertiary) goes there straight away.
+- **Never saved:** the practice rating isn't stored and isn't in any total, and it can't be undone.
+- **Reduced motion:** the card stays still. The words, hand and buttons say the same thing.
 
 ### 10 First review
 

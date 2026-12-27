@@ -26,7 +26,7 @@ The feel is white, clean and vibrant, with chunky, rounded, glossy shapes. It re
 
 ## Layout
 
-- Mobile first, 390 x 844, with 20px side margins.
+- Mobile first, 390 x 844. **One screen layout, shared by every screen:** 20px side margins, 24px from a picture to the text below it, 24px under the last button, and one heading size, `heading-1`. Set these once in the layout, never screen by screen.
 - Every screen and sheet is built in this order:
   1. **Menu row**, 56px tall. Back is on the left. Close, skip, pause or manage are on the right. Keep the space even when it is empty.
   2. **Tag**, such as "1 of 5". Always above the heading, never below or beside it.

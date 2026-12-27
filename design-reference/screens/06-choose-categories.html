@@ -1,7 +1,7 @@
 <!doctype html>
 <!--
   Screen 06: Choose categories
-  Reference only. Copy values and proportions from here, not the markup.
+  Build the look from this page: copy its layout, styles, icons and drawings into your components.
   What it does and where each button goes: ../screens.md
   Picture: 06-choose-categories.png
 -->
@@ -29,190 +29,272 @@
         <div style="display: flex; align-items: center; gap: 12px; min-width: 44px; justify-content: flex-end"></div>
       </div>
       <span style="align-self: flex-start; display: inline-block; padding: 4px 14px; border-radius: var(--radius-full); font-weight: 600; font-size: 15px; background: var(--streak-tag), var(--sheen-worth-it); box-shadow: var(--gloss-edge), var(--raise-counter)">Step 2 of 3</span>
-      <h1 style="margin: 0; font-size: 34px; line-height: 1.08; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance">Which of these feel like a choice?</h1>
+      <h1 style="margin: 0; font-size: 32px; line-height: 1.08; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance">Which of these feel like a choice?</h1>
       <p style="margin: 0; color: var(--ink-muted)">You’ll only review the ones you pick. Rent stays out of it.</p>
-      <div style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 14px; align-content: start; padding: 8px 8px 28px; margin: -4px -8px -12px; mask-image: linear-gradient(#000000 calc(100% - 28px), transparent)">
-        <button class="button" type="button" aria-pressed="true" style="position: relative; height: 118px; flex: none; border-radius: 24px; padding: 14px 14px 15px; background: linear-gradient(112deg, rgb(255 255 255 / 0%) 0%, rgb(255 255 255 / 3%) 11%, rgb(255 255 255 / 10.6%) 22%, rgb(255 255 255 / 19.6%) 33%, rgb(255 255 255 / 26%) 44%, rgb(255 255 255 / 19.6%) 55%, rgb(255 255 255 / 10.6%) 66%, rgb(255 255 255 / 3%) 77%, rgb(255 255 255 / 0%) 88%), linear-gradient(135deg, #599CE7, #3989E3); color: var(--ink); box-shadow: var(--raise-picked), rgb(255 255 255 / 60%) 0 1.5px 0 inset; transform: scale(1.03); z-index: 1; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1), box-shadow 0.25s; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; font-weight: 600; font-size: 16px; line-height: 1.15; text-align: left">
-          <span aria-hidden="true" style="position: relative; width: 42px; height: 42px; display: grid; place-items: center">
-            <svg viewBox="0 0 100 100" style="position: absolute; inset: 0; width: 42px; height: 42px"><use href="#shape-dining" fill="rgba(255,255,255,.5)"></use></svg>
-            <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: relative"><use href="#icon-dining"></use></svg>
-          </span>
-          <span>Dining out</span>
-          <span aria-hidden="true" style="position: absolute; top: 10px; right: 10px">
-            <span style="width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: var(--surface); display: grid; place-items: center">
-              <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none">
+      <div style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 8px; align-content: start; padding: 6px 10px 28px; margin: 0 -10px -12px; mask-image: linear-gradient(#000000 calc(100% - 28px), transparent)">
+        <button class="button" type="button" aria-pressed="true" style="position: relative; height: 66px; border-radius: var(--radius-22); padding: 8px 12px 8px 9px; transform: scale(1.03); z-index: 1; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); background: var(--surface); color: var(--ink); box-shadow: var(--ink) 0 0 0 2.5px inset; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; line-height: 1.2; text-align: left">
+          <span aria-hidden="true" style="position: relative; flex: none">
+            <svg aria-hidden="true" viewBox="0 0 100 100" style="display: block; width: 40px; height: 40px; overflow: visible">
+              <defs>
+                <linearGradient id="oG0" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#FFFFFF" stop-opacity=".6"></stop>
+                  <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop>
+                </linearGradient>
+              </defs>
+              <use href="#shape-dining" fill="var(--category-dining)"></use>
+              <use href="#shape-dining" fill="url(#oG0)"></use>
+              <g transform="translate(23.0 23.0) scale(2.25)">
+                <use href="#icon-dining" fill="none" stroke="var(--ink)" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"></use>
+              </g>
+            </svg>
+            <span style="position: absolute; top: -7px; left: -7px; width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: var(--surface); box-shadow: var(--surface) 0 0 0 2px; display: grid; place-items: center">
+              <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" style="flex: none">
                 <path d="M20 6 9 17l-5-5"></path>
               </svg>
             </span>
           </span>
+          <span style="min-width: 0">Dining out</span>
         </button>
-        <button class="button" type="button" aria-pressed="true" style="position: relative; height: 118px; flex: none; border-radius: 24px; padding: 14px 14px 15px; background: linear-gradient(112deg, rgb(255 255 255 / 0%) 0%, rgb(255 255 255 / 3%) 11%, rgb(255 255 255 / 10.6%) 22%, rgb(255 255 255 / 19.6%) 33%, rgb(255 255 255 / 26%) 44%, rgb(255 255 255 / 19.6%) 55%, rgb(255 255 255 / 10.6%) 66%, rgb(255 255 255 / 3%) 77%, rgb(255 255 255 / 0%) 88%), linear-gradient(135deg, #F68951, var(--category-shopping)); color: var(--ink); box-shadow: var(--raise-picked), rgb(255 255 255 / 60%) 0 1.5px 0 inset; transform: scale(1.03); z-index: 1; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1), box-shadow 0.25s; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; font-weight: 600; font-size: 16px; line-height: 1.15; text-align: left">
-          <span aria-hidden="true" style="position: relative; width: 42px; height: 42px; display: grid; place-items: center">
-            <svg viewBox="0 0 100 100" style="position: absolute; inset: 0; width: 42px; height: 42px"><use href="#shape-shopping" fill="rgba(255,255,255,.5)"></use></svg>
-            <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: relative"><use href="#icon-shopping"></use></svg>
-          </span>
-          <span>Shopping</span>
-          <span aria-hidden="true" style="position: absolute; top: 10px; right: 10px">
-            <span style="width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: var(--surface); display: grid; place-items: center">
-              <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none">
+        <button class="button" type="button" aria-pressed="true" style="position: relative; height: 66px; border-radius: var(--radius-22); padding: 8px 12px 8px 9px; transform: scale(1.03); z-index: 1; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); background: var(--surface); color: var(--ink); box-shadow: var(--ink) 0 0 0 2.5px inset; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; line-height: 1.2; text-align: left">
+          <span aria-hidden="true" style="position: relative; flex: none">
+            <svg aria-hidden="true" viewBox="0 0 100 100" style="display: block; width: 40px; height: 40px; overflow: visible">
+              <defs>
+                <linearGradient id="oG1" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#FFFFFF" stop-opacity=".6"></stop>
+                  <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop>
+                </linearGradient>
+              </defs>
+              <use href="#shape-shopping" fill="var(--category-shopping)"></use>
+              <use href="#shape-shopping" fill="url(#oG1)"></use>
+              <g transform="translate(23.0 23.0) scale(2.25)">
+                <use href="#icon-shopping" fill="none" stroke="var(--ink)" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"></use>
+              </g>
+            </svg>
+            <span style="position: absolute; top: -7px; left: -7px; width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: var(--surface); box-shadow: var(--surface) 0 0 0 2px; display: grid; place-items: center">
+              <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" style="flex: none">
                 <path d="M20 6 9 17l-5-5"></path>
               </svg>
             </span>
           </span>
+          <span style="min-width: 0">Shopping</span>
         </button>
-        <button class="button" type="button" aria-pressed="true" style="position: relative; height: 118px; flex: none; border-radius: 24px; padding: 14px 14px 15px; background: linear-gradient(112deg, rgb(255 255 255 / 0%) 0%, rgb(255 255 255 / 3%) 11%, rgb(255 255 255 / 10.6%) 22%, rgb(255 255 255 / 19.6%) 33%, rgb(255 255 255 / 26%) 44%, rgb(255 255 255 / 19.6%) 55%, rgb(255 255 255 / 10.6%) 66%, rgb(255 255 255 / 3%) 77%, rgb(255 255 255 / 0%) 88%), linear-gradient(135deg, #29C3A5, var(--category-going-out)); color: var(--ink); box-shadow: var(--raise-picked), rgb(255 255 255 / 60%) 0 1.5px 0 inset; transform: scale(1.03); z-index: 1; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1), box-shadow 0.25s; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; font-weight: 600; font-size: 16px; line-height: 1.15; text-align: left">
-          <span aria-hidden="true" style="position: relative; width: 42px; height: 42px; display: grid; place-items: center">
-            <svg viewBox="0 0 100 100" style="position: absolute; inset: 0; width: 42px; height: 42px"><use href="#shape-going-out" fill="rgba(255,255,255,.5)"></use></svg>
-            <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: relative"><use href="#icon-going-out"></use></svg>
-          </span>
-          <span>Going out</span>
-          <span aria-hidden="true" style="position: absolute; top: 10px; right: 10px">
-            <span style="width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: var(--surface); display: grid; place-items: center">
-              <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none">
+        <button class="button" type="button" aria-pressed="true" style="position: relative; height: 66px; border-radius: var(--radius-22); padding: 8px 12px 8px 9px; transform: scale(1.03); z-index: 1; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); background: var(--surface); color: var(--ink); box-shadow: var(--ink) 0 0 0 2.5px inset; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; line-height: 1.2; text-align: left">
+          <span aria-hidden="true" style="position: relative; flex: none">
+            <svg aria-hidden="true" viewBox="0 0 100 100" style="display: block; width: 40px; height: 40px; overflow: visible">
+              <defs>
+                <linearGradient id="oG2" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#FFFFFF" stop-opacity=".6"></stop>
+                  <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop>
+                </linearGradient>
+              </defs>
+              <use href="#shape-going-out" fill="var(--category-going-out)"></use>
+              <use href="#shape-going-out" fill="url(#oG2)"></use>
+              <g transform="translate(23.0 23.0) scale(2.25)">
+                <use href="#icon-going-out" fill="none" stroke="var(--ink)" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"></use>
+              </g>
+            </svg>
+            <span style="position: absolute; top: -7px; left: -7px; width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: var(--surface); box-shadow: var(--surface) 0 0 0 2px; display: grid; place-items: center">
+              <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" style="flex: none">
                 <path d="M20 6 9 17l-5-5"></path>
               </svg>
             </span>
           </span>
+          <span style="min-width: 0">Going out</span>
         </button>
-        <button class="button" type="button" aria-pressed="true" style="position: relative; height: 118px; flex: none; border-radius: 24px; padding: 14px 14px 15px; background: linear-gradient(112deg, rgb(255 255 255 / 0%) 0%, rgb(255 255 255 / 3%) 11%, rgb(255 255 255 / 10.6%) 22%, rgb(255 255 255 / 19.6%) 33%, rgb(255 255 255 / 26%) 44%, rgb(255 255 255 / 19.6%) 55%, rgb(255 255 255 / 10.6%) 66%, rgb(255 255 255 / 3%) 77%, rgb(255 255 255 / 0%) 88%), linear-gradient(135deg, #F4B429, var(--category-rides)); color: var(--ink); box-shadow: var(--raise-picked), rgb(255 255 255 / 60%) 0 1.5px 0 inset; transform: scale(1.03); z-index: 1; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1), box-shadow 0.25s; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; font-weight: 600; font-size: 16px; line-height: 1.15; text-align: left">
-          <span aria-hidden="true" style="position: relative; width: 42px; height: 42px; display: grid; place-items: center">
-            <svg viewBox="0 0 100 100" style="position: absolute; inset: 0; width: 42px; height: 42px"><use href="#shape-rides" fill="rgba(255,255,255,.5)"></use></svg>
-            <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: relative"><use href="#icon-rides"></use></svg>
-          </span>
-          <span>Rides</span>
-          <span aria-hidden="true" style="position: absolute; top: 10px; right: 10px">
-            <span style="width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: var(--surface); display: grid; place-items: center">
-              <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none">
+        <button class="button" type="button" aria-pressed="true" style="position: relative; height: 66px; border-radius: var(--radius-22); padding: 8px 12px 8px 9px; transform: scale(1.03); z-index: 1; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); background: var(--surface); color: var(--ink); box-shadow: var(--ink) 0 0 0 2.5px inset; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; line-height: 1.2; text-align: left">
+          <span aria-hidden="true" style="position: relative; flex: none">
+            <svg aria-hidden="true" viewBox="0 0 100 100" style="display: block; width: 40px; height: 40px; overflow: visible">
+              <defs>
+                <linearGradient id="oG3" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#FFFFFF" stop-opacity=".6"></stop>
+                  <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop>
+                </linearGradient>
+              </defs>
+              <use href="#shape-rides" fill="var(--category-rides)"></use>
+              <use href="#shape-rides" fill="url(#oG3)"></use>
+              <g transform="translate(23.0 23.0) scale(2.25)">
+                <use href="#icon-rides" fill="none" stroke="var(--ink)" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"></use>
+              </g>
+            </svg>
+            <span style="position: absolute; top: -7px; left: -7px; width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: var(--surface); box-shadow: var(--surface) 0 0 0 2px; display: grid; place-items: center">
+              <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" style="flex: none">
                 <path d="M20 6 9 17l-5-5"></path>
               </svg>
             </span>
           </span>
+          <span style="min-width: 0">Rides</span>
         </button>
-        <button class="button" type="button" aria-pressed="true" style="position: relative; height: 118px; flex: none; border-radius: 24px; padding: 14px 14px 15px; background: linear-gradient(112deg, rgb(255 255 255 / 0%) 0%, rgb(255 255 255 / 3%) 11%, rgb(255 255 255 / 10.6%) 22%, rgb(255 255 255 / 19.6%) 33%, rgb(255 255 255 / 26%) 44%, rgb(255 255 255 / 19.6%) 55%, rgb(255 255 255 / 10.6%) 66%, rgb(255 255 255 / 3%) 77%, rgb(255 255 255 / 0%) 88%), linear-gradient(135deg, #F193B9, var(--category-coffee)); color: var(--ink); box-shadow: var(--raise-picked), rgb(255 255 255 / 60%) 0 1.5px 0 inset; transform: scale(1.03); z-index: 1; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1), box-shadow 0.25s; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; font-weight: 600; font-size: 16px; line-height: 1.15; text-align: left">
-          <span aria-hidden="true" style="position: relative; width: 42px; height: 42px; display: grid; place-items: center">
-            <svg viewBox="0 0 100 100" style="position: absolute; inset: 0; width: 42px; height: 42px"><use href="#shape-coffee" fill="rgba(255,255,255,.5)"></use></svg>
-            <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: relative"><use href="#icon-coffee"></use></svg>
-          </span>
-          <span>Coffee</span>
-          <span aria-hidden="true" style="position: absolute; top: 10px; right: 10px">
-            <span style="width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: var(--surface); display: grid; place-items: center">
-              <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none">
+        <button class="button" type="button" aria-pressed="true" style="position: relative; height: 66px; border-radius: var(--radius-22); padding: 8px 12px 8px 9px; transform: scale(1.03); z-index: 1; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); background: var(--surface); color: var(--ink); box-shadow: var(--ink) 0 0 0 2.5px inset; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; line-height: 1.2; text-align: left">
+          <span aria-hidden="true" style="position: relative; flex: none">
+            <svg aria-hidden="true" viewBox="0 0 100 100" style="display: block; width: 40px; height: 40px; overflow: visible">
+              <defs>
+                <linearGradient id="oG4" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#FFFFFF" stop-opacity=".6"></stop>
+                  <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop>
+                </linearGradient>
+              </defs>
+              <use href="#shape-coffee" fill="var(--category-coffee)"></use>
+              <use href="#shape-coffee" fill="url(#oG4)"></use>
+              <g transform="translate(23.0 23.0) scale(2.25)">
+                <use href="#icon-coffee" fill="none" stroke="var(--ink)" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"></use>
+              </g>
+            </svg>
+            <span style="position: absolute; top: -7px; left: -7px; width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: var(--surface); box-shadow: var(--surface) 0 0 0 2px; display: grid; place-items: center">
+              <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" style="flex: none">
                 <path d="M20 6 9 17l-5-5"></path>
               </svg>
             </span>
           </span>
+          <span style="min-width: 0">Coffee</span>
         </button>
-        <button class="button" type="button" aria-pressed="true" style="position: relative; height: 118px; flex: none; border-radius: 24px; padding: 14px 14px 15px; background: linear-gradient(112deg, rgb(255 255 255 / 0%) 0%, rgb(255 255 255 / 3%) 11%, rgb(255 255 255 / 10.6%) 22%, rgb(255 255 255 / 19.6%) 33%, rgb(255 255 255 / 26%) 44%, rgb(255 255 255 / 19.6%) 55%, rgb(255 255 255 / 10.6%) 66%, rgb(255 255 255 / 3%) 77%, rgb(255 255 255 / 0%) 88%), linear-gradient(135deg, #49AC5A, #269C3A); color: var(--ink); box-shadow: var(--raise-picked), rgb(255 255 255 / 60%) 0 1.5px 0 inset; transform: scale(1.03); z-index: 1; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1), box-shadow 0.25s; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; font-weight: 600; font-size: 16px; line-height: 1.15; text-align: left">
-          <span aria-hidden="true" style="position: relative; width: 42px; height: 42px; display: grid; place-items: center">
-            <svg viewBox="0 0 100 100" style="position: absolute; inset: 0; width: 42px; height: 42px"><use href="#shape-subscriptions" fill="rgba(255,255,255,.5)"></use></svg>
-            <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: relative"><use href="#icon-subscriptions"></use></svg>
-          </span>
-          <span>Subscriptions</span>
-          <span aria-hidden="true" style="position: absolute; top: 10px; right: 10px">
-            <span style="width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: var(--surface); display: grid; place-items: center">
-              <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none">
+        <button class="button" type="button" aria-pressed="true" style="position: relative; height: 66px; border-radius: var(--radius-22); padding: 8px 12px 8px 9px; transform: scale(1.03); z-index: 1; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); background: var(--surface); color: var(--ink); box-shadow: var(--ink) 0 0 0 2.5px inset; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; line-height: 1.2; text-align: left">
+          <span aria-hidden="true" style="position: relative; flex: none">
+            <svg aria-hidden="true" viewBox="0 0 100 100" style="display: block; width: 40px; height: 40px; overflow: visible">
+              <defs>
+                <linearGradient id="oG5" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#FFFFFF" stop-opacity=".6"></stop>
+                  <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop>
+                </linearGradient>
+              </defs>
+              <use href="#shape-subscriptions" fill="var(--category-subscriptions)"></use>
+              <use href="#shape-subscriptions" fill="url(#oG5)"></use>
+              <g transform="translate(23.0 23.0) scale(2.25)">
+                <use href="#icon-subscriptions" fill="none" stroke="var(--ink)" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"></use>
+              </g>
+            </svg>
+            <span style="position: absolute; top: -7px; left: -7px; width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: var(--surface); box-shadow: var(--surface) 0 0 0 2px; display: grid; place-items: center">
+              <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" style="flex: none">
                 <path d="M20 6 9 17l-5-5"></path>
               </svg>
             </span>
           </span>
+          <span style="min-width: 0">Subscriptions</span>
         </button>
-        <button class="button" type="button" aria-pressed="false" style="position: relative; height: 118px; flex: none; border-radius: 24px; padding: 14px 14px 15px; background: linear-gradient(112deg, rgb(255 255 255 / 0%) 0%, rgb(255 255 255 / 6%) 11%, rgb(255 255 255 / 20%) 22%, rgb(255 255 255 / 37.6%) 33%, rgb(255 255 255 / 50%) 44%, rgb(255 255 255 / 37.6%) 55%, rgb(255 255 255 / 20%) 66%, rgb(255 255 255 / 6%) 77%, rgb(255 255 255 / 0%) 88%), linear-gradient(135deg, #F6EAF9, #F0DBF5); color: var(--ink); box-shadow: #E3BCED 0 0 0 1.5px inset; transform: none; z-index: 0; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1), box-shadow 0.25s; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; font-weight: 600; font-size: 16px; line-height: 1.15; text-align: left">
-          <span aria-hidden="true" style="position: relative; width: 42px; height: 42px; display: grid; place-items: center">
-            <svg viewBox="0 0 100 100" style="position: absolute; inset: 0; width: 42px; height: 42px"><use href="#shape-other" fill="#dcaee8"></use></svg>
-            <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: relative"><use href="#icon-health"></use></svg>
+        <button class="button" type="button" aria-pressed="false" style="position: relative; height: 66px; border-radius: var(--radius-22); padding: 8px 12px 8px 9px; transform: none; z-index: 0; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); background: none; color: var(--ink); box-shadow: var(--line-tile) 0 0 0 1.5px inset; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; line-height: 1.2; text-align: left">
+          <span aria-hidden="true" style="position: relative; flex: none">
+            <svg aria-hidden="true" viewBox="0 0 100 100" style="display: block; width: 40px; height: 40px; overflow: visible">
+              <defs>
+                <linearGradient id="oG6" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#FFFFFF" stop-opacity=".6"></stop>
+                  <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop>
+                </linearGradient>
+              </defs>
+              <use href="#shape-other" fill="var(--category-health)"></use>
+              <use href="#shape-other" fill="url(#oG6)"></use>
+              <g transform="translate(23.0 23.0) scale(2.25)">
+                <use href="#icon-health" fill="none" stroke="var(--ink)" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"></use>
+              </g>
+            </svg>
           </span>
-          <span>Health</span>
-          <span aria-hidden="true" style="position: absolute; top: 10px; right: 10px">
-            <span style="width: 28px; height: 28px; display: grid; place-items: center">
-              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex: none">
-                <path d="M12 5v14M5 12h14"></path>
-              </svg>
-            </span>
-          </span>
+          <span style="min-width: 0">Health</span>
         </button>
-        <button class="button" type="button" aria-pressed="false" style="position: relative; height: 118px; flex: none; border-radius: 24px; padding: 14px 14px 15px; background: linear-gradient(112deg, rgb(255 255 255 / 0%) 0%, rgb(255 255 255 / 6%) 11%, rgb(255 255 255 / 20%) 22%, rgb(255 255 255 / 37.6%) 33%, rgb(255 255 255 / 50%) 44%, rgb(255 255 255 / 37.6%) 55%, rgb(255 255 255 / 20%) 66%, rgb(255 255 255 / 6%) 77%, rgb(255 255 255 / 0%) 88%), linear-gradient(135deg, #E6F1F5, #D5E7EE); color: var(--ink); box-shadow: #AFD2DF 0 0 0 1.5px inset; transform: none; z-index: 0; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1), box-shadow 0.25s; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; font-weight: 600; font-size: 16px; line-height: 1.15; text-align: left">
-          <span aria-hidden="true" style="position: relative; width: 42px; height: 42px; display: grid; place-items: center">
-            <svg viewBox="0 0 100 100" style="position: absolute; inset: 0; width: 42px; height: 42px"><use href="#shape-other" fill="#9ec9d8"></use></svg>
-            <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: relative"><use href="#icon-travel"></use></svg>
+        <button class="button" type="button" aria-pressed="false" style="position: relative; height: 66px; border-radius: var(--radius-22); padding: 8px 12px 8px 9px; transform: none; z-index: 0; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); background: none; color: var(--ink); box-shadow: var(--line-tile) 0 0 0 1.5px inset; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; line-height: 1.2; text-align: left">
+          <span aria-hidden="true" style="position: relative; flex: none">
+            <svg aria-hidden="true" viewBox="0 0 100 100" style="display: block; width: 40px; height: 40px; overflow: visible">
+              <defs>
+                <linearGradient id="oG7" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#FFFFFF" stop-opacity=".6"></stop>
+                  <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop>
+                </linearGradient>
+              </defs>
+              <use href="#shape-other" fill="var(--category-travel)"></use>
+              <use href="#shape-other" fill="url(#oG7)"></use>
+              <g transform="translate(23.0 23.0) scale(2.25)">
+                <use href="#icon-travel" fill="none" stroke="var(--ink)" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"></use>
+              </g>
+            </svg>
           </span>
-          <span>Travel</span>
-          <span aria-hidden="true" style="position: absolute; top: 10px; right: 10px">
-            <span style="width: 28px; height: 28px; display: grid; place-items: center">
-              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex: none">
-                <path d="M12 5v14M5 12h14"></path>
-              </svg>
-            </span>
-          </span>
+          <span style="min-width: 0">Travel</span>
         </button>
-        <button class="button" type="button" aria-pressed="false" style="position: relative; height: 118px; flex: none; border-radius: 24px; padding: 14px 14px 15px; background: linear-gradient(112deg, rgb(255 255 255 / 0%) 0%, rgb(255 255 255 / 6%) 11%, rgb(255 255 255 / 20%) 22%, rgb(255 255 255 / 37.6%) 33%, rgb(255 255 255 / 50%) 44%, rgb(255 255 255 / 37.6%) 55%, rgb(255 255 255 / 20%) 66%, rgb(255 255 255 / 6%) 77%, rgb(255 255 255 / 0%) 88%), linear-gradient(135deg, #EEEFEE, #E1E3E2); color: var(--ink); box-shadow: #C7CBC8 0 0 0 1.5px inset; transform: none; z-index: 0; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1), box-shadow 0.25s; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; font-weight: 600; font-size: 16px; line-height: 1.15; text-align: left">
-          <span aria-hidden="true" style="position: relative; width: 42px; height: 42px; display: grid; place-items: center">
-            <svg viewBox="0 0 100 100" style="position: absolute; inset: 0; width: 42px; height: 42px"><use href="#shape-other" fill="#babfbc"></use></svg>
-            <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: relative"><use href="#icon-housing"></use></svg>
+        <button class="button" type="button" aria-pressed="false" style="position: relative; height: 66px; border-radius: var(--radius-22); padding: 8px 12px 8px 9px; transform: none; z-index: 0; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); background: none; color: var(--ink); box-shadow: var(--line-tile) 0 0 0 1.5px inset; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; line-height: 1.2; text-align: left">
+          <span aria-hidden="true" style="position: relative; flex: none">
+            <svg aria-hidden="true" viewBox="0 0 100 100" style="display: block; width: 40px; height: 40px; overflow: visible">
+              <defs>
+                <linearGradient id="oG8" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#FFFFFF" stop-opacity=".6"></stop>
+                  <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop>
+                </linearGradient>
+              </defs>
+              <use href="#shape-other" fill="var(--category-housing)"></use>
+              <use href="#shape-other" fill="url(#oG8)"></use>
+              <g transform="translate(23.0 23.0) scale(2.25)">
+                <use href="#icon-housing" fill="none" stroke="var(--ink)" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"></use>
+              </g>
+            </svg>
           </span>
-          <span>Housing</span>
-          <span aria-hidden="true" style="position: absolute; top: 10px; right: 10px">
-            <span style="width: 28px; height: 28px; display: grid; place-items: center">
-              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex: none">
-                <path d="M12 5v14M5 12h14"></path>
-              </svg>
-            </span>
-          </span>
+          <span style="min-width: 0">Housing</span>
         </button>
-        <button class="button" type="button" aria-pressed="false" style="position: relative; height: 118px; flex: none; border-radius: 24px; padding: 14px 14px 15px; background: linear-gradient(112deg, rgb(255 255 255 / 0%) 0%, rgb(255 255 255 / 6%) 11%, rgb(255 255 255 / 20%) 22%, rgb(255 255 255 / 37.6%) 33%, rgb(255 255 255 / 50%) 44%, rgb(255 255 255 / 37.6%) 55%, rgb(255 255 255 / 20%) 66%, rgb(255 255 255 / 6%) 77%, rgb(255 255 255 / 0%) 88%), linear-gradient(135deg, #F0F1F0, #E5E7E5); color: var(--ink); box-shadow: #CED2CF 0 0 0 1.5px inset; transform: none; z-index: 0; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1), box-shadow 0.25s; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; font-weight: 600; font-size: 16px; line-height: 1.15; text-align: left">
-          <span aria-hidden="true" style="position: relative; width: 42px; height: 42px; display: grid; place-items: center">
-            <svg viewBox="0 0 100 100" style="position: absolute; inset: 0; width: 42px; height: 42px"><use href="#shape-other" fill="#c3c7c4"></use></svg>
-            <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: relative"><use href="#icon-groceries"></use></svg>
+        <button class="button" type="button" aria-pressed="false" style="position: relative; height: 66px; border-radius: var(--radius-22); padding: 8px 12px 8px 9px; transform: none; z-index: 0; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); background: none; color: var(--ink); box-shadow: var(--line-tile) 0 0 0 1.5px inset; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; line-height: 1.2; text-align: left">
+          <span aria-hidden="true" style="position: relative; flex: none">
+            <svg aria-hidden="true" viewBox="0 0 100 100" style="display: block; width: 40px; height: 40px; overflow: visible">
+              <defs>
+                <linearGradient id="oG9" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#FFFFFF" stop-opacity=".6"></stop>
+                  <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop>
+                </linearGradient>
+              </defs>
+              <use href="#shape-other" fill="var(--category-groceries)"></use>
+              <use href="#shape-other" fill="url(#oG9)"></use>
+              <g transform="translate(23.0 23.0) scale(2.25)">
+                <use href="#icon-groceries" fill="none" stroke="var(--ink)" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"></use>
+              </g>
+            </svg>
           </span>
-          <span>Groceries</span>
-          <span aria-hidden="true" style="position: absolute; top: 10px; right: 10px">
-            <span style="width: 28px; height: 28px; display: grid; place-items: center">
-              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex: none">
-                <path d="M12 5v14M5 12h14"></path>
-              </svg>
-            </span>
-          </span>
+          <span style="min-width: 0">Groceries</span>
         </button>
-        <button class="button" type="button" aria-pressed="false" style="position: relative; height: 118px; flex: none; border-radius: 24px; padding: 14px 14px 15px; background: linear-gradient(112deg, rgb(255 255 255 / 0%) 0%, rgb(255 255 255 / 6%) 11%, rgb(255 255 255 / 20%) 22%, rgb(255 255 255 / 37.6%) 33%, rgb(255 255 255 / 50%) 44%, rgb(255 255 255 / 37.6%) 55%, rgb(255 255 255 / 20%) 66%, rgb(255 255 255 / 6%) 77%, rgb(255 255 255 / 0%) 88%), linear-gradient(135deg, #EDEEEE, #E1E3E1); color: var(--ink); box-shadow: #C6CAC8 0 0 0 1.5px inset; transform: none; z-index: 0; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1), box-shadow 0.25s; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; font-weight: 600; font-size: 16px; line-height: 1.15; text-align: left">
-          <span aria-hidden="true" style="position: relative; width: 42px; height: 42px; display: grid; place-items: center">
-            <svg viewBox="0 0 100 100" style="position: absolute; inset: 0; width: 42px; height: 42px"><use href="#shape-other" fill="#babebb"></use></svg>
-            <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: relative"><use href="#icon-utilities"></use></svg>
+        <button class="button" type="button" aria-pressed="false" style="position: relative; height: 66px; border-radius: var(--radius-22); padding: 8px 12px 8px 9px; transform: none; z-index: 0; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); background: none; color: var(--ink); box-shadow: var(--line-tile) 0 0 0 1.5px inset; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; line-height: 1.2; text-align: left">
+          <span aria-hidden="true" style="position: relative; flex: none">
+            <svg aria-hidden="true" viewBox="0 0 100 100" style="display: block; width: 40px; height: 40px; overflow: visible">
+              <defs>
+                <linearGradient id="oG10" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#FFFFFF" stop-opacity=".6"></stop>
+                  <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop>
+                </linearGradient>
+              </defs>
+              <use href="#shape-other" fill="var(--line-strong)"></use>
+              <use href="#shape-other" fill="url(#oG10)"></use>
+              <g transform="translate(23.0 23.0) scale(2.25)">
+                <use href="#icon-utilities" fill="none" stroke="var(--ink)" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"></use>
+              </g>
+            </svg>
           </span>
-          <span>Utilities</span>
-          <span aria-hidden="true" style="position: absolute; top: 10px; right: 10px">
-            <span style="width: 28px; height: 28px; display: grid; place-items: center">
-              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex: none">
-                <path d="M12 5v14M5 12h14"></path>
-              </svg>
-            </span>
-          </span>
+          <span style="min-width: 0">Utilities</span>
         </button>
-        <button class="button" type="button" aria-pressed="false" style="position: relative; height: 118px; flex: none; border-radius: 24px; padding: 14px 14px 15px; background: linear-gradient(112deg, rgb(255 255 255 / 0%) 0%, rgb(255 255 255 / 6%) 11%, rgb(255 255 255 / 20%) 22%, rgb(255 255 255 / 37.6%) 33%, rgb(255 255 255 / 50%) 44%, rgb(255 255 255 / 37.6%) 55%, rgb(255 255 255 / 20%) 66%, rgb(255 255 255 / 6%) 77%, rgb(255 255 255 / 0%) 88%), linear-gradient(135deg, #F2F3F2, #E9EBE9); color: var(--ink); box-shadow: #D6D9D7 0 0 0 1.5px inset; transform: none; z-index: 0; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1), box-shadow 0.25s; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; font-weight: 600; font-size: 16px; line-height: 1.15; text-align: left">
-          <span aria-hidden="true" style="position: relative; width: 42px; height: 42px; display: grid; place-items: center">
-            <svg viewBox="0 0 100 100" style="position: absolute; inset: 0; width: 42px; height: 42px"><use href="#shape-other" fill="#ccd1ce"></use></svg>
-            <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: relative"><use href="#icon-transit"></use></svg>
+        <button class="button" type="button" aria-pressed="false" style="position: relative; height: 66px; border-radius: var(--radius-22); padding: 8px 12px 8px 9px; transform: none; z-index: 0; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); background: none; color: var(--ink); box-shadow: var(--line-tile) 0 0 0 1.5px inset; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; line-height: 1.2; text-align: left">
+          <span aria-hidden="true" style="position: relative; flex: none">
+            <svg aria-hidden="true" viewBox="0 0 100 100" style="display: block; width: 40px; height: 40px; overflow: visible">
+              <defs>
+                <linearGradient id="oG11" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#FFFFFF" stop-opacity=".6"></stop>
+                  <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop>
+                </linearGradient>
+              </defs>
+              <use href="#shape-other" fill="var(--category-transit)"></use>
+              <use href="#shape-other" fill="url(#oG11)"></use>
+              <g transform="translate(23.0 23.0) scale(2.25)">
+                <use href="#icon-transit" fill="none" stroke="var(--ink)" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"></use>
+              </g>
+            </svg>
           </span>
-          <span>Transit</span>
-          <span aria-hidden="true" style="position: absolute; top: 10px; right: 10px">
-            <span style="width: 28px; height: 28px; display: grid; place-items: center">
-              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex: none">
-                <path d="M12 5v14M5 12h14"></path>
-              </svg>
-            </span>
-          </span>
+          <span style="min-width: 0">Transit</span>
         </button>
-        <button class="button" type="button" aria-pressed="false" style="position: relative; height: 118px; flex: none; border-radius: 24px; padding: 14px 14px 15px; background: linear-gradient(112deg, rgb(255 255 255 / 0%) 0%, rgb(255 255 255 / 6%) 11%, rgb(255 255 255 / 20%) 22%, rgb(255 255 255 / 37.6%) 33%, rgb(255 255 255 / 50%) 44%, rgb(255 255 255 / 37.6%) 55%, rgb(255 255 255 / 20%) 66%, rgb(255 255 255 / 6%) 77%, rgb(255 255 255 / 0%) 88%), linear-gradient(135deg, #F3F0EC, #EAE6DF); color: var(--ink); box-shadow: #D8CFC3 0 0 0 1.5px inset; transform: none; z-index: 0; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1), box-shadow 0.25s; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; font-weight: 600; font-size: 16px; line-height: 1.15; text-align: left">
-          <span aria-hidden="true" style="position: relative; width: 42px; height: 42px; display: grid; place-items: center">
-            <svg viewBox="0 0 100 100" style="position: absolute; inset: 0; width: 42px; height: 42px"><use href="#shape-other" fill="#cfc5b6"></use></svg>
-            <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: relative"><use href="#icon-everything-else"></use></svg>
+        <button class="button" type="button" aria-pressed="false" style="position: relative; height: 66px; border-radius: var(--radius-22); padding: 8px 12px 8px 9px; transform: none; z-index: 0; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); background: none; color: var(--ink); box-shadow: var(--line-tile) 0 0 0 1.5px inset; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; line-height: 1.2; text-align: left">
+          <span aria-hidden="true" style="position: relative; flex: none">
+            <svg aria-hidden="true" viewBox="0 0 100 100" style="display: block; width: 40px; height: 40px; overflow: visible">
+              <defs>
+                <linearGradient id="oG12" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#FFFFFF" stop-opacity=".6"></stop>
+                  <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop>
+                </linearGradient>
+              </defs>
+              <use href="#shape-other" fill="var(--category-everything-else)"></use>
+              <use href="#shape-other" fill="url(#oG12)"></use>
+              <g transform="translate(23.0 23.0) scale(2.25)">
+                <use href="#icon-everything-else" fill="none" stroke="var(--ink)" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"></use>
+              </g>
+            </svg>
           </span>
-          <span>Everything else</span>
-          <span aria-hidden="true" style="position: absolute; top: 10px; right: 10px">
-            <span style="width: 28px; height: 28px; display: grid; place-items: center">
-              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex: none">
-                <path d="M12 5v14M5 12h14"></path>
-              </svg>
-            </span>
-          </span>
+          <span style="min-width: 0">Everything else</span>
         </button>
       </div>
       <button class="button button-primary" type="button" style="width: 100%; min-height: 54px; padding: 0 20px; border-radius: var(--radius-full); background: var(--ink); color: var(--surface); font-weight: 600; font-size: 17px">Next, bring in purchases</button>

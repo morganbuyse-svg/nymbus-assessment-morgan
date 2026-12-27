@@ -1,6 +1,6 @@
 # Start here
 
-This is the design for the app: the rules, the values, and all 25 screens. It was wireframed in Claude Code. The app itself gets built from it, as clean components. File paths below start at the project root.
+This is the design for the app: the rules, the values, and all the screens. It was wireframed in Claude Code. The app itself gets built from it, as clean components. File paths below start at the project root.
 
 ## Read in this order
 
@@ -18,7 +18,7 @@ This is the design for the app: the rules, the values, and all 25 screens. It wa
 | `design-reference/helpers.js` | The maths: category shapes, readable colors, swipe distances, gauge pieces |
 | `design-reference/sample-data.json` | The made-up purchases in the pictures, and the totals they should add up to |
 | `design-reference/screens/NN-name.png` | What the screen looks like, finished, at 390 x 844 |
-| `design-reference/screens/NN-name.html` | The same screen as a still page, for exact values |
+| `design-reference/screens/NN-name.html` | The same screen as a still page, to build the look from |
 | `design-reference/system/` | Pictures of the tokens, type, buttons, tiles and components |
 
 ## If two files disagree
@@ -27,7 +27,7 @@ Follow the approved spec first, then `design-system.md`, then `screens.md`, then
 
 ## Two things to know
 
-- **The HTML files are pictures you can measure, not app code.** Their styles are inline and nothing is clickable. Build components, and don't copy the markup.
+- **For looks, build from the HTML files.** Copy their layout, styles, icons and drawings into your components. Nothing in them is clickable, so behavior comes from the spec and `screens.md`.
 - **Some of this is still open.** The app name and the icon set aren't chosen. See the end of `screens.md`.
 
 ## Changing the design later
