@@ -126,7 +126,8 @@
   --time-badge: 1s;       /* badge spins in */
   --time-clippings: 1.1s; /* paper clippings pop and fall */
   --time-carry: 1.6s;     /* ring speeds up between intro screens */
-  --time-welcome: 1.9s;   /* spiral opens */
+  --time-welcome: 2.7s;   /* spiral opens */
+  --time-finish: 2.9s;    /* nice job plays, then closes into the dashboard */
 }
 
 /* Base styles the screens rely on */

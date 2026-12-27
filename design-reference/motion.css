@@ -1238,3 +1238,59 @@
     opacity: 1;
   }
 }
+
+
+/* ---------- Added December 26: shorter start, lock, finish ---------- */
+
+/* 04 Transform: the ring keeps turning from 01 while its cards gather. Replaces ring-speed-up-transform. */
+@keyframes ring-gather {
+  from {
+    transform: rotate(-64deg);
+    opacity: 1;
+  }
+}
+
+/* 08 to 09: when the purchases arrive, stop the loop, drop the shackle and settle the stickers. */
+.is-ready .lock-loop {
+  animation: none;
+}
+.is-ready .lock-shackle {
+  animation: lock-shut 0.45s cubic-bezier(0.45, 0, 0.25, 1);
+}
+.is-ready .lock-sticker {
+  animation: lock-sticker-settle 0.5s 0.2s cubic-bezier(0.3, 1.4, 0.5, 1) backwards;
+}
+@keyframes lock-shut {
+  from {
+    transform: translateY(-44px);
+  }
+}
+@keyframes lock-sticker-settle {
+  from {
+    transform: rotate(var(--tilt)) scale(0.82);
+  }
+}
+
+/* 09: the number lands on the lock once it is shut. Use 0.6s, 0.4s delay, cubic-bezier(0.3, 1.4, 0.5, 1). */
+@keyframes count-land {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+}
+
+/* 11 to 12: the violet picture closes into the gauge. Use 0.6s, cubic-bezier(0.5, 0, 0.3, 1). */
+@keyframes finish-close {
+  from {
+    clip-path: circle(125% at 50% 23%);
+  }
+  to {
+    clip-path: circle(0% at 50% 23%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-ready .lock-shackle, .is-ready .lock-sticker {
+    animation: none;
+  }
+}

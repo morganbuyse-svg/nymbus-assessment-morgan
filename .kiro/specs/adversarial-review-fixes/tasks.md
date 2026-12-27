@@ -84,7 +84,7 @@ Ten defects from the adversarial review are fixed in handoff order: B1 to B6 (se
     - Run the full suite and `tsc`, then `.kiro/scripts/scan-secrets.sh`
     - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9, 3.10, 3.11, 3.12, 3.13_
 
-- [~] 8. Checkpoint: final
+- [x] 8. Checkpoint: final
   - Confirm the visual check by hand against the screens, then offer a local commit after the secrets scan. Ask the user if questions arise.
 
 ## Notes

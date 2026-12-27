@@ -19,7 +19,8 @@ This is the design for the app: the rules, the values, and all the screens. It w
 | `design-reference/sample-data.json` | The made-up purchases in the pictures, and the totals they should add up to |
 | `design-reference/screens/NN-name.png` | What the screen looks like, finished, at 390 x 844 |
 | `design-reference/screens/NN-name.html` | The same screen as a still page, to build the look from |
-| `design-reference/system/` | Pictures of the tokens, type, buttons, tiles and components |
+| `design-reference/motion/` | Frames of the three hardest animations, in order: the lock closing, the shredder, and the finish turning into the dashboard |
+| `design-reference/system/` | Pictures of the tokens, type, buttons, tiles and components. The rating buttons and tab bar in them are older than the screens, so follow screens 10, 12 and 14 for those |
 
 ## If two files disagree
 

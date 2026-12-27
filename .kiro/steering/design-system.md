@@ -29,7 +29,7 @@ The feel is white, clean and vibrant, with chunky, rounded, glossy shapes. It re
 - Mobile first, 390 x 844. **One screen layout, shared by every screen:** 20px side margins, 24px from a picture to the text below it, 24px under the last button, and one heading size, `heading-1`. Set these once in the layout, never screen by screen.
 - Every screen and sheet is built in this order:
   1. **Menu row**, 56px tall. Back is on the left. Close, skip, pause or manage are on the right. Keep the space even when it is empty.
-  2. **Tag**, such as "1 of 5". Always above the heading, never below or beside it.
+  2. **Tag**, such as "1 of 5". Always above the heading, never below or beside it. Setup steps have no tag: their progress bar sits in the menu row.
   3. **Heading**
   4. **Supporting text**, if needed
 - On picture screens, the menu row sits over the picture with translucent white buttons. The tag and heading go below the picture.
@@ -54,11 +54,13 @@ Every button has default, hover, focus, pressed and disabled states. Primary and
 
 - **Tag:** `radius-full`, 15px, weight 600, 4px by 14px padding, `sheen-worth-it`.
 - **Review card:** `radius-32`, category color, `streak` on top. Category tag top left, category shape top right, and store, amount and date bottom left. It fills the space between the header and the rating buttons.
-- **Rating buttons:** Not worth it, Leave out, Worth it, in that order, 12px apart.
+- **Rating buttons:** two large tiles, Not worth it and Worth it, 92px tall and 12px apart, with a small Leave out pill below. See screen 10.
+- **Progress bar:** three bars, 8px tall, 6px apart. `ink` for finished and current steps, `track` for the rest. Always beside words such as "1 of 3".
+- **Donut:** 23px thick with small gaps, a total in the middle, and a list beside it that names every slice. See screen 14.
 - **Gauge:** a half circle that shows the worth-it rate. See screen 12.
 - **Panel:** `surface`, `radius-22`, no shadow.
 - **Sheet:** rises from the bottom over a dark overlay, with rounded top corners and a close button.
-- **Tab bar:** Review, Spending, All. Hidden during setup and the first review.
+- **Tab bar:** Dashboard, Spending. Hidden during setup and the first review.
 - **Icons:** 24px grid, 2px line, rounded ends. The ones in the pictures are placeholders.
 - **Category shapes:** a circle with a wavy edge, one for each category. Use `categoryShape` and `CATEGORY_SHAPES` in `helpers.js`.
 - **Sheen:** a two-color gradient at 135deg, with a soft white diagonal streak at 112deg on top. For the total card, tags, review cards and pictures. Never on panels or rows.
@@ -66,8 +68,8 @@ Every button has default, hover, focus, pressed and disabled states. Primary and
 ## Motion
 
 1. Motion follows an action: a swipe, a rating, or opening a screen.
-2. Anything that moves by itself for more than 5 seconds needs a 44px pause and play button (WCAG 2.2, 2.2.2). That covers the four intro screens, importing and last week. The choice carries across the intro screens.
-3. Animate only transform and opacity. The grey on a left-out card is the one exception.
+2. Anything that moves by itself for more than 5 seconds needs a 44px pause and play button (WCAG 2.2, 2.2.2). That covers the two intro screens and importing. The choice carries across the intro screens.
+3. Animate only transform and opacity, with no exceptions for masks, filters or blurs. The circle that opens setup and closes the finish uses `clip-path`, once each.
 4. Default curve: `ease-settle`. The other curves and lengths are in the tokens.
 5. A new card's shape pops in: scale 0.4 to 1.1 to 1, rotate -40 to 6 to 0 degrees, over `time-enter`. It then swells to 1.05 and back twice, and stops.
 6. While dragging, the shape follows the finger. Use `shapeTransform` in `helpers.js`.
@@ -81,7 +83,7 @@ Every button has default, hover, focus, pressed and disabled states. Primary and
 3. Pending purchases are never in a total. Show them in gray, and separately as "+ $72.00 pending".
 4. Refunds show a plus sign and are never put up for review.
 5. Cents in lists, whole dollars in headline numbers. Digits line up (`tabular-nums`).
-6. Stats wait for five ratings, so a percentage never rests on one or two purchases.
+6. Stats show from the first rating, and always say how many ratings they rest on, such as "From 3 ratings".
 7. The worth-it rate is by amount: money rated worth it, divided by money rated. Left-out purchases count in neither.
 
 ## Voice

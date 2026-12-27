@@ -17,22 +17,27 @@
 </head>
 <body>
   <div style="position: relative; width: 390px; height: 844px; overflow: hidden; box-sizing: border-box; display: flex; flex-direction: column; background: var(--canvas); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.35; font-variant-numeric: tabular-nums">
-    <div style="flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 6px 20px 24px; gap: 12px">
+    <div style="position: relative; background: var(--canvas); flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 6px 20px 24px; gap: 12px">
       <div data-part="menu-row" style="margin: 0 -8px; height: 56px; flex: none; display: flex; align-items: center; justify-content: space-between">
         <div style="display: flex; min-width: 44px">
-          <button class="button" type="button" aria-label="Back to values" style="width: 44px; height: 44px; border-radius: 50%; background: var(--fill); color: var(--ink); display: grid; place-items: center; flex: none">
+          <button class="button" type="button" aria-label="Back" style="width: 44px; height: 44px; border-radius: 50%; background: var(--fill); color: var(--ink); display: grid; place-items: center; flex: none">
             <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none">
               <path d="m15 18-6-6 6-6"></path>
             </svg>
           </button>
         </div>
-        <div style="display: flex; align-items: center; gap: 12px; min-width: 44px; justify-content: flex-end"></div>
+        <div style="flex: 1; display: flex; align-items: center">
+          <div role="img" aria-label="Step 1 of 2" style="flex: 1; display: flex; align-items: center; gap: 6px; margin: 0 14px">
+            <span style="flex: 1; height: 8px; border-radius: var(--radius-full); background: var(--ink)"></span>
+            <span style="flex: 1; height: 8px; border-radius: var(--radius-full); background: var(--track)"></span>
+          </div>
+          <span aria-hidden="true" style="font-weight: 600; font-size: 15px; padding-right: 8px">1 of 2</span>
+        </div>
       </div>
-      <span style="align-self: flex-start; display: inline-block; padding: 4px 14px; border-radius: var(--radius-full); font-weight: 600; font-size: 15px; background: var(--streak-tag), var(--sheen-worth-it); box-shadow: var(--gloss-edge), var(--raise-counter)">Step 2 of 3</span>
       <h1 style="margin: 0; font-size: 32px; line-height: 1.08; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance">Which of these feel like a choice?</h1>
       <p style="margin: 0; color: var(--ink-muted)">You’ll only review the ones you pick. Rent stays out of it.</p>
       <div style="flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 8px; align-content: start; padding: 6px 10px 28px; margin: 0 -10px -12px; mask-image: linear-gradient(#000000 calc(100% - 28px), transparent)">
-        <button class="button" type="button" aria-pressed="true" style="position: relative; height: 66px; border-radius: var(--radius-22); padding: 8px 12px 8px 9px; transform: scale(1.03); z-index: 1; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); background: var(--surface); color: var(--ink); box-shadow: var(--ink) 0 0 0 2.5px inset; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; line-height: 1.2; text-align: left">
+        <button class="button value-tile" type="button" aria-pressed="true" style="position: relative; height: 66px; border-radius: var(--radius-22); padding: 8px 12px 8px 9px; transform: scale(1.03); z-index: 1; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); background: var(--surface); color: var(--ink); box-shadow: var(--ink) 0 0 0 2.5px inset; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; line-height: 1.2; text-align: left">
           <span aria-hidden="true" style="position: relative; flex: none">
             <svg aria-hidden="true" viewBox="0 0 100 100" style="display: block; width: 40px; height: 40px; overflow: visible">
               <defs>
@@ -41,7 +46,7 @@
                   <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop>
                 </linearGradient>
               </defs>
-              <use href="#shape-dining" fill="var(--category-dining)"></use>
+              <use href="#shape-dining" fill="#267EE0"></use>
               <use href="#shape-dining" fill="url(#oG0)"></use>
               <g transform="translate(23.0 23.0) scale(2.25)">
                 <use href="#icon-dining" fill="none" stroke="var(--ink)" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"></use>
@@ -55,7 +60,7 @@
           </span>
           <span style="min-width: 0">Dining out</span>
         </button>
-        <button class="button" type="button" aria-pressed="true" style="position: relative; height: 66px; border-radius: var(--radius-22); padding: 8px 12px 8px 9px; transform: scale(1.03); z-index: 1; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); background: var(--surface); color: var(--ink); box-shadow: var(--ink) 0 0 0 2.5px inset; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; line-height: 1.2; text-align: left">
+        <button class="button value-tile" type="button" aria-pressed="true" style="position: relative; height: 66px; border-radius: var(--radius-22); padding: 8px 12px 8px 9px; transform: scale(1.03); z-index: 1; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); background: var(--surface); color: var(--ink); box-shadow: var(--ink) 0 0 0 2.5px inset; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; line-height: 1.2; text-align: left">
           <span aria-hidden="true" style="position: relative; flex: none">
             <svg aria-hidden="true" viewBox="0 0 100 100" style="display: block; width: 40px; height: 40px; overflow: visible">
               <defs>
@@ -78,7 +83,7 @@
           </span>
           <span style="min-width: 0">Shopping</span>
         </button>
-        <button class="button" type="button" aria-pressed="true" style="position: relative; height: 66px; border-radius: var(--radius-22); padding: 8px 12px 8px 9px; transform: scale(1.03); z-index: 1; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); background: var(--surface); color: var(--ink); box-shadow: var(--ink) 0 0 0 2.5px inset; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; line-height: 1.2; text-align: left">
+        <button class="button value-tile" type="button" aria-pressed="true" style="position: relative; height: 66px; border-radius: var(--radius-22); padding: 8px 12px 8px 9px; transform: scale(1.03); z-index: 1; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); background: var(--surface); color: var(--ink); box-shadow: var(--ink) 0 0 0 2.5px inset; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; line-height: 1.2; text-align: left">
           <span aria-hidden="true" style="position: relative; flex: none">
             <svg aria-hidden="true" viewBox="0 0 100 100" style="display: block; width: 40px; height: 40px; overflow: visible">
               <defs>
@@ -101,7 +106,7 @@
           </span>
           <span style="min-width: 0">Going out</span>
         </button>
-        <button class="button" type="button" aria-pressed="true" style="position: relative; height: 66px; border-radius: var(--radius-22); padding: 8px 12px 8px 9px; transform: scale(1.03); z-index: 1; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); background: var(--surface); color: var(--ink); box-shadow: var(--ink) 0 0 0 2.5px inset; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; line-height: 1.2; text-align: left">
+        <button class="button value-tile" type="button" aria-pressed="true" style="position: relative; height: 66px; border-radius: var(--radius-22); padding: 8px 12px 8px 9px; transform: scale(1.03); z-index: 1; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); background: var(--surface); color: var(--ink); box-shadow: var(--ink) 0 0 0 2.5px inset; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; line-height: 1.2; text-align: left">
           <span aria-hidden="true" style="position: relative; flex: none">
             <svg aria-hidden="true" viewBox="0 0 100 100" style="display: block; width: 40px; height: 40px; overflow: visible">
               <defs>
@@ -124,7 +129,7 @@
           </span>
           <span style="min-width: 0">Rides</span>
         </button>
-        <button class="button" type="button" aria-pressed="true" style="position: relative; height: 66px; border-radius: var(--radius-22); padding: 8px 12px 8px 9px; transform: scale(1.03); z-index: 1; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); background: var(--surface); color: var(--ink); box-shadow: var(--ink) 0 0 0 2.5px inset; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; line-height: 1.2; text-align: left">
+        <button class="button value-tile" type="button" aria-pressed="true" style="position: relative; height: 66px; border-radius: var(--radius-22); padding: 8px 12px 8px 9px; transform: scale(1.03); z-index: 1; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); background: var(--surface); color: var(--ink); box-shadow: var(--ink) 0 0 0 2.5px inset; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; line-height: 1.2; text-align: left">
           <span aria-hidden="true" style="position: relative; flex: none">
             <svg aria-hidden="true" viewBox="0 0 100 100" style="display: block; width: 40px; height: 40px; overflow: visible">
               <defs>
@@ -147,7 +152,7 @@
           </span>
           <span style="min-width: 0">Coffee</span>
         </button>
-        <button class="button" type="button" aria-pressed="true" style="position: relative; height: 66px; border-radius: var(--radius-22); padding: 8px 12px 8px 9px; transform: scale(1.03); z-index: 1; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); background: var(--surface); color: var(--ink); box-shadow: var(--ink) 0 0 0 2.5px inset; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; line-height: 1.2; text-align: left">
+        <button class="button value-tile" type="button" aria-pressed="true" style="position: relative; height: 66px; border-radius: var(--radius-22); padding: 8px 12px 8px 9px; transform: scale(1.03); z-index: 1; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); background: var(--surface); color: var(--ink); box-shadow: var(--ink) 0 0 0 2.5px inset; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; line-height: 1.2; text-align: left">
           <span aria-hidden="true" style="position: relative; flex: none">
             <svg aria-hidden="true" viewBox="0 0 100 100" style="display: block; width: 40px; height: 40px; overflow: visible">
               <defs>
@@ -170,7 +175,7 @@
           </span>
           <span style="min-width: 0">Subscriptions</span>
         </button>
-        <button class="button" type="button" aria-pressed="false" style="position: relative; height: 66px; border-radius: var(--radius-22); padding: 8px 12px 8px 9px; transform: none; z-index: 0; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); background: none; color: var(--ink); box-shadow: var(--line-tile) 0 0 0 1.5px inset; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; line-height: 1.2; text-align: left">
+        <button class="button value-tile" type="button" aria-pressed="false" style="position: relative; height: 66px; border-radius: var(--radius-22); padding: 8px 12px 8px 9px; transform: none; z-index: 0; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); background: none; color: var(--ink); box-shadow: var(--line-tile) 0 0 0 1.5px inset; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; line-height: 1.2; text-align: left">
           <span aria-hidden="true" style="position: relative; flex: none">
             <svg aria-hidden="true" viewBox="0 0 100 100" style="display: block; width: 40px; height: 40px; overflow: visible">
               <defs>
@@ -188,7 +193,7 @@
           </span>
           <span style="min-width: 0">Health</span>
         </button>
-        <button class="button" type="button" aria-pressed="false" style="position: relative; height: 66px; border-radius: var(--radius-22); padding: 8px 12px 8px 9px; transform: none; z-index: 0; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); background: none; color: var(--ink); box-shadow: var(--line-tile) 0 0 0 1.5px inset; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; line-height: 1.2; text-align: left">
+        <button class="button value-tile" type="button" aria-pressed="false" style="position: relative; height: 66px; border-radius: var(--radius-22); padding: 8px 12px 8px 9px; transform: none; z-index: 0; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); background: none; color: var(--ink); box-shadow: var(--line-tile) 0 0 0 1.5px inset; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; line-height: 1.2; text-align: left">
           <span aria-hidden="true" style="position: relative; flex: none">
             <svg aria-hidden="true" viewBox="0 0 100 100" style="display: block; width: 40px; height: 40px; overflow: visible">
               <defs>
@@ -206,7 +211,7 @@
           </span>
           <span style="min-width: 0">Travel</span>
         </button>
-        <button class="button" type="button" aria-pressed="false" style="position: relative; height: 66px; border-radius: var(--radius-22); padding: 8px 12px 8px 9px; transform: none; z-index: 0; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); background: none; color: var(--ink); box-shadow: var(--line-tile) 0 0 0 1.5px inset; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; line-height: 1.2; text-align: left">
+        <button class="button value-tile" type="button" aria-pressed="false" style="position: relative; height: 66px; border-radius: var(--radius-22); padding: 8px 12px 8px 9px; transform: none; z-index: 0; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); background: none; color: var(--ink); box-shadow: var(--line-tile) 0 0 0 1.5px inset; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; line-height: 1.2; text-align: left">
           <span aria-hidden="true" style="position: relative; flex: none">
             <svg aria-hidden="true" viewBox="0 0 100 100" style="display: block; width: 40px; height: 40px; overflow: visible">
               <defs>
@@ -224,7 +229,7 @@
           </span>
           <span style="min-width: 0">Housing</span>
         </button>
-        <button class="button" type="button" aria-pressed="false" style="position: relative; height: 66px; border-radius: var(--radius-22); padding: 8px 12px 8px 9px; transform: none; z-index: 0; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); background: none; color: var(--ink); box-shadow: var(--line-tile) 0 0 0 1.5px inset; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; line-height: 1.2; text-align: left">
+        <button class="button value-tile" type="button" aria-pressed="false" style="position: relative; height: 66px; border-radius: var(--radius-22); padding: 8px 12px 8px 9px; transform: none; z-index: 0; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); background: none; color: var(--ink); box-shadow: var(--line-tile) 0 0 0 1.5px inset; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; line-height: 1.2; text-align: left">
           <span aria-hidden="true" style="position: relative; flex: none">
             <svg aria-hidden="true" viewBox="0 0 100 100" style="display: block; width: 40px; height: 40px; overflow: visible">
               <defs>
@@ -242,7 +247,7 @@
           </span>
           <span style="min-width: 0">Groceries</span>
         </button>
-        <button class="button" type="button" aria-pressed="false" style="position: relative; height: 66px; border-radius: var(--radius-22); padding: 8px 12px 8px 9px; transform: none; z-index: 0; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); background: none; color: var(--ink); box-shadow: var(--line-tile) 0 0 0 1.5px inset; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; line-height: 1.2; text-align: left">
+        <button class="button value-tile" type="button" aria-pressed="false" style="position: relative; height: 66px; border-radius: var(--radius-22); padding: 8px 12px 8px 9px; transform: none; z-index: 0; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); background: none; color: var(--ink); box-shadow: var(--line-tile) 0 0 0 1.5px inset; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; line-height: 1.2; text-align: left">
           <span aria-hidden="true" style="position: relative; flex: none">
             <svg aria-hidden="true" viewBox="0 0 100 100" style="display: block; width: 40px; height: 40px; overflow: visible">
               <defs>
@@ -260,7 +265,7 @@
           </span>
           <span style="min-width: 0">Utilities</span>
         </button>
-        <button class="button" type="button" aria-pressed="false" style="position: relative; height: 66px; border-radius: var(--radius-22); padding: 8px 12px 8px 9px; transform: none; z-index: 0; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); background: none; color: var(--ink); box-shadow: var(--line-tile) 0 0 0 1.5px inset; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; line-height: 1.2; text-align: left">
+        <button class="button value-tile" type="button" aria-pressed="false" style="position: relative; height: 66px; border-radius: var(--radius-22); padding: 8px 12px 8px 9px; transform: none; z-index: 0; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); background: none; color: var(--ink); box-shadow: var(--line-tile) 0 0 0 1.5px inset; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; line-height: 1.2; text-align: left">
           <span aria-hidden="true" style="position: relative; flex: none">
             <svg aria-hidden="true" viewBox="0 0 100 100" style="display: block; width: 40px; height: 40px; overflow: visible">
               <defs>
@@ -278,7 +283,7 @@
           </span>
           <span style="min-width: 0">Transit</span>
         </button>
-        <button class="button" type="button" aria-pressed="false" style="position: relative; height: 66px; border-radius: var(--radius-22); padding: 8px 12px 8px 9px; transform: none; z-index: 0; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); background: none; color: var(--ink); box-shadow: var(--line-tile) 0 0 0 1.5px inset; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; line-height: 1.2; text-align: left">
+        <button class="button value-tile" type="button" aria-pressed="false" style="position: relative; height: 66px; border-radius: var(--radius-22); padding: 8px 12px 8px 9px; transform: none; z-index: 0; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); background: none; color: var(--ink); box-shadow: var(--line-tile) 0 0 0 1.5px inset; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; line-height: 1.2; text-align: left">
           <span aria-hidden="true" style="position: relative; flex: none">
             <svg aria-hidden="true" viewBox="0 0 100 100" style="display: block; width: 40px; height: 40px; overflow: visible">
               <defs>
@@ -297,7 +302,7 @@
           <span style="min-width: 0">Everything else</span>
         </button>
       </div>
-      <button class="button button-primary" type="button" style="width: 100%; min-height: 54px; padding: 0 20px; border-radius: var(--radius-full); background: var(--ink); color: var(--surface); font-weight: 600; font-size: 17px">Next, bring in purchases</button>
+      <button class="button button-primary" type="button" style="width: 100%; min-height: 54px; padding: 0 20px; border-radius: var(--radius-full); background: var(--ink); color: var(--surface); font-weight: 600; font-size: 17px">Next</button>
     </div>
     <div aria-live="polite" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)"></div>
   </div>
