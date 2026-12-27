@@ -9,6 +9,10 @@ export type Config = {
   port: number;
   dataSource: "sample" | "plaid";
   bankAvailable: boolean;
+  /** Proxy hops to trust for X-Forwarded-For. false (the default) ignores forwarded headers. */
+  trustProxy?: number | false;
+  /** True on a hosted copy: the session cookie is always Secure. */
+  hosted?: boolean;
   plaid?: { clientId: string; secret: string };
 };
 
@@ -33,13 +37,22 @@ export function readConfig(env: Record<string, string | undefined>): Config {
     }
   }
 
+  const rawHops = read(env, "TRUST_PROXY");
+  let trustProxy: number | false = false;
+  if (rawHops !== undefined) {
+    trustProxy = Number(rawHops);
+    if (!/^\d{1,2}$/.test(rawHops) || trustProxy < 1 || trustProxy > 10) {
+      throw new ConfigError("TRUST_PROXY must be a whole number from 1 to 10, or unset");
+    }
+  }
+  const hosted = read(env, "HOSTED") === "true";
   const rawSource = read(env, "DATA_SOURCE") ?? "sample";
   if (rawSource !== "sample" && rawSource !== "plaid") {
     throw new ConfigError(`DATA_SOURCE must be sample or plaid, got ${cut(rawSource)}`);
   }
 
   if (rawSource === "sample") {
-    return { port, dataSource: "sample", bankAvailable: false };
+    return { port, dataSource: "sample", bankAvailable: false, trustProxy, hosted };
   }
 
   const clientId = read(env, "PLAID_CLIENT_ID");
@@ -50,5 +63,5 @@ export function readConfig(env: Record<string, string | undefined>): Config {
     throw new ConfigError("Only PLAID_ENV=sandbox is supported");
   }
 
-  return { port, dataSource: "plaid", bankAvailable: true, plaid: { clientId, secret } };
+  return { port, dataSource: "plaid", bankAvailable: true, trustProxy, hosted, plaid: { clientId, secret } };
 }

@@ -60,12 +60,12 @@ const txn = fc.record({
 describe("Property 12: Plaid purchases come out masked", () => {
   it("outputs only approved fields, a clean store and a masked account", () => {
     fc.assert(
-      fc.property(txn, mask, fc.stringMatching(/^[a-z0-9]{1,12}$/), (t, m, id) => {
+      fc.property(txn, mask, fc.uuid(), (t, m, id) => {
         const { extra, ...rest } = t;
         const source = plaidToSource(
           { ...extra, ...rest, account_id: `${LEAK}-acct`, transaction_id: `${LEAK}-txn` } as never,
           m as never,
-          `p-${id}`,
+          `p_${id}`,
         );
         if (source === null) return; // income, transfer or card payment: never reaches the gate
         const out = maskPurchase(source);
@@ -80,9 +80,9 @@ describe("Property 12: Plaid purchases come out masked", () => {
         expect(/\d{4,}/.test(p.store)).toBe(false);
 
         const trimmed = typeof m === "string" ? m.trim() : "";
-        const expected = trimmed.length >= 2 ? `••${trimmed.slice(-2)}` : "";
+        const expected = trimmed.length >= 2 && /^\d{2}$/.test(trimmed.slice(-2)) ? `••${trimmed.slice(-2)}` : "";
         expect(p.account).toBe(expected);
-        expect(p.id).toBe(`p-${id}`);
+        expect(p.id).toBe(`p_${id}`);
       }),
       { numRuns: 200 },
     );

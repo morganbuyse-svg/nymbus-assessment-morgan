@@ -22,10 +22,10 @@ describe("plaidToSource", () => {
   });
   it("returns null for transfers", () => {
     const t = { ...txn, personal_finance_category: { primary: "TRANSFER_OUT", confidence_level: "HIGH" } };
-    expect(plaidToSource(t, "42", "p_1")).toBeNull();
+    expect(plaidToSource(t, "42", "p_3f1c2a9e-0000-4000-8000-000000000001")).toBeNull();
   });
   it("feeds the gate, with an empty account when the mask is missing", () => {
-    expect(maskPurchase(plaidToSource(txn, "0042", "p_1"))).toMatchObject({ id: "p_1", category: "coffee", account: "••42" });
-    expect(maskPurchase(plaidToSource(txn, null, "p_1"))?.account).toBe("");
+    expect(maskPurchase(plaidToSource(txn, "0042", "p_3f1c2a9e-0000-4000-8000-000000000001"))).toMatchObject({ id: "p_3f1c2a9e-0000-4000-8000-000000000001", category: "coffee", account: "••42" });
+    expect(maskPurchase(plaidToSource(txn, null, "p_3f1c2a9e-0000-4000-8000-000000000001"))?.account).toBe("");
   });
 });

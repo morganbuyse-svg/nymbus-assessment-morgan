@@ -1,6 +1,7 @@
 // Builds the object the masking gate reads from one Plaid transaction.
 // Fields are picked one by one, so nothing else travels on.
 
+import { cleanStoreName } from "../store-name";
 import { classify, type ClassifiableTransaction } from "./classify";
 
 /** The parts of a Plaid transaction that the adapter reads. */
@@ -12,20 +13,12 @@ export interface PlaidTransactionLike extends ClassifiableTransaction {
   pending?: boolean;
 }
 
-export const STORE_MAX = 40;
-export const STORE_FALLBACK = "Purchase";
+export { STORE_MAX, STORE_FALLBACK } from "../store-name";
 
-/** Drops every whitespace-separated token with a run of four or more digits, then cuts to 40 characters. */
+/** The store name for a Plaid transaction, cleaned by the same helper the masking gate uses. */
 export function storeName(txn: Pick<PlaidTransactionLike, "merchant_name" | "name">): string {
   const pick = (v: unknown) => (typeof v === "string" && v.trim() !== "" ? v : null);
-  const raw = pick(txn.merchant_name) ?? pick(txn.name) ?? "";
-  const cleaned = raw
-    .split(/\s+/)
-    .filter((token) => token !== "" && !/\d{4,}/.test(token))
-    .join(" ")
-    .slice(0, STORE_MAX)
-    .trim();
-  return cleaned === "" ? STORE_FALLBACK : cleaned;
+  return cleanStoreName(pick(txn.merchant_name) ?? pick(txn.name) ?? "");
 }
 
 /**

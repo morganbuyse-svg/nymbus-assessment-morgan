@@ -30,9 +30,14 @@ type Entry =
   | { kind: "plaid"; opaqueId: string; seq: number; txn: PlaidTxn }
   | { kind: "sample"; opaqueId: string; seq: number; raw: Record<string, unknown> };
 
+const REMOVED_PENDING_CAP = 1000;
+const REMOVED_PENDING_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+
 export function createLedger(): Ledger {
   const entries = new Map<string, Entry>(); // key: Plaid transaction id, or the sample purchase id
   const masks = new Map<string, string | null>(); // account id to mask
+  // Pending ids removed in a sync, kept so a posted row arriving in a later sync can inherit the opaque id.
+  const removedPendings = new Map<string, { opaqueId: string; seq: number; at: number }>();
   let nextSeq = 0;
   let sampleFilled = false;
 
@@ -56,6 +61,15 @@ export function createLedger(): Ledger {
       entries.set(id, { kind: "plaid", opaqueId: pendingEntry.opaqueId, seq: pendingEntry.seq, txn });
       return;
     }
+    // The pending purchase was removed in an earlier batch: the posted row inherits its id and place.
+    const removedPending = pendingId && !pendingEntry ? removedPendings.get(pendingId) : undefined;
+    if (pendingId && removedPending) {
+      removedPendings.delete(pendingId);
+      if (Date.now() - removedPending.at <= REMOVED_PENDING_TTL_MS) {
+        entries.set(id, { kind: "plaid", opaqueId: removedPending.opaqueId, seq: removedPending.seq, txn });
+        return;
+      }
+    }
     entries.set(id, { kind: "plaid", opaqueId: `p_${randomUUID()}`, seq: nextSeq++, txn });
   }
 
@@ -67,7 +81,17 @@ export function createLedger(): Ledger {
       for (const a of batch.accounts ?? []) masks.set(a.account_id, a.mask ?? null);
       for (const txn of batch.added ?? []) upsert(txn);
       for (const txn of batch.modified ?? []) upsert(txn);
-      for (const r of batch.removed ?? []) entries.delete(r.transaction_id);
+      for (const r of batch.removed ?? []) {
+        const gone = entries.get(r.transaction_id);
+        if (gone && gone.kind === "plaid" && gone.txn.pending) {
+          removedPendings.delete(r.transaction_id);
+          removedPendings.set(r.transaction_id, { opaqueId: gone.opaqueId, seq: gone.seq, at: Date.now() });
+          while (removedPendings.size > REMOVED_PENDING_CAP) {
+            removedPendings.delete(removedPendings.keys().next().value as string);
+          }
+        }
+        entries.delete(r.transaction_id);
+      }
     },
     fillSample(purchases) {
       if (sampleFilled || entries.size > 0) return;

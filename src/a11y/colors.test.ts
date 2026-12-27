@@ -77,24 +77,18 @@ describe("text contrast is at least 4.5 to 1 (14.4)", () => {
     pairs.push([white ? "white" : "--ink", bg, white ? "#FFFFFF" : hex("--ink")]);
   }
 
-  /**
-   * Known design-token shortfalls, reported rather than fixed because a fix changes how the design looks.
-   * Remove an entry once the token is adjusted. The test below fails if an entry starts passing.
-   */
-  const KNOWN_SHORTFALLS = new Set(["--ink on --category-dining"]);
-
   it("every text and background pair the screens use passes", () => {
     const failures: string[] = [];
     for (const [fg, bg, fgHex] of pairs) {
       const bgHex = bg.startsWith("--ink") ? hex("--ink") : hex(bg);
       const ratio = contrast(fgHex, bgHex);
-      if (ratio < 4.5 && !KNOWN_SHORTFALLS.has(`${fg} on ${bg}`)) failures.push(`${fg} on ${bg}: ${ratio.toFixed(2)}`);
+      if (ratio < 4.5) failures.push(`${fg} on ${bg}: ${ratio.toFixed(2)}`);
     }
     expect(failures).toEqual([]);
   });
 
-  it("known shortfalls are still short (so the list stays honest)", () => {
-    expect(contrast(hex("--ink"), hex("--category-dining"))).toBeLessThan(4.5);
+  it("ink on --category-dining reaches 4.5:1", () => {
+    expect(contrast(hex("--ink"), hex("--category-dining"))).toBeGreaterThanOrEqual(4.5);
   });
 
   it("the review card category tag (white on near-ink) passes", () => {

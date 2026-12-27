@@ -5,6 +5,8 @@ import { PlaidError, type PlaidApi } from "./plaid/api";
 
 export const COOKIE_NAME = "wi_sid";
 export const IDLE_MS = 24 * 60 * 60 * 1000;
+export const MAX_SESSIONS = 10_000;
+export const MAX_LIMITER_KEYS = 10_000;
 const MINUTE = 60_000;
 
 export type Session = {
@@ -20,7 +22,10 @@ export type Session = {
 
 export interface SessionStore {
   get(id: string): Session | undefined;
-  create(): Session;
+  /** True while the session is stored, idle or not. Only a delete or a sweep removes it. */
+  has(id: string): boolean;
+  /** Null when the store is full of live sessions. Expired sessions with nothing left to remove at Plaid are evicted first. */
+  create(): Session | null;
   delete(id: string): void;
   sweep(now: number): Promise<void>; // idle for 24 h: remove Items at Plaid, then delete
 }
@@ -56,11 +61,31 @@ export async function removeAllItems(session: Session, plaid: PlaidApi | null): 
   return failed.length === 0;
 }
 
-export function createSessionStore(plaid: PlaidApi | null, now: () => number = Date.now): SessionStore {
+export function createSessionStore(
+  plaid: PlaidApi | null,
+  now: () => number = Date.now,
+  maxSessions: number = MAX_SESSIONS,
+): SessionStore {
   const sessions = new Map<string, Session>();
   return {
-    get: (id) => sessions.get(id),
+    get(id) {
+      const session = sessions.get(id);
+      // An idle session is missing. It is not deleted here, so the sweep can still remove its Item and retry failures.
+      if (!session || now() - session.lastSeen >= IDLE_MS) return undefined;
+      return session;
+    },
+    has(id) {
+      return sessions.has(id);
+    },
     create() {
+      if (sessions.size >= maxSessions) {
+        // Live sessions are never evicted. An expired one that still holds an Item stays for the sweep to remove at Plaid.
+        const t = now();
+        for (const old of sessions.values()) {
+          if (t - old.lastSeen >= IDLE_MS && !old.connection && old.retryRemoval.length === 0) sessions.delete(old.id);
+        }
+        if (sessions.size >= maxSessions) return null;
+      }
       const id = randomBytes(32).toString("base64url");
       const session: Session = {
         id,
@@ -86,6 +111,27 @@ export function createSessionStore(plaid: PlaidApi | null, now: () => number = D
   };
 }
 
+/** Sweeps idle sessions on a timer. A failed sweep is swallowed so the timer keeps running. */
+export function startSweeper(
+  store: SessionStore,
+  intervalMs: number = 5 * MINUTE,
+  now: () => number = Date.now,
+): { stop(): void } {
+  let running = false;
+  const timer = setInterval(() => {
+    if (running) return;
+    running = true;
+    store
+      .sweep(now())
+      .catch(() => {})
+      .finally(() => {
+        running = false;
+      });
+  }, intervalMs);
+  timer.unref();
+  return { stop: () => clearInterval(timer) };
+}
+
 /* ---------- cookie ---------- */
 
 /** The only place a session id is read: the request's Cookie header. */
@@ -99,12 +145,13 @@ export function readSessionId(req: Request): string | undefined {
   return undefined;
 }
 
-export function setSessionCookie(req: Request, res: Response, id: string): void {
-  res.cookie(COOKIE_NAME, id, { httpOnly: true, sameSite: "lax", path: "/", secure: req.secure });
+/** Secure when the app is hosted, or when the request itself came over HTTPS. */
+export function setSessionCookie(req: Request, res: Response, id: string, hosted = false): void {
+  res.cookie(COOKIE_NAME, id, { httpOnly: true, sameSite: "lax", path: "/", secure: hosted || req.secure });
 }
 
-export function clearSessionCookie(req: Request, res: Response): void {
-  res.clearCookie(COOKIE_NAME, { httpOnly: true, sameSite: "lax", path: "/", secure: req.secure });
+export function clearSessionCookie(req: Request, res: Response, hosted = false): void {
+  res.clearCookie(COOKIE_NAME, { httpOnly: true, sameSite: "lax", path: "/", secure: hosted || req.secure });
 }
 
 /* ---------- rate limiter ---------- */
@@ -114,11 +161,21 @@ export interface Limiter {
   take(key: string): boolean;
 }
 
-export function createLimiter(limit: number, now: () => number = Date.now, windowMs = MINUTE): Limiter {
+export function createLimiter(
+  limit: number,
+  now: () => number = Date.now,
+  windowMs = MINUTE,
+  maxKeys: number = MAX_LIMITER_KEYS,
+): Limiter {
   const hits = new Map<string, number[]>();
   return {
     take(key) {
       const t = now();
+      if (!hits.has(key) && hits.size >= maxKeys) {
+        // Drop keys whose hits are all outside the window. If none are left to drop, refuse the new key.
+        for (const [k, list] of hits) if (list.every((h) => t - h >= windowMs)) hits.delete(k);
+        if (hits.size >= maxKeys) return false;
+      }
       const recent = (hits.get(key) ?? []).filter((h) => t - h < windowMs);
       if (recent.length >= limit) {
         hits.set(key, recent);
@@ -162,17 +219,28 @@ export function sessionMiddleware(store: SessionStore, now: () => number = Date.
   };
 }
 
-/** Returns the request's session, creating it and its cookie if needed. Null when the address is over its new-session limit. */
+/**
+ * Returns the request's session, creating it and its cookie if needed.
+ * On failure it answers the request itself (429 over the new-session limit, 503 {reason:"busy"} when the store is full) and returns null.
+ */
 export function ensureSession(
   req: Request,
   res: Response,
   store: SessionStore,
   limiters: Limiters,
+  hosted = false,
 ): Session | null {
   if (req.session) return req.session;
-  if (!limiters.newSession.take(req.ip ?? "unknown")) return null;
+  if (!limiters.newSession.take(req.ip ?? "unknown")) {
+    res.status(429).json({ reason: "rate-limited" });
+    return null;
+  }
   const session = store.create();
-  setSessionCookie(req, res, session.id);
+  if (!session) {
+    res.status(503).json({ reason: "busy" });
+    return null;
+  }
+  setSessionCookie(req, res, session.id, hosted);
   req.session = session;
   return session;
 }

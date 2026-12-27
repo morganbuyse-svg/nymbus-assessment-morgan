@@ -23,6 +23,7 @@ const REASONS = new Set([
   "bad-request",
   "no-source",
   "rate-limited",
+  "busy",
 ]);
 
 const json = (r: request.Test) => r.set("Content-Type", "application/json");

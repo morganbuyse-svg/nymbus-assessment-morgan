@@ -1,4 +1,5 @@
 import express, { type Express } from "express";
+import { chooseToday } from "./today";
 import { existsSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -41,9 +42,10 @@ export type AppDeps = {
 function noteError(res: express.Response, error: unknown): void {
   if (error instanceof PlaidError) res.locals.plaidError = { type: error.type, code: error.code };
 }
+type ExchangeOutcome = "ok" | "failed" | "ended";
 const MAX_PUBLIC_TOKEN_LENGTH = 512;
 // Exchanges in flight, so two requests with the same public token share one call.
-const inFlight = new WeakMap<Session, Map<string, Promise<boolean>>>();
+const inFlight = new WeakMap<Session, Map<string, Promise<ExchangeOutcome>>>();
 /**
  * Builds the app. Logs one line per request: method, path, status and, for purchases,
  * the kept and dropped counts. Never store names, amounts or query strings.
@@ -61,7 +63,8 @@ export function createApp(
   const store = deps.store ?? createSessionStore(plaid);
   const limiters = deps.limiters ?? createLimiters();
   const app = express();
-  app.set("trust proxy", 1);
+  app.set("trust proxy", config.trustProxy ?? false);
+  const hosted = config.hosted === true;
 
   app.use((req, res, next) => {
     res.on("finish", () => {
@@ -82,8 +85,8 @@ export function createApp(
   });
 
   // The visitor's purchases, as the gate lets them out, and the date the app counts as today.
-  async function loadForSession(session: Session): Promise<{ purchases: Purchase[]; raw: number; today: string } | null> {
-    let today = new Date().toISOString().slice(0, 10);
+  async function loadForSession(session: Session, clientDate?: unknown): Promise<{ purchases: Purchase[]; raw: number; today: string } | null> {
+    let today = chooseToday(clientDate, new Date());
     if (session.source === "sample") {
       session.ledger.fillSample(await source.list());
       today = (await source.today?.()) ?? today;
@@ -100,7 +103,7 @@ export function createApp(
     const session = req.session;
     if (!session || !session.source) return void res.status(409).json({ reason: "no-source" });
     try {
-      const loaded = await loadForSession(session);
+      const loaded = await loadForSession(session, req.get("X-Client-Date"));
       if (!loaded) return void res.status(409).json({ reason: "no-source" });
       res.locals.counts = { purchases: loaded.purchases.length, dropped: loaded.raw - loaded.purchases.length };
       res.json({ purchases: loaded.purchases, today: loaded.today });
@@ -115,18 +118,21 @@ export function createApp(
       if (session.source === "bank") {
         if (!session.connection || !plaid) return void res.status(409).json({ reason: "no-source" });
         const connection = session.connection;
+        const ledger = session.ledger;
         try {
           const result = await syncAll(plaid, connection.accessToken, connection.cursor);
           if (!result.ready) return void res.json({ status: "waiting" });
           // Only now, with every page read, do the purchases and the new cursor go in together.
-          session.ledger.apply(result);
-          if (session.connection === connection) connection.cursor = result.nextCursor;
+          // A reconnect or a switch to sample data meanwhile makes this result stale: drop it.
+          if (session.ledger !== ledger || session.connection !== connection) return void res.json({ status: "failed" });
+          ledger.apply(result);
+          connection.cursor = result.nextCursor;
         } catch (error) {
           noteError(res, error);
           return void res.json({ status: "failed" });
         }
       }
-      const loaded = await loadForSession(session);
+      const loaded = await loadForSession(session, req.get("X-Client-Date"));
       if (!loaded) return void res.status(409).json({ reason: "no-source" });
       res.json({ status: "ready", lastWeekCount: lastWeekCount(loaded.purchases, loaded.today) });
     } catch {
@@ -137,8 +143,8 @@ export function createApp(
     res.json({ bankAvailable });
   });
   app.post("/api/source/sample", async (req, res) => {
-    const session = ensureSession(req, res, store, limiters);
-    if (!session) return void res.status(429).json({ reason: "rate-limited" });
+    const session = ensureSession(req, res, store, limiters, hosted);
+    if (!session) return;
     // Any existing Item goes first. A failed removal stays on the retry list, unreported.
     await removeAllItems(session, plaid);
     // Purchases from a bank we just disconnected must not stay behind in the sample view.
@@ -153,7 +159,7 @@ export function createApp(
       next();
     },
     (req, res, next) => {
-      if (!ensureSession(req, res, store, limiters)) return void res.status(429).json({ reason: "rate-limited" });
+      if (!ensureSession(req, res, store, limiters, hosted)) return;
       next();
     },
     rateLimit(limiters.linkToken),
@@ -184,6 +190,15 @@ export function createApp(
       attempt = (async () => {
         try {
           const { accessToken } = await plaid.exchangePublicToken(publicToken);
+          if (!store.has(session.id)) {
+            // Start over finished while we waited. Nothing holds this token, so remove the Item now.
+            try {
+              await plaid.removeItem(accessToken);
+            } catch (e) {
+              noteError(res, e);
+            }
+            return "ended";
+          }
           session.exchanged.set(hash, "ok");
           // Replace the earlier connection. A failed removal waits on the retry list.
           const old = session.connection;
@@ -197,17 +212,19 @@ export function createApp(
           session.connection = { accessToken, cursor: null };
           session.source = "bank";
           session.ledger = createLedger();
-          return true;
+          return "ok";
         } catch (error) {
           noteError(res, error);
-          return false;
+          return "failed";
         } finally {
           pending!.delete(hash);
         }
       })();
       pending.set(hash, attempt);
     }
-    if (await attempt) res.json({ ok: true });
+    const outcome = await attempt;
+    if (outcome === "ok") res.json({ ok: true });
+    else if (outcome === "ended") res.status(409).json({ reason: "session-ended" });
     else res.status(502).json({ reason: "exchange-failed" });
   });
   app.post("/api/start-over", async (req, res) => {
@@ -217,7 +234,7 @@ export function createApp(
     if (!(await removeAllItems(session, plaid))) return void res.status(502).json({ reason: "remove-failed" });
     store.delete(session.id);
     inFlight.delete(session);
-    clearSessionCookie(req, res);
+    clearSessionCookie(req, res, hosted);
     res.json({ ok: true });
   });
   app.use("/api", (err: unknown, _req: express.Request, res: express.Response, next: express.NextFunction) => {

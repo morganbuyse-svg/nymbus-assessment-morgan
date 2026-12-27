@@ -22,7 +22,7 @@
   --needs-you: #FFE7B8;         /* "needs a category" tag */
 
   /* Color: categories. Text on them is ink, except where marked */
-  --category-dining: #257DE0;   /* also the system blue */
+  --category-dining: #267EE0;   /* also the system blue */
   --category-shopping: #F47230;
   --category-going-out: #00B894;
   --category-rides: #F2A600;
@@ -42,6 +42,11 @@
   --brand-sky: #5FB0FF;         /* cards in the intro pictures */
   --import-top: #FFFFFF;        /* importing background, top to bottom */
   --import-bottom: #D6EAFF;
+  --picture-torn-card: #FFE27A;        /* torn card in the problem pictures */
+  --import-middle: #F3F9FF;            /* importing background, middle stop */
+  --import-control: #E3EEF9;           /* pause and play button on importing */
+  --import-step-active: #CFC2FF;       /* icon background of the active import step */
+  --picture-yellow-card: #FFC93D;      /* yellow card base in the last week picture */
 
   /* Sheen: the glossy finish */
   --sheen-lime: #D9F553;

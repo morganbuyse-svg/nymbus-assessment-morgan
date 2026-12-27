@@ -348,6 +348,9 @@ export function ReviewScreen({ state, dispatch, purchases }: ReviewScreenProps) 
       if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
       const target = e.target as HTMLElement | null;
       if (target?.closest("input, textarea, select, [contenteditable='true'], [role='dialog']")) return;
+      // B8: a focused control outside the card and rating areas keeps its own arrow keys.
+      const control = target?.closest("button, a, [role='button'], select, summary");
+      if (control && !control.closest("[data-card-area]")) return;
       const { current: card, dispatch: send } = latest.current;
       if (!card) return;
       e.preventDefault();
@@ -389,7 +392,7 @@ export function ReviewScreen({ state, dispatch, purchases }: ReviewScreenProps) 
           />
         ))}
       </div>
-      <div className="review__stack">
+      <div className="review__stack" data-card-area>
         {next ? <ReviewCard key={next.id} purchase={next} kind="next" /> : null}
         <ReviewCard key={current.id} purchase={current} kind="current" onRate={rate} popShape={!reduced} />
         {leaving && !reduced ? (
@@ -405,7 +408,7 @@ export function ReviewScreen({ state, dispatch, purchases }: ReviewScreenProps) 
           </>
         ) : null}
       </div>
-      <div className="review__buttons">
+      <div className="review__buttons" data-card-area>
         <button type="button" className="rating-button rating-button--not-worth-it" onClick={() => rate("not-worth-it")}>
           <CrossIcon size={22} strokeWidth={2.5} />
           Not worth it

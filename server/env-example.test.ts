@@ -39,7 +39,7 @@ describe(".env.example", () => {
   });
 
   it("loads as a valid default config", () => {
-    expect(readConfig(parse())).toEqual({ port: 3000, dataSource: "sample", bankAvailable: false });
+    expect(readConfig(parse())).toEqual({ port: 3000, dataSource: "sample", bankAvailable: false, trustProxy: false, hosted: false });
   });
 
   it("keeps .env ignored and .env.example tracked", () => {

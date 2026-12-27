@@ -35,8 +35,8 @@ describe("session cookie (Requirements 16.1, 16.6)", () => {
     expect(cookie).toMatch(/;\s*Path=\//i);
   });
 
-  it("is Secure only when the request arrived over HTTPS (X-Forwarded-Proto)", async () => {
-    const app = make();
+  it("is Secure only when the request arrived over HTTPS (X-Forwarded-Proto, with TRUST_PROXY set)", async () => {
+    const app = createApp(pickSource({}), quiet, undefined, { config: { ...bankConfig, trustProxy: 1 }, plaid: new FakePlaid() });
     const plain = await json(request(app).post("/api/source/sample").send({})).expect(200);
     expect(cookieOf(plain)).not.toMatch(/;\s*Secure/i);
     const https = await json(request(app).post("/api/source/sample").set("X-Forwarded-Proto", "https").send({})).expect(200);

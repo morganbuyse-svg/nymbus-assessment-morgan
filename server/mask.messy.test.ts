@@ -11,7 +11,7 @@ const tokenFields = Object.fromEntries(
 );
 
 const messy = (over: Record<string, unknown> = {}) => ({
-  id: "p_opaque_1",
+  id: "p_3f1c2a9e-0000-4000-8000-000000000001",
   store: "SQ *BLUE BOTTLE #123",
   amount: 6.5,
   date: "2026-12-20",
@@ -65,7 +65,7 @@ describe("maskPurchase with messy Plaid-shaped data", () => {
   it("outputs only approved fields and the exact expected values", () => {
     const out = maskPurchase(messy());
     expect(out).toEqual({
-      id: "p_opaque_1", store: "SQ *BLUE BOTTLE #123", amount: 6.5, date: "2026-12-20",
+      id: "p_3f1c2a9e-0000-4000-8000-000000000001", store: "SQ *BLUE BOTTLE #123", amount: 6.5, date: "2026-12-20",
       category: "coffee", isRefund: false, needsCategory: false, pending: false, account: "••42",
     });
     expect(Object.keys(out!).sort()).toEqual(APPROVED);
@@ -97,5 +97,56 @@ describe("maskPurchase with messy Plaid-shaped data", () => {
     expect(out?.isRefund).toBe(false);
     expect(out?.needsCategory).toBe(false);
     expect(Object.keys(out!).sort()).toEqual(APPROVED);
+  });
+});
+
+// B2 exploration: the gate must check values, not only field names.
+// These are expected to FAIL on the unfixed code.
+describe("maskPurchase value checks (B2, Requirements 1.4 to 1.8)", () => {
+  const base = (over: Record<string, unknown>) => ({
+    id: "p_3f1c2a9e-0000-4000-8000-000000000001", store: "Blue Bottle", amount: 6.5,
+    date: "2026-12-20", category: "coffee", status: "posted", accountMask: "42", ...over,
+  });
+  const json = (v: unknown) => JSON.stringify(v);
+
+  it("1.4: a dirty date does not pass", () => {
+    const out = maskPurchase(base({ date: "2026-12-24 acct 123456789 John Smith" }));
+    expect(out === null || /^\d{4}-\d{2}-\d{2}$/.test(out.date)).toBe(true);
+    expect(json(out)).not.toContain("John Smith");
+  });
+
+  it("1.5: a raw Plaid category does not pass", () => {
+    const out = maskPurchase(base({ category: "FOOD_AND_DRINK_COFFEE" }));
+    expect(json(out)).not.toContain("FOOD_AND_DRINK_COFFEE");
+  });
+
+  it("1.5: markup in the category does not pass", () => {
+    const out = maskPurchase(base({ category: "<img src=x>" }));
+    expect(json(out)).not.toContain("<img");
+  });
+
+  it("1.6: a Plaid-style id does not pass", () => {
+    const out = maskPurchase(base({ id: "txn_PLAIDRAWID" }));
+    expect(json(out)).not.toContain("txn_PLAIDRAWID");
+  });
+
+  it("1.7: a non-digit account mask gives an empty account", () => {
+    const out = maskPurchase(base({ accountMask: "••ab" }));
+    expect(out).not.toBeNull();
+    expect(out!.account).toBe("");
+    const out2 = maskPurchase(base({ accountMask: "ab" }));
+    expect(out2!.account).toBe("");
+  });
+
+  it("1.8: a store over 40 characters is cut in the gate", () => {
+    const out = maskPurchase(base({ store: "A".repeat(60) }));
+    expect(out).not.toBeNull();
+    expect(out!.store.length).toBeLessThanOrEqual(40);
+  });
+
+  it("1.8: a store token with a run of four or more digits is dropped in the gate", () => {
+    const out = maskPurchase(base({ store: "Blue Bottle 12345678" }));
+    expect(out).not.toBeNull();
+    expect(out!.store).not.toMatch(/\d{4,}/);
   });
 });

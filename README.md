@@ -35,6 +35,13 @@ npm start
 
 Only Sandbox is supported. The server refuses to start with any other Plaid environment.
 
+### Hosting behind a proxy
+For a hosted copy, set these in the host's settings page (never in the repo):
+- `TRUST_PROXY=1` trusts one proxy hop, so the new-session limit sees each visitor's real address. Use a whole number from 1 to 10 that matches the number of proxies in front of the app. Unset (the default) ignores forwarded headers, which is right when nothing sits in front.
+- `HOSTED=true` always sets `Secure` on the session cookie, even if the proxy doesn't forward `X-Forwarded-Proto`.
+- The proxy must set `X-Forwarded-For` itself, replacing any value the visitor sent. If it passes a visitor's header through, the limit can be dodged.
+- The server holds at most 10,000 sessions (`MAX_SESSIONS`) and 10,000 limiter keys per limiter. When full it answers 503 `{ "reason": "busy" }` for new visitors and keeps existing ones.
+
 ### Tests
 
 **TODO:** `npm test`. Tests use a stand-in for Plaid, so they need no keys and make no network calls to Plaid.

@@ -15,7 +15,7 @@ function fakePlaid(removeItem: (t: string) => Promise<void>): PlaidApi {
 
 describe("session store", () => {
   it("makes 32-byte base64url ids", () => {
-    const s = createSessionStore(null).create();
+    const s = createSessionStore(null).create()!;
     expect(Buffer.from(s.id, "base64url")).toHaveLength(32);
   });
 
@@ -23,7 +23,7 @@ describe("session store", () => {
     let t = 1000;
     const removed: string[] = [];
     const store = createSessionStore(fakePlaid(async (tok) => void removed.push(tok)), () => t);
-    const s = store.create();
+    const s = store.create()!;
     s.connection = { accessToken: "tok", cursor: null };
     await store.sweep(t + IDLE_MS - 1);
     expect(store.get(s.id)).toBeDefined();
@@ -34,7 +34,7 @@ describe("session store", () => {
 
   it("keeps the session when an Item cannot be removed", async () => {
     const store = createSessionStore(fakePlaid(async () => Promise.reject(new PlaidError("API_ERROR", "INTERNAL"))), () => 0);
-    const s = store.create();
+    const s = store.create()!;
     s.retryRemoval = ["tok"];
     await store.sweep(IDLE_MS);
     expect(store.get(s.id)?.retryRemoval).toEqual(["tok"]);

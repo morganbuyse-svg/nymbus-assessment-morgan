@@ -116,3 +116,22 @@ describe("Feature: getting-started, Property 19: Configuration is safe", () => {
     );
   });
 });
+
+describe("TRUST_PROXY and HOSTED", () => {
+  it("defaults to no proxy trust and not hosted", () => {
+    expect(readConfig({})).toMatchObject({ trustProxy: false, hosted: false });
+    expect(readConfig({ TRUST_PROXY: " " })).toMatchObject({ trustProxy: false });
+  });
+  it("accepts 1 to 10 hops", () => {
+    for (let n = 1; n <= 10; n++) expect(readConfig({ TRUST_PROXY: String(n) }).trustProxy).toBe(n);
+  });
+  it("rejects anything else with a ConfigError", () => {
+    for (const v of ["0", "11", "-1", "1.5", "true", "abc", "1e1", "010x"]) {
+      expect(fails({ TRUST_PROXY: v })).toContain("TRUST_PROXY");
+    }
+  });
+  it("hosted is true only for HOSTED=true", () => {
+    expect(readConfig({ HOSTED: "true" }).hosted).toBe(true);
+    for (const v of ["false", "1", "yes", "TRUE"]) expect(readConfig({ HOSTED: v }).hosted).toBe(false);
+  });
+});

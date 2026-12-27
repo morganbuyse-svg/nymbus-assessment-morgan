@@ -39,13 +39,13 @@ const FORBIDDEN = [
   "13005000", "USD", "secret-ish", "Restaurants", "token", "location", "counterparties",
 ];
 
-const through = (t: ReturnType<typeof messyTxn>) => maskPurchase(plaidToSource(t, "0000123442", "p_opaque_1"));
+const through = (t: ReturnType<typeof messyTxn>) => maskPurchase(plaidToSource(t, "0000123442", "p_3f1c2a9e-0000-4000-8000-000000000001"));
 
 describe("messy Plaid-shaped data through the adapter and the gate", () => {
   it("lets only approved fields out, with the expected values", () => {
     const out = through(messyTxn(pfc("FOOD_AND_DRINK", "FOOD_AND_DRINK_COFFEE")));
     expect(out).toEqual({
-      id: "p_opaque_1", store: "Corner Shop", amount: 12.34, date: "2026-12-20",
+      id: "p_3f1c2a9e-0000-4000-8000-000000000001", store: "Corner Shop", amount: 12.34, date: "2026-12-20",
       category: "coffee", isRefund: false, needsCategory: false, pending: false, account: "••42",
     });
     expect(Object.keys(out!).sort()).toEqual(APPROVED);
@@ -105,7 +105,7 @@ const ROWS: Case[] = [
 
 describe("one made-up example per row of docs/plaid-category-rules.md", () => {
   it.each(ROWS)("%s", (_row, primary, detailed, expected) => {
-    const out = plaidToSource(messyTxn(pfc(primary, detailed)), "42", "p_1");
+    const out = plaidToSource(messyTxn(pfc(primary, detailed)), "42", "p_3f1c2a9e-0000-4000-8000-000000000001");
     if (typeof expected === "object") return expect(out).toBeNull();
     expect(maskPurchase(out)).toMatchObject({ category: expected, needsCategory: false });
   });
@@ -118,13 +118,13 @@ describe("one made-up example per row of docs/plaid-category-rules.md", () => {
       pfc("ZZ_MADE_UP", "ZZ_MADE_UP_THING"),
     ];
     for (const c of cases) {
-      expect(maskPurchase(plaidToSource(messyTxn(c), "42", "p_1"))).toMatchObject({ category: "", needsCategory: true });
+      expect(maskPurchase(plaidToSource(messyTxn(c), "42", "p_3f1c2a9e-0000-4000-8000-000000000001"))).toMatchObject({ category: "", needsCategory: true });
     }
   });
 
   it("checks low confidence first, so a low-confidence transfer or income row needs a category", () => {
     for (const [p, d] of [["TRANSFER_OUT", "TRANSFER_OUT_WITHDRAWAL"], ["INCOME", "INCOME_WAGES"]]) {
-      const out = maskPurchase(plaidToSource(messyTxn(pfc(p, d, "LOW")), "42", "p_1"));
+      const out = maskPurchase(plaidToSource(messyTxn(pfc(p, d, "LOW")), "42", "p_3f1c2a9e-0000-4000-8000-000000000001"));
       expect(out).toMatchObject({ needsCategory: true });
     }
   });

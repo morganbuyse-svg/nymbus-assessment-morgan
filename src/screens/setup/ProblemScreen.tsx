@@ -79,7 +79,7 @@ function Picture({ kind }: { kind: ProblemKind }) {
         <rect x="120" y="254" width="46" height="12" rx="6" fill="var(--ink)" fillOpacity=".5" />
       </g>
       <g transform="translate(26 0) rotate(10 260 200)">
-        <path d="M208 64H270a24 24 0 0 1 24 24V288a24 24 0 0 1-24 24H208L184 234 214 176 186 124z" fill="#FFE27A" />
+        <path d="M208 64H270a24 24 0 0 1 24 24V288a24 24 0 0 1-24 24H208L184 234 214 176 186 124z" fill="var(--picture-torn-card)" />
         <rect x="206" y="220" width="34" height="20" rx="10" fill="var(--ink)" />
       </g>
       <g fill="var(--ink)">

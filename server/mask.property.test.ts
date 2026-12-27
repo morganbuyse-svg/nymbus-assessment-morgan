@@ -8,7 +8,7 @@ const LEAK = "ZQLEAK";
 // Plausible Plaid-shaped input. Extra fields carry a marker string that must never reach the output.
 const messy = fc
   .record({
-    id: fc.string({ minLength: 1 }).map((s) => `p-${s}x`),
+    id: fc.uuid().map((u) => `p_${u}`),
     store: fc.string({ minLength: 1 }).map((s) => `s${s}`),
     amount: fc.double({ noNaN: true, noDefaultInfinity: true }),
     date: fc.date({ min: new Date("2000-01-01"), max: new Date("2100-01-01"), noInvalidDate: true }).map((d) => d.toISOString().slice(0, 10)),
@@ -42,7 +42,7 @@ describe("Feature: review-and-dashboard, Property 13", () => {
         const out = maskPurchase(input);
         if (out === null) return;
         expect(Object.keys(out).sort()).toEqual([...APPROVED].sort());
-        expect(out.account).toMatch(/^••\d{2}$/);
+        expect(out.account).toMatch(/^(••\d{2})?$/);
         expect(out.isRefund).toBe(out.amount < 0);
         expect(out.needsCategory).toBe(out.category === "");
         const raw = input as Record<string, unknown>;

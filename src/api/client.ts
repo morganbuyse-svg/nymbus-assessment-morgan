@@ -59,12 +59,19 @@ function knownReason(body: unknown): ReasonCode | null {
     : null;
 }
 
+/** The browser's local date as YYYY-MM-DD. */
+function localDate(): string {
+  const now = new Date();
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+}
 async function request<T>(
   method: "GET" | "POST",
   path: string,
   body: unknown,
   parse: (json: unknown) => T | null,
   signal?: AbortSignal,
+  sendDate = false,
 ): Promise<ApiResult<T>> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), API_TIMEOUT_MS);
@@ -79,6 +86,7 @@ async function request<T>(
       init.headers = { "Content-Type": "application/json" };
       init.body = JSON.stringify(body ?? {});
     }
+    if (sendDate) init.headers = { ...init.headers, "X-Client-Date": localDate() };
     const res = await fetch(path, init);
     let json: unknown;
     try {
@@ -170,7 +178,7 @@ export const linkToken = (signal?: AbortSignal) =>
 export const exchange = (publicToken: string, signal?: AbortSignal) =>
   request("POST", "/api/plaid/exchange", { publicToken }, parseOk, signal);
 
-export const importCheck = (signal?: AbortSignal) => request("POST", "/api/import/check", {}, parseImportCheck, signal);
+export const importCheck = (signal?: AbortSignal) => request("POST", "/api/import/check", {}, parseImportCheck, signal, true);
 
 export const getPurchases = (signal?: AbortSignal) =>
   request(
@@ -184,6 +192,7 @@ export const getPurchases = (signal?: AbortSignal) =>
       return { purchases, today: typeof today === "string" ? today : null };
     },
     signal,
+    true,
   );
 
 export const startOver = (signal?: AbortSignal) => request("POST", "/api/start-over", {}, parseOk, signal);
