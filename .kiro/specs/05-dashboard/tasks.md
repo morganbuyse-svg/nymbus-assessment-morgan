@@ -66,7 +66,7 @@ For every screen, open its reference page in `design-reference/screens/` beside 
     - Write conformance tests: sizes, tokens, flat with no shadow, `aria-pressed`, live region, the Everything else label, and `data-ending-target` in every state
     - _Requirements: 3.4, 3.6, 3.7, 3.8, 3.9, 3.10, 3.11, 3.12, 3.13, 4.3, 4.4, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 10.1, 10.2, 15.1_
   - [x] 3.2 Take the button out of `AllTransactionsCard` and `ValuesSection`
-    - Change the shared parts, not copies: `AllTransactionsCard` becomes a plain 132px white card with no button, no arrow and no focus, read as text. `ValuesSection` loses "Update my values" and gets the heading "Your values" with "What feels the most rewarding" under it
+    - Change the shared parts, not copies: `AllTransactionsCard` becomes a plain 132px white card with no button and no focus, read as text. `ValuesSection` loses "Update my values" and gets the heading "Your values" with "What feels the most rewarding" under it. (Changed after the first walkthrough: the card gained an arrow that is only a picture, and the section got back an `aria-disabled` "Update my values" button that does nothing. See Requirements 11 and 12.)
     - Update their conformance tests so each checks the part holds no `button`
     - Note design-system R10.12 and R10.1 in the handoffs file as changed
     - _Requirements: 11.2, 11.3, 11.9, 12.1, 12.3, 12.6_

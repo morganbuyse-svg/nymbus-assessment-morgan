@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Prompt Submit hook. Appends the owner's prompt to today's AI log, with secrets
+# Prompt Submit hook. Appends the owner's prompt to the AI log (one file for every day), with secrets
 # redacted BEFORE anything is written. Fails closed: if redaction fails, the
 # raw prompt is never written.
 #
@@ -11,7 +11,7 @@
 # goes to .kiro/ai-log-trace.log, which git ignores. It shows whether the hook fired.
 #
 # Optional overrides (used by the tests):
-#   AI_LOG_DIR       directory for the daily files (default: docs/ai-log)
+#   AI_LOG_DIR       directory that holds ai-log.md (default: docs/ai-log)
 #   AI_LOG_REDACTOR  command that prints the redacted prompt
 #   AI_LOG_TRACE     trace file path
 set -u
@@ -89,7 +89,7 @@ fi
 
 day="$(date +%F)"
 now="$(date +%H:%M)"
-file="$LOG_DIR/$day.md"
+file="$LOG_DIR/ai-log.md"
 
 # Short session id, so entries from different chats can be told apart
 tag=""
@@ -101,11 +101,11 @@ esac
 umask 022
 mkdir -p "$LOG_DIR" || { trace "error-mkdir"; exit 1; }
 if [ ! -s "$file" ]; then
-  printf '# AI log: %s\n' "$day" >"$file" || { trace "error-write"; exit 1; }
+  printf '# AI log\n\nHow the owner and Kiro worked together, as it happened. Every entry starts with its date and time. Entries are only ever appended.\n' >"$file" || { trace "error-write"; exit 1; }
 fi
 
 {
-  printf '\n## %s Prompt%s\n\n' "$now" "$tag"
+  printf '\n## %s %s Prompt%s\n\n' "$day" "$now" "$tag"
   if [ "$withheld" -eq 1 ]; then
     printf '%s\n' "$body"
   else

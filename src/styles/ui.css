@@ -51,7 +51,6 @@
   border-radius: var(--radius-full);
   font: var(--label);
   background: var(--streak-tag), var(--sheen-worth-it);
-  box-shadow: var(--gloss-edge), var(--raise-counter);
 }
 
 /* Progress bar: one bar per step, or one continuous bar */

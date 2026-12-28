@@ -21,6 +21,7 @@ How the owner likes to work with Kiro in this repo.
 
 ## The AI log (`docs/ai-log/`)
 
+- The log is one file, `docs/ai-log/ai-log.md`, for every day. Each entry is headed with its date and time.
 - Hooks write the log. Prompts are logged exactly, with secrets replaced by `[REDACTED: secret]`.
 - Log what changed as file names plus a one-line summary each. Never log file contents or diffs.
 - Log decisions with the reason the owner gave, in the owner's words where possible.
