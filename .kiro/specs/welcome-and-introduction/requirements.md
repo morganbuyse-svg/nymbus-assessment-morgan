@@ -6,12 +6,12 @@ Welcome and introduction is the first part of the journey. Someone opens the app
 
 This spec covers screens 1.1, 1.2 and 1.3 in `design-reference/screens.md`. The old screen 03 is retired and has no number in the new scheme. Screen numbers follow the journey scheme at the top of `design-reference/screens.md`, for example 1.1 for the old 01. The words, sizes and timing are in `screens.md`, and every animation with its length and curve is in `design-reference/animations.md`. The key requirements and edge cases come from `design-reference/requirements-and-edge-cases.md`.
 
-It builds on the Foundations spec (`.kiro/specs/foundations/`). Which screen the app opens on, including a returning visitor, is Foundations Requirement 9. This spec states only its own entry and exit.
+It builds on the Foundations spec (`.kiro/specs/foundations/`) and the design-system spec (`.kiro/specs/design-system/`). The shared rules for tokens, layout, buttons, focus, keyboard, motion and reduced motion are in the design-system spec, and this spec points to them instead of repeating them. It states only what is specific to the introduction. Which screen the app opens on, including a returning visitor, is Foundations Requirement 9. This spec states only its own entry and exit.
 
 Entry: the app opens with no Setup_Record, or with the intro not finished.
 Exit: Onboarding, screen 2.1, from "Let’s go" or Skip.
 
-Not in this spec: choosing spending types and values (Onboarding), the shared accessibility and layout rules (a design-system spec, still to be written), any spoken position indicator such as "Screen 1 of 3" (deferred to the design-system spec), and any server behavior.
+Not in this spec: choosing spending types and values (Onboarding), the shared accessibility, layout and motion rules (design-system spec), and any server behavior.
 
 ## Glossary
 
@@ -69,19 +69,19 @@ Not in this spec: choosing spending types and values (Onboarding), the shared ac
 #### Acceptance Criteria
 
 1. THE System SHALL show the Scene on every Intro_Screen as one continuous picture, with the ring of purchase cards starting each screen where the last one ended and never restarting.
-2. THE System SHALL show the Scene in the `picture-xl` height, with `radius-36` bottom corners, and the menu row over the picture with round translucent buttons tinted with `ink`, as drawn on screens 1.1, 1.2 and 1.3.
-3. THE System SHALL place the heading below the picture, and SHALL show no tag and no progress bar on the Intro_Screens.
+2. THE System SHALL show the Scene in the `picture-xl` height, with the menu row over the picture and round translucent buttons, as the design-system spec says (Requirements 4.6 and 5.2).
+3. THE System SHALL place the heading below the picture, and SHALL show no step tag and no progress bar on the Intro_Screens.
 4. THE System SHALL play on each Intro_Screen the animations that `design-reference/animations.md` lists for it, with the name, length, delay and curve given there. In short:
    1. Screen 1.1: the cards spiral out from the center once over `time-welcome` (`spiral-open`, `card-deal`), then keep turning.
    2. Screen 1.2: the ring speeds up and fades behind one large blue card that lands in the middle (`ring-speed-up-intro`, `card-land`), then turns slowly the other way (`counter-turn`), and a check pops onto its corner (`shape-pop-in`).
    3. Screen 1.3: the blue card fades out, the ring’s cards gather into a white badge with a solid `ink` heart (`gather-into-deck`, `badge-spin-in`, `heart-beat`), eight cards fan out behind it at equal angles (`bloom-fan-out`), and a light runs once around the badge (`badge-glint`).
 5. WHEN a person taps "Let’s go", THE System SHALL run the Launch, and SHALL then open screen 2.1 from the center in a circle.
-6. THE System SHALL animate only transform and opacity, except for the one `clip-path` circle that opens screen 2.1.
+6. THE System SHALL follow the motion rules in design-system Requirement 8: only transform and opacity, with the one `clip-path` circle that opens screen 2.1 after the Launch.
 7. THE System SHALL hide the Scene's drawings from screen readers.
-8. THE System SHALL include a test that reads `design-reference/motion.css` and fails if any animation used by the Intro_Screens changes a property other than transform, opacity or the one `clip-path` circle.
+8. THE System SHALL include the Intro_Screens' animations in the design-system motion test (Requirement 8.7).
 9. THE System SHALL include a test for each Intro_Screen that checks the animations listed for it in `animations.md` are applied, with the stated length, delay and curve.
 
-*Carried from: getting-started R2.8; `design-reference/animations.md` and the motion rules in `.kiro/steering/design-system.md`. The exact curves and lengths are in `animations.md`.*
+*Carried from: getting-started R2.8; `design-reference/animations.md`. The exact curves and lengths are in `animations.md`. Criteria 2, 6 and 8 now point to the design-system spec.*
 
 ### Requirement 4: Let people pause the motion
 
@@ -89,7 +89,7 @@ Not in this spec: choosing spending types and values (Onboarding), the shared ac
 
 #### Acceptance Criteria
 
-1. THE System SHALL show a pause and play button on every Intro_Screen, at least 44px by 44px, beside Skip, because motion that runs for more than 5 seconds needs a pause control.
+1. THE System SHALL show a pause and play button on every Intro_Screen, beside Skip, as design-system Requirement 8.4 requires for motion that runs for more than 5 seconds.
 2. THE System SHALL give the button the spoken label "Pause background motion" while the Scene is playing and "Play background motion" while it is paused.
 3. WHEN a person pauses the Scene, THE System SHALL stop every Looping_Motion on that screen, SHALL let any Entrance_Motion that is playing finish, and SHALL set Motion_Paused in the Setup_Record.
 4. WHEN a person pauses or plays the Scene, THE System SHALL announce "Background motion paused" or "Background motion playing" in the screen's polite live region.
@@ -98,7 +98,7 @@ Not in this spec: choosing spending types and values (Onboarding), the shared ac
 7. THE System SHALL keep Motion_Paused in the browser only.
 8. THE System SHALL NOT let pausing block or delay "Get started", "Show me how", "Let’s go", Back or Skip.
 
-*Carried from: getting-started R2.6 and R2.7. The reason for the button is the 5-second rule in `.kiro/steering/design-system.md`. Criteria 2 to 4 and 8 are new. The labels come from the HTML for screens 1.1, 1.2 and 1.3.*
+*Carried from: getting-started R2.6 and R2.7. The reason for the button is the 5-second rule, now in design-system Requirement 8.4. Criteria 2 to 4 and 8 are new. The labels come from the HTML for screens 1.1, 1.2 and 1.3.*
 
 ### Requirement 5: Go back without a replay
 
@@ -118,13 +118,12 @@ Not in this spec: choosing spending types and values (Onboarding), the shared ac
 
 #### Acceptance Criteria
 
-1. WHERE Reduced_Motion is on, THE System SHALL show each Intro_Screen's Finished_Picture straight away, with nothing turning.
+1. THE System SHALL follow design-system Requirement 8.5 and 8.6 on the Intro_Screens: with Reduced_Motion on, each Intro_Screen shows its Finished_Picture straight away with nothing turning, and the screen switches without a reload when the setting changes.
 2. WHERE Reduced_Motion is on, THE System SHALL hide the pause and play button.
 3. WHERE Reduced_Motion is on, WHEN a person taps "Let’s go" or "Skip", THE System SHALL show screen 2.1 straight away, without the Launch or the circle.
 4. WHERE Reduced_Motion is on, THE System SHALL still show every heading, button and Skip.
-5. WHEN Reduced_Motion is turned on or off while an Intro_Screen is shown, THE System SHALL switch to the matching state without a reload, showing the Finished_Picture and hiding the pause button, or showing the pause button again.
 
-*Carried from: getting-started R2.9 and R2.10. Criterion 5 is new.*
+*Carried from: getting-started R2.9 and R2.10. The general rule and the live switch moved to the design-system spec.*
 
 ### Requirement 7: Never make people wait, and handle quick taps
 
@@ -160,18 +159,16 @@ Not in this spec: choosing spending types and values (Onboarding), the shared ac
 
 #### Acceptance Criteria
 
-1. WHEN an Intro_Screen opens, THE System SHALL move keyboard focus to its heading, and SHALL keep the order of menu row, heading, then button.
-2. THE System SHALL allow every action on the Intro_Screens, including Back, Skip, pause and play, and the main button, with the keyboard alone.
-3. THE System SHALL give every button a spoken label and a size of at least 44px.
-4. THE System SHALL show a 3px `ink` focus ring, 3px outside each control.
-5. THE System SHALL NOT use red.
+1. THE System SHALL meet design-system Requirements 3, 6 and 7 on every Intro_Screen: contrast, button sizes and labels, the focus ring, keyboard use, and focus moving to the heading when a screen opens.
+2. THE System SHALL keep the order of menu row, heading, then main button on each Intro_Screen.
+3. THE System SHALL include a test per Intro_Screen that checks focus lands on the heading, every action works from the keyboard, and every button has a spoken label.
 
-*Carried from: getting-started R18. The shared rules for every screen are expected to move to a design-system spec. These criteria stay here until that spec exists.*
+*Carried from: getting-started R18. The shared rules now live in the design-system spec. Only the checks specific to these three screens remain here.*
 
 ## Open questions
 
-1. **Resolved: menu-button tint.** `.kiro/steering/design-system.md` now says picture screens use round buttons tinted with `ink` at 8%, matching screens 1.1, 1.2, 1.3, 4.1 and 4.2. The tint is still a raw value (`rgb(18 20 19 / 8%)`) in the HTML. It needs a token in `tokens.css`, which the design-system spec will add.
+1. **Resolved: menu-button tint.** `.kiro/steering/design-system.md` says picture screens use round buttons tinted with `ink` at 8%. The design-system spec adds the token `--menu-button-tint` (its Requirement 1.5).
 2. **Resolved: Back labels.** Both Back buttons are the same left-pointing chevron icon button, so their spoken labels follow one pattern. Screen 1.2 is "Back to welcome" and screen 1.3 is "Back to intro" (Requirement 5.3). The HTML for 1.3 says "Back" and should be updated to match.
 3. **Resolved: pause choice after Start over.** The pause choice is kept (Requirement 8.6), to follow accessibility guidelines. It is a comfort setting, not personal data.
-4. **Resolved: spoken position ("Screen 1 of 3").** No potential-scope log. It goes to the design-system spec as an open question, where it will be decided for every screen with steps.
+4. **Resolved: spoken position ("Screen 1 of 3").** Decided in design-system Requirement 5.6: a position is spoken only where one is shown. The welcome screens show none, so they get none.
 5. **Resolved: dead code.** `Screen03.tsx` and the old four-screen words in `IntroScene.tsx` are removed during build. That is a build task, not a requirement. The tasks will include a check that nothing still imports the old screen 03.
