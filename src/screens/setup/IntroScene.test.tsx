@@ -64,16 +64,16 @@ describe("Intro screens 1.1 to 1.3", () => {
     expect(container.querySelector(".is-paused")).not.toBeNull();
   });
 
-  it("Skip goes straight to 05 and marks the intro done", () => {
+  it("Skip goes straight to 2.1 and marks the intro done", () => {
     mockReduced(false);
     const navigate = vi.fn();
     render(<Harness navigate={navigate} />);
     fireEvent.click(screen.getByRole("button", { name: "Skip" }));
-    expect(navigate).toHaveBeenCalledWith("05");
+    expect(navigate).toHaveBeenCalledWith("2.1");
     expect(last.introDone).toBe(true);
   });
 
-  it("Let’s go launches, then opens 05 after the burst, and not after unmount", () => {
+  it("Let’s go launches, then opens 2.1 after the burst, and not after unmount", () => {
     mockReduced(false);
     vi.useFakeTimers();
     const navigate = vi.fn();
@@ -85,7 +85,7 @@ describe("Intro screens 1.1 to 1.3", () => {
     expect(navigate).not.toHaveBeenCalled();
     act(() => { vi.advanceTimersByTime(1000); });
     expect(navigate).toHaveBeenCalledTimes(1);
-    expect(navigate).toHaveBeenCalledWith("05");
+    expect(navigate).toHaveBeenCalledWith("2.1");
   });
 
   it("clears the launch timer on unmount", () => {
@@ -102,7 +102,7 @@ describe("Intro screens 1.1 to 1.3", () => {
     expect(navigate).not.toHaveBeenCalled();
   });
 
-  it("with Reduced_Motion: no pause button, finished pictures, 1.3 goes to 05 at once", () => {
+  it("with Reduced_Motion: no pause button, finished pictures, 1.3 goes to 2.1 at once", () => {
     mockReduced(true);
     const navigate = vi.fn();
     const { container } = render(<Harness navigate={navigate} />);
@@ -113,6 +113,6 @@ describe("Intro screens 1.1 to 1.3", () => {
       vi.spyOn(Date, "now").mockReturnValue((t += 1000));
       fireEvent.click(screen.getByRole("button", { name }));
     }
-    expect(navigate).toHaveBeenCalledWith("05");
+    expect(navigate).toHaveBeenCalledWith("2.1");
   });
 });

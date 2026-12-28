@@ -33,7 +33,7 @@ export function Screen05({ record, updateRecord, navigate, editMode = false }: S
   }
 
   return (
-    <section data-testid="setup-screen-05" className="setup-screen picks-screen">
+    <section data-testid="setup-screen-2.2" className="setup-screen picks-screen">
       <MenuRow
         right={
           editMode ? (
@@ -86,7 +86,7 @@ export function Screen05({ record, updateRecord, navigate, editMode = false }: S
             type="button"
             className="button-primary"
             disabled={!canAdvance(record.values)}
-            onClick={() => navigate("06")}
+            onClick={() => navigate("07")}
           >
             Next, pick spending
           </button>

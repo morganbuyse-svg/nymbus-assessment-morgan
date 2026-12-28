@@ -47,7 +47,7 @@ beforeEach(() => {
 afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
 
 describe("The Launch and quick taps", () => {
-  it("the Launch lasts time-launch (950ms), then opens 05 once", () => {
+  it("the Launch lasts time-launch (950ms), then opens 2.1 once", () => {
     expect(LAUNCH_MS).toBe(950);
     const navigate = vi.fn();
     const { container } = render(<Harness navigate={navigate} />);
@@ -57,7 +57,7 @@ describe("The Launch and quick taps", () => {
     expect(navigate).not.toHaveBeenCalled();
     wait(1);
     expect(navigate).toHaveBeenCalledTimes(1);
-    expect(navigate).toHaveBeenCalledWith("05");
+    expect(navigate).toHaveBeenCalledWith("2.1");
     expect(last.introDone).toBe(true);
     wait(5000);
     expect(navigate).toHaveBeenCalledTimes(1);
@@ -106,7 +106,7 @@ describe("The Launch and quick taps", () => {
     // The Launch still ends on its original schedule, with one hand-off.
     wait(LAUNCH_MS - 100);
     expect(navigate).toHaveBeenCalledTimes(1);
-    expect(navigate).toHaveBeenCalledWith("05");
+    expect(navigate).toHaveBeenCalledWith("2.1");
     wait(5000);
     expect(navigate).toHaveBeenCalledTimes(1);
   });

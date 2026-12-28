@@ -35,7 +35,7 @@ export function Screen07({ navigate, dispatchImport, bankAvailable, notice }: Se
         <MenuRow
           overPicture
           left={
-            <button type="button" className="icon-button" aria-label="Back" onClick={() => navigate("06")}>
+            <button type="button" className="icon-button" aria-label="Back" onClick={() => navigate("2.2")}>
               <BackIcon />
             </button>
           }

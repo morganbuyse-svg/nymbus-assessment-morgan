@@ -31,10 +31,10 @@ describe("Screen07", () => {
       "Read-only", "Masked accounts", "Yours to delete",
     ]);
   });
-  it("goes back to 06", () => {
+  it("goes back to 2.2", () => {
     const p = setup();
     fireEvent.click(screen.getByRole("button", { name: "Back" }));
-    expect(p.navigate).toHaveBeenCalledWith("06");
+    expect(p.navigate).toHaveBeenCalledWith("2.2");
   });
   it("starts the bank and sample imports", () => {
     const p = setup();

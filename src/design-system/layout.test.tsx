@@ -314,8 +314,8 @@ const edit06 = { review: initialState(), purchases: [], onSaved: vi.fn(), onClos
 /** Every journey screen, as the app renders it. */
 const JOURNEY: [string, () => ReactElement][] = [
   setupCase("1.1"),
-  setupCase("05"),
-  setupCase("06"),
+  setupCase("2.2"),
+  setupCase("2.1"),
   setupCase("07"),
   setupCase("08"),
   setupCase("09"),
@@ -381,15 +381,15 @@ describe("order: menu row, heading, supporting text (4.2)", () => {
  * Each entry must still render a tag. When a screen is moved, the test below fails until the entry is
  * deleted, so this list can only shrink. Do not add to it.
  *
- * - screen 05: "Step 1 of 3" (Edit_Mode has none)
- * - screen 06: "Step 2 of 3", and the "N picked" tag in Edit_Mode
+ * - screen 2.2 (old 05): "Step 1 of 3" (Edit_Mode has none)
+ * - screen 2.1 (old 06): "Step 2 of 3", and the "N picked" tag in Edit_Mode
  * - screen 07: "Step 3 of 3"
  * - review screen: "1 of 5"
  * - nice job screen: "5 of 5"
  */
 const STEP_TAG_ALLOWLIST: ReadonlySet<string> = new Set([
-  "screen 05",
-  "screen 06",
+  "screen 2.2",
+  "screen 2.1",
   "screen 06 edit mode",
   "screen 07",
   "review screen",

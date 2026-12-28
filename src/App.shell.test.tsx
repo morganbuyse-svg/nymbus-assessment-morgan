@@ -44,8 +44,8 @@ describe("App shell routing", () => {
   });
 
   it.each([
-    ["05", { introDone: true }],
-    ["06", { introDone: true, values: ["a"] }],
+    ["2.1", { introDone: true }],
+    ["2.2", { introDone: true, spendingTypes: ["coffee"] }],
     ["07", { introDone: true, values: ["a"], spendingTypes: ["coffee"] }],
     ["09", { ...finished }],
   ])("opens screen %s from the record", async (id, patch) => {

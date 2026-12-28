@@ -210,7 +210,7 @@ export function IntroScene({
     if (finished.current || !machine.effects.some((e) => e.t === "finish")) return;
     finished.current = true;
     updateRecord((r) => ({ ...r, introDone: true }));
-    navigate("05");
+    navigate("2.1");
   }, [machine.effects, updateRecord, navigate]);
 
   const copy = INTRO_COPY[step];

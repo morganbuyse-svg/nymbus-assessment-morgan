@@ -21,7 +21,7 @@ interface DashboardProps {
   purchases: readonly Purchase[];
   /** Spending types to review. Defaults to the saved setup. */
   discretionary?: ReadonlySet<string>;
-  /** Opens screen 06 in Edit_Mode. The empty state shows its button only when this is given. */
+  /** Opens screen 2.1 in Edit_Mode. The empty state shows its button only when this is given. */
   onChangeSpendingTypes?: () => void;
 }
 

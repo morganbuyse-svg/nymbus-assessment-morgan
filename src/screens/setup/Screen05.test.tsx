@@ -38,7 +38,7 @@ describe("Screen 05", () => {
     fireEvent.click(screen.getByRole("button", { name: "Home" }));
     expect(screen.getByRole("button", { name: "Giving" })).toBeEnabled();
     fireEvent.click(screen.getByRole("button", { name: "Next, pick spending" }));
-    expect(navigate).toHaveBeenCalledWith("06");
+    expect(navigate).toHaveBeenCalledWith("07");
   });
 
   it("shows saved picks on return", () => {

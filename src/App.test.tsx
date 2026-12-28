@@ -83,14 +83,14 @@ describe("App", () => {
 
     await user.click(screen.getByRole("button", { name: "Settings" }));
     await user.click(screen.getByRole("button", { name: "Change my values" }));
-    expect(screen.getByTestId("setup-screen-05")).toBeInTheDocument();
+    expect(screen.getByTestId("setup-screen-2.2")).toBeInTheDocument();
     expect(screen.queryByText("Step 1 of 3")).toBeNull();
     await user.click(screen.getByRole("button", { name: "Close" }));
     expect(screen.getByTestId("dashboard")).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: "Settings" }));
     await user.click(screen.getByRole("button", { name: "Change my spending types" }));
-    expect(screen.getByTestId("setup-screen-06")).toBeInTheDocument();
+    expect(screen.getByTestId("setup-screen-2.1")).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Close" }));
     expect(screen.getByTestId("dashboard")).toBeInTheDocument();
   });

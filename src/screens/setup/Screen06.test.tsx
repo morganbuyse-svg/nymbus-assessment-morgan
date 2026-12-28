@@ -41,15 +41,15 @@ describe("Screen06", () => {
     expect(screen.getByRole("button", { name: /Coffee/ })).toHaveAttribute("aria-pressed", "true");
     expect(screen.getByTestId("saved")).toHaveTextContent("coffee");
     await userEvent.click(next);
-    expect(navigate).toHaveBeenCalledWith("07");
+    expect(navigate).toHaveBeenCalledWith("2.2");
   });
 
-  it("shows saved picks and Back goes to 05 (4.3, 4.6)", async () => {
+  it("shows saved picks and Back goes to 1.3 (4.3, 4.6)", async () => {
     const navigate = vi.fn();
     render(<Harness navigate={navigate} start={{ spendingTypes: ["rides", "dining"] }} />);
     expect(screen.getByRole("button", { name: /Rides/ })).toHaveAttribute("aria-pressed", "true");
     await userEvent.click(screen.getByRole("button", { name: "Back" }));
-    expect(navigate).toHaveBeenCalledWith("05");
+    expect(navigate).toHaveBeenCalledWith("1.3");
   });
 
   it("Edit_Mode edits a draft, saves, and shows the dashboard (7.5)", async () => {

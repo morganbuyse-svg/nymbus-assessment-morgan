@@ -119,7 +119,7 @@ describe.each([1, 2, 3] as const)("Intro screen 1.%i layout and accessibility", 
     goTo(n);
     screen.getByRole("button", { name: "Skip" }).focus();
     await user.keyboard("{Enter}");
-    expect(navigate).toHaveBeenCalledWith("05");
+    expect(navigate).toHaveBeenCalledWith("2.1");
   });
 
   it("the main button works from the keyboard", async () => {
@@ -132,7 +132,7 @@ describe.each([1, 2, 3] as const)("Intro screen 1.%i layout and accessibility", 
     screen.getByRole("button", { name: copy.button }).focus();
     await user.keyboard(" ");
     if (n < 3) expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(INTRO_COPY[ids[n as 1 | 2]].heading);
-    else expect(navigate).toHaveBeenCalledWith("05");
+    else expect(navigate).toHaveBeenCalledWith("2.1");
   });
 
   it("the heading can take focus, and arriving by a button moves focus to it", async () => {

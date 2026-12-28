@@ -47,11 +47,11 @@ export function Screen06({ record, updateRecord, navigate, edit }: Screen06Props
   };
 
   return (
-    <section data-testid="setup-screen-06" className="setup-screen screen06">
+    <section data-testid="setup-screen-2.1" className="setup-screen screen06">
       <MenuRow
         left={
           edit ? undefined : (
-            <button type="button" className="icon-button" aria-label="Back" onClick={() => navigate("05")}>
+            <button type="button" className="icon-button" aria-label="Back" onClick={() => navigate("1.3")}>
               <BackIcon size={20} />
             </button>
           )
@@ -108,7 +108,7 @@ export function Screen06({ record, updateRecord, navigate, edit }: Screen06Props
             Save
           </button>
         ) : (
-          <button type="button" className="button-primary" disabled={!canAdvance(picked)} onClick={() => navigate("07")}>
+          <button type="button" className="button-primary" disabled={!canAdvance(picked)} onClick={() => navigate("2.2")}>
             Next, bring in purchases
           </button>
         )}

@@ -54,7 +54,7 @@ function makeProps(over: Partial<SetupScreenProps> = {}): SetupScreenProps {
 /** Every setup screen as it is rendered by the app, plus the Settings sheet and Edit_Mode. */
 const edit06 = { review: initialState(), purchases: [], onSaved: vi.fn(), onClose: vi.fn() };
 const CASES: [string, () => React.ReactElement][] = [
-  ...(["1.1", "05", "06", "07", "08", "09", "19", "20", "21", "22", "25", "26"] as SetupScreenId[]).map(
+  ...(["1.1", "2.1", "2.2", "07", "08", "09", "19", "20", "21", "22", "25", "26"] as SetupScreenId[]).map(
     (id): [string, () => React.ReactElement] => {
       const C = SETUP_SCREENS[id] as ComponentType<SetupScreenProps>;
       return [`screen ${id}`, () => <C {...makeProps()} />];

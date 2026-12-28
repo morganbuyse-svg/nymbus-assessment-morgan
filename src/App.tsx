@@ -152,7 +152,7 @@ function AppBody({ launcher = realLauncher, firstReviewOpen = false }: AppProps)
 
   // Settings sheet, and which setup screen it opened in Edit_Mode (any other navigation ends Edit_Mode).
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const [editScreen, setEditScreen] = useState<"05" | "06" | null>(null);
+  const [editScreen, setEditScreen] = useState<"2.1" | "2.2" | null>(null);
   const openSettings = useCallback(() => setSettingsOpen(true), []);
   const closeSettings = useCallback(() => setSettingsOpen(false), []);
   const navigate = useCallback((next: ShellScreen | null) => {
@@ -165,7 +165,7 @@ function AppBody({ launcher = realLauncher, firstReviewOpen = false }: AppProps)
       setEditScreen(null);
       setView("19");
     } else {
-      const screenId = choice === "values" ? "05" : "06";
+      const screenId = choice === "values" ? "2.2" : "2.1";
       setEditScreen(screenId);
       setView(screenId);
     }
@@ -202,8 +202,8 @@ function AppBody({ launcher = realLauncher, firstReviewOpen = false }: AppProps)
   } else if (isSetupScreen(id) && !(id === "09" && firstReviewAllowed && status !== "ready")) {
     const Screen = SETUP_SCREENS[id];
     // No tab bar on any setup screen (Requirement 1.9): the shell never renders one here.
-    if (id === "05" && editScreen === "05") body = <Screen05 {...props} editMode />;
-    else if (id === "06" && editScreen === "06") {
+    if (id === "2.2" && editScreen === "2.2") body = <Screen05 {...props} editMode />;
+    else if (id === "2.1" && editScreen === "2.1") {
       body = (
         <Screen06
           {...props}
