@@ -172,10 +172,7 @@
 
   /* Depth */
   --raise-card: 0 18px 30px -20px rgb(18 20 19 / 55%);
-  --raise-counter: 0 14px 26px -16px rgb(70 140 90 / 75%);  /* not used now */
-  --gloss-edge: inset 0 1.5px 0 rgb(255 255 255 / 85%), inset 0 -10px 18px -12px rgb(255 255 255 / 70%); /* not used now */
   --raise-small: 0 10px 18px -8px rgb(18 20 19 / 50%);    /* small cards in the intro ring */
-  --raise-picked: 0 14px 20px -10px rgb(37 125 224 / 70%);  /* not used now */
 
   --raise-panel: 0 0 0 1px #E1E6DF, 0 10px 20px -12px rgb(18 20 19 / 24%); /* every white card, with radius-24 */
   --raise-piece: 0 0 0 1px #E1E6DF, 0 5px 10px -6px rgb(18 20 19 / 24%);   /* small white pieces, such as the values */

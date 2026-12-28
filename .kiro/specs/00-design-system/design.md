@@ -74,7 +74,7 @@ New tokens, each with a comment saying what it is for (Requirement 1.6):
 | `--phone-backdrop` | `#F4F6F3` | A flat neutral behind the phone frame on an iPad or desktop (Requirement 4.11) |
 | `--time-rate-exit` | `0.55s` | A rated card leaving no longer shares `--time-exit` (0.3s), which still serves the spring back, the details page and the screen fade |
 
-`--raise-counter`, `--gloss-edge` and `--raise-picked` stay, marked "not used now", and every check ignores them. The cleanup step is in the tasks.
+`--raise-counter`, `--gloss-edge` and `--raise-picked` stayed for a while, marked "not used now", and have since been deleted (task 13).
 
 ### Shared parts (new or changed, `src/ui/`)
 

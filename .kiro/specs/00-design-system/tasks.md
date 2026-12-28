@@ -163,9 +163,10 @@ The plan builds the check functions first, adds the new tokens, replaces every r
 - [x] 12. Checkpoint
   - Run `npm test` and `npm run build`. Confirm every rule and every part has a passing test and the app still builds. Ask the user if questions arise.
 
-- [ ] 13. Clean up the deprecated tokens, after the journey specs have moved off the old tag
+- [x] 13. Clean up the deprecated tokens, after the journey specs have moved off the old tag
   - Move `src/styles/dashboard.css`, `ui.css` and `setup-screen06.css` off `--raise-counter`, `--gloss-edge` and `--raise-picked`, then delete the three tokens from `tokens.css`
   - Do this only once `Tag` is no longer rendered by `Screen05`, `Screen06`, `Screen07`, `ReviewScreen` and `NiceJobScreen`
+  - Done: no screen renders `Tag` any more, so only `.tag` in `ui.css` still used `--gloss-edge` and `--raise-counter`. Its shadow is removed and all three tokens are deleted. The retired reference pages that mention them lose those shadows
   - _Requirements: 1.7_
 
 ## Notes

@@ -3038,3 +3038,12 @@ Also, consolidate all the AI hook logs into a single file instead of split by da
 ### Decisions
 - **Decision:** "consolidate all the AI hook logs into a single file instead of split by day."
   **Reason:** not stated
+
+## 2026-12-28 05:30 Changes
+- `src/styles/ui.css`, `design-reference/tokens.css`: removed the last use of the three deprecated shadow tokens (`.tag`), then deleted `--raise-counter`, `--gloss-edge` and `--raise-picked`.
+- `.kiro/specs/00-design-system/tasks.md`, `requirements.md`, `design.md`: task 13 ticked, wording says the tokens are deleted.
+- `.kiro/specs/handoffs.md`: rows 18, 19, 20 and 28 marked done; rows 22, 24 and 34 now describe the arrow and the preview button.
+- `.kiro/specs/03-connect-with-plaid/tasks.md`, `.kiro/specs/05-dashboard/tasks.md`: notes on what changed after the first walkthrough.
+### Decisions
+- **Decision:** "Let's do the optional cleanup, push to dev". Accepted the recommended option.
+  **Reason:** not stated

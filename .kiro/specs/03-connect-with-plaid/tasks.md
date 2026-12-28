@@ -69,7 +69,7 @@ The language is TypeScript, tested with vitest, fast-check and Testing Library, 
 - [x] 7. Rebuild the Connect screen (3.1)
   - Replace `Screen07.tsx` with `Screen3_1.tsx`: `MenuRow` with Back ("Back to step 2") and `ProgressBar` ("3 of 3"), the heading above the picture, the text, the three-point list, "Choose my bank", "Try sample data", the no-keys notice with focus on "Try sample data", and the restart notice
   - Draw the bank and four cards in `src/screens/setup/ConnectPicture.tsx`. The cards stream out first (`card-from-bank`), then the three points pop in after them (`shape-pop-in`), as in the 3.1 rows of `animations.md`. Under reduced motion show the finished picture and the three points. Remove `screen-07.css` and `Tag` use once nothing needs them
-  - In `src/setup/noSource.ts`, set the notice to "Your bank connection ended, so you'll need to connect and rate again. Your picks are safe." and keep the `showSample` rule. Update the tests that name the old words
+  - In `src/setup/noSource.ts`, set the notice to "Your bank connection ended, so you'll need to connect and rate again. Your picks are safe." and keep the `showSample` rule. Update the tests that name the old words. (Changed after the first walkthrough: there is no notice any more, and `showSample` is gone. See Requirement 11.)
   - Write tests:
     - **Property 11: A forgotten bank connection keeps picks and ratings**
     - Screen examples: words, list, buttons, Back label, focus on the heading, the order of the card and point animations, the finished state under reduced motion, no Plaid script before "Choose my bank", the no-keys notice and focus, and the restart notice
