@@ -23,6 +23,7 @@ Not in this spec: screens, copy, the category mapping for Plaid purchases, Plaid
 - **Approved_Fields**: `id`, `store`, `amount`, `date`, `category`, `isRefund`, `needsCategory`, `pending` and `account`, as defined in `.kiro/steering/data-and-privacy.md`.
 - **Opaque_Id**: The `id` of a purchase. Made by the Server, stable, and never a Plaid transaction ID.
 - **Plaid_Stand_In**: A fake Plaid used by automated tests, in both the Server and the browser. It needs no keys and makes no network call to Plaid.
+- **Setup_Record**: What the browser keeps about where a person is in the journey: whether the intro is finished, their spending types and values, the chosen Source, whether the import finished, the pause choice, and how far the first review has gone. It holds no purchases and no secrets.
 - **Test_Data**: `design-reference/sample-data.json`. Used by tests and design checks. Never served by the app.
 
 ## Requirements
@@ -155,6 +156,28 @@ Not in this spec: screens, copy, the category mapping for Plaid purchases, Plaid
 3. IF a test would call Plaid's network address, THEN THE System SHALL fail that test with a clear message.
 
 *Carried from: getting-started R19.1 to R19.3. The list of cases each stand-in must play moves to Plaid Connection.*
+
+### Requirement 9: Start where the person left off
+
+**User Story:** As a returning person, I want the app to open where I stopped, so that I never repeat a step or get lost.
+
+#### Acceptance Criteria
+
+1. THE System SHALL keep a Setup_Record in the browser, and SHALL NOT put purchases, tokens or any secret in it.
+2. WHEN the app opens, THE System SHALL choose the first screen from the Setup_Record, using the first rule below that applies:
+   1. No record, or the intro is not finished: the first Welcome screen (01).
+   2. A spending-types or values pick is not yet complete: the first Onboarding screen whose pick is not complete.
+   3. No Source is chosen: the Connect screen (07).
+   4. A Source is chosen and the import has not finished: the importing screen (08), resuming the import.
+   5. The import finished and the first review has not started: the count screen (09).
+   6. The first review has started and is not finished: the first review, at the purchase where the person stopped.
+   7. The first review is finished: the dashboard (12).
+3. IF the Setup_Record is missing, damaged or has an unknown version, THEN THE System SHALL treat the person as new and show screen 01, without an error message, and SHALL NOT delete saved ratings.
+4. IF the Setup_Record says the Source is Bank and the Server answers that no Source is chosen, because it restarted or the session expired, THEN THE System SHALL show the Connect screen (07) with a plain notice that the bank connection ended and an offer to connect again, and SHALL keep the person's picks and ratings.
+5. THE System SHALL treat setup as finished once a Source is chosen and the import has finished.
+6. EACH journey spec SHALL state only its own entry and exit screens and SHALL NOT repeat these rules.
+
+*Carried from: getting-started R1 (start in the right place), reworded for the six journey specs. Criterion 4 comes from `.kiro/steering/architecture.md` (hosting).*
 
 ## Open questions
 
