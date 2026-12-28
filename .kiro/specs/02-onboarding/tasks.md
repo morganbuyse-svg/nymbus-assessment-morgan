@@ -53,6 +53,7 @@ The design-system parts (`MenuRow`, `ProgressBar`, `ChoiceTile`, the buttons) al
     - _Requirements: 5.9, 10.1_
   - [ ] 3.2 Write `startOverIfUnfinished` and run it on load
     - In `src/setup/record.ts`, beside `clearIntroForStartOver` and reusing it: when `onboardingFinished` is false, return `introDone: false`, empty `spendingTypes` and `values`, and every other field (including `motionPaused`) unchanged. Otherwise return the record unchanged
+    - Write `src/setup/arrival.ts` here, because `resetOnboardingMemory()` needs it: `markArrivalFromLaunch`, `peekArrivalFromLaunch` and `clearArrival` (module memory only)
     - Add `resetOnboardingMemory()` to `src/setup/visitPicks.ts` (it calls `clearVisitPicks()` and `clearArrival()`). Call it from the reset callback in `App.tsx` that "Delete everything" uses, and from the start-over check on load
     - Call `startOverIfUnfinished` once in `App.tsx` on the loaded record, before `startScreen`. Update the Foundations route tests that expected a returning person to reopen 2.1 or 2.2, and note handoffs row 31 as picked up for the code
     - _Requirements: 10.6, 10.7, 10.8_
@@ -73,8 +74,8 @@ The design-system parts (`MenuRow`, `ProgressBar`, `ChoiceTile`, the buttons) al
     - _Requirements: 2.2, 8.1, 12.3_
 
 - [ ] 5. Build the screens
-  - [ ] 5.1 Write `src/setup/arrival.ts` and set the flag from the Launch
-    - `markArrivalFromLaunch`, `peekArrivalFromLaunch` and `clearArrival`. In `IntroScene.tsx`, call `markArrivalFromLaunch()` only when the Launch ran (not on Skip, and not under reduced motion), just before `navigate("2.1")`
+  - [ ] 5.1 Set the arrival flag from the Launch
+    - `src/setup/arrival.ts` already exists from task 3.2. In `IntroScene.tsx`, call `markArrivalFromLaunch()` only when the Launch ran (not on Skip, and not under reduced motion), just before `navigate("2.1")`
     - _Requirements: 9.1, 9.2_
   - [ ] 5.2 Write `PicksScreen` and `ONBOARDING_SCREENS`
     - `src/screens/setup/PicksScreen.tsx` and `onboardingCopy.ts` as in the design: `MenuRow` with Back and `ProgressBar` (3 steps, words "1 of 3" or "2 of 3"), heading, text, scrolling list of `ChoiceTile`s, message line, primary button. The screen holds the shown picks in state and in `visitPicks` on each tap, and writes the record only on Next. The message is a `role="alert"` line, and on 2.2 the `pickLine` is a polite `role="status"`. Focus moves to the heading on open. New `onboarding.css` for the list (scroll, mask, padding for the check)
@@ -104,7 +105,7 @@ The design-system parts (`MenuRow`, `ProgressBar`, `ChoiceTile`, the buttons) al
   - Run `npm test` and `npm run build`. Confirm the property and example tests pass, nothing imports a deleted file, and the design-system scans (literals, tokens, motion) pass. Ask the user if questions arise.
 
 - [ ] 8. Match the reference pages
-  - Extend the visual check: in `scripts/visual-check.mjs`, add 2.1 (clear record, so the Default_Types are picked) and 2.2 (record set to Good food, Entertainment and Learning). Also check 2.1 at 320 and 430 widths for wrapped names and no sideways scroll
+  - Extend the visual check: in `scripts/visual-check.mjs`, add 2.1 and 2.2, reached by tapping through the app from a clear record, as the welcome check does. Do not set the record first, because the start over rule would open a different screen. On 2.1 the Default_Types are picked. On 2.2, tap Good food, Entertainment and Learning. Also check 2.1 at 320 and 430 widths for wrapped names and no sideways scroll
   - Match the drawings: compare each screen with its page at 390 x 844 and fix what differs: icons, gloss, sizes, margins, the heading's lines. Use tokens for raw page colors, and ask the owner before adding any new one. Use `--category-housing` for the Housing tile's `#826BE9`
   - Run the check and report: run `npm run visual`, record each screen's percentage and diff image in the task notes, and fix any above 2%
   - _Requirements: 7.6, 12.1, 12.2, 12.3, 12.4, 12.5, 12.6_
