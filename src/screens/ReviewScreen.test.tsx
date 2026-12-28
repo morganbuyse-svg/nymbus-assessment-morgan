@@ -8,7 +8,7 @@ import { classifyDrag, pullToward, shapeTransform } from "../domain/drag";
 import { createReviewReducer } from "../domain/reducer";
 import { initialState } from "../domain/storage";
 import type { Action, Purchase, ReviewState } from "../domain/types";
-import { ReviewScreen } from "./ReviewScreen";
+import { EXIT_FALLBACK_MS, ReviewScreen } from "./ReviewScreen";
 
 const mk = (id: string, store: string, category: string, amount: number, date: string): Purchase => ({
   id, store, amount, date, category,
@@ -349,6 +349,30 @@ describe("leaving", () => {
     expect(leaving).toHaveAttribute("aria-hidden", "true");
     fireEvent(card as Element, new Event("webkitAnimationEnd", { bubbles: true }));
     expect(screen.queryByTestId("review-leaving")).toBeNull();
+  });
+
+  it("a rated card takes 0.55s to leave, solid for the first half, with its label showing, and the fallback timer is longer", () => {
+    vi.useFakeTimers();
+    render(<Harness start={startState()} />);
+    fireEvent.click(screen.getByRole("button", { name: "Worth it" }));
+    const leaving = screen.getByTestId("review-leaving");
+    expect(leaving.querySelector(".swipe-label--worth-it")).toHaveStyle({ opacity: "1" });
+    const reviewCss = readFileSync("src/styles/review.css", "utf8");
+    expect(reviewCss).toMatch(/\.review-card--exiting \{[^}]*animation: review-card-exit var\(--time-rate-exit\) var\(--ease-exit\) both/);
+    expect(reviewCss).toMatch(/@keyframes review-card-exit \{\s*50% \{\s*opacity: 1;\s*\}\s*to \{[^}]*opacity: 0/);
+    const tokens = readFileSync("design-reference/tokens.css", "utf8");
+    expect(tokens).toMatch(/--time-rate-exit: 0\.55s/);
+    expect(tokens).toMatch(/--time-exit: 0\.3s/);
+    expect(EXIT_FALLBACK_MS).toBeGreaterThan(550);
+    act(() => {
+      vi.advanceTimersByTime(EXIT_FALLBACK_MS - 1);
+    });
+    expect(screen.queryByTestId("review-leaving")).not.toBeNull();
+    act(() => {
+      vi.advanceTimersByTime(2);
+    });
+    expect(screen.queryByTestId("review-leaving")).toBeNull();
+    vi.useRealTimers();
   });
 
   it("feeds a left-out card through the slits, with no mask, as a grey card with 14 clippings, and removes both on the fallback timer", () => {

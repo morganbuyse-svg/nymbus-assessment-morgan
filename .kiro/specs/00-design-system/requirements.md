@@ -18,6 +18,7 @@ Not in this spec: any screen's own words, pictures and flow, the drawings and co
 - **Tokens_File**: `design-reference/tokens.css`, the one place values are written down.
 - **Token**: A named value in the Tokens_File, such as `--ink`, `--radius-22` or `--time-enter`.
 - **Screen**: Any full screen or sheet in the app.
+- **Phone_Frame**: The plain phone, drawn by `src/ui/PhoneFrame.tsx`, that holds the app in an iframe on an iPad or a desktop.
 - **Picture_Screen**: A Screen that has a picture across the top, with the menu row over it.
 - **Menu_Row**: The 56px row at the top of every Screen. Back is on the left. Close, skip, pause or manage are on the right.
 - **Control**: Anything a person can tap, press or focus: buttons, tiles, rows, switches and links.
@@ -86,9 +87,11 @@ Not in this spec: any screen's own words, pictures and flow, the drawings and co
 5. THE System SHALL set these spacings once, in the shared layout, and SHALL NOT set them Screen by Screen.
 6. THE System SHALL give pictures one of three heights: `picture-full` (4.1, 4.2, 4.6, 6.4, 6.5, 6.6), `picture-xl` (1.1, 1.2, 1.3) or `picture-standard` (every problem screen). Every Screen in a group SHALL use the same one, and all but `picture-full` SHALL have `radius-36` bottom corners.
 7. WHILE the viewport is from 320px to 430px wide, THE System SHALL fill the width with the 20px margins and no sideways scrolling.
-8. WHILE the viewport is wider than 430px, THE System SHALL show the phone layout as a column 430px wide, centered on the page.
+8. WHILE the viewport is wider than 430px and the Phone_Frame is not shown, THE System SHALL show the phone layout as a column 430px wide, centered on the page.
 9. WHEN a list is longer than the Screen, THE System SHALL keep its main button in view.
 10. THE System SHALL make every page white. Color comes from category shapes, cards and the lime. The big moments and the problem screens use `light-purple`, and no Screen SHALL be a full violet, pink or green.
+11. WHILE the window is at least 700px wide and at least 600px tall, and the page is not already inside a frame, THE System SHALL show the app in a Phone_Frame: the real app in a same-origin iframe 390 by 844px with a title for screen readers, inside a plain phone with no logos, centered on a soft background from white to light purple (`light-purple`). THE System SHALL shrink the whole phone, and never enlarge it, so its bottom is never cut off in a shorter window. This covers an iPad mini held upright and desktops, and leaves out phones, including a phone turned sideways.
+12. THE System SHALL NOT show the Phone_Frame on a phone, on a phone turned sideways, or inside the frame itself, and SHALL include a test of each case.
 
 *Carried from: steering "Layout" and the opening paragraphs; getting-started R18.10; review-and-dashboard R18; Onboarding edge case (button stays in view). Changed from my first draft: no tag, three picture heights.*
 

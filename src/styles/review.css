@@ -148,12 +148,16 @@
   box-shadow: var(--raise-card-framed);
 }
 .review-card--exiting {
-  animation: review-card-exit var(--time-exit) var(--ease-exit) both;
+  animation: review-card-exit var(--time-rate-exit) var(--ease-exit) both;
 }
 .review-card--shredding {
   animation: shred-feed var(--time-shred) var(--ease-shred) both;
 }
+/* Solid for the first half of --time-rate-exit, then it fades. Its label (a child) stays at full strength until the card is gone. */
 @keyframes review-card-exit {
+  50% {
+    opacity: 1;
+  }
   to {
     transform: translate(var(--exit-x), 40px) rotate(var(--exit-rot));
     opacity: 0;

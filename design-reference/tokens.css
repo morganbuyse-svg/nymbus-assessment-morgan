@@ -202,7 +202,8 @@
   --ease-tile-rise: cubic-bezier(0.3, 1.5, 0.5, 1);  /* the tiles rising in on 2.1 after the intro */
   --time-tile-rise: 0.45s;   /* each tile rising in on 2.1, 0.035s after the one before */
   --time-press: 0.15s;    /* button press */
-  --time-exit: 0.3s;      /* rated card leaves */
+  --time-exit: 0.3s;      /* a short drag springs back, the details page slides in, screens fade in */
+  --time-rate-exit: 0.55s; /* a rated card leaves: solid for the first half, then it fades */
   --time-enter: 0.5s;     /* shapes pop in */
   --time-data: 0.6s;      /* bars grow */
   --time-gather: 0.7s;    /* each ring card flies into the deck, 0.022s after the one before */

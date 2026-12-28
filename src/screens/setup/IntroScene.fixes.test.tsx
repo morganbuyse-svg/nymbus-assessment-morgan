@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { useState } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -61,6 +62,11 @@ describe("1.2 to 1.3: the cards are solid and the big card joins them", () => {
     expect(join.querySelector(".intro__big-face svg")).not.toBeNull();
     expect(join.querySelector(".intro__stamp")).not.toBeNull();
     expect(container.querySelectorAll(".intro__big")).toHaveLength(1);
+    // Solid the whole way: the keyframes shrink it and never touch its opacity.
+    const frames = readFileSync("src/screens/setup/intro.css", "utf8").match(/@keyframes intro-big-join \{[\s\S]*?\n\}/)?.[0] ?? "";
+    expect(frames).toMatch(/scale\(0\.625\)/);
+    expect(frames).not.toMatch(/opacity/);
+    expect(join.style.animation).not.toMatch(/opacity/);
   });
   it("leaves it out under reduced motion, which shows the finished picture", () => {
     mockMotion(true);

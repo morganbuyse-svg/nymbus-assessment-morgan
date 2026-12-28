@@ -40,6 +40,7 @@ It rewards people and never scolds them.
 
 ## Layout
 
+- On an iPad or desktop (window at least 700px wide and 600px tall, and not already inside a frame), the real app shows in a same-origin 390 x 844 iframe inside a plain phone on a `light-purple` background, scaled down to fit short windows. Phones, including a phone turned sideways, get the plain app.
 - Mobile first, 390 x 844. **One screen layout, shared by every screen:** 20px side margins, 24px from a picture to the text below it, 40px under the last button, and one screen heading size, `heading-1`. Set these once in the layout, never screen by screen.
 - Every screen and sheet is built in this order:
   1. **Menu row**, 56px tall. Back is on the left. Close, skip, pause or manage are on the right. Keep the space even when it is empty.

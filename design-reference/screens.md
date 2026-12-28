@@ -285,7 +285,7 @@ These rules cover 3.2, 3.3, 3.4, 3.5 and 3.6. 3.7 is different: it sits on the d
 
 - **Category tag:** a label, not a button. There is no Skip.
 - **After the last card:** go to 4.6.
-- **Motion:** a rated card leaves toward its choice (`time-exit`, `ease-exit`). Leave out is screen 4.5.
+- **Motion:** a rated card leaves toward its choice (`time-rate-exit`, 0.55s, `ease-exit`). It stays solid for the first half and then fades, and its label shows until it is gone. Leave out is screen 4.5.
 - **Spacing:** 16px between the words and the card, and 40px under "Leave out". The card fills the space that is left. The next card peeks out under it by about 8px.
 - **Swiping right:** see 4.4.
 - **Later reviews** are 6.1 to 6.6.
@@ -467,4 +467,4 @@ Ask before building any of these.
 - What the app does with the answers from 2.2, beyond saving them and showing them on 5.1
 - Whether leaving out covers one purchase, or every one from that store
 - Accounts or a login for the app itself
-- Desktop and tablet layouts
+- Desktop and tablet layouts of their own. On an iPad or desktop the phone layout shows in a phone frame (see "Layout" in `.kiro/steering/design-system.md`)
