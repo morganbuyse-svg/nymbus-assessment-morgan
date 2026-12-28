@@ -136,7 +136,7 @@ Text in quotes comes from my prompts and answers in the [AI log](docs/ai-log/).
 | Sample data comes with the repo | "anyone who clones this repo needs to run the app without keys" |
 | Every bank problem has its own screen | "once Plaid is real, a slow or empty bank can happen, and nobody should get stuck" |
 | Answers can't be edited after onboarding, and leaving halfway starts over | It keeps the first version small, and picks saved halfway through could leave someone in a confusing state |
-| Phone layout, centered on a computer | "people will use this on their phones, but someone reviewing it may open it on a computer" |
+| Phone layout, shown in a phone frame on an iPad or a computer | "people will use this on their phones, but someone reviewing it may open it on a computer" |
 
 ## How I used AI
 
