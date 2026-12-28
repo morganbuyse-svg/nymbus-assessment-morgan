@@ -82,4 +82,22 @@ describe("Sheet", () => {
     await userEvent.click(screen.getByRole("button", { name: "Open" }));
     expect(screen.getByRole("dialog")).toHaveClass("sheet--static");
   });
+
+  it("shows a picture above the heading, with the close button over it", async () => {
+    render(
+      <Sheet title="Pictured" onClose={() => {}} picture={<svg data-testid="pic" />}>
+        <button type="button">Inside</button>
+      </Sheet>,
+    );
+    const dialog = screen.getByRole("dialog", { name: "Pictured" });
+    expect(dialog).toHaveClass("sheet--picture");
+    const picture = dialog.querySelector('[data-part="sheet-picture"]');
+    expect(picture).toContainElement(screen.getByTestId("pic"));
+    expect(picture).toContainElement(screen.getByRole("button", { name: "Close" }));
+    expect(screen.getByRole("button", { name: "Close" })).toHaveFocus();
+  });
+  it("has no picture slot when none is given", () => {
+    render(<Sheet title="Plain" onClose={() => {}} />);
+    expect(screen.getByRole("dialog")).not.toHaveClass("sheet--picture");
+  });
 });

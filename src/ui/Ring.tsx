@@ -1,16 +1,19 @@
 import { useId } from "react";
 import { categoryLabel } from "../domain/categories";
-import { formatMoney } from "../domain/stats";
+import type { CategoryTotal } from "../domain/dashboard";
+import { formatMoney, percentOf } from "../domain/money";
 import "../styles/ring.css";
 import { categoryIconPath } from "./icons";
-import { ringPieces, type RingInput } from "./ringPieces";
+import { ringPieces } from "./ringPieces";
 import { shapePath } from "./shapes";
 export type RingView = "worth-it" | "categories";
 interface RingProps {
   /** "worth-it": colored by rating. "categories": every piece one blue. */
   view: RingView;
-  /** Rated money per category, in dollars. Empty (or all zero) shows the "no ratings yet" ring. */
-  categories: readonly RingInput[];
+  /** The Ring's totals in whole cents, at most eight. Empty (or all zero) shows the "no ratings yet" ring. */
+  ringTotals: readonly CategoryTotal[];
+  /** Every category with a rated purchase, not only the pieces. Shown in the Categories middle. */
+  categoryCount: number;
   /** The tapped category, or null. The parent owns it. */
   selectedId: string | null;
   /** Called with a category id, or null when the picked one is tapped again. */
@@ -25,6 +28,14 @@ const FILL = 16;
 const THICK_EDGE = 26;
 const THICK_FILL = 22;
 const DIVIDER = 27;
+/** Offset and how much --card-lavender is mixed with white. */
+const LAVENDER_STOPS: ReadonlyArray<readonly [number, number]> = [
+  [0, 50],
+  [0.3, 66],
+  [0.52, 29],
+  [0.7, 84],
+  [1, 100],
+];
 const shape = shapePath("other");
 /** One 44px wavy badge with a category icon. The 7-point shape is the same for every category. */
 function Badge({ category, stroke, picked }: { category: string; stroke: string; picked: boolean }) {
@@ -50,13 +61,14 @@ function Badge({ category, stroke, picked }: { category: string; stroke: string;
     </>
   );
 }
-const percent = (part: number, whole: number) => Math.round((part / whole) * 100);
+const dollars = (cents: number) => formatMoney(cents / 100);
 /** The dashboard ring: worth it or not, categories, or empty before the first rating. Flat, with no shadow. */
-export function Ring({ view, categories, selectedId, onSelect, waiting = [] }: RingProps) {
+export function Ring({ view, ringTotals, categoryCount, selectedId, onSelect, waiting = [] }: RingProps) {
   const uid = useId().replace(/:/g, "");
   const lime = `ring-lime-${uid}`;
   const lavender = `ring-lavender-${uid}`;
-  const pieces = ringPieces(categories);
+  const byId = new Map(ringTotals.map((c) => [c.category, c]));
+  const pieces = ringPieces(ringTotals.map((c) => ({ id: c.category, worthIt: c.worthCents, notWorthIt: c.notWorthCents })));
   if (pieces.length === 0) {
     const shown = waiting.slice(0, 5);
     return (
@@ -66,7 +78,7 @@ export function Ring({ view, categories, selectedId, onSelect, waiting = [] }: R
             <circle cx={CENTER} cy={CENTER} r={RADIUS} fill="none" stroke="var(--empty-ring-edge)" strokeWidth={EDGE} />
             <circle cx={CENTER} cy={CENTER} r={RADIUS} fill="none" stroke="var(--empty-ring)" strokeWidth={FILL} />
           </svg>
-          <div className="ring__middle" aria-live="polite">
+          <div className="ring__middle" aria-live="polite" data-ending-target="">
             <p className="ring__empty-title">No ratings yet</p>
             <p className="ring__empty-note">Rate a purchase to see your worth-it rate</p>
           </div>
@@ -88,29 +100,28 @@ export function Ring({ view, categories, selectedId, onSelect, waiting = [] }: R
       </div>
     );
   }
-  const byId = new Map(categories.map((c) => [c.id, c]));
-  const totalWorth = categories.reduce((n, c) => n + c.worthIt, 0);
-  const totalAll = categories.reduce((n, c) => n + c.worthIt + c.notWorthIt, 0);
+  const totalWorth = ringTotals.reduce((n, c) => n + c.worthCents, 0);
+  const totalAll = ringTotals.reduce((n, c) => n + c.worthCents + c.notWorthCents, 0);
   const selected = selectedId === null ? undefined : byId.get(selectedId);
-  const selTotal = selected ? selected.worthIt + selected.notWorthIt : 0;
+  const selTotal = selected ? selected.worthCents + selected.notWorthCents : 0;
   const worthView = view === "worth-it";
   let big: string;
   let name: string | null = null;
   let note: string;
   if (selected) {
-    name = categoryLabel(selected.id);
-    big = worthView ? `${percent(selected.worthIt, selTotal)}%` : formatMoney(selTotal);
+    name = categoryLabel(selected.category);
+    big = worthView ? `${percentOf(selected.worthCents, selTotal)}%` : dollars(selTotal);
     note = worthView
-      ? `${formatMoney(selected.worthIt)} of ${formatMoney(selTotal)} worth it`
-      : `${percent(selTotal, totalAll)}% of rated spending`;
+      ? `${dollars(selected.worthCents)} of ${dollars(selTotal)} worth it`
+      : `${percentOf(selTotal, totalAll)}% of rated spending`;
   } else if (worthView) {
-    big = `${percent(totalWorth, totalAll)}%`;
+    big = `${percentOf(totalWorth, totalAll)}%`;
     name = "worth-it rate";
     note = "Tap a category to learn more";
   } else {
-    big = formatMoney(totalAll);
+    big = dollars(totalAll);
     name = "rated spending";
-    note = `${pieces.length} ${pieces.length === 1 ? "category" : "categories"}`;
+    note = `${categoryCount} ${categoryCount === 1 ? "category" : "categories"}`;
   }
   return (
     <div className="ring" role="group" aria-label="Rated purchases by category" data-state={view}>
@@ -121,9 +132,15 @@ export function Ring({ view, categories, selectedId, onSelect, waiting = [] }: R
               <stop offset="0" style={{ stopColor: "var(--sheen-lime)" }} />
               <stop offset="1" style={{ stopColor: "var(--sheen-mint)" }} />
             </linearGradient>
+            {/* Five stops as on the reference page, mixed from --card-lavender and --surface. */}
             <linearGradient id={lavender} gradientUnits="userSpaceOnUse" x1="10" y1="10" x2="286" y2="286">
-              <stop offset="0" style={{ stopColor: "var(--not-worth-it)" }} />
-              <stop offset="1" style={{ stopColor: "var(--brand-violet)", stopOpacity: 0.35 }} />
+              {LAVENDER_STOPS.map(([offset, lavenderPercent]) => (
+                <stop
+                  key={offset}
+                  offset={offset}
+                  style={{ stopColor: `color-mix(in srgb, var(--card-lavender) ${lavenderPercent}%, var(--surface))` }}
+                />
+              ))}
             </linearGradient>
           </defs>
           {pieces.map((p) => {
@@ -144,7 +161,7 @@ export function Ring({ view, categories, selectedId, onSelect, waiting = [] }: R
             );
           })}
         </svg>
-        <div className="ring__middle" aria-live="polite">
+        <div className="ring__middle" aria-live="polite" data-ending-target="">
           <p>
             <span className={`ring__big${worthView ? "" : " ring__big--money"}`}>{big}</span>
             <span className="ring__name">{name}</span>
@@ -153,7 +170,7 @@ export function Ring({ view, categories, selectedId, onSelect, waiting = [] }: R
         </div>
         {pieces.map((p) => {
           const c = byId.get(p.id)!;
-          const total = c.worthIt + c.notWorthIt;
+          const total = c.worthCents + c.notWorthCents;
           const picked = p.id === selectedId;
           const edge = !worthView ? "var(--graph-blue)" : p.share > 0 ? "var(--worth-it-edge)" : "var(--not-worth-it-edge)";
           return (
@@ -163,7 +180,7 @@ export function Ring({ view, categories, selectedId, onSelect, waiting = [] }: R
               className={`ring__icon${picked ? " ring__icon--picked" : ""}`}
               style={{ left: p.icon.x, top: p.icon.y }}
               aria-pressed={picked}
-              aria-label={`${categoryLabel(p.id)}: ${formatMoney(total)}, ${percent(c.worthIt, total)}% worth it`}
+              aria-label={`${categoryLabel(p.id)}: ${dollars(total)}, ${percentOf(c.worthCents, total)}% worth it`}
               onClick={() => onSelect(picked ? null : p.id)}
             >
               <Badge category={p.id} stroke={edge} picked={picked} />

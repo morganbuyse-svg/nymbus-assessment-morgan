@@ -25,9 +25,11 @@ interface SettingsSheetProps {
   onClose(): void;
 }
 
+/**
+ * The rows for changing values and spending types are hidden until Onboarding Requirement 6 comes back,
+ * so no row opens a screen that is not there. Their choices stay in the type for that day.
+ */
 const ROWS: readonly { choice: SettingsChoice; label: string }[] = [
-  { choice: "values", label: "Change my values" },
-  { choice: "spending-types", label: "Change my spending types" },
   { choice: "start-over", label: "Start over" },
 ];
 

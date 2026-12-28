@@ -27,17 +27,17 @@ describe("FreshLoginCard", () => {
   });
 });
 describe("ValuesSection", () => {
-  it("is a labelled section with the heading, one piece per value and a working button", () => {
-    const onUpdate = vi.fn();
-    render(<ValuesSection values={values} onUpdate={onUpdate} />);
+  it("is a labelled section with the heading, one piece per value and no button", () => {
+    render(<ValuesSection values={values} />);
     const section = screen.getByRole("region", { name: "Your values" });
     expect(section).toHaveTextContent("What feels the most rewarding");
     expect(screen.getAllByRole("listitem").map((i) => i.textContent)).toEqual(["Travel", "Friends and family"]);
-    fireEvent.click(screen.getByRole("button", { name: "Update my values" }));
-    expect(onUpdate).toHaveBeenCalledOnce();
+    expect(section.querySelector("button")).toBeNull();
+    expect(screen.queryByRole("button")).toBeNull();
+    expect(section).not.toHaveTextContent("Update my values");
   });
   it("hides shapes from screen readers and colors them from tokens", () => {
-    const { container } = render(<ValuesSection values={values} onUpdate={() => {}} />);
+    const { container } = render(<ValuesSection values={values} />);
     const svgs = container.querySelectorAll(".your-values__shape");
     expect(svgs).toHaveLength(2);
     svgs.forEach((s) => expect(s).toHaveAttribute("aria-hidden", "true"));

@@ -4,7 +4,7 @@
   box-sizing: border-box;
   width: 100%;
   height: 66px;
-  padding: var(--space-8) var(--space-12) var(--space-8) var(--space-8);
+  padding: var(--space-8) var(--space-12) var(--space-8) 9px;
   display: flex;
   align-items: center;
   gap: var(--space-8);
@@ -12,9 +12,11 @@
   background: none;
   box-shadow: var(--ring-tile);
   color: var(--ink);
-  font: var(--label);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.2;
   text-align: left;
-  transition: transform var(--time-press) var(--ease-settle), opacity var(--time-press) var(--ease-settle);
+  transition: transform var(--time-tile-grow) var(--ease-tile-grow), opacity var(--time-press) var(--ease-settle);
 }
 .choice-tile--picked {
   z-index: 1;
@@ -37,11 +39,12 @@
 }
 .choice-tile__check {
   position: absolute;
-  top: calc(var(--space-8) * -1);
-  right: calc(var(--space-8) * -1);
+  /* A 24px disc with a 2px white ring, as on the pages, drawn as a 28px box with a border. */
+  top: -10px;
+  right: -9px;
   box-sizing: border-box;
-  width: 24px;
-  height: 24px;
+  width: 28px;
+  height: 28px;
   border: 2px solid var(--surface);
   border-radius: var(--radius-full);
   background: var(--ink);

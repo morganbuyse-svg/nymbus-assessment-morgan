@@ -1,0 +1,67 @@
+/* Screens 2.1 and 2.2. Page: design-reference/screens/2.1-*.html and 2.2-*.html. Values from tokens.css. */
+.onboarding {
+  box-sizing: border-box;
+  /* The column keeps 40px under the last button (--space-40), so the list is the part that scrolls. */
+  height: calc(100dvh - var(--space-40));
+  padding-top: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  background: var(--surface);
+}
+.onboarding__heading {
+  font: var(--heading-1);
+  letter-spacing: var(--heading-1-spacing);
+  text-wrap: balance;
+  outline: none;
+}
+.onboarding__text {
+  color: var(--ink-muted);
+  font: var(--body);
+}
+/* The list scrolls and the button stays. Padding and negative margin leave room for the check that hangs over a tile's corner. */
+.onboarding__list {
+  flex: 1;
+  min-height: 0;
+  list-style: none;
+  overflow-y: auto;
+  scrollbar-width: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px var(--space-8);
+  align-content: start;
+  padding: var(--space-12) 10px 28px;
+  margin: calc(var(--space-4) * -1) -10px calc(var(--space-12) * -1);
+  -webkit-mask-image: linear-gradient(#000000 calc(100% - 28px), transparent);
+  mask-image: linear-gradient(#000000 calc(100% - 28px), transparent);
+}
+.onboarding__list::-webkit-scrollbar {
+  display: none;
+}
+.onboarding__list > li {
+  min-width: 0;
+}
+.onboarding__message,
+.onboarding__line {
+  align-self: center;
+  font: var(--label);
+}
+.onboarding__message {
+  color: var(--ink);
+}
+.onboarding__line {
+  color: var(--ink-muted);
+}
+.onboarding .button-primary {
+  flex: none;
+}
+/*
+  The opening on 2.1, only when the introduction's Launch set the arrival flag (animations.md section 2).
+  design-reference/motion.css already opens the screen with circle-reveal (.is-arriving), but it times
+  tile-rise only for 12 .value-tile elements. 2.1 has 24 choice tiles, so each one is timed here:
+  0.18s plus 0.035s for every tile before it, the same steps motion.css writes out by hand.
+*/
+.is-arriving .choice-tile {
+  animation: tile-rise var(--time-tile-rise) var(--ease-tile-rise) backwards;
+  animation-delay: calc(0.18s + var(--tile-index) * 0.035s);
+}

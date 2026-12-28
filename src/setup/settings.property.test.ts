@@ -3,7 +3,7 @@
 import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { selectReviewSet } from "../domain/selectReviewSet";
-import { computeStats } from "../domain/stats";
+import { buildDashboard } from "../domain/dashboard";
 import type { Purchase, Rating, ReviewState } from "../domain/types";
 import { emptySetup } from "./record";
 import { applySpendingTypes, canChangeSource, firstReviewStarted } from "./settings";
@@ -56,18 +56,19 @@ describe("Feature: getting-started, Property 5", () => {
           firstReviewDone: started === "done",
           ratings,
           review: started === "review" ? { ids: savedIds, kind: "first", cursor: 0 } : null,
-          niceJobPending: false,
           selectedId: null,
         };
         const before = structuredClone(review);
-        const statsBefore = computeStats([...purchases], ratings);
+        const figures = (r: typeof ratings) =>
+          buildDashboard({ purchases, ratings: r, ratingOrder: [], discretionary: new Set(), today: "2025-02-01" });
+        const statsBefore = figures(ratings);
         const rec = { ...emptySetup(), spendingTypes: oldTypes };
 
         const out = applySpendingTypes(rec, review, newTypes, purchases);
 
         expect(out.rec.spendingTypes).toEqual(newTypes);
         expect(out.review.ratings).toEqual(before.ratings);
-        expect(computeStats([...purchases], out.review.ratings)).toEqual(statsBefore);
+        expect(figures(out.review.ratings)).toEqual(statsBefore);
 
         if (firstReviewStarted(review)) {
           // Nothing started, nothing changed: saved ids stay as they were.
@@ -110,7 +111,6 @@ describe("Feature: getting-started, Property 6", () => {
             firstReviewDone,
             ratings: {},
             review: hasReview ? { ids: ["p0"], kind: "first", cursor: 0 } : null,
-            niceJobPending: false,
             selectedId: null,
           };
           const rec = { ...emptySetup(), source, spendingTypes: types };

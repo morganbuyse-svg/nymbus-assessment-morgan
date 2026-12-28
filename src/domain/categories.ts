@@ -10,7 +10,7 @@ export const DISCRETIONARY: ReadonlySet<string> = new Set([
   "subscriptions",
 ]);
 
-/** Display names for the 13 categories in `design-reference/tokens.css`. */
+/** Display names for the 24 categories in `design-reference/tokens.css`. */
 const LABELS: Record<string, string> = {
   dining: "Dining out",
   shopping: "Shopping",
@@ -25,6 +25,17 @@ const LABELS: Record<string, string> = {
   utilities: "Utilities",
   transit: "Transit",
   "everything-else": "Everything else",
+  "fast-food": "Fast food",
+  clothes: "Clothes",
+  electronics: "Electronics",
+  books: "Books",
+  games: "Games",
+  gifts: "Gifts and giving",
+  "home-goods": "Home goods",
+  "personal-care": "Personal care",
+  fitness: "Fitness",
+  pets: "Pets",
+  "gas-and-parking": "Gas and parking",
 };
 
 /** Display name for a category id. An unknown id falls back to "Everything else". */
@@ -32,7 +43,7 @@ export function categoryLabel(id: string): string {
   return LABELS[id] ?? LABELS["everything-else"];
 }
 
-/** True when the id is one of the app's 13 categories. */
+/** True when the id is one of the app's 24 categories. */
 export function isKnownCategory(id: string): boolean {
   return Object.hasOwn(LABELS, id);
 }

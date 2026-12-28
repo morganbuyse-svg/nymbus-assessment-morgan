@@ -55,6 +55,8 @@ const MOTION_PARAMETERS = new Set([
   "--ring-angle", "--ring-time", "--ring-speed", "--card-angle", "--card-angle-end",
   "--card-start-x", "--card-start-turn", "--float-time", "--float-delay", "--start-place",
   "--shape-angle", "--shape-turn", "--by",
+  // Still read by the lock-* keyframes in motion.css, which drew the old importing picture and are no longer used.
+  "--start-x", "--start-y", "--spark-angle",
 ]);
 
 /**
@@ -66,10 +68,11 @@ const MOTION_PARAMETERS = new Set([
 const PENDING_UNUSED = new Set([
   "--sheen-sky", "--streak-soft",
   "--sheen-pink", // was the 1.2 background layer in intro.css; the reference pages use light-purple instead (welcome-and-introduction 9.3)
-  "--heading-finish", "--heading-finish-spacing", 
   "--picture-full",
-  "--time-finish", "--time-finish-count", "--time-finish-worth",
-  "--time-finish-stats", "--time-finish-leave",
+  // Only the old importing picture (import-screens.css, removed with Screen08 and Screen09) used these. The owner decides whether to mark them "not used now".
+  "--import-bottom", "--ring-step-active", "--inset-shade",
+  // Only the removed dashboard Gauge and share bars used these (Dashboard task 4.1). The owner decides whether to mark them "not used now".
+  "--time-data", "--time-gauge",
 ]);
 
 const sourceTexts = sourceFiles.map((f) => ({ file: f, text: readFileSync(f, "utf8") }));

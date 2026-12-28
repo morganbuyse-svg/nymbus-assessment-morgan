@@ -50,7 +50,7 @@ Use React with Vite (start with `npm create vite@latest`). React is the most com
 
 ## Hosting
 
-One app on one host (for example Render or Fly). The demo runs with `DATA_SOURCE` unset, so only sample data is offered and no keys are needed. If Plaid keys are ever added, they go in the host's settings page, never in the repo. A server restart ends bank connections, because sessions live in memory. The app says so and offers to connect again.
+One app on one host (for example Render or Fly). With `DATA_SOURCE=plaid` (Plaid Sandbox only), the hosted link offers the Plaid Sandbox test bank as well as sample data. With `DATA_SOURCE` unset, only sample data is offered and no keys are needed. Plaid keys go in the host's settings page, never in the repo. A server restart ends bank connections, because sessions live in memory. The app says so and offers to connect again.
 
 ## Biggest risk
 

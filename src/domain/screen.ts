@@ -3,13 +3,13 @@
  * See Properties 5 and 11 in the design.
  */
 import { progress } from "./progress";
-import { selectReviewSet } from "./selectReviewSet";
+import { eligiblePurchases, selectReviewSet } from "./selectReviewSet";
 import type { Action, Purchase, ReviewState, Screen } from "./types";
 
 type Discretionary = ReadonlySet<string>;
 
 const hasEligible = (state: ReviewState, purchases: readonly Purchase[], discretionary: Discretionary) =>
-  selectReviewSet(purchases, state.ratings, discretionary, "later", 1).length > 0;
+  eligiblePurchases(purchases, state.ratings, discretionary).length > 0;
 
 const reviewIsOpen = (state: ReviewState, purchases: readonly Purchase[]) =>
   state.review !== null && !progress(state.review, purchases, state.ratings).complete;
@@ -20,7 +20,7 @@ export function needsFirstReview(
   purchases: readonly Purchase[],
   discretionary: Discretionary,
 ): boolean {
-  return !state.firstReviewDone && !state.niceJobPending && state.review === null && hasEligible(state, purchases, discretionary);
+  return !state.firstReviewDone && state.review === null && hasEligible(state, purchases, discretionary);
 }
 
 /** The `startReview` action to dispatch when `needsFirstReview` is true, otherwise null. */
@@ -38,12 +38,11 @@ export function currentScreen(
   purchases: readonly Purchase[],
   discretionary: Discretionary,
 ): Screen {
-  if (state.niceJobPending) return "nice-job";
   if (!state.firstReviewDone) {
     if (state.review === null) return hasEligible(state, purchases, discretionary) ? "review" : "dashboard";
     return state.review.kind === "first" && reviewIsOpen(state, purchases) ? "review" : "dashboard";
   }
-  if (state.review && state.review.kind === "later" && !state.paused && reviewIsOpen(state, purchases)) return "review";
+  if (state.review && state.review.kind === "later" && reviewIsOpen(state, purchases)) return "review";
   return "dashboard";
 }
 
@@ -59,7 +58,7 @@ export function dashboardMode(
 }
 
 export interface ReviewButton {
-  label: "Review 5 more" | "Continue review";
+  label: "Keep rating";
   disabled: boolean;
   message?: "You're all caught up.";
 }
@@ -69,10 +68,6 @@ export function reviewButton(
   purchases: readonly Purchase[],
   discretionary: Discretionary,
 ): ReviewButton {
-  if (dashboardMode(state, purchases, discretionary) === "empty") return { label: "Review 5 more", disabled: true };
-  if (state.review?.kind === "later" && reviewIsOpen(state, purchases)) {
-    return { label: "Continue review", disabled: false };
-  }
-  if (hasEligible(state, purchases, discretionary)) return { label: "Review 5 more", disabled: false };
-  return { label: "Review 5 more", disabled: true, message: "You're all caught up." };
+  if (hasEligible(state, purchases, discretionary)) return { label: "Keep rating", disabled: false };
+  return { label: "Keep rating", disabled: true, message: "You're all caught up." };
 }

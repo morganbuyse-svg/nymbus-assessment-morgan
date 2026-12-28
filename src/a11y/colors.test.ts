@@ -94,3 +94,25 @@ describe("text contrast is at least 4.5 to 1 (14.4)", () => {
     expect(contrast("#777777", "#777777")).toBeCloseTo(1, 5);
   });
 });
+describe("choice tile text and drawings on screens 2.1 and 2.2 (onboarding Requirement 8.4)", () => {
+  const tileShapes = [
+    ...[...tokens.keys()].filter((k) => k.startsWith("--category-") && k !== "--category-none"),
+    "--brand-violet",
+    "--brand-sky",
+    "--reward-learning",
+  ];
+  it("the 14px tile label is ink on the white tile, picked or not, at 4.5 to 1", () => {
+    for (const bg of ["--canvas", "--surface"]) expect(contrast(hex("--ink"), hex(bg)), bg).toBeGreaterThanOrEqual(4.5);
+  });
+  it("the unpicked outline is --line-tile on white, at 3 to 1 (a graphic, not text)", () => {
+    expect(contrast(hex("--line-tile"), hex("--surface"))).toBeGreaterThanOrEqual(3);
+  });
+  it("the ink icon on each shape color reaches 3 to 1", () => {
+    const failures: string[] = [];
+    for (const bg of tileShapes) {
+      const ratio = contrast(hex("--ink"), hex(bg));
+      if (ratio < 3) failures.push(`--ink icon on ${bg}: ${ratio.toFixed(2)}`);
+    }
+    expect(failures).toEqual([]);
+  });
+});

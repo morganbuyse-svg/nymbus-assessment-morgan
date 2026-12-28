@@ -6,7 +6,7 @@ import { selectReviewSet } from "./selectReviewSet";
 import { initialState } from "./storage";
 import type { Action, Purchase, Rating, ReviewState } from "./types";
 
-// Feature: review-and-dashboard, Property 5: Screen routing follows state
+// Feature: review-and-dashboard, Property 5: Screen routing follows state (updated for reviews: no nice-job screen)
 // **Validates: Requirements 5.6, 7.6, 7.10, 8.1, 8.10, 9.1, 9.2, 9.3, 9.4, 9.6, 13.8**
 
 const CATEGORIES = ["dining", "shopping", "coffee", "rides"];
@@ -37,7 +37,7 @@ const ratingArb: fc.Arbitrary<Rating> = fc.constantFrom("worth-it", "not-worth-i
 
 type Step =
   | { kind: "rate"; rating: Rating }
-  | { kind: "undo" | "back" | "continue" | "finish" | "later" | "close" }
+  | { kind: "back" | "done" | "endEnding" | "later" | "close" }
   | { kind: "change"; index: number; rating: Rating }
   | { kind: "select"; index: number };
 
@@ -45,7 +45,7 @@ const stepArb: fc.Arbitrary<Step> = fc.oneof(
   { weight: 6, arbitrary: ratingArb.map((rating): Step => ({ kind: "rate", rating })) },
   {
     weight: 4,
-    arbitrary: fc.constantFrom<Step["kind"]>("undo", "back", "continue", "finish", "later", "close").map(
+    arbitrary: fc.constantFrom<Step["kind"]>("back", "done", "endEnding", "later", "close").map(
       (kind) => ({ kind }) as Step,
     ),
   },
@@ -69,38 +69,26 @@ describe("Feature: review-and-dashboard, Property 5: Screen routing follows stat
       fc.property(scenarioArb, ({ purchases, discretionary, steps }) => {
         const disc = new Set(discretionary);
         const reducer = createReviewReducer(purchases);
-        const eligible = (s: ReviewState) => selectReviewSet(purchases, s.ratings, disc, "later", 1).length > 0;
+        const eligible = (s: ReviewState) => selectReviewSet(purchases, s.ratings, disc, "later").length > 0;
 
         const check = (s: ReviewState, wasDone: boolean) => {
           const screen = currentScreen(s, purchases, disc);
           const isComplete = complete(s);
 
           if (screen === "dashboard") {
-            // Only when the first review is done, or it's pending with nothing eligible.
-            expect(s.firstReviewDone || (s.review === null && !eligible(s) && !s.niceJobPending)).toBe(true);
+            // Only when the first review is done, it's complete (the ending has not played yet), or it's pending with nothing eligible.
+            expect(s.firstReviewDone || isComplete || (s.review === null && !eligible(s))).toBe(true);
           }
-          if (screen === "nice-job") {
-            expect(s.niceJobPending).toBe(true);
-            expect(s.firstReviewDone).toBe(false);
-            expect(s.review?.kind).toBe("first");
-            expect(isComplete).toBe(true);
-          }
-          if (s.niceJobPending) expect(screen).toBe("nice-job");
           // An unfinished first review always routes to review.
-          if (!s.firstReviewDone && s.review?.kind === "first" && !isComplete && !s.niceJobPending) {
+          if (!s.firstReviewDone && s.review?.kind === "first" && !isComplete) {
             expect(screen).toBe("review");
           }
           // First review pending with something eligible always shows review.
           if (!s.firstReviewDone && s.review === null && eligible(s)) expect(screen).toBe("review");
-          // A completed later review goes to the dashboard, never nice job.
-          if (s.review?.kind === "later" && isComplete) expect(screen).toBe("dashboard");
-          if (s.review?.kind === "later") expect(screen).not.toBe("nice-job");
-          // The nice job screen is reached once: never after the first review is done.
-          if (wasDone) {
-            expect(s.firstReviewDone).toBe(true);
-            expect(s.niceJobPending).toBe(false);
-            expect(screen).not.toBe("nice-job");
-          }
+          // A completed review goes to the dashboard.
+          if (s.review && isComplete) expect(screen).toBe("dashboard");
+          // Once the first review is done it stays done.
+          if (wasDone) expect(s.firstReviewDone).toBe(true);
         };
 
         let state: ReviewState = initialState();
@@ -116,10 +104,9 @@ describe("Feature: review-and-dashboard, Property 5: Screen routing follows stat
           let action: Action | null = null;
           switch (step.kind) {
             case "rate": action = { type: "rate", rating: step.rating }; break;
-            case "undo": action = { type: "undo" }; break;
             case "back": action = { type: "back" }; break;
-            case "continue": action = { type: "continueReview" }; break;
-            case "finish": action = { type: "finishNiceJob" }; break;
+            case "done": action = { type: "done" }; break;
+            case "endEnding": action = { type: "endEnding" }; break;
             case "close": action = { type: "close" }; break;
             case "later": {
               const ids = selectReviewSet(purchases, state.ratings, disc, "later");
@@ -152,7 +139,7 @@ describe("Feature: review-and-dashboard, Property 5: Screen routing follows stat
         for (const rating of ratings) s = reducer(s, { type: "rate", rating });
         if (s.review && !s.firstReviewDone) {
           const expected = s.review.ids.every((id) => id in s.ratings);
-          expect(currentScreen(s, purchases, disc) === "review").toBe(!expected && !s.niceJobPending);
+          expect(currentScreen(s, purchases, disc) === "review").toBe(!expected);
         }
       }),
       { numRuns: 100 },

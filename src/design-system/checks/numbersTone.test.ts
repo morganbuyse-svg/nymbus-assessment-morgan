@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { formatDollars, formatMoney, HAPPILY_SPEND_TEXT } from "../../domain/stats";
+import { formatDollars, formatMoney } from "../../domain/money";
 import { formatListAmount } from "../../ui/purchaseFormat";
 /**
  * Task 11.6, second part. Requirements 12.2 (cents in lists, whole dollars in headlines),
@@ -27,7 +27,7 @@ describe("money formats (12.2, 12.4)", () => {
   it("builds dollar text only through the shared formatters", () => {
     const hits: string[] = [];
     for (const f of sources) {
-      if (f.endsWith("domain/stats.ts") || f.endsWith("ui/purchaseFormat.ts")) continue;
+      if (f.endsWith("ui/purchaseFormat.ts")) continue;
       for (const m of readFileSync(f, "utf8").matchAll(/[^\n]*(`\$\$\{|"\$"\s*\+|toFixed\(2\)\s*\}?`?\s*\+?)[^\n]*/g)) {
         if (/\$\$\{[^}]*\}/.test(m[0]) && /toFixed\(2\)|Math\.round|\/ 100/.test(m[0])) hits.push(`${f}: ${m[0].trim()}`);
       }
@@ -37,9 +37,6 @@ describe("money formats (12.2, 12.4)", () => {
 });
 
 describe("warm wording (13.1, 13.2)", () => {
-  it("says 'you'd happily spend again' for worth-it spending", () => {
-    expect(HAPPILY_SPEND_TEXT).toBe("you'd happily spend again");
-  });
   it("uses no scolding words in copy", () => {
     const SCOLD = /\b(wasted|waste|bad|guilty|irresponsible|overspen[dt]|blew|careless|shame)\b/i;
     const hits: string[] = [];

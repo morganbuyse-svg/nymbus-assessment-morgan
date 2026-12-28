@@ -6,8 +6,7 @@ import { initialImportState, type ImportState } from "../../setup/importMachine"
 import { problemContent } from "../../setup/problems";
 import { emptySetup } from "../../setup/record";
 import { useEffect, useState } from "react";
-import { Screen08 } from "./Screen08";
-import { Screen09 } from "./Screen09";
+import { ReviewIntro } from "../review/ReviewIntro";
 import { Screen20 } from "./Screen20";
 import { Screen21 } from "./Screen21";
 import { Screen22 } from "./Screen22";
@@ -49,8 +48,8 @@ function Harness({ lastWeekCount = 3 }: { lastWeekCount?: number }) {
     const Comp = PROBLEMS[state.kind];
     return <Comp {...p} />;
   }
-  if (state.tag === "importing") return <Screen08 {...p} />;
-  if (state.tag === "done") return <Screen09 {...p} record={{ ...p.record, lastWeekCount: state.lastWeekCount }} />;
+  if (state.tag === "importing") return <ReviewIntro {...p} />;
+  if (state.tag === "done") return <ReviewIntro {...p} record={{ ...p.record, importDone: true, lastWeekCount: state.lastWeekCount }} />;
   return <div data-testid="idle">{state.tag}</div>;
 }
 
@@ -94,7 +93,7 @@ function expectProblem(kind: keyof typeof PROBLEMS) {
   expect(screen.getAllByRole("button", { name: c.buttons[0].label }).length).toBeGreaterThan(0);
 }
 
-describe("import flow: screens 08, 09 and the problem screens", () => {
+describe("import flow: screens 4.1, 4.2 and the problem screens", () => {
   beforeEach(() => {
     vi.useFakeTimers();
     vi.stubGlobal("matchMedia", (q: string) => ({ matches: false, media: q, addEventListener: () => {}, removeEventListener: () => {} }));
@@ -105,12 +104,12 @@ describe("import flow: screens 08, 09 and the problem screens", () => {
     vi.unstubAllGlobals();
   });
 
-  it("shows screen 08 at once for a sample import and checks every 3 seconds", async () => {
+  it("shows 4.1 at once for a sample import and checks every 3 seconds", async () => {
     start();
     send({ t: "choose-sample" });
     await advance(0);
-    expect(screen.getByTestId("setup-screen-08")).toBeInTheDocument();
-    expect(screen.getByText("Private and read-only")).toBeInTheDocument();
+    expect(screen.getByTestId("setup-screen-4.1")).toBeInTheDocument();
+    expect(screen.queryByText("Private and read-only")).toBeNull();
     expect(screen.getByRole("heading", { name: "Categorizing your spending" })).toBeInTheDocument();
     expect(checks).toBe(0);
     await advance(2999);
@@ -121,39 +120,39 @@ describe("import flow: screens 08, 09 and the problem screens", () => {
     expect(checks).toBe(2);
     await advance(3000);
     expect(checks).toBe(3);
-    expect(screen.getByTestId("setup-screen-08")).toBeInTheDocument();
+    expect(screen.getByTestId("setup-screen-4.1")).toBeInTheDocument();
   });
 
-  it("keeps screen 08 for the 1.5 second sample hold, then shows screen 09 when ready", async () => {
+  it("keeps 4.1 for the 2.5 second hold, then shows 4.2 when ready", async () => {
     start({ importCheck: () => ok({ status: "ready" as const, lastWeekCount: 1 }) });
     send({ t: "choose-sample" });
-    await advance(1500);
-    expect(screen.getByTestId("setup-screen-08")).toBeInTheDocument();
-    expect(screen.queryByTestId("setup-screen-09")).toBeNull();
-    await advance(1500);
-    expect(screen.getByTestId("setup-screen-09")).toBeInTheDocument();
-    expect(screen.getByRole("heading")).toHaveTextContent("1 purchase in the last week");
+    await advance(2500);
+    expect(screen.getByTestId("setup-screen-4.1")).toBeInTheDocument();
+    expect(screen.queryByTestId("setup-screen-4.2")).toBeNull();
+    await advance(500);
+    expect(screen.getByTestId("setup-screen-4.2")).toBeInTheDocument();
+    expect(screen.getByRole("heading")).toHaveTextContent("1 purchase last week");
   });
 
-  it("moves to screen 22 after 30 seconds of waiting, and Try again checks the same connection", async () => {
+  it("moves to screen 3.4 after 30 seconds of waiting, and Try again checks the same connection", async () => {
     start();
     await bankToImporting();
     const tokensBefore = launcher.windowsOpened;
     await advance(27_000);
-    expect(screen.getByTestId("setup-screen-08")).toBeInTheDocument();
+    expect(screen.getByTestId("setup-screen-4.1")).toBeInTheDocument();
     await advance(3000);
     expectProblem("slow");
     expect(screen.queryByRole("button", { name: "Back to connect" })).toBeNull();
     const before = checks;
     fireEvent.click(screen.getByRole("button", { name: "Try again" }));
     await advance(0);
-    expect(screen.getByTestId("setup-screen-08")).toBeInTheDocument();
+    expect(screen.getByTestId("setup-screen-4.1")).toBeInTheDocument();
     await advance(3000);
     expect(checks).toBe(before + 1);
     expect(launcher.windowsOpened).toBe(tokensBefore);
   });
 
-  it("shows screen 20 when the window closes with no error, and Try again opens a new window", async () => {
+  it("shows screen 3.2 when the window closes with no error, and Try again opens a new window", async () => {
     start();
     send({ t: "choose-bank" });
     await advance(0);
@@ -169,7 +168,7 @@ describe("import flow: screens 08, 09 and the problem screens", () => {
   it.each([
     ["window closes with an error", { }, (l: FakeLauncher) => l.closeWithError()],
     ["window fails to load", { }, (l: FakeLauncher) => l.failToLoad()],
-  ])("shows screen 21 when the %s", async (_name, over, play) => {
+  ])("shows screen 3.3 when the %s", async (_name, over, play) => {
     start(over);
     send({ t: "choose-bank" });
     await advance(0);
@@ -179,7 +178,7 @@ describe("import flow: screens 08, 09 and the problem screens", () => {
     expect(screen.getByRole("button", { name: "Try sample data" })).toBeInTheDocument();
   });
 
-  it("shows screen 21 when the link token or the exchange fails for a reason", async () => {
+  it("shows screen 3.3 when the link token or the exchange fails for a reason", async () => {
     start({ linkToken: () => reason("link-token-failed") });
     send({ t: "choose-bank" });
     await advance(0);
@@ -194,7 +193,7 @@ describe("import flow: screens 08, 09 and the problem screens", () => {
     expectProblem("error");
   });
 
-  it("shows screen 21 when the check reports a failed sync", async () => {
+  it("shows screen 3.3 when the check reports a failed sync", async () => {
     start({ importCheck: () => ok({ status: "failed" as const, lastWeekCount: 0 }) });
     await bankToImporting();
     await advance(3000);
@@ -230,7 +229,7 @@ describe("import flow: screens 08, 09 and the problem screens", () => {
     fail = false;
     fireEvent.click(screen.getByRole("button", { name: "Try again" }));
     await advance(3000);
-    expect(screen.getByTestId("setup-screen-09")).toBeInTheDocument();
+    expect(screen.getByTestId("setup-screen-4.2")).toBeInTheDocument();
   });
 
   it("shows the server-not-answering screen when the server is down at the start, with no sample button", async () => {
@@ -255,12 +254,12 @@ describe("import flow: screens 08, 09 and the problem screens", () => {
     }
   });
 
-  it("pausing on screen 08 does not stop the import", async () => {
+  it("pausing on 4.1 does not stop the import", async () => {
     start({ importCheck: () => ok({ status: "ready" as const, lastWeekCount: 2 }) });
     send({ t: "choose-sample" });
     await advance(0);
     fireEvent.click(screen.getByRole("button", { name: "Pause background motion" }));
     await advance(3000);
-    expect(screen.getByTestId("setup-screen-09")).toBeInTheDocument();
+    expect(screen.getByTestId("setup-screen-4.2")).toBeInTheDocument();
   });
 });

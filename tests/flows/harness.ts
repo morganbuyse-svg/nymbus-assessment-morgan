@@ -171,6 +171,12 @@ export async function rateAllWorthIt(): Promise<void> {
   }
 }
 
+/** The ending after the First review plays over the Dashboard. Skip it, as a person in a hurry would. */
+export async function skipEnding(): Promise<void> {
+  await until(() => screen.queryByRole("button", { name: "Skip" }) !== null, "the ending");
+  await click("Skip");
+}
+
 export function expectUnique(list: { id: string }[]): void {
   const ids = list.map((p) => p.id);
   if (new Set(ids).size !== ids.length) throw new Error(`Duplicate purchases: ${ids.join(", ")}`);

@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { readConfig } from "./config";
 
-const NAMES = ["PORT", "DATA_SOURCE", "PLAID_CLIENT_ID", "PLAID_SECRET", "PLAID_ENV"];
+const NAMES = ["PORT", "DATA_SOURCE", "PLAID_CLIENT_ID", "PLAID_SECRET", "PLAID_ENV", "TRUST_PROXY", "HOSTED"];
 
 function parse(): Record<string, string> {
   const out: Record<string, string> = {};

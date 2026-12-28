@@ -11,6 +11,7 @@ import {
   plantedSecretsArbitrary,
   scanForSecrets,
   captureLogs,
+  createFlowRecorder,
   readBuiltBrowserCode,
   type PlantedSecrets,
 } from "../tests/support/secretScan";
@@ -126,6 +127,86 @@ describe("Feature: getting-started, Property 18: Secrets never leave the server"
         },
       ),
       { numRuns: 100 },
+    );
+  }, 120_000);
+});
+
+describe("Feature: connect-with-plaid, secret scan over a needs-login flow", () => {
+  /** **Validates: Requirements 2.7, 12.1, 12.5** */
+  it("leaks no link, public or access token across connect, needs-login, update and recheck", async () => {
+    const browserCode = readBuiltBrowserCode();
+    await fc.assert(
+      fc.asyncProperty(plantedSecretsArbitrary, fc.integer({ min: 0, max: 3 }), fc.string({ maxLength: 40 }), async (secrets, shape, noise) => {
+        const config: Config = {
+          port: 0,
+          dataSource: "plaid",
+          bankAvailable: true,
+          plaid: { clientId: secrets.clientId, secret: secrets.secret },
+        };
+        const fake = new FakePlaid();
+        const lines: string[] = [];
+        const capture = captureLogs();
+        const rec = createFlowRecorder();
+        let linkToken = "";
+        try {
+          const app = createApp(pickSource({}), (l) => lines.push(l), undefined, { config, plaid: fake });
+          const agent = request.agent(app);
+          const err = () => leakyError(secrets, shape, noise);
+
+          const first = rec.note(await json(agent.post("/api/plaid/link-token").send({})), true);
+          linkToken = String(first.body.linkToken);
+          rec.note(await json(agent.post("/api/plaid/exchange").send({ publicToken: secrets.publicToken })));
+          rec.note(await json(agent.post("/api/import/check").send({})));
+
+          // A leaky Plaid failure, then the bank needs a fresh login.
+          fake.fail("syncPage", err(), 1);
+          expect(rec.note(await json(agent.post("/api/import/check").send({}))).body).toEqual({ status: "failed" });
+          fake.heal("syncPage");
+          fake.requireLogin(1);
+          expect(rec.note(await json(agent.post("/api/import/check").send({}))).body).toEqual({ status: "needs-login" });
+
+          // Update window: a failing token request, then a good one. A planted public token in the body is ignored.
+          fake.fail("createLinkToken", err());
+          const failed = rec.note(await json(agent.post("/api/plaid/update-link-token").send({ publicToken: secrets.publicToken, accessToken: secrets.accessToken })));
+          expect(failed.status).toBe(502);
+          expect(failed.body).toEqual({ reason: "link-token-failed" });
+          fake.heal("createLinkToken");
+          const update = rec.note(await json(agent.post("/api/plaid/update-link-token").send({})), true);
+          expect(update.status).toBe(200);
+          expect(fake.updateTokens).toHaveLength(1);
+          linkToken = linkToken + " " + String(update.body.linkToken);
+
+          fake.fixLogin();
+          expect(rec.note(await json(agent.post("/api/import/check").send({}))).body.status).toBe("ready");
+          rec.note(await agent.get("/api/purchases"));
+          rec.note(await json(agent.post("/api/start-over").send({})));
+        } finally {
+          capture.restore();
+        }
+
+        // The real values the server made, as well as the planted ones.
+        const made = fake.calls.flatMap((c) => c.args.filter((a): a is string => typeof a === "string"));
+        const accessToken = made.find((a) => a.startsWith("fake-access-token")) ?? "";
+        const tokens = linkToken.split(" ");
+        const planted = {
+          ...secrets,
+          accessToken: secrets.accessToken,
+          realAccessToken: accessToken,
+          realLinkToken: tokens[0],
+          realUpdateLinkToken: tokens[1] ?? "",
+        };
+        expect(accessToken).not.toBe("");
+        const logs = [...lines, ...capture.lines];
+        // Link tokens appear only in the two successful link-token bodies. Nothing else may carry a token.
+        const noLink = Object.fromEntries(Object.entries(planted).filter(([k]) => !/linkToken|LinkToken/i.test(k)));
+        expect(rec.scan({ ...noLink, linkToken: "" }, logs, browserCode)).toEqual([]);
+        const linkOnly = scanForSecrets(
+          { bodies: rec.bodies, headers: rec.headers, cookies: rec.cookies, logs, browserCode },
+          { planted: { link: tokens[0], update: tokens[1] ?? "" } },
+        );
+        expect(linkOnly).toEqual([]);
+      }),
+      { numRuns: 50 },
     );
   }, 120_000);
 });

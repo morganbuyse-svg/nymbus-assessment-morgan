@@ -44,11 +44,11 @@ export function useReviewStore(
 
   const saved = useMemo(() => savedDiscretionary(), []);
   const discretionary = options.discretionary ?? saved;
-  // The setup shell holds the first review back until the person leaves screen 09.
+  // The setup shell holds the first review back until the person leaves screen 4.2.
   const start = autoStart ? ensureFirstReview(state, purchases, discretionary) : null;
   useEffect(() => {
     if (start) dispatch(start);
-  }, [start?.kind, state.review, state.firstReviewDone, state.niceJobPending, purchases]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [start?.kind, state.review, state.firstReviewDone, purchases]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return { state, dispatch, screen: currentScreen(state, purchases, discretionary), discretionary };
 }

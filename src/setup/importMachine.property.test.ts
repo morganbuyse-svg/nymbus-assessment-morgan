@@ -3,12 +3,14 @@ import * as fc from "fast-check";
 import {
   importReducer,
   initialImportState,
-  SAMPLE_HOLD_MS,
+  INTRO_HOLD_MS,
   SLOW_LIMIT_MS,
   type ImportEvent,
   type ImportState,
 } from "./importMachine";
 
+// Feature: reviews, Property 18: 4.1 lasts at least 2.5 seconds
+// **Validates: Requirements 1.4**
 // Feature: getting-started, Property 8: Import outcomes map to the right screen
 // **Validates: Requirements 11.3, 12.1, 12.2, 12.3, 12.4, 12.5**
 
@@ -64,7 +66,7 @@ describe("Feature: getting-started, Property 8: import outcomes", () => {
       fc.property(timeline, (steps) => {
         let state: ImportState = initialImportState;
         let now = 0;
-        let sampleHoldEnd: number | null = null;
+        let holdEnd: number | null = null;
 
         for (const [raw, delta] of steps) {
           now += delta;
@@ -74,18 +76,13 @@ describe("Feature: getting-started, Property 8: import outcomes", () => {
           const prev = state;
           const next = importReducer(prev, event).state;
 
-          // A repeated choose-sample while already importing is ignored by the machine, so it starts no new hold.
-          if (event.t === "choose-sample" && next.tag === "importing" && prev.tag !== "importing") {
-            sampleHoldEnd = now + SAMPLE_HOLD_MS;
-          } else if (
-            (event.t === "choose-bank" || event.t === "exchange-ok") &&
-            next.tag !== prev.tag
-          ) {
-            sampleHoldEnd = null;
-          } else if (event.t === "retry" && next.tag === "importing") {
-            sampleHoldEnd = next.holdUntil > now ? next.holdUntil : null;
+          // Every time the import starts for either Source, 4.1 is held for the full minimum.
+          if (next.tag === "importing" && prev.tag !== "importing") {
+            expect(next.holdUntil).toBe(now + INTRO_HOLD_MS);
+            holdEnd = next.holdUntil;
+          } else if (next.tag !== "importing" && next.tag !== "done") {
+            holdEnd = null;
           }
-
           if (next.tag === "problem" && prev.tag !== "problem") {
             switch (next.kind) {
               case "closed":
@@ -124,9 +121,10 @@ describe("Feature: getting-started, Property 8: import outcomes", () => {
             expect(next.tag).not.toBe("problem");
           }
 
-          // A sample import is never done before the hold ends.
-          if (next.tag === "done" && prev.tag !== "done" && sampleHoldEnd !== null) {
-            expect(now).toBeGreaterThanOrEqual(sampleHoldEnd);
+          // Property 18: an import is never done before the hold ends, for either Source.
+          if (next.tag === "done" && prev.tag !== "done") {
+            expect(holdEnd).not.toBeNull();
+            expect(now).toBeGreaterThanOrEqual(holdEnd as number);
           }
 
           state = next;

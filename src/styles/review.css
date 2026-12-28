@@ -1,40 +1,30 @@
-/* Review screen (screen 10). Values come from design-reference/tokens.css. */
+/* Rating screen: 4.3 to 4.5 and 6.1 to 6.3. Values come from design-reference/tokens.css.
+   The card, swipe labels, tiles and pill are the shared parts (reviewCardView.css, rating-buttons.css). */
 .review {
   flex: 1;
   min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--space-28);
-  padding: 6px 0 var(--space-12);
+  gap: var(--space-16);
+  padding: 6px 0 0;
 }
 .review__header {
+  flex: none;
   display: flex;
   flex-direction: column;
-  gap: var(--space-16);
-  margin-top: -20px;
+  gap: var(--space-12);
 }
 .review__heading {
   font: var(--heading-1);
   letter-spacing: var(--heading-1-spacing);
-  text-wrap: balance;
+  white-space: nowrap;
 }
-
-/* Progress steps */
-.review__steps {
-  display: flex;
-  gap: 6px;
+.review__support {
+  color: var(--ink-muted);
+  font: var(--body);
+  line-height: 1.4;
 }
-.review__step {
-  flex: 1;
-  height: 7px;
-  border-radius: 9px;
-  background: var(--track);
-}
-.review__step--done {
-  background: var(--worth-it-data);
-}
-
-/* Card stack: the card fills the space between the header and the buttons. */
+/* Card stack: the card fills the space between the header and the tiles. */
 .review__stack {
   position: relative;
   flex: 1;
@@ -43,63 +33,24 @@
 .review-card {
   position: absolute;
   inset: 0;
-  box-sizing: border-box;
   border-radius: var(--radius-32);
-  padding: 22px 24px 26px;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  background: var(--card-color);
-  color: var(--ink);
-}
-.review-card--light-text {
-  color: var(--surface);
 }
 .review-card--current {
   box-shadow: var(--raise-card-framed);
-}
-.review-card--current {
   touch-action: none;
   user-select: none;
   cursor: grab;
-  transition: transform var(--time-exit) var(--ease-exit), filter var(--time-exit) var(--ease-exit);
+  transition: transform var(--time-exit) var(--ease-exit);
 }
-.review-card--current .review-card__shape {
+.review-card--current .review-card-view__shape {
   transition: transform var(--time-exit) var(--ease-exit);
 }
 .review-card--dragging {
   cursor: grabbing;
   transition: none;
 }
-.review-card--dragging .review-card__shape {
+.review-card--dragging .review-card-view__shape {
   transition: none;
-}
-.review-card__label {
-  position: absolute;
-  top: 46%;
-  display: flex;
-  align-items: center;
-  gap: var(--space-8);
-  padding: 10px 18px 10px 14px;
-  border-radius: var(--radius-full);
-  color: var(--ink);
-  font-weight: 700;
-  font-size: 22px;
-  white-space: nowrap;
-  opacity: 0;
-  pointer-events: none;
-}
-.review-card__label--worth-it {
-  left: var(--space-20);
-  background: var(--worth-it);
-}
-.review-card__label--not-worth-it {
-  right: var(--space-20);
-  background: var(--not-worth-it);
-}
-.review-card__label--leave-out {
-  left: var(--space-20);
-  background: var(--surface);
 }
 .review-card--current:focus-visible {
   outline: 3px solid var(--ink);
@@ -108,116 +59,48 @@
 .review-card--next {
   transform: scale(0.94) translateY(28px);
 }
-.review-card__sheen {
+/* The swipe labels fade with the drag. */
+.review .swipe-label {
+  transition: opacity var(--time-press);
+}
+/* The card turns grey as it is dragged down. Nearest tokens: track for the card, ink for the text. */
+.review-grey {
   position: absolute;
   inset: 0;
-  pointer-events: none;
   border-radius: var(--radius-32);
-  background: var(--streak), var(--gloss-top);
-  box-shadow: var(--sheen-edge);
-}
-.review-card__shape {
-  position: absolute;
-  right: -14px;
-  top: 36px;
-  width: 178px;
-  height: 178px;
   pointer-events: none;
 }
-.review-card__top {
-  position: relative;
-  display: flex;
-}
-/* Plain label: not a button, no arrow. */
-.review-card__category {
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 16px;
-  border-radius: var(--radius-full);
-  background: var(--card-tag-fill);
-  color: var(--surface);
-  font: var(--label);
-}
-.review-card__spacer {
-  flex: 1;
-}
-.review-card__bottom {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.review-card__store {
-  font: var(--title-card);
-}
-.review-card__amount {
-  font: var(--number-card);
-  letter-spacing: var(--number-card-spacing);
-  font-variant-numeric: tabular-nums;
-}
-.review-card__meta {
-  margin-top: 6px;
-  font-weight: 500;
-}
-
-/* Rating buttons: not worth it, leave out, worth it. */
-.review__buttons {
-  display: grid;
-  grid-template-columns: 1fr 84px 1fr;
-  gap: var(--space-12);
-  margin-top: var(--space-16);
-}
-.rating-button {
-  min-height: 68px;
-  min-width: 44px;
-  border-radius: var(--radius-22);
+.review-grey .review-card-view {
+  --card-color: var(--track) !important;
   color: var(--ink);
-  font-weight: 600;
+}
+.review-grey .review-card-view__shape path[fill^="var("] {
+  fill: var(--track);
+}
+/* Tiles and the Leave out pill. */
+.review__controls {
+  flex: none;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  transition: transform var(--time-press) var(--ease-settle);
+  gap: var(--space-16);
+  margin-top: var(--space-8);
+  transition: opacity var(--time-press);
 }
-.rating-button:active:not(:disabled) {
-  transform: scale(0.97);
+.review__controls--hidden {
+  opacity: 0;
+  pointer-events: none;
 }
-.rating-button--not-worth-it {
-  background: var(--not-worth-it);
-}
-.rating-button--worth-it {
-  background: var(--worth-it);
-}
-.rating-button--leave-out {
-  background: var(--fill);
-  font-size: 14px;
-  gap: var(--space-4);
-}
-
-/* Hint, or "Undo last" in its place once a rating exists. */
-.review__aside {
+.review__pill-row {
   height: 44px;
-  margin: calc(-1 * var(--space-8)) 0;
-  display: flex;
+  margin-top: calc(-1 * var(--space-4));
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
   justify-content: center;
-  align-items: center;
 }
-.review__hint {
-  color: var(--ink-muted);
-  font: var(--support);
+.review__pill-row > .leave-pill {
+  justify-self: center;
 }
-.review__undo {
-  display: flex;
-  align-items: center;
-  gap: var(--space-8);
-  min-height: 44px;
-  padding: 0 var(--space-16);
-  font-weight: 600;
-  border-radius: var(--radius-full);
-}
-
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -226,26 +109,28 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .review-card--current,
-  .review-card--current .review-card__shape {
-    transition: none;
-  }
-  .rating-button {
-    transition: none;
-  }
-  .rating-button:active:not(:disabled) {
-    transform: none;
-  }
-}
-
-/* Card motion (task 10.1). Keyframes for the shape and shredder are in design-reference/motion.css. */
+/* Card motion. Keyframes for the shape, hint and shredder are in design-reference/motion.css. */
 .review-card__shape-motion {
   display: block;
 }
 .review-card__shape-motion.motion-once {
   animation: shape-pop-in var(--time-enter) var(--ease-settle) both, shape-breathe 2s ease-in-out 0.6s 2;
+}
+/* The swipe hint plays once on the first card of the First review (animations.md: 4.2s after 0.5s). */
+.review--hint .review-card--current {
+  animation: practice-card-sway 4.2s cubic-bezier(0.45, 0, 0.25, 1) 0.5s both;
+}
+.review--hint .swipe-label--worth-it {
+  animation: practice-label-right 4.2s cubic-bezier(0.45, 0, 0.25, 1) 0.5s both;
+}
+.review--hint .swipe-label--not-worth-it {
+  animation: practice-label-left 4.2s cubic-bezier(0.45, 0, 0.25, 1) 0.5s both;
+}
+.review--hint .rate-btn--worth-it {
+  animation: practice-button-right 4.2s cubic-bezier(0.45, 0, 0.25, 1) 0.5s both;
+}
+.review--hint .rate-btn--not-worth-it {
+  animation: practice-button-left 4.2s cubic-bezier(0.45, 0, 0.25, 1) 0.5s both;
 }
 /* The rated card leaves toward its choice. It sits above the next card and never takes touches. */
 .review-leaving {
@@ -253,9 +138,6 @@
   inset: 0;
   z-index: 2;
   pointer-events: none;
-}
-.review-leaving--shred {
-  filter: grayscale(1);
 }
 .review-leaving__mask {
   position: absolute;
@@ -279,6 +161,25 @@
     transform: translate(var(--exit-x), 40px) rotate(var(--exit-rot));
     opacity: 0;
   }
+}
+/* The slits and the ground under the shredder (4.5 page). The ground has no token of its own: menu-button-tint is the nearest. */
+.review-leaving__slits {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 22px);
+  width: 100%;
+  aspect-ratio: 350 / 230;
+  overflow: visible;
+  fill: var(--surface);
+}
+.review-leaving__ground {
+  position: absolute;
+  left: calc(-1 * var(--space-8));
+  right: calc(-1 * var(--space-8));
+  top: calc(100% + 18px);
+  height: 10px;
+  border-radius: 50%;
+  background: var(--menu-button-tint);
 }
 /* Clippings pop up from the bottom edge of the card area and fall. */
 .review-clippings {
@@ -314,6 +215,12 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .review-card--current,
+  .review-card--current .review-card-view__shape,
+  .review .swipe-label,
+  .review__controls {
+    transition: none;
+  }
   .review-card__shape-motion.motion-once,
   .review-card--exiting,
   .review-card--shredding,

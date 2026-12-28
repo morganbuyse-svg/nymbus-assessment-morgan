@@ -32,9 +32,28 @@ export const CATEGORY_ICON_PATHS: Record<string, string> = {
   utilities: "M13 2 3 14h9l-1 8 10-12h-9z",
   transit: "M5 3h14v13H5zM5 11h14M12 3v8M8 19l-2 3M18 22l-2-3M8 14h.01M16 14h.01",
   "everything-else": "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z",
+  "fast-food": "M4 11a8 6 0 0 1 16 0zM3 15h18M5 19h14a1 1 0 0 0 1-1H4a1 1 0 0 0 1 1",
+  clothes: "M8 3 2 6l2 5 3-1v11h10V10l3 1 2-5-6-3a4 4 0 0 1-8 0",
+  electronics: "M7 2h10v20H7zM11 18h2",
+  books: "M12 7v14M3 5h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H3zM21 5h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z",
+  games: "M7 7h10a5 5 0 0 1 5 5l-1 5a2.5 2.5 0 0 1-4.5 1L15 16H9l-1.5 2A2.5 2.5 0 0 1 3 17l-1-5a5 5 0 0 1 5-5M7 10v3M5.5 11.5h3M16 11h.01M18 13h.01",
+  gifts: "M3 8h18v4H3zM12 8v13M5 12v9h14v-9M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5",
+  "home-goods": "M8 3h8l3 9H5zM12 12v8M8 21h8",
+  "personal-care": "M6 9a3 3 0 1 0 0-6a3 3 0 0 0 0 6M6 21a3 3 0 1 0 0-6a3 3 0 0 0 0 6M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12",
+  pets: "M12 12c-2.8 0-5 2.6-5 5a2.5 2.5 0 0 0 3.2 2.4 6.5 6.5 0 0 1 3.6 0A2.5 2.5 0 0 0 17 17c0-2.4-2.2-5-5-5M5 9.5v1M9 5v1.5M15 5v1.5M19 9.5v1",
+  "gas-and-parking": "M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M4 10h10M14 13h2a2 2 0 0 1 2 2v2a1.5 1.5 0 0 0 3 0V9l-3-3",
   none: "M9 9a3 3 0 0 1 5.8 1c0 2-2.8 2.5-2.8 4M12 17h.01M12 2a10 10 0 1 0 0 20a10 10 0 1 0 0-20",
 };
 
+/** Icon paths for the rewards on screen 2.2 that no category uses, copied from that page. Keyed by icon name; `learning` and `gift` reuse the category paths. */
+export const REWARD_ICON_PATHS: Record<string, string> = {
+  entertainment: "M3 5h18v14H3zM8 5v14M16 5v14M3 12h18M3 8.5h5M3 15.5h5M16 8.5h5M16 15.5h5",
+  technology: "M5 4h14v11H5zM2 19h20",
+  "friends-and-family": "M9 11a4 4 0 1 0 0-8a4 4 0 0 0 0 8M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2M16 3.2a4 4 0 0 1 0 7.6M22 21v-2a4 4 0 0 0-3-3.87",
+  savings: "M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5zM9 12l2 2 4-4",
+  learning: CATEGORY_ICON_PATHS.books,
+  gift: CATEGORY_ICON_PATHS.gifts,
+};
 /** The icon path for a category id. An empty or unknown id gets the "needs a category" icon. */
 export function categoryIconPath(id: string): string {
   return Object.hasOwn(CATEGORY_ICON_PATHS, id) ? CATEGORY_ICON_PATHS[id] : CATEGORY_ICON_PATHS.none;

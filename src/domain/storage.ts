@@ -9,21 +9,21 @@ export const STORAGE_VERSION = 1;
 
 /** The empty state: nothing rated, no review started. */
 export function initialState(): ReviewState {
-  return { firstReviewDone: false, ratings: {}, review: null, niceJobPending: false, selectedId: null };
+  return { firstReviewDone: false, ratings: {}, review: null, selectedId: null };
 }
 
 /**
  * Turn state into the string that is stored.
- * The open details sheet (`selectedId`) is left out: it is a view choice, not a judgment to keep.
+ * The open details sheet (`selectedId`) and the `ending` are left out: they are view state, not judgments to keep.
  */
 export function serialize(state: ReviewState): string {
   return JSON.stringify({
     version: STORAGE_VERSION,
     firstReviewDone: state.firstReviewDone,
     ratings: state.ratings,
+    ...(state.ratingOrder && state.ratingOrder.length > 0 ? { ratingOrder: state.ratingOrder } : {}),
     review: state.review,
-    niceJobPending: state.niceJobPending,
-    ...(state.paused ? { paused: true } : {}),
+    ...(state.hintSeen ? { hintSeen: true } : {}),
   });
 }
 
@@ -40,6 +40,15 @@ function parseRatings(value: unknown): Ratings | null {
   return Object.fromEntries(entries) as Record<string, Rating>;
 }
 
+/** A missing or malformed order reads as empty. Ids with no Rating, and repeats, are dropped. */
+function parseOrder(value: unknown, ratings: Ratings): string[] {
+  if (!Array.isArray(value)) return [];
+  const seen = new Set<string>();
+  for (const id of value) {
+    if (typeof id === "string" && Object.prototype.hasOwnProperty.call(ratings, id)) seen.add(id);
+  }
+  return [...seen];
+}
 function parseReview(value: unknown): Review | null | undefined {
   if (value === null) return null;
   if (!isRecord(value)) return undefined;
@@ -71,17 +80,21 @@ export function deserialize(text: string | null | undefined): ReviewState {
     return initialState();
   }
   if (!isRecord(data) || data.version !== STORAGE_VERSION) return initialState();
-  if (typeof data.firstReviewDone !== "boolean" || typeof data.niceJobPending !== "boolean") return initialState();
+  if (typeof data.firstReviewDone !== "boolean") return initialState();
   const ratings = parseRatings(data.ratings);
   if (ratings === null) return initialState();
   const review = parseReview(data.review);
   if (review === undefined) return initialState();
+  // Earlier versions: a pending nice job is a finished first review, a paused review is dropped.
+  const legacyNiceJob = data.niceJobPending === true;
+  const legacyPaused = data.paused === true;
+  const ratingOrder = parseOrder(data.ratingOrder, ratings);
   return {
-    firstReviewDone: data.firstReviewDone,
+    firstReviewDone: data.firstReviewDone || legacyNiceJob,
     ratings,
-    review,
-    niceJobPending: data.niceJobPending,
-    ...(data.paused === true ? { paused: true as const } : {}),
+    ...(ratingOrder.length > 0 ? { ratingOrder } : {}),
+    review: legacyPaused ? null : review,
+    ...(data.hintSeen === true ? { hintSeen: true as const } : {}),
     selectedId: null,
   };
 }

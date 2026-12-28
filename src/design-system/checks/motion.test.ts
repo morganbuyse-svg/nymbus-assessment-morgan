@@ -66,10 +66,13 @@ describe("motion styles", () => {
     "src/styles/dashboard-parts.css animation: all-tx-hover 2.3s ease-in-out 0.2s 2",
     "src/styles/dashboard.css animation: rise-in 0.45s ease-out 0.35s both",
     "src/styles/dashboard.css animation: bar-grow var(--time-data) var(--ease-settle) var(--bar-delay, 0.55s) both",
-    "src/styles/nice-job.css animation: var(--burst) 0.8s cubic-bezier(0.2, 0.8, 0.3, 1) 0.3s backwards",
     "src/styles/purchase-details.css animation: rise-in 0.25s ease-out both",
     "src/styles/review.css animation: shape-pop-in var(--time-enter) var(--ease-settle) both, shape-breathe 2s ease-in-out 0.6s 2",
-    "src/styles/setup-screen06.css transition: transform 0.35s var(--ease-settle), box-shadow 0.35s var(--ease-settle)",
+    "src/styles/review.css animation: practice-card-sway 4.2s cubic-bezier(0.45, 0, 0.25, 1) 0.5s both",
+    "src/styles/review.css animation: practice-label-right 4.2s cubic-bezier(0.45, 0, 0.25, 1) 0.5s both",
+    "src/styles/review.css animation: practice-label-left 4.2s cubic-bezier(0.45, 0, 0.25, 1) 0.5s both",
+    "src/styles/review.css animation: practice-button-right 4.2s cubic-bezier(0.45, 0, 0.25, 1) 0.5s both",
+    "src/styles/review.css animation: practice-button-left 4.2s cubic-bezier(0.45, 0, 0.25, 1) 0.5s both",
   ]);
 
   it("takes every duration from a token", () => {
@@ -101,6 +104,21 @@ describe("intro animations (welcome-and-introduction requirement 3.8)", () => {
   });
 });
 
+describe("onboarding animations (onboarding requirement 9.3)", () => {
+  const scanned = () => cssFiles.map(read).join("\n");
+  it("has keyframes for circle-reveal and tile-rise, and neither uses a property other than transform, opacity or the one clip-path", () => {
+    for (const name of ["circle-reveal", "tile-rise"]) expect(scanned()).toMatch(new RegExp(`@keyframes\\s+${name}\\b`));
+    expect(motionViolations(read("design-reference/motion.css")).filter((v) => /circle-reveal|tile-rise/.test(v.keyframes))).toEqual([]);
+  });
+  it("the tile growth and the tile rise take their length and curve from tokens", () => {
+    const tile = read("src/styles/choice-tile.css");
+    expect(tile).toMatch(/transition:\s*transform var\(--time-tile-grow\) var\(--ease-tile-grow\)/);
+    expect(read("src/screens/setup/onboarding.css")).toMatch(/animation:\s*tile-rise var\(--time-tile-rise\) var\(--ease-tile-rise\)/);
+    for (const name of ["--time-tile-grow", "--ease-tile-grow", "--time-tile-rise", "--ease-tile-rise"]) {
+      expect(tokens).toContain(`${name}:`);
+    }
+  });
+});
 describe("reduced motion", () => {
   const guard = read("src/styles/reduced-motion.css");
 

@@ -30,7 +30,6 @@ const reviewArb: fc.Arbitrary<ReviewState> = fc.record({
     }),
     { nil: null },
   ),
-  niceJobPending: fc.boolean(),
   selectedId: fc.constant(null),
 });
 const purchaseArb: fc.Arbitrary<Purchase> = fc.record({
@@ -53,11 +52,11 @@ describe("Feature: getting-started, Property 1", () => {
         const got = startScreen(rec, review, { available }, purchases);
         let want: string;
         if (!rec.introDone) want = "1.1";
-        else if (rec.values.length === 0) want = "05";
-        else if (rec.spendingTypes.length === 0) want = "06";
-        else if (rec.source === null) want = "07";
-        else if (!rec.importDone) want = "08";
-        else if (review.review === null && !review.firstReviewDone) want = "09";
+        else if (rec.spendingTypes.length === 0) want = "2.1";
+        else if (rec.values.length === 0) want = "2.2";
+        else if (rec.source === null) want = "3.1";
+        else if (!rec.importDone) want = "4.1";
+        else if (review.review === null && !review.firstReviewDone) want = "4.2";
         else want = currentScreen(review, purchases, DISCRETIONARY);
         expect(got).toBe(want);
         if (rec.introDone) expect(got).not.toBe("1.1");

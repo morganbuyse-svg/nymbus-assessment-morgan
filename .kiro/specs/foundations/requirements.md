@@ -173,7 +173,7 @@ Not in this spec: screens, copy, the category mapping for Plaid purchases, Plaid
    6. The first review has started and is not finished: the first review, at the purchase where the person stopped.
    7. The first review is finished: the dashboard (5.1).
 3. IF the Setup_Record is missing, damaged or has an unknown version, THEN THE System SHALL treat the person as new and show screen 1.1, without an error message, and SHALL NOT delete saved ratings.
-4. IF the Setup_Record says the Source is Bank and the Server answers that no Source is chosen, because it restarted or the session expired, THEN THE System SHALL show the Connect screen (3.1) with a plain notice that the bank connection ended and an offer to connect again, and SHALL keep the person's picks and ratings.
+4. IF the Setup_Record says the Source is Bank and the Server answers that no Source is chosen, because it restarted or the session expired, THEN THE System SHALL show the Connect screen (3.1) with the notice "Your bank connection ended, so you'll need to connect and rate again. Your picks are safe." and the button "Choose my bank", and SHALL keep the person's picks and ratings. This matches Connect with Plaid Requirement 11.1.
 5. THE System SHALL treat setup as finished once a Source is chosen and the import has finished.
 6. EACH journey spec SHALL state only its own entry and exit screens and SHALL NOT repeat these rules.
 

@@ -1,4 +1,4 @@
-import { API_TIMEOUT_MS, chooseSample, exchange, failureKind, getConfig, getPurchases, importCheck, linkToken, startOver } from "./client";
+import { API_TIMEOUT_MS, chooseSample, exchange, failureKind, getConfig, getPurchases, importCheck, localDate, resolveToday, linkToken, startOver, updateLinkToken } from "./client";
 
 const res = (body: unknown, status = 200): Response =>
   ({ ok: status >= 200 && status < 300, status, json: async () => body }) as Response;
@@ -33,6 +33,10 @@ describe("api client", () => {
     expect(await importCheck()).toEqual({ ok: true, data: { status: "ready", lastWeekCount: 3 } });
     stub(async () => res({ status: "waiting" }));
     expect(await importCheck()).toEqual({ ok: true, data: { status: "waiting" } });
+    stub(async () => res({ status: "needs-login", detail: "ITEM_LOGIN_REQUIRED" }));
+    expect(await importCheck()).toEqual({ ok: true, data: { status: "needs-login" } });
+    stub(async () => res({ linkToken: "link-upd" }));
+    expect(await updateLinkToken()).toEqual({ ok: true, data: { linkToken: "link-upd" } });
     stub(async () => res({ purchases: [{ ...good, plaidId: "x" }], today: "2026-01-03" }));
     expect(await getPurchases()).toEqual({ ok: true, data: { purchases: [good], today: "2026-01-03" } });
   });
@@ -111,5 +115,20 @@ describe("api client", () => {
     expect(result).toBeUndefined();
     await vi.advanceTimersByTimeAsync(1);
     expect(result).toEqual({ ok: false, kind: "unreachable" });
+  });
+});
+
+describe("resolveToday (Dashboard 11.8)", () => {
+  it("keeps the server's Today", () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-01-15T12:00:00"));
+    expect(resolveToday("2025-12-27")).toBe("2025-12-27");
+  });
+  it("uses the browser's local date when Today is missing", () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-01-15T12:00:00"));
+    expect(resolveToday(null)).toBe("2026-01-15");
+    expect(resolveToday(undefined)).toBe("2026-01-15");
+    expect(resolveToday("")).toBe(localDate());
   });
 });

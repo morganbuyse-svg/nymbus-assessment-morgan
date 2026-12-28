@@ -12,9 +12,28 @@ export interface ClassifiableTransaction {
 }
 
 export type Classification =
-  | { kind: "skip"; leftOut: "income" | "transfer" | "credit card payment" }
+  | { kind: "skip"; leftOut: "income" | "transfer" | "credit card payment" | "loan disbursement" }
   /** `category` is null for "Needs a category". `why` says the reason in that case. */
   | { kind: "purchase"; category: string | null; why?: string };
+
+/** Plaid detailed category to app category. Checked after the skip rules, before the group rules. */
+export const DETAILED_RULES: Readonly<Record<string, string>> = {
+  FOOD_AND_DRINK_FAST_FOOD: "fast-food",
+  FOOD_AND_DRINK_VENDING_MACHINES: "fast-food",
+  GENERAL_MERCHANDISE_CLOTHING_AND_ACCESSORIES: "clothes",
+  GENERAL_MERCHANDISE_ELECTRONICS: "electronics",
+  GENERAL_MERCHANDISE_BOOKSTORES_AND_NEWSSTANDS: "books",
+  ENTERTAINMENT_VIDEO_GAMES: "games",
+  PERSONAL_CARE_GYMS_AND_FITNESS_CENTERS: "fitness",
+  GENERAL_MERCHANDISE_SPORTING_GOODS: "fitness",
+  TRANSPORTATION_GAS: "gas-and-parking",
+  TRANSPORTATION_PARKING: "gas-and-parking",
+  TRANSPORTATION_TOLLS: "gas-and-parking",
+  GENERAL_MERCHANDISE_PET_SUPPLIES: "pets",
+  MEDICAL_VETERINARY_SERVICES: "pets",
+  GENERAL_MERCHANDISE_GIFTS_AND_NOVELTIES: "gifts",
+  GOVERNMENT_AND_NON_PROFIT_DONATIONS: "gifts",
+};
 
 export function classify(t: ClassifiableTransaction): Classification {
   const pfc = t.personal_finance_category;
@@ -28,9 +47,17 @@ export function classify(t: ClassifiableTransaction): Classification {
   }
   if (p === "INCOME") return { kind: "skip", leftOut: "income" };
   if (p === "TRANSFER_IN" || p === "TRANSFER_OUT") return { kind: "skip", leftOut: "transfer" };
+  if (p === "LOAN_DISBURSEMENTS" || d.startsWith("LOAN_DISBURSEMENTS_")) {
+    return { kind: "skip", leftOut: "loan disbursement" };
+  }
   if (d === "LOAN_PAYMENTS_CREDIT_CARD_PAYMENT") return { kind: "skip", leftOut: "credit card payment" };
 
   const purchase = (category: string): Classification => ({ kind: "purchase", category });
+
+  const detailedRule = Object.hasOwn(DETAILED_RULES, d) ? DETAILED_RULES[d] : undefined;
+  if (detailedRule) return purchase(detailedRule);
+  if (d.startsWith("PERSONAL_CARE_")) return purchase("personal-care");
+  if (d.startsWith("HOME_IMPROVEMENT_")) return purchase("home-goods");
 
   if (p === "MEDICAL" || p === "PERSONAL_CARE") return purchase("health");
   if (p === "TRAVEL") return purchase("travel");

@@ -44,8 +44,11 @@ for f in "${files[@]}"; do
       # A bare TypeScript type after the name, such as "secret: string", is a declaration, not a value
       # A kebab-case value such as "category-dining" is a design token name, not a secret
       # So is a CSS custom property name such as "--category-coffee", a categoryToken(...) call,
-      # and a .match(/ease-.../) or .match(/time-.../) read of a motion token
-      ["secret-named value",   qr/\b[A-Za-z0-9_.-]*(?:password|passwd|pwd|secret|token|api[_-]?key|apikey|access[_-]?key|private[_-]?key)["\x27]?\s*[:=]\s*(?!"?[a-z]+(?:-[a-z]+)+["\x27,\s])(?!"--[a-z]+(?:-[a-z]+)*")(?!categoryToken\()(?!\w+\.match\(\/[^\n]*(?:ease|time)-)(?!(?:string|number|boolean|unknown|any|void|never|Promise|Record|Map|Set|Array|Readonly|Partial)\b)(?:"[^"\n\[\$]{6,}"|\x27[^\x27\n\[\$]{6,}\x27|[^\s"\x27,;\[\$<{(]{6,})/i],
+      # and a .match(/ease-.../) or .match(/time-.../) read of a motion token.
+      # Code that passes a token along by name is not a value: a name that contains token or secret and no digits
+      # (update.accessToken, tokenB, secrets.secret, tokens[0]), a _name, tokenName(...), x.find(...),
+      # a /^var\(...)/ pattern and a short fixture such as "access-1". A real Plaid key or token is still caught
+      ["secret-named value",   qr/\b[A-Za-z0-9_.-]*(?:password|passwd|pwd|secret|token|api[_-]?key|apikey|access[_-]?key|private[_-]?key)["\x27]?\s*[:=]\s*(?!"?[a-z]+(?:-[a-z]+)+["\x27,\s])(?!"--[a-z]+(?:-[a-z]+)*")(?!categoryToken\()(?!\w+\.match\(\/[^\n]*(?:ease|time)-)(?!(?:string|number|boolean|unknown|any|void|never|Promise|Record|Map|Set|Array|Readonly|Partial)\b)(?!(?:(?:[A-Za-z_]\w*\??\.)*[A-Za-z_]*(?:token|secret)[A-Za-z_]*(?:\[\d\])?|_[A-Za-z_]+)(?:[\s,;)}\]]|$)|tokenName\(|[A-Za-z_]\w*\.find\(|\/\^var\\\(|\"[a-z]+-\d{1,3}\")(?:"[^"\n\[\$]{6,}"|\x27[^\x27\n\[\$]{6,}\x27|[^\s"\x27,;\[\$<{(]{6,})/i],
     );
     while (my $line = <STDIN>) {
       for my $r (@rules) {

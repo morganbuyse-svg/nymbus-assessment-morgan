@@ -36,7 +36,7 @@ export type SyncPage = {
 };
 
 export interface PlaidApi {
-  createLinkToken(userRef: string): Promise<{ linkToken: string }>;
+  createLinkToken(userRef: string, update?: { accessToken: string }): Promise<{ linkToken: string }>;
   exchangePublicToken(publicToken: string): Promise<{ accessToken: string }>;
   syncPage(accessToken: string, cursor: string | null): Promise<SyncPage>;
   removeItem(accessToken: string): Promise<void>;
@@ -116,15 +116,18 @@ export function realPlaidApi(clientId: string, secret: string, fetchFn: typeof f
   }
 
   return {
-    async createLinkToken(userRef) {
+    async createLinkToken(userRef, update) {
       // No redirect_uri and no webhook: OAuth banks aren't supported and nothing calls back.
-      const body = await post("/link/token/create", {
+      // Update mode sends the access token and no products. days_requested is never sent.
+      const request: Record<string, unknown> = {
         client_name: "Worth It",
-        products: ["transactions"],
         country_codes: ["US"],
         language: "en",
         user: { client_user_id: userRef },
-      });
+      };
+      if (update) request.access_token = update.accessToken;
+      else request.products = ["transactions"];
+      const body = await post("/link/token/create", request);
       return { linkToken: str(body, "link_token") };
     },
 

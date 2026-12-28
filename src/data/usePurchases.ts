@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { Purchase } from "../../shared/purchase";
 
-import { API_TIMEOUT_MS, chooseSample, getPurchases, parsePurchases } from "../api/client";
+import { API_TIMEOUT_MS, chooseSample, getPurchases, parsePurchases, resolveToday } from "../api/client";
 import { resolveNoSource } from "../setup/noSource";
 import { loadSetup, saveSetup } from "../setup/record";
 export { parsePurchases };
@@ -11,7 +11,11 @@ export type LoadStatus = "loading" | "ready" | "failed" | "no-source";
 export interface PurchasesState {
   status: LoadStatus;
   purchases: Purchase[];
+  /** "YYYY-MM-DD" from the server, or the browser's local date when it sent none. */
+  today: string;
   retry: () => void;
+  /** Loads again without changing `status`. Replaces purchases on success, changes nothing on failure. */
+  refresh: () => Promise<void>;
 }
 
 export const LOAD_TIMEOUT_MS = API_TIMEOUT_MS;
@@ -25,6 +29,7 @@ export const LOAD_TIMEOUT_MS = API_TIMEOUT_MS;
 export function usePurchases(enabled = true): PurchasesState {
   const [status, setStatus] = useState<LoadStatus>("loading");
   const [purchases, setPurchases] = useState<Purchase[]>([]);
+  const [today, setToday] = useState<string>(() => resolveToday(null));
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     if (!enabled) return;
@@ -45,6 +50,7 @@ export function usePurchases(enabled = true): PurchasesState {
       if (!current) return;
       if (result.ok) {
         setPurchases(result.data.purchases);
+        setToday(resolveToday(result.data.today));
         setStatus("ready");
       } else {
         setPurchases([]);
@@ -60,5 +66,19 @@ export function usePurchases(enabled = true): PurchasesState {
     setStatus("loading");
     setAttempt((n) => n + 1);
   }, []);
-  return { status, purchases, retry };
+  const alive = useRef(true);
+  useEffect(() => {
+    alive.current = true;
+    return () => {
+      alive.current = false;
+    };
+  }, []);
+  const refresh = useCallback(async () => {
+    const result = await getPurchases();
+    if (alive.current && result.ok) {
+      setPurchases(result.data.purchases);
+      setToday(resolveToday(result.data.today));
+    }
+  }, []);
+  return { status, purchases, today, retry, refresh };
 }

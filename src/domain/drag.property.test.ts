@@ -57,3 +57,30 @@ describe("Feature: review-and-dashboard, Property 2: Drag classification", () =>
     expect(classifyDrag(0, 90.5)).toBe("left-out");
   });
 });
+
+// Feature: reviews, Property 20: A tile's pull follows the drag
+// **Validates: Requirements 5.9**
+import { pullToward } from "./drag";
+describe("pullToward", () => {
+  it("Property 20: pull is 0..1, 0 away or down, never smaller moving toward a tile, and 1 at 80px", () => {
+    fc.assert(
+      fc.property(dist, dist, fc.double({ min: 0, max: 300, noNaN: true }), (dx, dy, more) => {
+        const p = pullToward(dx, dy);
+        for (const v of [p.worthIt, p.notWorthIt]) {
+          expect(v).toBeGreaterThanOrEqual(0);
+          expect(v).toBeLessThanOrEqual(1);
+        }
+        if (dx <= 0) expect(p.worthIt).toBe(0);
+        if (dx >= 0) expect(p.notWorthIt).toBe(0);
+        if (classifyDrag(dx, dy) === "left-out") expect(p).toEqual({ worthIt: 0, notWorthIt: 0 });
+        expect(pullToward(dx + more, dy).worthIt).toBeGreaterThanOrEqual(p.worthIt);
+        expect(pullToward(dx - more, dy).notWorthIt).toBeGreaterThanOrEqual(p.notWorthIt);
+        if (dy <= 90) {
+          expect(pullToward(80, dy).worthIt).toBe(1);
+          expect(pullToward(-80, dy).notWorthIt).toBe(1);
+        }
+      }),
+      { numRuns: 200 },
+    );
+  });
+});

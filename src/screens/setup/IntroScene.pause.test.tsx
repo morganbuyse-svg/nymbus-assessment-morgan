@@ -43,14 +43,14 @@ describe("Intro pause and Skip", () => {
     expect(pause).toHaveAttribute("aria-pressed", "false");
   });
 
-  it.each([1, 2, 3] as const)("screen 1.%i: Skip goes to 05 and stores only introDone", (n) => {
+  it.each([1, 2, 3] as const)("screen 1.%i: Skip goes to 2.1 and stores only introDone", (n) => {
     mockReduced(false);
     const navigate = vi.fn();
     render(<Harness navigate={navigate} />);
     goTo(n);
     fireEvent.click(screen.getByRole("button", { name: "Skip" }));
     expect(navigate).toHaveBeenCalledTimes(1);
-    expect(navigate).toHaveBeenCalledWith("05");
+    expect(navigate).toHaveBeenCalledWith("2.1");
     expect(last).toEqual({ ...emptySetup(), introDone: true });
   });
 

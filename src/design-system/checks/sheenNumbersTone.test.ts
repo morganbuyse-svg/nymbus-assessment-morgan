@@ -27,7 +27,7 @@ describe("sheen only where the design allows it (10.17)", () => {
   // Banner, rating buttons, review cards, pictures, top of Purchase details, plus the
   // two lime pieces the screens draw (tag, dashboard total) and small icons.
   const ALLOWED =
-    /review-card|rate-btn|banner|money-card__icon|purchase-row__rating|rating-mark|lock-body|details-top|problem__streak|intro__|import-screen|nice-job__sheen|fresh-login-card__sheen|white-badge|\.tag\b|dashboard__total|gauge-legend/;
+    /review-card|rate-btn|banner|money-card__icon|purchase-row__rating|rating-mark|lock-body|details-top|problem__streak|shredder-picture__sheen|intro__|import-screen|ending__sheen|fresh-login-card__sheen|white-badge|\.tag\b|dashboard__total|gauge-legend/;
   const SHEEN = /--streak|--sheen-(worth-it|sky|pink|not-worth-it|lime|mint)|--gloss-top/;
 
   it("finds sheen rules to check", () => {
@@ -56,7 +56,8 @@ describe("digits line up with tabular-nums (12.3)", () => {
     const numberRules = rules.filter(
       (r) => /font:\s*var\(--number-/.test(r.body) || (MONEY_NAME.test(r.selector) && /font:/.test(r.body) && !/--pending/.test(r.selector)),
     );
-    expect(numberRules.length).toBeGreaterThan(10);
+    // The dashboard rate, total and bar rules left with the Gauge, so the count is smaller than it was.
+    expect(numberRules.length).toBeGreaterThan(5);
     const bad = numberRules.filter((r) => !/font-variant-numeric:\s*tabular-nums/.test(r.body));
     expect(bad.map((r) => `${r.file}: ${r.selector}`)).toEqual([]);
   });
@@ -75,7 +76,7 @@ describe("accounts show only as two bullets and two characters (12.6)", () => {
   });
 
   it("the review card shows the account only when it is two bullets and two characters", () => {
-    const code = readFileSync("src/screens/ReviewScreen.tsx", "utf8");
+    const code = readFileSync("src/screens/review/LeavingCard.tsx", "utf8");
     expect(code).toMatch(/\^••\.\{2\}\$[^\n]*test\(purchase\.account\)/);
   });
 

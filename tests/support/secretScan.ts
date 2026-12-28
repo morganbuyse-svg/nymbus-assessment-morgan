@@ -186,3 +186,41 @@ export function captureLogs(): { lines: string[]; restore: () => void } {
     },
   };
 }
+
+/* eslint-disable @typescript-eslint/no-explicit-any */
+/**
+ * Records everything a flow lets out (bodies, headers, cookies) so one scan can
+ * cover it. Link-token routes must hand the browser a link token, so their
+ * bodies are kept apart: the scan skips only that one value for them.
+ */
+export function createFlowRecorder() {
+  const bodies: string[] = [];
+  const linkBodies: string[] = [];
+  const headers: Array<Record<string, unknown>> = [];
+  const cookies: string[] = [];
+  const statuses: Array<{ status: number; body: Record<string, unknown> }> = [];
+  return {
+    bodies,
+    linkBodies,
+    headers,
+    cookies,
+    statuses,
+    note<R extends { text?: string; headers: Record<string, unknown>; status: number; body: any }>(res: R, linkRoute = false): R {
+      (linkRoute && res.status === 200 ? linkBodies : bodies).push(res.text ?? "");
+      headers.push(res.headers);
+      const sc = res.headers["set-cookie"] as unknown as string[] | undefined;
+      if (sc) cookies.push(...sc);
+      statuses.push({ status: res.status, body: res.body as Record<string, unknown> });
+      return res;
+    },
+    /** Link tokens may appear only in successful link-token bodies. Everything else is scanned for all three tokens. */
+    scan(planted: Partial<Record<string, string>>, logs: ReadonlyArray<unknown>, browserCode: readonly string[]): SecretHit[] {
+      const { linkToken: _allowed, ...withoutLink } = planted;
+      void _allowed;
+      return [
+        ...scanForSecrets({ bodies, headers, cookies, logs, browserCode }, { planted }),
+        ...scanForSecrets({ bodies: linkBodies }, { planted: withoutLink }),
+      ];
+    },
+  };
+}

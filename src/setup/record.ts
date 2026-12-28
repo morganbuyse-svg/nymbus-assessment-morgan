@@ -5,16 +5,18 @@
  * is unavailable, the record lives in memory for the rest of the visit.
  */
 
+import { onboardingFinished } from "./onboardingPicks";
 export const SETUP_KEY = "worth-it/setup";
 export const SETUP_VERSION = 1;
-export const MAX_VALUES = 5;
+/** The record accepts up to this many reward ids, one for each of the 12 tiles on screen 2.2. */
+const STORED_VALUES_LIMIT = 12;
 
 export type SetupSource = "sample" | "bank";
 
 export type SetupRecord = {
   version: 1;
   introDone: boolean;
-  /** Up to 5 of the 12 value tile ids. */
+  /** Up to 12 reward tile ids (screen 2.2). */
   values: string[];
   /** Category keys the person wants to review. */
   spendingTypes: string[];
@@ -45,6 +47,16 @@ export function emptySetup(): SetupRecord {
  */
 export function clearIntroForStartOver(rec: SetupRecord): SetupRecord {
   return { ...rec, introDone: false };
+}
+/**
+ * Start over when onboarding was left unfinished (Requirement 10.6). An unfinished record has
+ * no spending types or no rewards. It goes back to the intro with both picks cleared, and every
+ * other field, including the pause choice, is kept. A finished record is returned as it is.
+ */
+export function startOverIfUnfinished(rec: SetupRecord): SetupRecord {
+  if (onboardingFinished(rec)) return rec;
+  if (!rec.introDone && rec.spendingTypes.length === 0 && rec.values.length === 0) return rec;
+  return { ...clearIntroForStartOver(rec), spendingTypes: [], values: [] };
 }
 /** Turn a record into stored text. Writes only the record's own keys. */
 export function serializeSetup(rec: SetupRecord): string {
@@ -85,7 +97,7 @@ export function deserializeSetup(text: string | null | undefined): SetupRecord {
   if (typeof introDone !== "boolean" || typeof importDone !== "boolean" || typeof motionPaused !== "boolean") {
     return emptySetup();
   }
-  if (!isUniqueStrings(values) || values.length > MAX_VALUES || !isUniqueStrings(spendingTypes)) return emptySetup();
+  if (!isUniqueStrings(values) || values.length > STORED_VALUES_LIMIT || !isUniqueStrings(spendingTypes)) return emptySetup();
   if (source !== null && source !== "sample" && source !== "bank") return emptySetup();
   if (
     lastWeekCount !== null &&

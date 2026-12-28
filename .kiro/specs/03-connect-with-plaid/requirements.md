@@ -102,7 +102,7 @@ Not in this spec: the rest of the dashboard (it holds only the 3.7 card), the Re
 2. THE System SHALL serve Sample_Data with no Plaid keys and no login.
 3. WHILE the Source is Sample, THE System SHALL NOT contact Plaid.
 4. WHEN a person activates "Try sample data" while a Connection exists, THE Server SHALL end that Connection at Plaid before the Source becomes Sample.
-5. THE System SHALL show screen 4.1 for at least 1.5 seconds when the Source is Sample.
+5. THE System SHALL show screen 4.1 for at least 2.5 seconds when the Source is Sample.
 
 *Carried from: getting-started R9, R11.3.*
 

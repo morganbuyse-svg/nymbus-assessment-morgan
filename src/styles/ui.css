@@ -57,7 +57,9 @@
 /* Progress bar: one bar per step, or one continuous bar */
 .progress-bar { display: flex; flex: 1 1 auto; align-items: center; gap: var(--space-8); min-width: 0; }
 .progress-bar--steps { gap: 6px; }
-.progress-bar__step { flex: 1 1 0; height: 8px; border-radius: var(--radius-full); background: var(--track); }
+.progress-bar__step { position: relative; flex: 1 1 0; height: 8px; border-radius: var(--radius-full); background: var(--track); overflow: hidden; }
 .progress-bar__step--done { background: var(--ink); }
+.progress-bar__step-fill { position: absolute; inset: 0; background: var(--ink); transform-origin: left center; transition: transform var(--time-tile-grow) var(--ease-settle); } /* PLACEHOLDER: the 0.35s width change has no token yet. --time-tile-grow is the same 0.35s. Owner to approve a token. */
 .progress-bar__track { position: relative; flex: 1 1 auto; height: 8px; border-radius: var(--radius-full); background: var(--track); overflow: hidden; }
-.progress-bar__fill { position: absolute; inset: 0; background: var(--ink); transform-origin: left center; }
+.progress-bar__fill { position: absolute; inset: 0; background: var(--ink); transform-origin: left center; transition: transform var(--time-tile-grow) var(--ease-settle); } /* PLACEHOLDER time, see above */
+@media (prefers-reduced-motion: reduce) { .progress-bar__fill, .progress-bar__step-fill { transition: none; } }

@@ -4,7 +4,7 @@ import { classify } from "./classify";
 
 // Feature: getting-started, Property 11: Category mapping follows the rules
 // Reference table written from docs/plaid-category-rules.md, not from classify.ts.
-type Expected = { skip: "income" | "transfer" | "credit card payment" } | { category: string };
+type Expected = { skip: "income" | "transfer" | "credit card payment" | "loan disbursement" } | { category: string };
 type Row = { primary: string; detailed: string; expected: Expected };
 
 const row = (primary: string, detailed: string, expected: Expected): Row => ({ primary, detailed, expected });
@@ -19,7 +19,7 @@ const TABLE: Row[] = [
   row("LOAN_PAYMENTS", "LOAN_PAYMENTS_CREDIT_CARD_PAYMENT", { skip: "credit card payment" }),
   // Health
   row("MEDICAL", "MEDICAL_DENTAL_CARE", cat("health")),
-  row("PERSONAL_CARE", "PERSONAL_CARE_HAIR_AND_BEAUTY", cat("health")),
+  row("PERSONAL_CARE", "PERSONAL_CARE_HAIR_AND_BEAUTY", cat("personal-care")),
   // Travel
   row("TRAVEL", "TRAVEL_FLIGHTS", cat("travel")),
   row("TRAVEL", "TRAVEL_LODGING", cat("travel")),
@@ -27,13 +27,13 @@ const TABLE: Row[] = [
   row("TRAVEL", "TRAVEL_OTHER_TRAVEL", cat("travel")),
   // Everything else
   row("GENERAL_SERVICES", "GENERAL_SERVICES_CONSULTING_AND_LEGAL", cat("everything-else")),
-  row("GOVERNMENT_AND_NON_PROFIT", "GOVERNMENT_AND_NON_PROFIT_DONATIONS", cat("everything-else")),
+  row("GOVERNMENT_AND_NON_PROFIT", "GOVERNMENT_AND_NON_PROFIT_DONATIONS", cat("gifts")),
   row("BANK_FEES", "BANK_FEES_ATM_FEES", cat("everything-else")),
   row("LOAN_PAYMENTS", "LOAN_PAYMENTS_CAR_PAYMENT", cat("everything-else")),
   row("LOAN_PAYMENTS", "LOAN_PAYMENTS_MORTGAGE_PAYMENT", cat("everything-else")),
   // Shopping
-  row("GENERAL_MERCHANDISE", "GENERAL_MERCHANDISE_SPORTING_GOODS", cat("shopping")),
-  row("HOME_IMPROVEMENT", "HOME_IMPROVEMENT_HARDWARE", cat("shopping")),
+  row("GENERAL_MERCHANDISE", "GENERAL_MERCHANDISE_SPORTING_GOODS", cat("fitness")),
+  row("HOME_IMPROVEMENT", "HOME_IMPROVEMENT_HARDWARE", cat("home-goods")),
   // Subscriptions and going out
   row("ENTERTAINMENT", "ENTERTAINMENT_TV_AND_MOVIES", cat("subscriptions")),
   row("ENTERTAINMENT", "ENTERTAINMENT_MUSIC_AND_AUDIO", cat("subscriptions")),
@@ -43,13 +43,13 @@ const TABLE: Row[] = [
   row("TRANSPORTATION", "TRANSPORTATION_TAXIS_AND_RIDE_SHARES", cat("rides")),
   row("TRANSPORTATION", "TRANSPORTATION_BIKES_AND_SCOOTERS", cat("rides")),
   row("TRANSPORTATION", "TRANSPORTATION_PUBLIC_TRANSIT", cat("transit")),
-  row("TRANSPORTATION", "TRANSPORTATION_GAS", cat("transit")),
-  row("TRANSPORTATION", "TRANSPORTATION_PARKING", cat("transit")),
-  row("TRANSPORTATION", "TRANSPORTATION_TOLLS", cat("transit")),
+  row("TRANSPORTATION", "TRANSPORTATION_GAS", cat("gas-and-parking")),
+  row("TRANSPORTATION", "TRANSPORTATION_PARKING", cat("gas-and-parking")),
+  row("TRANSPORTATION", "TRANSPORTATION_TOLLS", cat("gas-and-parking")),
   row("TRANSPORTATION", "TRANSPORTATION_OTHER_TRANSPORTATION", cat("transit")),
   // Food and drink
   row("FOOD_AND_DRINK", "FOOD_AND_DRINK_RESTAURANT", cat("dining")),
-  row("FOOD_AND_DRINK", "FOOD_AND_DRINK_FAST_FOOD", cat("dining")),
+  row("FOOD_AND_DRINK", "FOOD_AND_DRINK_FAST_FOOD", cat("fast-food")),
   row("FOOD_AND_DRINK", "FOOD_AND_DRINK_OTHER_FOOD_AND_DRINK", cat("dining")),
   row("FOOD_AND_DRINK", "FOOD_AND_DRINK_COFFEE", cat("coffee")),
   row("FOOD_AND_DRINK", "FOOD_AND_DRINK_GROCERIES", cat("groceries")),

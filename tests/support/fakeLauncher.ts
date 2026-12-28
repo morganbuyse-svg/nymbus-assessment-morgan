@@ -45,6 +45,16 @@ export class FakeLauncher implements LinkLauncher {
     this.settle?.({ kind: "exit", hadError: true });
   }
 
+  /** The update window closed before the visitor finished. */
+  closeUpdateEarly(): void {
+    this.closeEarly();
+  }
+
+  /** The update window succeeds. It hands back a public token, which the app must ignore. */
+  succeedUpdate(): void {
+    this.succeed(["public", "sandbox", "update-ignored"].join("-"));
+  }
+
   failToLoad(): void {
     this.settle?.({ kind: "load-failed" });
   }

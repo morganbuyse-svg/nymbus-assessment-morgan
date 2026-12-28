@@ -21,7 +21,7 @@ function mockReduced(on: boolean) {
   }));
 }
 
-function Harness({ id, initial, navigate = vi.fn() }: { id: "1.1" | "05" | "06" | "07"; initial?: Partial<SetupRecord>; navigate?: SetupScreenProps["navigate"] }) {
+function Harness({ id, initial, navigate = vi.fn() }: { id: "1.1" | "2.1" | "2.2" | "3.1"; initial?: Partial<SetupRecord>; navigate?: SetupScreenProps["navigate"] }) {
   const [record, setRecord] = useState<SetupRecord>({ ...emptySetup(), ...initial });
   const Screen = SETUP_SCREENS[id];
   const props: SetupScreenProps = {
@@ -44,9 +44,7 @@ const json = (body: unknown) => ({ ok: true, status: 200, json: async () => body
 
 describe("screens 01 to 07 in the app", () => {
   it.each([
-    ["05", { introDone: true }],
-    ["06", { introDone: true, values: ["home"] }],
-    ["07", { introDone: true, values: ["home"], spendingTypes: ["coffee"] }],
+    ["3.1", { introDone: true, values: ["home"], spendingTypes: ["coffee"] }],
   ])("screen %s shows no tab bar", async (id, patch) => {
     mockReduced(false);
     saveSetup({ ...emptySetup(), ...patch });
@@ -58,6 +56,19 @@ describe("screens 01 to 07 in the app", () => {
   });
 });
 
+describe("screens 2.1 and 2.2 in the app", () => {
+  it("show no tab bar, reached by tapping through from 1.1", async () => {
+    mockReduced(true);
+    vi.stubGlobal("fetch", vi.fn(async (url: string) => json(url === "/api/config" ? { bankAvailable: false } : { purchases: [] })));
+    render(<App launcher={new FakeLauncher()} />);
+    fireEvent.click(await screen.findByRole("button", { name: "Skip" }));
+    expect(await screen.findByTestId("setup-screen-2.1")).toBeInTheDocument();
+    expect(screen.queryByRole("navigation")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Next" }));
+    expect(await screen.findByTestId("setup-screen-2.2")).toBeInTheDocument();
+    expect(screen.queryByRole("navigation")).toBeNull();
+  });
+});
 describe("intro screens", () => {
   it("moves focus to the heading after each step and has 44px pause and skip targets", () => {
     mockReduced(false);
@@ -91,49 +102,25 @@ describe("intro screens", () => {
   });
 });
 
-describe("screen 05 states", () => {
-  it("announces the count in one polite live region and exposes aria-pressed on every tile", () => {
-    render(<Harness id="05" />);
-    const status = screen.getByRole("status");
-    expect(status).toHaveAttribute("aria-live", "polite");
-    fireEvent.click(screen.getByRole("button", { name: "Home" }));
-    expect(status).toHaveTextContent("1 of 5 picked");
-    expect(screen.getAllByRole("button", { pressed: true })).toHaveLength(1);
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("What do you value most?");
-  });
-
-  it("tile and Next targets are at least 44px", () => {
-    expect(css("./screen05.css")).toMatch(/min-height:\s*66px/);
-  });
-});
-
-describe("screen 06 states", () => {
-  it("keeps every card pressable at 44px and the menu row Back", () => {
-    render(<Harness id="06" />);
-    expect(screen.getByRole("button", { name: "Back" })).toBeInTheDocument();
-    expect(css("../../styles/setup-screen06.css")).toMatch(/min-height:\s*118px/);
-  });
-});
-
 describe("screen 07 privacy and notices", () => {
   it("has no field that asks for a bank login", () => {
-    const { container } = render(<Harness id="07" />);
+    const { container } = render(<Harness id="3.1" />);
     expect(container.querySelector("input, textarea, select, form")).toBeNull();
     expect(screen.queryByLabelText(/password|username|login/i)).toBeNull();
-    expect(screen.getByText(/bank login never reaches this app/i)).toBeInTheDocument();
+    expect(screen.getByText(/we never see your login/i)).toBeInTheDocument();
   });
 
   it("announces the no-bank notice in a live region and moves focus to sample data", () => {
-    render(<Harness id="07" />);
+    render(<Harness id="3.1" />);
     fireEvent.click(screen.getByRole("button", { name: "Choose my bank" }));
     expect(screen.getByTestId("no-bank-notice")).toHaveAttribute("role", "status");
     expect(screen.getByRole("button", { name: "Try sample data" })).toHaveFocus();
   });
 
-  it("keeps the menu row space and heading order: tag, heading, text", () => {
-    render(<Harness id="07" />);
-    const tag = screen.getByText("Step 3 of 3");
+  it("keeps the menu row space and heading order: progress, heading, text", () => {
+    render(<Harness id="3.1" />);
+    const bar = screen.getByLabelText("Step 3 of 3");
     const h1 = screen.getByRole("heading", { level: 1 });
-    expect(tag.compareDocumentPosition(h1) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(bar.compareDocumentPosition(h1) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 });

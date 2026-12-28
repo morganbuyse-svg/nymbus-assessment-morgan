@@ -1,99 +1,86 @@
-import { useEffect, type Dispatch } from "react";
-import { formatMoney, type GaugePiece } from "../domain/stats";
+import { useEffect, useRef, useState, type Dispatch } from "react";
 import type { Action, Purchase, Rating } from "../domain/types";
 import "../../design-reference/motion.css";
-import "../styles/components.css";
 import "../styles/purchase-details.css";
-import { BackIcon, NextIcon } from "../ui/icons";
-
+import { DetailRows } from "../ui/DetailRows";
+import { PurchaseDetailsTop } from "../ui/PurchaseDetailsTop";
+import { formatLongDate } from "../ui/purchaseFormat";
+import { LeaveOutPill, RatingButton, RatingButtons } from "../ui/RatingButtons";
 interface PurchaseDetailsProps {
-  /** Pieces in gauge order. */
-  pieces: readonly GaugePiece[];
-  purchases: ReadonlyMap<string, Purchase>;
-  selectedId: string | null;
+  purchase: Purchase;
+  /** The saved Rating, or undefined when the purchase waits to be rated. */
+  rating: Rating | undefined;
   dispatch: Dispatch<Action>;
+  /** Back to the Dashboard. The Dashboard restores scroll and focus. */
+  onBack: () => void;
 }
-
-const PANEL_ID = "purchase-details";
-
+const SPOKEN: Record<"worth-it" | "not-worth-it", string> = {
+  "worth-it": "Changed to worth it",
+  "not-worth-it": "Changed to not worth it",
+};
 /**
- * The "Purchase details" button and, when open, the card for the selected purchase.
- * Open means a gauge piece is selected, so sliding the gauge and pressing the button agree.
+ * Screen 5.4: one purchase, with the two rating tiles. It slides in over the Dashboard (the slide is
+ * switched off by the global reduced motion guard). The category can't be changed here.
  */
-export function PurchaseDetails({ pieces, purchases, selectedId, dispatch }: PurchaseDetailsProps) {
-  const index = pieces.findIndex((p) => p.id === selectedId);
-  const piece = index >= 0 ? pieces[index] : undefined;
-  const purchase = piece ? purchases.get(piece.id) : undefined;
-  const open = Boolean(piece && purchase);
-
+export function PurchaseDetails({ purchase, rating, dispatch, onBack }: PurchaseDetailsProps) {
+  const [announcement, setAnnouncement] = useState("");
+  const root = useRef<HTMLDivElement>(null);
+  // Focus goes to Back when the page opens, so keyboard and screen reader people start at the top.
   useEffect(() => {
-    if (!open) return;
+    root.current?.querySelector<HTMLElement>(".details-top__back")?.focus({ preventScroll: true });
+  }, []);
+  useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key !== "Escape" || e.ctrlKey || e.metaKey || e.altKey) return;
-      dispatch({ type: "close" });
+      if (e.key === "Escape" && !e.ctrlKey && !e.metaKey && !e.altKey) onBack();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [open, dispatch]);
-
-  if (pieces.length === 0) return null;
-
-  const toggle = () => {
-    if (open) dispatch({ type: "close" });
-    else dispatch({ type: "select", id: pieces[0].id });
+  }, [onBack]);
+  const tap = (tile: "worth-it" | "not-worth-it") => {
+    if (rating === tile) {
+      dispatch({ type: "clearRating", id: purchase.id });
+      setAnnouncement("Rating cleared. This purchase is waiting to be rated again");
+    } else {
+      dispatch({ type: "changeRating", id: purchase.id, rating: tile });
+      setAnnouncement(SPOKEN[tile]);
+    }
   };
-  /** Kiro's choice: previous and next wrap around, so neither button is ever disabled. */
-  const step = (by: number) => {
-    const next = pieces[(index + by + pieces.length) % pieces.length];
-    dispatch({ type: "select", id: next.id });
+  const leaveOut = () => {
+    dispatch({ type: "leaveOut", id: purchase.id });
+    setAnnouncement("Left out. This purchase is not in your numbers");
   };
-
-  const rating: Rating | undefined = piece?.rating;
-  const worthIt = rating === "worth-it";
-  const flipTo: Rating = worthIt ? "not-worth-it" : "worth-it";
-
   return (
-    <>
-      <button
-        type="button"
-        className="button-tertiary purchase-details__toggle"
-        aria-expanded={open}
-        aria-controls={PANEL_ID}
-        onClick={toggle}
-      >
-        <span className="purchase-details__label">Purchase details</span>
-        <span className="purchase-details__chevron" aria-hidden="true">
-          <NextIcon size={16} strokeWidth={2.5} />
-        </span>
-      </button>
-      <div id={PANEL_ID} className={open ? "purchase-details motion-once" : undefined} hidden={!open}>
-        {open && piece && purchase && (
-          <>
-            <span className="purchase-details__caret" aria-hidden="true" />
-            <div className="purchase-details__row">
-              <button type="button" className="icon-button" aria-label="Previous purchase" onClick={() => step(-1)}>
-                <BackIcon size={20} strokeWidth={2.5} />
-              </button>
-              <div className="purchase-details__info" aria-live="polite">
-                <span className="purchase-details__store">{purchase.store}</span>
-                <span className="purchase-details__amount">
-                  {formatMoney(purchase.amount)} · {worthIt ? "worth it" : "not worth it"}
-                </span>
-              </div>
-              <button type="button" className="icon-button" aria-label="Next purchase" onClick={() => step(1)}>
-                <NextIcon size={20} strokeWidth={2.5} />
-              </button>
-            </div>
-            <button
-              type="button"
-              className="button-secondary purchase-details__mark"
-              onClick={() => dispatch({ type: "changeRating", id: piece.id, rating: flipTo })}
-            >
-              {worthIt ? "Mark not worth it" : "Mark worth it"}
-            </button>
-          </>
-        )}
+    <div
+      ref={root}
+      className="purchase-details motion-once"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Purchase details"
+      data-testid="purchase-details"
+    >
+      <PurchaseDetailsTop purchase={purchase} onBack={onBack} />
+      <div className="purchase-details__body">
+        <section>
+          <h2 className="purchase-details__question">Would you buy it again?</h2>
+          <RatingButtons>
+            <RatingButton rating="not-worth-it" chosen={rating === "not-worth-it"} onClick={() => tap("not-worth-it")} />
+            <RatingButton rating="worth-it" chosen={rating === "worth-it"} onClick={() => tap("worth-it")} />
+          </RatingButtons>
+          <div className="purchase-details__leave">
+            <LeaveOutPill pressed={rating === "left-out"} onClick={leaveOut} />
+          </div>
+        </section>
+        <DetailRows
+          rows={[
+            { label: "Date", value: formatLongDate(purchase.date) },
+            { label: "Card", value: purchase.account },
+            { label: "Status", value: purchase.pending ? "Pending" : "Cleared" },
+          ]}
+        />
       </div>
-    </>
+      <div className="visually-hidden" aria-live="polite" role="status">
+        {announcement}
+      </div>
+    </div>
   );
 }

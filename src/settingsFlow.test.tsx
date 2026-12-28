@@ -6,9 +6,9 @@ import { App } from "./App";
 import { DISCRETIONARY } from "./domain/categories";
 import { STORAGE_KEY, deserialize } from "./domain/storage";
 import { clearSetupMemory, emptySetup, loadSetup, saveSetup } from "./setup/record";
-import { DEVICE_FAILED, SERVER_FAILED } from "./screens/setup/Screen19";
+import { DEVICE_FAILED, SERVER_FAILED } from "./setup/deleteRunner";
 
-// Click-throughs inside App: Settings sheet, Edit_Mode, and Start over (Requirements 6.3, 6.4, 7.x, 14.x).
+// Click-throughs inside App: Settings sheet (close and Start over only) and Start over (Dashboard Requirement 13, Onboarding 14.x).
 const mk = (id: string, amount: number, category: string, day: string) => ({
   id, store: `Store ${id}`, amount, date: `2026-01-${day}`, category,
   isRefund: false, needsCategory: false, pending: false, account: "••42",
@@ -51,7 +51,7 @@ async function toDashboard() {
   await screen.findByRole("heading", { name: "Would you buy it again?" });
   await user.click(screen.getByRole("button", { name: "Worth it" }));
   await user.click(screen.getByRole("button", { name: "Worth it" }));
-  await user.click(await screen.findByRole("button", { name: "See my dashboard" }));
+  await user.click(await screen.findByRole("button", { name: "Skip" }));
   expect(screen.getByTestId("dashboard")).toBeInTheDocument();
   return user;
 }
@@ -68,22 +68,24 @@ describe("Settings flow inside App", () => {
     expect(screen.getByRole("button", { name: "Settings" })).toHaveFocus();
   });
 
-  it("Edit_Mode values: Close discards the draft, Save keeps it and shows the dashboard (7.5, 7.6, 7.7)", async () => {
+  it("makes the page behind inert while open, keeps Tab inside, and lifts it on close (13.3, 13.4)", async () => {
     const user = await toDashboard();
-    // Discard
+    const dashboard = screen.getByTestId("dashboard");
     await user.click(screen.getByRole("button", { name: "Settings" }));
-    await user.click(screen.getByRole("button", { name: "Change my values" }));
-    await user.click(screen.getByRole("button", { name: "Giving" }));
-    await user.click(screen.getByRole("button", { name: "Close" }));
-    expect(screen.getByTestId("dashboard")).toBeInTheDocument();
+    const behind = () => Array.from(document.body.children).filter((el) => el.contains(dashboard)) as HTMLElement[];
+    expect(behind().every((el) => el.inert || el.getAttribute("aria-hidden") === "true")).toBe(true);
+    await user.tab();
+    await user.tab();
+    expect(screen.getByRole("dialog", { name: "Settings" })).toContainElement(document.activeElement as HTMLElement);
+    await user.keyboard("{Escape}");
+    expect(behind().some((el) => el.inert || el.hasAttribute("aria-hidden"))).toBe(false);
+  });
+  it("no Settings row opens screen 2.1 or 2.2 (Requirement 6 is benched)", async () => {
+    const user = await toDashboard();
+    await user.click(screen.getByRole("button", { name: "Settings" }));
+    expect(screen.queryByRole("button", { name: "Change my values" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Change my spending types" })).toBeNull();
     expect(loadSetup().values).toEqual(["home"]);
-    // Save
-    await user.click(screen.getByRole("button", { name: "Settings" }));
-    await user.click(screen.getByRole("button", { name: "Change my values" }));
-    await user.click(screen.getByRole("button", { name: "Giving" }));
-    await user.click(screen.getByRole("button", { name: "Save" }));
-    expect(screen.getByTestId("dashboard")).toBeInTheDocument();
-    expect(loadSetup().values).toEqual(["home", "giving"]);
   });
 
   it("Start over: Settings → Start over → Yes, delete my data shows screen 01 and clears storage (14.1, 14.2, 14.7)", async () => {
@@ -135,5 +137,29 @@ describe("Settings flow inside App", () => {
     await waitFor(() => expect(screen.getByText(DEVICE_FAILED)).toBeInTheDocument());
     expect(screen.queryByTestId("setup-screen-1.1")).toBeNull();
     remove.mockRestore();
+  });
+
+  it("drops the late answer of a bank check that was still running when the data was deleted (10.11)", async () => {
+    saveSetup({ ...loadSetup(), source: "bank" });
+    let lateCheck: (v: unknown) => void = () => {};
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string) => {
+        if (url === "/api/start-over") return json({ ok: true });
+        if (url === "/api/config") return json({ bankAvailable: true });
+        if (url === "/api/import/check") return new Promise((r) => (lateCheck = r));
+        return json({ purchases });
+      }),
+    );
+    const user = await toDashboard();
+    await user.click(screen.getByRole("button", { name: "Settings" }));
+    await user.click(screen.getByRole("button", { name: "Start over" }));
+    await user.click(screen.getByRole("button", { name: "Yes, delete my data" }));
+    expect(await screen.findByTestId("setup-screen-1.1")).toBeInTheDocument();
+    lateCheck(json({ status: "needs-login" }));
+    await new Promise((r) => setTimeout(r, 0));
+    expect(screen.getByTestId("setup-screen-1.1")).toBeInTheDocument();
+    expect(screen.queryByText("Log in with Plaid")).toBeNull();
+    expect(loadSetup()).toEqual(emptySetup());
   });
 });

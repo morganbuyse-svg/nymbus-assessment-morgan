@@ -1,5 +1,5 @@
 /**
- * Last week count and heading for screen 09.
+ * Last week count and heading for screen 4.2.
  * Pure: no React, no storage, no network. Dates are `YYYY-MM-DD` strings.
  */
 import type { Purchase } from "../domain/types";
@@ -35,7 +35,7 @@ export function lastWeekCount(purchases: Purchase[], today: string): number {
   return count;
 }
 
-/** "N purchases in the last week", or "1 purchase in the last week" when N is 1. */
+/** "N purchases last week", or "1 purchase last week" when N is 1. */
 export function lastWeekHeading(count: number): string {
-  return `${count} ${count === 1 ? "purchase" : "purchases"} in the last week`;
+  return `${count} ${count === 1 ? "purchase" : "purchases"} last week`;
 }

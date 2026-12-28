@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { useState } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { clearArrival, peekArrivalFromLaunch } from "../../setup/arrival";
 import { emptySetup, type SetupRecord } from "../../setup/record";
 import { STEP_LOCK_MS } from "../../setup/introReducer";
 import { INTRO_MOTION } from "./introMotion";
@@ -38,6 +39,7 @@ function startLaunch() {
 }
 
 beforeEach(() => {
+  clearArrival();
   vi.useFakeTimers();
   vi.stubGlobal("matchMedia", (q: string) => ({
     matches: false, media: q, addEventListener: () => {}, removeEventListener: () => {},
@@ -47,7 +49,7 @@ beforeEach(() => {
 afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
 
 describe("The Launch and quick taps", () => {
-  it("the Launch lasts time-launch (950ms), then opens 05 once", () => {
+  it("the Launch lasts time-launch (950ms), then opens 2.1 once", () => {
     expect(LAUNCH_MS).toBe(950);
     const navigate = vi.fn();
     const { container } = render(<Harness navigate={navigate} />);
@@ -57,7 +59,7 @@ describe("The Launch and quick taps", () => {
     expect(navigate).not.toHaveBeenCalled();
     wait(1);
     expect(navigate).toHaveBeenCalledTimes(1);
-    expect(navigate).toHaveBeenCalledWith("05");
+    expect(navigate).toHaveBeenCalledWith("2.1");
     expect(last.introDone).toBe(true);
     wait(5000);
     expect(navigate).toHaveBeenCalledTimes(1);
@@ -106,7 +108,7 @@ describe("The Launch and quick taps", () => {
     // The Launch still ends on its original schedule, with one hand-off.
     wait(LAUNCH_MS - 100);
     expect(navigate).toHaveBeenCalledTimes(1);
-    expect(navigate).toHaveBeenCalledWith("05");
+    expect(navigate).toHaveBeenCalledWith("2.1");
     wait(5000);
     expect(navigate).toHaveBeenCalledTimes(1);
   });
@@ -118,5 +120,23 @@ describe("The Launch and quick taps", () => {
     unmount();
     wait(LAUNCH_MS * 2);
     expect(navigate).not.toHaveBeenCalled();
+  });
+  it("sets the arrival flag only when the Launch played, just before 2.1 opens (Requirement 9.2)", () => {
+    const navigate = vi.fn(() => expect(peekArrivalFromLaunch()).toBe(true));
+    render(<Harness navigate={navigate} />);
+    expect(peekArrivalFromLaunch()).toBe(false);
+    startLaunch();
+    wait(LAUNCH_MS - 1);
+    expect(peekArrivalFromLaunch()).toBe(false);
+    wait(1);
+    expect(navigate).toHaveBeenCalledWith("2.1");
+    expect(peekArrivalFromLaunch()).toBe(true);
+  });
+  it("does not set the arrival flag on Skip", () => {
+    const navigate = vi.fn();
+    render(<Harness navigate={navigate} />);
+    click("Skip");
+    expect(navigate).toHaveBeenCalledWith("2.1");
+    expect(peekArrivalFromLaunch()).toBe(false);
   });
 });

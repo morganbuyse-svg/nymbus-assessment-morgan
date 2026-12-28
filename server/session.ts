@@ -13,7 +13,7 @@ export type Session = {
   id: string;
   userRef: string;
   source: "sample" | "bank" | null;
-  connection: { accessToken: string; cursor: string | null } | null;
+  connection: { accessToken: string; cursor: string | null; needsLogin: boolean } | null;
   retryRemoval: string[]; // access tokens of Items still to remove
   exchanged: Map<string, "ok">; // SHA-256 of each public token already exchanged
   ledger: Ledger;

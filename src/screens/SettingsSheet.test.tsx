@@ -23,12 +23,12 @@ function Harness({ onChoose = vi.fn() }: { onChoose?: (c: SettingsChoice) => voi
 }
 
 describe("SettingsSheet", () => {
-  it("opens from a 44px button with a labelled dialog, three rows and a close button", async () => {
+  it("opens from a 44px button with a labelled dialog, one row and a close button", async () => {
     render(<Harness />);
     expect(screen.queryByRole("dialog")).toBeNull();
     await userEvent.click(screen.getByRole("button", { name: "Settings" }));
     expect(screen.getByRole("dialog", { name: "Settings" })).toHaveAttribute("aria-modal", "true");
-    for (const name of ["Change my values", "Change my spending types", "Start over", "Close"]) {
+    for (const name of ["Start over", "Close"]) {
       expect(screen.getByRole("button", { name })).toBeInTheDocument();
     }
     expect(screen.getByRole("button", { name: "Close" })).toHaveFocus();
@@ -55,26 +55,25 @@ describe("SettingsSheet", () => {
   it("keeps Tab and Shift+Tab inside the sheet", async () => {
     render(<Harness />);
     await userEvent.click(screen.getByRole("button", { name: "Settings" }));
-    const names = ["Close", "Change my values", "Change my spending types", "Start over"];
-    for (const name of names.slice(1)) {
-      await userEvent.tab();
-      expect(screen.getByRole("button", { name })).toHaveFocus();
-    }
+    await userEvent.tab();
+    expect(screen.getByRole("button", { name: "Start over" })).toHaveFocus();
     await userEvent.tab();
     expect(screen.getByRole("button", { name: "Close" })).toHaveFocus();
     await userEvent.tab({ shift: true });
     expect(screen.getByRole("button", { name: "Start over" })).toHaveFocus();
   });
 
-  it.each([
-    ["Change my values", "values"],
-    ["Change my spending types", "spending-types"],
-    ["Start over", "start-over"],
-  ])("row %s reports %s", async (name, choice) => {
+  it("the Start over row reports start-over", async () => {
     const onChoose = vi.fn();
     render(<Harness onChoose={onChoose} />);
     await userEvent.click(screen.getByRole("button", { name: "Settings" }));
-    await userEvent.click(screen.getByRole("button", { name }));
-    expect(onChoose).toHaveBeenCalledWith(choice);
+    await userEvent.click(screen.getByRole("button", { name: "Start over" }));
+    expect(onChoose).toHaveBeenCalledWith("start-over");
+  });
+  it("has no row for changing values or spending types until Onboarding Requirement 6 returns", async () => {
+    render(<Harness />);
+    await userEvent.click(screen.getByRole("button", { name: "Settings" }));
+    expect(screen.queryByRole("button", { name: "Change my values" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Change my spending types" })).toBeNull();
   });
 });

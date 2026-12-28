@@ -212,7 +212,7 @@
     {
       "id": "s20",
       "store": "Shake Shack",
-      "category": "dining",
+      "category": "fast-food",
       "plaidCategory": "FOOD_AND_DRINK_FAST_FOOD",
       "amount": 54.32,
       "date": "2026-12-07",
@@ -282,7 +282,7 @@
     {
       "id": "s27",
       "store": "West Elm",
-      "category": "shopping",
+      "category": "home-goods",
       "plaidCategory": "HOME_IMPROVEMENT_FURNITURE",
       "amount": 150,
       "date": "2026-11-24",
@@ -462,7 +462,7 @@
     {
       "id": "s45",
       "store": "Parking Meter",
-      "category": "transit",
+      "category": "gas-and-parking",
       "plaidCategory": "TRANSPORTATION_PARKING",
       "amount": 3,
       "date": "2026-11-16",
@@ -482,7 +482,7 @@
     {
       "id": "s47",
       "store": "Subway",
-      "category": "dining",
+      "category": "fast-food",
       "plaidCategory": "FOOD_AND_DRINK_FAST_FOOD",
       "amount": 2.9,
       "date": "2026-11-14",
@@ -502,7 +502,7 @@
     {
       "id": "s49",
       "store": "Red Cross",
-      "category": "everything-else",
+      "category": "gifts",
       "plaidCategory": "GOVERNMENT_AND_NON_PROFIT_DONATIONS",
       "amount": 25,
       "date": "2026-11-11",
@@ -542,7 +542,7 @@
     {
       "id": "s53",
       "store": "McDonald's",
-      "category": "dining",
+      "category": "fast-food",
       "plaidCategory": "FOOD_AND_DRINK_FAST_FOOD",
       "amount": 8.2,
       "date": "2026-11-01",
@@ -572,7 +572,7 @@
     {
       "id": "s56",
       "store": "Urban Outfitters",
-      "category": "shopping",
+      "category": "clothes",
       "plaidCategory": "GENERAL_MERCHANDISE_CLOTHING_AND_ACCESSORIES",
       "amount": 60,
       "date": "2026-10-29",
@@ -582,7 +582,7 @@
     {
       "id": "s57",
       "store": "B&H Photo",
-      "category": "shopping",
+      "category": "electronics",
       "plaidCategory": "GENERAL_MERCHANDISE_ELECTRONICS",
       "amount": 199.99,
       "date": "2026-10-28",
@@ -592,7 +592,7 @@
     {
       "id": "s58",
       "store": "Barnes & Noble",
-      "category": "shopping",
+      "category": "books",
       "plaidCategory": "GENERAL_MERCHANDISE_BOOKSTORES_AND_NEWSSTANDS",
       "amount": 27.9,
       "date": "2026-10-25",
@@ -742,7 +742,7 @@
     {
       "id": "s73",
       "store": "REI",
-      "category": "shopping",
+      "category": "fitness",
       "plaidCategory": "GENERAL_MERCHANDISE_SPORTING_GOODS",
       "amount": 120,
       "date": "2026-10-21",
@@ -752,7 +752,7 @@
     {
       "id": "s74",
       "store": "Petco",
-      "category": "shopping",
+      "category": "pets",
       "plaidCategory": "GENERAL_MERCHANDISE_PET_SUPPLIES",
       "amount": 42.3,
       "date": "2026-10-19",
@@ -762,7 +762,7 @@
     {
       "id": "s75",
       "store": "Gift Shoppe",
-      "category": "shopping",
+      "category": "gifts",
       "plaidCategory": "GENERAL_MERCHANDISE_GIFTS_AND_NOVELTIES",
       "amount": 50,
       "date": "2026-10-18",
@@ -772,7 +772,7 @@
     {
       "id": "s76",
       "store": "Sephora",
-      "category": "health",
+      "category": "personal-care",
       "plaidCategory": "PERSONAL_CARE_HAIR_AND_BEAUTY",
       "amount": 75,
       "date": "2026-10-18",
@@ -832,7 +832,7 @@
     {
       "id": "s82",
       "store": "BP",
-      "category": "transit",
+      "category": "gas-and-parking",
       "plaidCategory": "TRANSPORTATION_GAS",
       "amount": 40,
       "date": "2026-10-08",
