@@ -41,7 +41,6 @@ function Harness({ lastWeekCount = 3 }: { lastWeekCount?: number }) {
     importState: state,
     dispatchImport: (e) => runner.send(e),
     bankAvailable: true,
-    notice: null,
     startFirstReview: vi.fn(),
   };
   if (state.tag === "problem") {

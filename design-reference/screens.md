@@ -106,7 +106,7 @@ These rules cover 1.1, 1.2 and 1.3.
 - **Button:** "Show me how" goes to 1.3. Back goes to 1.1.
 - **Picture, in order:**
   1. The `light-purple` of 1.1 stays. The ring speeds up a little (`ring-speed-up-intro`), and fades to 42% so it sits behind.
-  2. One large blue card lands in the middle (`card-land`), then turns slowly the other way.
+  2. One large blue card lands in the middle (`card-land`), then turns slowly the other way. It always opens upright at its normal tilt, however long the person stayed on 1.1.
   3. A lime check pops onto its corner (`shape-pop-in`).
 
 ### 1.3 Welcome: Why it helps
@@ -115,12 +115,12 @@ These rules cover 1.1, 1.2 and 1.3.
 - **Words:** "Knowing what you value can change how you spend and live."
 - **Button:** "Let's go" goes to 2.1. Back goes to 1.2.
 - **Picture, in order:**
-  1. The `light-purple` stays while the ring keeps turning (`ring-speed-up-transform`). The blue card fades out. Only the ring's own cards move into the badge.
-  2. The ring cards fly into the center, one after another (`time-gather`).
+  1. The `light-purple` stays while the ring keeps turning (`ring-speed-up-transform`). The cards are solid while they gather, and the blue card with its check shrinks into the deck with them instead of vanishing.
+  2. The ring cards fly into the center, one after another (`time-gather`), and the blue card joins them.
   3. A white badge with a solid `ink` heart lands there.
   4. Eight cards fan out behind the badge. They are all 78 x 120px and exactly 45 degrees apart, so the shape is symmetrical. This bloom turns slowly, once every 48 seconds.
   5. A light runs once around the badge.
-- **On tap:** the badge winds back, then grows until it fills the screen in white (`time-launch`). 2.1 opens from the center in a circle and its tiles rise in turn. Skip and reduced motion go straight to 2.1.
+- **On tap:** the badge winds back, then grows until it fills the screen in solid white (`time-launch`). 2.1 opens from the center in a circle and its tiles rise in turn. Skip and reduced motion go straight to 2.1.
 
 ---
 
@@ -191,7 +191,7 @@ These rules cover 3.2, 3.3, 3.4, 3.5 and 3.6. 3.7 is different: it sits on the d
 - **For:** bringing in purchases safely.
 - **Words:** "Connect with Plaid". Then "See what you bought and decide what was worth it. Plaid links your bank securely, and we never see your login."
 - **Three points on the picture:** "Read-only", "Masked accounts", "Disconnect anytime". They are real text, read as a list. "Disconnect anytime" is true because of 3.8, which ends the bank connection, so 3.8 has to work before this text ships.
-- **Buttons:** "Choose my bank" opens Plaid's window. If that works, go to 4.1. If not, go to 3.2 or 3.3. "Try sample data" (tertiary) loads the sample purchases and goes to 4.1.
+- **Buttons:** "Choose my bank" opens Plaid's window. If that works, go to 4.1. If not, go to 3.2 or 3.3. "Try sample data" (tertiary) loads the sample purchases and goes to 4.1. After a server restart or an idle expiry has ended the bank connection, this is the same normal screen with no notice, and the person's picks are kept. Connecting again or choosing sample data then clears the old ratings, so the first review starts over at 4.1, 4.2 and the five cards.
 - **Picture:** mostly white. Four purchase cards stream out of a blue bank once, growing as they go.
 
 ### 3.2 Plaid: Closed before finishing

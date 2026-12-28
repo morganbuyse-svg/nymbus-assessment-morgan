@@ -17,7 +17,6 @@ function props(over: Partial<SetupScreenProps> = {}): SetupScreenProps {
     importState: importing,
     dispatchImport: vi.fn(),
     bankAvailable: false,
-    notice: null,
     startFirstReview: vi.fn(),
     ...over,
   };

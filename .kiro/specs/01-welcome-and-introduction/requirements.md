@@ -22,7 +22,7 @@ Not in this spec: choosing spending types and values (Onboarding), the shared ac
 - **Motion_Paused**: The person's choice to pause the Scene. It is kept in the Setup_Record.
 - **Looping_Motion**: The animations that repeat without end: `ring-turn`, `counter-turn`, `card-float`, `bloom-turn`, `badge-turn` and `badge-glint`, as listed in `design-reference/animations.md`.
 - **Entrance_Motion**: The animations that play once when a screen opens, such as `spiral-open`, `card-deal`, `card-land`, `shape-pop-in`, `gather-into-deck`, `bloom-fan-out`, `badge-spin-in` and `heart-beat`.
-- **Launch**: The animation that plays when a person taps "Let’s go": the badge winds back, grows to fill the screen in white over `time-launch`, and screen 2.1 opens from the center in a circle.
+- **Launch**: The animation that plays when a person taps "Let’s go": the badge winds back, grows to fill the screen in solid white (a solid `--surface` fill, because a gradient token does not work as an SVG fill) over `time-launch`, and screen 2.1 opens from the center in a circle.
 - **Reduced_Motion**: The person's operating system setting to reduce motion.
 - **Finished_Picture**: A screen's picture in its final state, with no animation playing.
 
@@ -73,8 +73,8 @@ Not in this spec: choosing spending types and values (Onboarding), the shared ac
 3. THE System SHALL place the heading below the picture, and SHALL show no step tag and no progress bar on the Intro_Screens.
 4. THE System SHALL play on each Intro_Screen the animations that `design-reference/animations.md` lists for it, with the name, length, delay and curve given there. In short:
    1. Screen 1.1: the cards spiral out from the center once over `time-welcome` (`spiral-open`, `card-deal`), then keep turning.
-   2. Screen 1.2: the ring speeds up and fades behind one large blue card that lands in the middle (`ring-speed-up-intro`, `card-land`), then turns slowly the other way (`counter-turn`), and a check pops onto its corner (`shape-pop-in`).
-   3. Screen 1.3: the blue card fades out, the ring’s cards gather into a white badge with a solid `ink` heart (`gather-into-deck`, `badge-spin-in`, `heart-beat`), eight cards fan out behind it at equal angles (`bloom-fan-out`), and a light runs once around the badge (`badge-glint`).
+   2. Screen 1.2: the ring speeds up and fades behind one large blue card that lands in the middle (`ring-speed-up-intro`, `card-land`), then turns slowly the other way (`counter-turn`), and a check pops onto its corner (`shape-pop-in`). The card SHALL open upright at its normal tilt (-6 degrees) every time 1.2 opens, however long the person stayed on 1.1.
+   3. Screen 1.3: the ring’s cards, solid and not see-through, gather into a deck and the blue card with its check shrinks into it with them, and a white badge with a solid `ink` heart lands (`gather-into-deck`, `badge-spin-in`, `heart-beat`), eight cards fan out behind it at equal angles (`bloom-fan-out`), and a light runs once around the badge (`badge-glint`).
 5. WHEN a person taps "Let’s go", THE System SHALL run the Launch, and SHALL then open screen 2.1 from the center in a circle.
 6. THE System SHALL follow the motion rules in design-system Requirement 8: only transform and opacity, with the one `clip-path` circle that opens screen 2.1 after the Launch.
 7. THE System SHALL hide the Scene's drawings from screen readers.
@@ -177,7 +177,7 @@ Not in this spec: choosing spending types and values (Onboarding), the shared ac
 4. THE System SHALL show the Scene at the `picture-xl` height (560px) with `radius-36` bottom corners, and the heading, button and margins below it in the places the reference page puts them. The heading SHALL break into the same lines as the reference picture.
 5. THE System SHALL draw the ring on screen 1.1 as the reference page does: the same number of cards, each 92 by 124px with 20px corners, `streak-small` over its category color, a 44px outline icon in `ink`, and the same position, angle and size along the spiral. No card is plain white.
 6. THE System SHALL draw screen 1.2 as the reference page does: the ring faded to 42% behind one blue card, 176 by 236px, with the music icon, and a 76px lime check with a 6px white edge on its lower right corner.
-7. THE System SHALL draw screen 1.3 as the reference page does: the blue card gone, a white badge with a solid `ink` heart in the center, and eight cards, 78 by 120px, exactly 45 degrees apart behind it, in the reference page's colors and order.
+7. THE System SHALL draw screen 1.3 as the reference page does: the blue card gone (it has joined the deck), a white badge with a solid `ink` heart in the center, and eight cards, 78 by 120px, exactly 45 degrees apart behind it, in the reference page's colors and order.
 8. THE System SHALL include a visual check for each Intro_Screen that compares the built screen's Finished_Picture with its reference page at 390 by 844 pixels, and fails when they differ by more than the agreed tolerance.
 9. THE System SHALL run the visual checks as part of the spec's checkpoint, and SHALL report each screen's result.
 

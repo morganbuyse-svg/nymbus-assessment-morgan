@@ -129,6 +129,8 @@ export function createReviewReducer(purchases?: readonly HasId[]) {
 
       case "close":
         return state.selectedId === null ? state : { ...state, selectedId: null };
+      case "startOver":
+        return { firstReviewDone: false, ratings: {}, review: null, selectedId: null, ...(state.hintSeen ? { hintSeen: true as const } : {}) };
     }
   };
 }

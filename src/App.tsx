@@ -15,7 +15,7 @@ import type { ScreenImportEvent, SetupScreenId, SetupScreenProps, ShellScreen } 
 import { SETUP_SCREEN_IDS } from "./screens/setup/types";
 import { ImportRunner } from "./setup/importRunner";
 import { initialImportState, type ImportEvent, type ImportState } from "./setup/importMachine";
-import { noSourceNotice, resolveNoSource, type NoSourceNotice } from "./setup/noSource";
+import { resolveNoSource } from "./setup/noSource";
 import { problemContent } from "./setup/problems";
 import { loadSetup, saveSetup, startOverIfUnfinished, type SetupRecord } from "./setup/record";
 import { resetOnboardingMemory } from "./setup/visitPicks";
@@ -87,7 +87,6 @@ function AppBody({ launcher = realLauncher, firstReviewOpen = false }: AppProps)
 
   const bankAvailable = useBankAvailable();
   const [view, setView] = useState<ShellScreen | null>(null);
-  const [notice, setNotice] = useState<NoSourceNotice | null>(null);
   const [firstReviewAllowed, setFirstReviewAllowed] = useState(firstReviewOpen);
   const [importState, setImportState] = useState<ImportState>(initialImportState);
 
@@ -142,8 +141,12 @@ function AppBody({ launcher = realLauncher, firstReviewOpen = false }: AppProps)
   });
 
   // Latest values for the runner's callbacks, which are created once.
-  const latest = useRef({ bankAvailable, started: firstReviewStarted(state) });
-  latest.current = { bankAvailable, started: firstReviewStarted(state) };
+  // `staleRatings`: ratings exist while no source is chosen, which only happens after a bank connection ended.
+  const staleRatings = record.source === null && (firstReviewStarted(state) || Object.keys(state.ratings).length > 0);
+  const latest = useRef({ staleRatings });
+  latest.current = { staleRatings };
+  const dispatchReviewRef = useRef(dispatchReview);
+  dispatchReviewRef.current = dispatchReview;
 
   const [runner] = useState(
     () =>
@@ -151,7 +154,13 @@ function AppBody({ launcher = realLauncher, firstReviewOpen = false }: AppProps)
         launcher,
         onChange: setImportState,
         onEvent: (event: ImportEvent) => {
-          if (event.t === "choose-bank" || event.t === "choose-sample") setNotice(null);
+          if (event.t === "choose-sample" || event.t === "exchange-ok") {
+            // The old connection ended and the ratings still belong to it: start the first review over (Requirement 11.3).
+            if (latest.current.staleRatings) {
+              dispatchReviewRef.current({ type: "startOver" });
+              setFirstReviewAllowed(false);
+            }
+          }
           if (event.t === "choose-sample") updateRecord((r) => ({ ...r, source: "sample" }));
           if (event.t === "exchange-ok") updateRecord((r) => ({ ...r, source: "bank" }));
         },
@@ -162,9 +171,6 @@ function AppBody({ launcher = realLauncher, firstReviewOpen = false }: AppProps)
             return;
           }
           updateRecord(() => outcome.record);
-          setNotice(
-            noSourceNotice({ reviewStarted: latest.current.started, bankAvailable: latest.current.bankAvailable }),
-          );
           setView(null);
         },
       }),
@@ -189,10 +195,7 @@ function AppBody({ launcher = realLauncher, firstReviewOpen = false }: AppProps)
     const saved = loadSetup();
     recordRef.current = saved;
     setRecordState(saved);
-    if (saved.source === null) {
-      setNotice(noSourceNotice({ reviewStarted: latest.current.started, bankAvailable: latest.current.bankAvailable }));
-      setView(null);
-    }
+    if (saved.source === null) setView(null);
   }, [status]);
 
   const base = startScreen(record, state, { available: bankAvailable }, purchases, discretionary);
@@ -237,7 +240,6 @@ function AppBody({ launcher = realLauncher, firstReviewOpen = false }: AppProps)
     importState,
     dispatchImport,
     bankAvailable,
-    notice,
     firstReviewSize,
     startFirstReview,
   };

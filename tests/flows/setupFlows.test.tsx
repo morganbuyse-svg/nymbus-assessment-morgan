@@ -370,6 +370,9 @@ describe("retries from every problem screen keep ratings and purchases (13.9, 13
     await until(onScreen("3.6"), "screen 3.6");
     backend.down = false;
 
+    // Every retry so far kept the old ratings. They go only once the new bank connects.
+    expect(savedRatings()).toEqual(before);
+
     await click("Try again");
     await until(() => launcher.isOpen, "a window");
     act(() => launcher.succeed("public-sandbox-9"));
@@ -381,12 +384,13 @@ describe("retries from every problem screen keep ratings and purchases (13.9, 13
       if (onScreen("3.4")()) await click("Try again");
       return false;
     }, "screen 3.5");
-    expect(savedRatings()).toEqual(before);
+    // The new connection started the first review over. Retrying on it clears nothing more.
+    expect(savedRatings()).toEqual({});
 
     // A purchase arrives. Retrying on the same connection adds it once.
     await click("Try again");
-    await until(present("dashboard"), "the dashboard");
-    expect(savedRatings()).toEqual(before);
+    await until(onScreen("4.2"), "screen 4.2");
+    expect(savedRatings()).toEqual({});
     const list = await backend.purchases();
     expect(list).toHaveLength(2);
     expectUnique(list);
@@ -396,7 +400,7 @@ describe("retries from every problem screen keep ratings and purchases (13.9, 13
 });
 
 describe("a server restart", () => {
-  it("before the first review: shows screen 3.1 with the notice and sample data still offered (12.17)", async () => {
+  it("before the first review: shows the normal screen 3.1 with no notice and sample data offered (12.17)", async () => {
     const plaid = FakePlaid.success();
     const first = await open(plaid);
     await connectBank();
@@ -405,15 +409,15 @@ describe("a server restart", () => {
     backend.restart(plaid);
     render(<App launcher={launcher} />);
     await until(onScreen("3.1"), "screen 3.1");
-    expect(screen.getByTestId("connect-notice")).toHaveTextContent(
-      "Your bank connection ended, so you'll need to connect and rate again. Your picks are safe.",
-    );
+    expect(screen.queryByTestId("connect-notice")).toBeNull();
+    expect(screen.queryByText(/connection ended/)).toBeNull();
+    expect(screen.getByRole("button", { name: "Choose my bank" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Try sample data" })).toBeInTheDocument();
     expect(loadSetup()).toMatchObject({ source: null, importDone: false });
     expect(loadSetup().values).toEqual(["a"]);
   });
 
-  it("after the first review with a bank offered: notice without sample data, then connecting again returns to the dashboard (12.18)", async () => {
+  it("after the first review with a bank offered: the normal screen 3.1 keeps the picks, and connecting again starts the first review over (12.18)", async () => {
     const plaid = FakePlaid.success();
     const first = await open(plaid);
     await connectBank();
@@ -427,18 +431,22 @@ describe("a server restart", () => {
     backend.restart(plaid);
     render(<App launcher={launcher} />);
     await until(onScreen("3.1"), "screen 3.1");
-    expect(screen.getByTestId("connect-notice")).toHaveTextContent(
-      "Your bank connection ended, so you'll need to connect and rate again. Your picks are safe.",
-    );
-    expect(screen.getByTestId("connect-notice")).not.toHaveTextContent("try sample data");
-    expect(screen.queryByRole("button", { name: "Try sample data" })).toBeNull();
+    expect(screen.queryByTestId("connect-notice")).toBeNull();
+    expect(screen.queryByText(/connection ended/)).toBeNull();
+    expect(screen.getByRole("button", { name: "Try sample data" })).toBeInTheDocument();
     expect(savedRatings()).toEqual(before);
+    expect(loadSetup().values).toEqual(["a"]);
     await connectBank("public-sandbox-3");
-    await until(present("dashboard"), "the dashboard");
-    expect(savedRatings()).toEqual(before);
+    // Not the dashboard: the old ratings are gone and the first review begins again, at 4.1 and then 4.2.
+    await until(onScreen("4.2"), "screen 4.2");
+    expect(savedRatings()).toEqual({});
+    expect(loadSetup().values).toEqual(["a"]);
+    await click("Start my review");
+    await rateAllWorthIt();
+    expect(Object.keys(savedRatings())).toHaveLength(2);
   });
 
-  it("when no bank is offered after the restart, the notice offers sample data again (12.20)", async () => {
+  it("when no bank is offered after the restart, sample data clears the old ratings and starts the first review over (12.20)", async () => {
     const plaid = FakePlaid.success();
     const first = await open(plaid);
     await connectBank();
@@ -449,8 +457,11 @@ describe("a server restart", () => {
     backend.restart(null, sampleOnlyConfig);
     render(<App launcher={launcher} />);
     await until(onScreen("3.1"), "screen 3.1");
-    expect(screen.getByTestId("connect-notice")).toHaveTextContent("Your bank connection ended");
-    expect(screen.getByRole("button", { name: "Try sample data" })).toBeInTheDocument();
+    expect(screen.queryByTestId("connect-notice")).toBeNull();
+    expect(Object.keys(savedRatings())).toHaveLength(2);
+    await click("Try sample data");
+    await until(onScreen("4.2"), "screen 4.2");
+    expect(savedRatings()).toEqual({});
   });
 
   it("a sample person is set up again silently", async () => {

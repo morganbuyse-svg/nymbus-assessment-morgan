@@ -29,7 +29,7 @@ function mount(id: "2.1" | "2.2") {
   const Screen = SETUP_SCREENS[id];
   const props: SetupScreenProps = {
     record: emptySetup(), updateRecord: vi.fn(), navigate: vi.fn(), importState: initialImportState,
-    dispatchImport: vi.fn(), bankAvailable: false, notice: null, startFirstReview: vi.fn(),
+    dispatchImport: vi.fn(), bankAvailable: false, startFirstReview: vi.fn(),
   };
   return render(<Screen {...props} />);
 }

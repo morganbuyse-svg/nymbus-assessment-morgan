@@ -155,6 +155,7 @@ Not in this spec: any screen's own words, pictures and flow, the drawings and co
 6. WHEN Reduced_Motion is turned on or off while a Screen is shown, THE System SHALL switch without a reload.
 7. THE System SHALL include a test that reads the motion styles and fails if any animation changes a property other than transform, opacity or the one allowed `clip-path` circle.
 8. THE System SHALL include a test that checks every animation is switched off under Reduced_Motion.
+9. WHEN a Screen that has no entrance of its own opens (the dashboard, the review card screen, the loading and problem screens, and 3.1), THE System SHALL fade it in once with `screen-fade-in`, using `time-exit` and `ease-settle`, animating opacity only, never delaying a tap, and switched off under Reduced_Motion. Screens with their own entrance and the sheets SHALL NOT use it.
 
 *Carried from: steering "Motion"; getting-started R18.6; Welcome R3.6, R3.8 and R6, which now point here; `src/styles/reduced-motion.css`.*
 

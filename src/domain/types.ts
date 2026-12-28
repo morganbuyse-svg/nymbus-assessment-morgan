@@ -82,4 +82,6 @@ export type Action =
   /** Open the details sheet for one purchase. */
   | { type: "select"; id: string }
   /** Close the details sheet. */
-  | { type: "close" };
+  | { type: "close" }
+  /** Forget every rating and the review, so the first review starts again. Keeps only `hintSeen`. */
+  | { type: "startOver" };

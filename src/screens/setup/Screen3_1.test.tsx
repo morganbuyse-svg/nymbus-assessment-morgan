@@ -1,7 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { initialImportState } from "../../setup/importMachine";
-import { noSourceNotice } from "../../setup/noSource";
 import { emptySetup } from "../../setup/record";
 import { CARD_DELAYS, POINT_DELAYS } from "./ConnectPicture";
 import { NO_BANK_NOTICE, Screen3_1 } from "./Screen3_1";
@@ -15,7 +14,6 @@ function setup(over: Partial<SetupScreenProps> = {}) {
     importState: initialImportState,
     dispatchImport: vi.fn(),
     bankAvailable: true,
-    notice: null,
     startFirstReview: vi.fn(),
     ...over,
   };
@@ -74,14 +72,12 @@ describe("Screen 3.1", () => {
     expect(screen.getByRole("button", { name: "Try sample data" })).toHaveFocus();
     expect(props.dispatchImport).not.toHaveBeenCalled();
   });
-  it("shows the restart notice with the new words, and hides sample data when told to", () => {
-    const notice = noSourceNotice({ reviewStarted: true, bankAvailable: true });
-    setup({ notice });
-    expect(
-      screen.getByText("Your bank connection ended, so you'll need to connect and rate again. Your picks are safe."),
-    ).toBeInTheDocument();
+  it("always shows both buttons and no restart notice, whatever happened before", () => {
+    setup();
     expect(screen.getByRole("button", { name: "Choose my bank" })).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Try sample data" })).toBeNull();
+    expect(screen.getByRole("button", { name: "Try sample data" })).toBeInTheDocument();
+    expect(screen.queryByText(/connection ended/)).toBeNull();
+    expect(screen.queryByTestId("connect-notice")).toBeNull();
   });
   it("loads no Plaid script and has no login field before 'Choose my bank'", () => {
     const { container } = setup();

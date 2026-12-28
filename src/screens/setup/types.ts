@@ -4,7 +4,6 @@
  * in the body of their component and never change this shape.
  */
 import type { ImportState } from "../../setup/importMachine";
-import type { NoSourceNotice } from "../../setup/noSource";
 import type { SetupRecord } from "../../setup/record";
 import type { ScreenId } from "../../setup/route";
 
@@ -32,8 +31,6 @@ export interface SetupScreenProps {
   importState: ImportState;
   dispatchImport(event: ScreenImportEvent): void;
   bankAvailable: boolean;
-  /** Set on screen 07 after the server forgot a Bank connection (Requirement 12, criteria 17 to 20). */
-  notice: NoSourceNotice | null;
   /** How many purchases the First review would hold (0 to 5). Left out while purchases load. */
   firstReviewSize?: number;
   /** Let the first review begin (4.2's button). */

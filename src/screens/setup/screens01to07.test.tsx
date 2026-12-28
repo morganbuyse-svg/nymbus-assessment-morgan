@@ -31,7 +31,6 @@ function Harness({ id, initial, navigate = vi.fn() }: { id: "1.1" | "2.1" | "2.2
     importState: initialImportState,
     dispatchImport: vi.fn(),
     bankAvailable: false,
-    notice: null,
     startFirstReview: vi.fn(),
   };
   return <Screen {...props} />;

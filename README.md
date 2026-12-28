@@ -157,7 +157,7 @@ Text in quotes comes from my prompts and answers in the [AI log](docs/ai-log/).
 ## Known limits
 
 - Only Plaid Sandbox works, and banks that use OAuth aren't supported.
-- Bank connections live in the server's memory, so a restart ends them. The app says so and offers to connect again.
+- Bank connections live in the server's memory, so a restart ends them. The app then shows the normal connect screen and keeps your picks. When you connect again or choose sample data, your old ratings are cleared and the first review starts over.
 - Ratings stay in one browser. There are no accounts.
 - Purchases without a clear category are left out of reviews.
 - What people find rewarding is saved and shown on the dashboard, but it isn't used in any numbers yet.

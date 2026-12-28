@@ -58,3 +58,24 @@ describe("AppFrame CSS rules", () => {
 });
 
 // Gap: no real-browser width checks (Playwright is not installed).
+describe("the shared screen fade", () => {
+  it("fades opacity only, for the screens that just swap, with tokens for the length and curve", () => {
+    const frames = css.match(/@keyframes screen-fade-in \{[\s\S]*?\n\}/)?.[0] ?? "";
+    expect(frames).toMatch(/opacity: 0/);
+    expect(frames).not.toMatch(/transform|filter|clip-path|width|height|margin|top|left/);
+    const rule = css.match(/\.app-frame__column > :is\([^)]*\),\s*\.app-frame__host > \.dashboard \{[^}]*\}/)?.[0] ?? "";
+    expect(rule).toMatch(/animation: screen-fade-in var\(--time-exit\) var\(--ease-settle\) both/);
+    expect(rule).toContain(".review");
+    expect(rule).toContain(".load-state");
+    expect(rule).toContain(".problem");
+    expect(rule).toContain(".connect");
+  });
+  it("leaves out the screens that have their own entrance, and the sheets", () => {
+    const rule = css.match(/\.app-frame__column > :is\([^)]*\)/)?.[0] ?? "";
+    for (const own of [".intro", ".review-intro", ".review-ending", ".sheet", ".settings"]) expect(rule).not.toContain(own);
+  });
+  it("holds back no tap: no delay and no transition on the screen", () => {
+    const rule = css.match(/\.app-frame__host > \.dashboard \{[^}]*\}/)?.[0] ?? "";
+    expect(rule).not.toMatch(/transition|animation-delay|pointer-events/);
+  });
+});

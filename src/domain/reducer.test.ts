@@ -6,6 +6,13 @@ const start = (kind: "first" | "later", ids = ["a", "b", "c"]) =>
   reviewReducer(initialState(), { type: "startReview", ids, kind });
 
 describe("reviewReducer", () => {
+  it("startOver forgets every rating and the review, and keeps only hintSeen", () => {
+    let s = reviewReducer(start("first"), { type: "rate", rating: "worth-it" });
+    s = reviewReducer(s, { type: "hintSeen" });
+    s = { ...s, firstReviewDone: true, ratingOrder: ["a"] };
+    expect(reviewReducer(s, { type: "startOver" })).toEqual({ ...initialState(), hintSeen: true });
+    expect(reviewReducer(start("first"), { type: "startOver" })).toEqual(initialState());
+  });
   it("rates the current card and moves on", () => {
     const s = reviewReducer(start("first"), { type: "rate", rating: "worth-it" });
     expect(s.ratings).toEqual({ a: "worth-it" });
