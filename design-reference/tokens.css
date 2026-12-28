@@ -6,6 +6,7 @@
   /* Color: text and surfaces */
   --ink: #121413;               /* text, primary button, outlines */
   --ink-muted: #586059;         /* supporting text */
+  --phone-backdrop: #F4F6F3;    /* flat neutral behind the phone frame on an iPad or desktop */
   --canvas: #FFFFFF;            /* screen background. White on every screen */
   --surface: #FFFFFF;           /* panels, rows, sheets, dashboard page */
   --fill: #E8ECE6;              /* icon buttons, chips, tags */
@@ -202,7 +203,9 @@
   --ease-tile-rise: cubic-bezier(0.3, 1.5, 0.5, 1);  /* the tiles rising in on 2.1 after the intro */
   --time-tile-rise: 0.45s;   /* each tile rising in on 2.1, 0.035s after the one before */
   --time-press: 0.15s;    /* button press */
-  --time-exit: 0.3s;      /* rated card leaves */
+  --time-exit: 0.3s;      /* a short drag springs back, the details page slides in, screens fade in */
+  --time-rate-exit: 0.55s; /* a rated card leaves: solid for the first half, then it fades */
+  --ease-rate-exit: cubic-bezier(0.5, 0, 0.7, 1);  /* a rated card leaving: starts gently, so it moves for the whole time-rate-exit */
   --time-enter: 0.5s;     /* shapes pop in */
   --time-data: 0.6s;      /* bars grow */
   --time-gather: 0.7s;    /* each ring card flies into the deck, 0.022s after the one before */

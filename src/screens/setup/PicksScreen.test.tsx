@@ -38,7 +38,6 @@ function Harness({ id, initial, navigate }: { id: OnboardingScreenId; initial?: 
     importState: initialImportState,
     dispatchImport: vi.fn(),
     bankAvailable: false,
-    notice: null,
     startFirstReview: vi.fn(),
   };
   return <Screen {...props} />;

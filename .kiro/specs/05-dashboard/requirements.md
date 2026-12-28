@@ -266,7 +266,7 @@ Where the owner's brief and `design-reference/screens.md` disagreed, the brief w
 
 #### Acceptance Criteria
 
-1. THE Values_Section SHALL be the last section, full width on `values-purple`, with the heading "Your values" and under it the line "What feels the most rewarding".
+1. THE Values_Section SHALL be the last section, full width on `values-purple`, with the heading "Your values" and under it the line "What feels the most rewarding". THE purple SHALL run to the very bottom of the page, with no white strip under it (design-system Requirement 4.13).
 2. THE Values_Section SHALL show each of the Values_Answers as a white tag with its icon, using `raise-piece`.
 3. THE Values_Section SHALL end with the large secondary button "Update my values", 26px under the Values_Answers, as on screen 3.7. THE button SHALL be a preview of what is next: it SHALL look normal, SHALL have `aria-disabled="true"`, and SHALL do nothing on tap.
 4. THE Values_Section SHALL NOT show a details page link, or any sign of whether spending matches the values.

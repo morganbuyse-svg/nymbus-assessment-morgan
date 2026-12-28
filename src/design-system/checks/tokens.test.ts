@@ -68,7 +68,6 @@ const MOTION_PARAMETERS = new Set([
 const PENDING_UNUSED = new Set([
   "--sheen-sky", "--streak-soft",
   "--sheen-pink", // was the 1.2 background layer in intro.css; the reference pages use light-purple instead (welcome-and-introduction 9.3)
-  "--picture-full",
   // Only the old importing picture (import-screens.css, removed with Screen08 and Screen09) used these. The owner decides whether to mark them "not used now".
   "--import-bottom", "--ring-step-active", "--inset-shade",
   // Only the removed dashboard Gauge and share bars used these (Dashboard task 4.1). The owner decides whether to mark them "not used now".

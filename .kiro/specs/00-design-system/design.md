@@ -70,6 +70,9 @@ New tokens, each with a comment saying what it is for (Requirement 1.6):
 | `--button-secondary-hover` | `ink` at 8% | `design-reference/motion.css` line 154 |
 | `--button-secondary-pressed` | `ink` at 16% | `design-reference/motion.css` line 99 |
 | `--shadow-sort-card` | `0 12px 20px -8px` in `ink` at 50% | `design-reference/motion.css` line 1364 |
+| `--ease-rate-exit` | `cubic-bezier(0.5, 0, 0.7, 1)` | `ease-exit` for a rated card leaving only. It starts gently, so the card moves for the whole 0.55s. `ease-exit` still serves the spring back |
+| `--phone-backdrop` | `#F4F6F3` | A flat neutral behind the phone frame on an iPad or desktop (Requirement 4.11) |
+| `--time-rate-exit` | `0.55s` | A rated card leaving no longer shares `--time-exit` (0.3s), which still serves the spring back, the details page and the screen fade |
 
 `--raise-counter`, `--gloss-edge` and `--raise-picked` stay, marked "not used now", and every check ignores them. The cleanup step is in the tasks.
 
@@ -79,6 +82,7 @@ New tokens, each with a comment saying what it is for (Requirement 1.6):
 |---|---|
 | `MenuRow` | Takes a `tone` prop: `default` (uses `--menu-button-tint`) or `bright` (uses `--menu-button-tint-bright`). Replaces the single white-55% rule on `.menu-row--over-picture .icon-button`. |
 | `ProgressBar` (new) | Props: `steps` (a number, or `"continuous"`), `current`, `label`. Draws one 8px bar for each step, 6px apart, or one continuous bar. Speaks "Step N of M" for steps and takes a spoken text for continuous. |
+| `PhoneFrame` (new, `src/ui/PhoneFrame.tsx`) | `shouldShowPhoneFrame` is true for a window at least 700px wide and 600px tall that is not inside a frame. `PhoneFrame` draws the real app in a same-origin 390 x 844 iframe (title "Worth It, shown as a phone") inside a plain phone on the flat `--phone-backdrop`, and scales the whole phone down, never up, to fit the window height. `main.tsx` shows it instead of `App`. `main.tsx` marks the html element of the framed copy with `in-phone-frame`, which makes `.menu-row`, `.load-state__menu-row` and `.details-top__menu` 68px tall with 12px of top padding. Requirements 4.11 and 4.12. |
 | `Sheet` (new) | Wraps the open-and-close behavior of a dialog: moves focus in, keeps it inside, closes on Escape, returns focus to the opener, and sets `role="dialog"` with a name from its heading. `SettingsSheet` is rebuilt on it. |
 | `Tag` | Stays for now. Every use is a step tag above a heading, which the designs no longer have: "Step N of 3" on `Screen05`, `Screen06` and `Screen07`, "N picked" on `Screen06`, "N of M" on `ReviewScreen`, and "5 of 5" on `NiceJobScreen`. Each journey spec replaces its own with the `ProgressBar` or plain text. The category tag on a review card is a different part and stays. |
 
@@ -227,6 +231,7 @@ Property tests use `fast-check`, which is already installed, with vitest, and ru
 | 3.1, 3.3 | Property 2, then every text and background pair the screens use | Property, example |
 | 3.2, 3.4 | White-text tokens, and an axe scan of every screen | Example |
 | 4.1 to 4.10 | CSS rule checks on the shared layout, and DOM order of the frame | Example |
+| 4.11, 4.12 | `src/ui/PhoneFrame.test.tsx`: shows on desktop and iPad mini sizes, not on phones, a sideways phone or inside itself; iframe title, size and fit | Example |
 | 5.1 to 5.6 | Render the three menu-row variants, and check the two tints, step counts and spoken text | Example |
 | 6.1 to 6.7 | CSS and render checks for each button type, size, state and loading | Example |
 | 6.8 | Property 3, then run it over every primary and secondary label in the screens | Property, example |

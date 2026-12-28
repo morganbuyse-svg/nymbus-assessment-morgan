@@ -12,11 +12,10 @@ export const NO_BANK_NOTICE =
   "Bank connection isn't set up in this copy of the app. Try sample data to look around.";
 
 /** Screen 3.1: bring in purchases with Plaid, or try sample data. Plaid's window opens elsewhere. */
-export function Screen3_1({ navigate, dispatchImport, bankAvailable, notice }: SetupScreenProps) {
+export function Screen3_1({ navigate, dispatchImport, bankAvailable }: SetupScreenProps) {
   const [noBank, setNoBank] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const actionsRef = useRef<HTMLDivElement>(null);
-  const showSample = notice?.showSample ?? true;
 
   useEffect(() => {
     headingRef.current?.focus();
@@ -50,11 +49,6 @@ export function Screen3_1({ navigate, dispatchImport, bankAvailable, notice }: S
       <p className="connect__text">
         See what you bought and decide what was worth it. Plaid links your bank securely, and we never see your login.
       </p>
-      {notice && (
-        <p role="status" className="connect__notice" data-testid="connect-notice">
-          {notice.text}
-        </p>
-      )}
       {noBank && (
         <p role="status" className="connect__notice" data-testid="no-bank-notice">
           {NO_BANK_NOTICE}
@@ -63,11 +57,9 @@ export function Screen3_1({ navigate, dispatchImport, bankAvailable, notice }: S
       <ConnectPicture />
       <div className="connect__actions" ref={actionsRef}>
         <PrimaryButton onClick={chooseBank}>Choose my bank</PrimaryButton>
-        {showSample && (
-          <TertiaryButton onClick={() => dispatchImport({ t: "choose-sample" })}>
-            Try sample data
-          </TertiaryButton>
-        )}
+        <TertiaryButton onClick={() => dispatchImport({ t: "choose-sample" })}>
+          Try sample data
+        </TertiaryButton>
       </div>
     </section>
   );

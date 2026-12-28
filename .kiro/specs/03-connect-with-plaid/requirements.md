@@ -237,12 +237,13 @@ Not in this spec: the rest of the dashboard (it holds only the 3.7 card), the Re
 
 #### Acceptance Criteria
 
-1. IF the Setup_Record says the Source is Bank and the Server answers that no Source is chosen, THEN THE System SHALL show the Connect_Screen with the notice "Your bank connection ended, so you'll need to connect and rate again. Your picks are safe." and the button "Choose my bank".
+1. IF the Setup_Record says the Source is Bank and the Server answers that no Source is chosen, THEN THE System SHALL show the normal Connect_Screen, with the buttons "Choose my bank" and "Try sample data", and SHALL NOT show a notice that the bank connection ended.
 2. IF the Setup_Record says the Source is Sample and the Server answers that no Source is chosen, THEN THE System SHALL set the Source to Sample again without showing anything.
-3. WHEN the first review has started and Bank_Available is true, THE System SHALL NOT show "Try sample data" with the notice in criterion 1, and in every other case THE System SHALL show it.
-4. THE System SHALL keep the person's picks and saved ratings when it shows the notice.
+3. WHILE the connection has ended and the person still has ratings, THE System SHALL keep the person's picks and saved ratings when it shows the Connect_Screen.
+4. WHEN the person then connects a bank again, or chooses "Try sample data", after the connection has ended and while ratings exist, THE System SHALL clear every saved rating and the saved review, and SHALL start the First review again from the beginning: 4.1, 4.2, then the five cards. THE System SHALL keep the person's picks and the swipe hint's "seen" mark.
+5. THE System SHALL NOT clear any ratings for the Fresh_Login_Card, or when the person presses "Try again" on a problem screen, or when a Sample person's Source is set again silently.
 
-*Carried from: getting-started R12.17 to R12.20, Foundations R9.4. Suggested: the words in criterion 1 (see open items).*
+*Carried from: getting-started R12.17 to R12.20, Foundations R9.4. Changed by the owner after the walkthrough: no notice, and a fresh first review after connecting again.*
 
 ### Requirement 12: Keep secrets and personal details out of the browser
 
@@ -311,6 +312,6 @@ These are the lines in `design-reference/connect-with-plaid-details.md` marked "
 
 1. **Account digits (Requirement 12.2).** Used: keep two digits, such as ••42. Your brief says "last four digits". The pictures, the steering files, Foundations and the Masking_Gate all use two, so I followed the details file. If you want four, Foundations R5.3 and R5.9, the sample data and every picture change too.
 2. **How the app learns the bank needs a login (Requirement 9.1).** Used: one background check each time the dashboard opens with a bank connected. The dashboard shows straight away.
-3. **The notice after a restart (Requirement 11.1).** Used: "Your bank connection ended, so you'll need to connect and rate again. Your picks are safe."
+3. **The notice after a restart (Requirement 11.1).** Removed by the owner: the normal Connect_Screen shows, and connecting again starts the First review over (Requirement 11.4).
 4. **How far back purchases go (Requirement 2.8).** Used: Plaid's default 90 days.
 5. **`LOAN_DISBURSEMENTS` (Requirement 6.2).** Used: leave it out, like income and transfers.

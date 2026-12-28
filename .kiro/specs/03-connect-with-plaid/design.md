@@ -176,11 +176,11 @@ export function checkStatus(answer: ImportCheck): "ok" | "needs-login" | "unknow
 
 **`src/screens/useFreshLogin.ts`** (new). Runs `importCheck` once when the dashboard opens with Source Bank, maps the answer with `checkStatus`, feeds the reducer, and calls `refresh()` when the answer is `ready`. It runs the login: `updateLinkToken()` → `launcher.open(token)` → on success `importCheck()` again, then the same mapping and refresh. It never calls `exchange`. A second tap while `opening` does nothing. **`App.tsx`** passes `refresh` to it. **`Dashboard.tsx`** renders `<FreshLoginCard onLogin>` above the switch while `card` is true.
 
-**`src/screens/setup/Screen3_1.tsx`** (replaces `Screen07.tsx`): `MenuRow` with Back ("Back to step 2") and `ProgressBar` ("3 of 3"), heading, text, the picture with the three-point list, `PrimaryButton`, `TertiaryButton`, and the two notices (no keys, server restarted). `ConnectPicture.tsx` draws the bank and four cards.
+**`src/screens/setup/Screen3_1.tsx`** (replaces `Screen07.tsx`): `MenuRow` with Back ("Back to step 2") and `ProgressBar` ("3 of 3"), heading, text, the picture with the three-point list, `PrimaryButton`, `TertiaryButton`, and one notice (no keys). There is no notice after a server restart. `ConnectPicture.tsx` draws the bank and four cards.
 
 **`src/screens/setup/ProblemScreen.tsx`**: gets the five new drawings (`ProblemPictures.tsx`) and uses `SecondaryButton` for "Try sample data" on 3.2 to 3.4. `problems.ts` changes only the button `style` of `try-sample` for those three kinds, and 3.4's `back` flag.
 
-**`src/setup/noSource.ts`**: `SESSION_ENDED` becomes "Your bank connection ended, so you'll need to connect and rate again. Your picks are safe." The suffixes "Choose your bank again" are dropped, because the button is on the screen. The `showSample` rule is unchanged.
+**`src/setup/noSource.ts`**: only `resolveNoSource` remains. The restart notice and the `showSample` rule are gone, so 3.1 is the normal screen after a restart. In `App.tsx`, when the person connects (`exchange-ok`) or chooses sample data while no source is set and ratings exist, the shell dispatches the review action `startOver` and holds the First review back until 4.2.
 
 **`src/screens/setup/DeleteSheet.tsx`** (replaces `Screen19.tsx`): the shared `Sheet`, the shredder picture, the two messages, and `deleteRunner`.
 
@@ -246,7 +246,7 @@ Property tests use fast-check with at least 100 runs, on the repo's existing vit
 | Needs a fresh login | Server: check answers `needs-login`, flag set, no Plaid text in the body. Dashboard: card shows, update token has `update: true` and no products, success rechecks without exchange, ratings and ids unchanged. Closed early keeps the card |
 | Server silent for 15 s, fails, or bad shape | Flow with fake timers and a bad body: 3.6 with only "Try again". Repeat runs the step that failed. Picks saved |
 | No Plaid keys | `/api/config` says false. 3.1 shows the notice and focus moves to "Try sample data" |
-| Server restarts | `resolveNoSource` for bank and for sample (P11), the notice words, and a server-restart integration test |
+| Server restarts | `resolveNoSource` for bank and for sample (P11), the normal 3.1 after a restart, the fresh start on connecting again, and a server-restart integration test |
 | Connect a different bank | Server: new connection replaces the old one, which is removed at Plaid |
 | Try sample data after a bank | Server: removal is called before the source becomes sample |
 | Fresh login works, or the check on open finds new purchases | Dashboard: the check answers `ready`, `getPurchases` runs again, the new purchases appear, and the loading screen never shows. `waiting` removes the card and loads nothing. A failed reload keeps the current purchases |
@@ -349,7 +349,7 @@ Sync paging and restart on mutation (Requirement 2.6), no duplicates and stable 
 | 8 | Existing session, ledger and exchange tests, retry flow test |
 | 9 | Property 7, server examples, dashboard card render test (including the quiet reload), visual check of the card |
 | 10 | Properties 9 and 10, sheet render tests, visual check of the sheet |
-| 11 | Property 11, notice examples, restart integration test |
+| 11 | Property 11, restart integration tests (no notice, ratings cleared on connecting again or sample) |
 | 12 | Existing secret-scan, mask and log tests, extended to the new route |
 | 13 | Property 12, config example, text checks for `architecture.md` and `.env.example` |
 | 14 | The fake Plaid's own tests for each case in Requirement 14.1, and the edge-case table above |

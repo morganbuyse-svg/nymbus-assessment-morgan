@@ -17,7 +17,6 @@ const props = (navigate = vi.fn()): SetupScreenProps => ({
   importState: { tag: "idle" },
   dispatchImport: vi.fn(),
   bankAvailable: false,
-  notice: null,
   startFirstReview: vi.fn(),
 });
 

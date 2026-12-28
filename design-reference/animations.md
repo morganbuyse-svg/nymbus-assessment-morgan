@@ -16,6 +16,7 @@ Every animation in the app, screen by screen. The keyframes are in `motion.css`,
 |---|---|---|---|
 | A button is pressed: it shrinks to 97% | Transition on `.button` | `time-press` | Only the color changes |
 | A progress bar grows | Transition on width | 0.35s, `cubic-bezier(0.2, 0.8, 0.2, 1)` | Jumps to its new width |
+| A screen that just swaps appears: the dashboard, the review card screen (4.3 to 4.5, 6.1 to 6.3), the loading screen, the problem screens (3.2 to 3.5) and 3.1 | `screen-fade-in` (opacity only, in `app-frame.css`) | `time-exit`, settle | The screen shows straight away |
 
 ## 1. Welcome
 
@@ -41,6 +42,8 @@ Every animation in the app, screen by screen. The keyframes are in `motion.css`,
 | 1.3 | A light runs around the badge | `badge-glint` | 1.5s, after 2.3s, `cubic-bezier(0.45, 0.05, 0.4, 1)` |
 | 1.3 | Three small sparkles | `badge-sparkle` | 0.75s, after 3.65s, 3.75s and 3.82s, ease-out |
 | 1.3 | The badge turns slowly | `badge-turn` | 60s a turn, linear, loops |
+
+**Arriving on 1.3:** the big card and its check from 1.2 shrink into the deck with the ring's cards (`intro-big-join`, in `intro.css`, with the same length, delay and curve as `gather-into-deck`). The ring's cards are fully opaque while they gather.
 
 **Leaving 1.3 for 2.1:** the badge winds back, then grows to fill the screen (`launch-grow`, `time-launch`, `cubic-bezier(0.6, -0.3, 0.75, 0.6)`). The cards burst outward with it (`launch-burst`, `time-launch`, `ease-launch`).
 
@@ -88,8 +91,8 @@ Frames: `motion/4.5-first-review-leaving-one-out.png`
 | The card follows the finger | `shapeTransform` in `helpers.js` | No delay. It tilts 1 degree for every 18px | Same. It follows the finger |
 | The label shows while dragging | Transition on opacity | 0.15s | No fade |
 | The matching button grows up to 6%, and its shape turns up to 24 degrees | Transition on transform | 0.3s, `cubic-bezier(0.3, 1.4, 0.5, 1)` | Only the color changes |
-| A rated card leaves toward its choice | Transition on transform | `time-exit`, `ease-exit` | The next card replaces it |
-| A short drag springs back | Transition on transform | `time-exit`, `ease-exit` | Jumps back |
+| A rated card leaves toward its choice | `review-card-exit` | `time-rate-exit` (0.55s), `ease-rate-exit`. Solid for the first half, then it fades. Its label shows until the card is gone | The next card replaces it |
+| A short drag springs back | Transition on transform | `time-exit` (0.3s), `ease-exit` | Jumps back |
 | Left out: the card feeds through the shredder | `shred-feed` | `time-shred`, `ease-shred` | The next card replaces it |
 | Left out: 14 clippings pop up and fall | `paper-clipping` | `time-clippings`, up to 0.15s apart | None |
 

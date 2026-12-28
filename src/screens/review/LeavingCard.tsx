@@ -84,7 +84,7 @@ export interface Leaving {
 }
 
 /** Fallback timers (ms), in case animationend never fires. Keep them just over the token lengths in review.css. */
-export const EXIT_FALLBACK_MS = 600;
+export const EXIT_FALLBACK_MS = 750;
 export const SHRED_FALLBACK_MS = 1600;
 
 /** Fourteen clippings with fixed numbers, so each leave out looks the same. */

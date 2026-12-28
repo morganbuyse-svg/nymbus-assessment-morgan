@@ -48,7 +48,7 @@ New numbers in the code: `07` becomes `3.1`, `20` is `3.2`, `21` is `3.3`, `22` 
 Two states on 3.1 have no picture, and must stay:
 
 - **No Plaid keys on this copy:** "Choose my bank" shows "Bank connection isn't set up in this copy of the app. Try sample data to look around." Focus moves to "Try sample data".
-- **The server restarted or the session ended:** a notice says the bank connection closed, and offers to connect again. See question 3.
+- **The server restarted or the session ended:** the normal connect screen shows, with no notice. Picks are kept. Connecting again, or choosing sample data, clears the old ratings and starts the first review over. See question 3.
 
 ## 4. New work: the bank needs a fresh login (3.7)
 
@@ -125,7 +125,7 @@ Everything else keeps today's rule in `docs/plaid-category-rules.md`. Income, tr
 | Our server is slow, fails or sends something unreadable | 3.6. "Try again" repeats the step that failed |
 | The bank wants a new login later on | The 3.7 card on the dashboard |
 | No Plaid keys | The notice on 3.1 |
-| The server restarted, or 24 idle hours passed | Bank: 3.1 with the notice. Sample data: set it again, silently |
+| The server restarted, or 24 idle hours passed | Bank: the normal 3.1, picks kept, and the first review starts over once they connect again. Sample data: set it again, silently |
 | "Connect a different bank" | The new connection replaces the old one, which is removed at Plaid |
 | "Try sample data" after connecting | The bank connection ends first, then sample purchases load |
 | A pending purchase posts with a new Plaid id | Same purchase, same rating |
@@ -173,7 +173,7 @@ Two files are out of date:
 
 1. **Do account numbers show the last two digits or the last four?** The pictures, the steering files, Foundations and the masking gate all use two, such as ••42. **Suggested:** keep two.
 2. **How does the app find out the bank needs a login?** **Suggested:** check once in the background each time the dashboard opens with a bank connected. The dashboard shows straight away and doesn't wait.
-3. **What should the notice say after the server restarts?** Today it says "Your picks and ratings are safe." After a restart people connect again, Plaid sends new ids, and old ratings no longer match any purchase. **Suggested:** "Your bank connection ended, so you'll need to connect and rate again. Your picks are safe."
+3. **What should the notice say after the server restarts?** Today it says "Your picks and ratings are safe." After a restart people connect again, Plaid sends new ids, and old ratings no longer match any purchase. **Decided by the owner after the walkthrough:** no notice. The normal screen shows, and connecting again starts the first review over.
 4. **How far back should purchases go?** Plaid sends 90 days unless asked for more, up to 730, and it can't be changed after connecting. **Suggested:** keep 90. It covers about three months for later reviews, the same as the sample data.
 5. **Should `LOAN_DISBURSEMENTS` be left out?** **Suggested:** yes (part 5).
 

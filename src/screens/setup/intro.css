@@ -187,3 +187,8 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+/* 1.2 to 1.3: the big card and its check shrink into the deck as the ring cards gather, solid the whole way. Transform only. */
+.intro__join { position: absolute; left: 0; top: 0; pointer-events: none; }
+@keyframes intro-big-join {
+  to { transform: translate(0, -9px) scale(0.625); }
+}

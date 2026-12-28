@@ -1,0 +1,46 @@
+/*
+  On an iPad or a desktop, the app shows inside a plain phone (src/ui/PhoneFrame.tsx).
+  The phone is the real app in a same-origin iframe, 390 x 844, so sheets, scrolling and full-height screens work unchanged.
+  Phones never get this frame. The stage is centered and the phone scales down to fit short windows.
+*/
+.phone-stage {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100dvh;
+  padding: var(--space-24);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--phone-backdrop);
+}
+.phone {
+  flex: none;
+  box-sizing: border-box;
+  padding: var(--space-12);
+  border-radius: calc(var(--radius-36) + var(--space-12));
+  background: var(--ink);
+  box-shadow: var(--raise-card);
+  /* The scale is set from the window height. It shrinks the whole phone around its middle. */
+  transform-origin: center;
+}
+.phone__screen {
+  display: block;
+  width: 390px;
+  height: var(--picture-full);
+  border: 0;
+  border-radius: var(--radius-36);
+  background: var(--canvas);
+}
+/*
+  Inside the phone, the app copy is marked with `in-phone-frame` on the html element (src/main.tsx). The top row of
+  buttons (back, pause, skip, settings) gets 12px more above it, so it does not sit against the phone's edge.
+  Phones never get this class, so they keep the spacing they have.
+*/
+.in-phone-frame .menu-row,
+.in-phone-frame .load-state__menu-row,
+.in-phone-frame .details-top__menu {
+  box-sizing: border-box;
+  height: 68px;
+  padding-top: var(--space-12);
+}

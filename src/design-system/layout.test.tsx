@@ -279,7 +279,6 @@ function makeProps(over: Partial<SetupScreenProps> = {}): SetupScreenProps {
     importState: initialImportState,
     dispatchImport: vi.fn(),
     bankAvailable: true,
-    notice: null,
     startFirstReview: vi.fn(),
     ...over,
   };

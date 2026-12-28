@@ -37,6 +37,8 @@ The full list is in [`docs/product-context.md`](docs/product-context.md).
 4. **Review:** swipe through purchases. Each one is worth it, not worth it, or left out.
 5. **Dashboard:** see how much of your spending was worth it, by total and by category, then keep rating.
 
+On an iPad or a desktop, the app shows inside a simple phone frame on a light neutral background. It is the real app in an iframe, 390 by 844, scaled down to fit short windows. Phones, including a phone held sideways, get the plain app.
+
 It never scolds. "Not worth it" is lavender, never red, and nothing is called wasted.
 
 ### Edge cases it handles
@@ -140,7 +142,7 @@ Text in quotes comes from my prompts and answers in the [AI log](docs/ai-log/).
 
 - **Kiro wrote the specs and the app.** I work spec first: requirements, design, tasks, then code. I set the goals, answer Kiro's questions, and approve each spec before it's built.
 - **Claude was my wireframing partner.** I made the product and design decisions, and Claude drew the screens and helped me turn my notes into requirements. The wireframes became [`design-reference/`](design-reference/), which Kiro builds from. The app also uses its color and motion files directly.
-- **Claude also helped with reviews and writing.** It checked specs and finished screens against the designs, and helped draft many of my Kiro prompts and this README.
+- **Claude also helped with research, reviews and writing.** It helped with product and market research, checked specs and finished screens against the designs, and helped draft many of my Kiro prompts and this README.
 - **The process is logged as it happened.** Kiro hooks save my prompts, what changed, and my decisions with their reasons. If I didn't give a reason, the log says "not stated". The hooks missed a few early prompts, and the log notes where.
 - **Nothing leaves my computer without me.** Kiro runs a secret scan before it commits, and I do every push.
 
@@ -157,7 +159,7 @@ Text in quotes comes from my prompts and answers in the [AI log](docs/ai-log/).
 ## Known limits
 
 - Only Plaid Sandbox works, and banks that use OAuth aren't supported.
-- Bank connections live in the server's memory, so a restart ends them. The app says so and offers to connect again.
+- Bank connections live in the server's memory, so a restart ends them. The app then shows the normal connect screen and keeps your picks. When you connect again or choose sample data, your old ratings are cleared and the first review starts over.
 - Ratings stay in one browser. There are no accounts.
 - Purchases without a clear category are left out of reviews.
 - What people find rewarding is saved and shown on the dashboard, but it isn't used in any numbers yet.
@@ -172,7 +174,8 @@ Text in quotes comes from my prompts and answers in the [AI log](docs/ai-log/).
 - Changing spending types or values after onboarding
 - A details page for "Your values" that shows whether spending matches them
 - A Spending page, and tabs to reach it
-- Changing a purchase's category, and making custom ones
+- Changing a purchase's category from its details page. Plaid picks the category today, so this would fix a wrong one and give a category to purchases that don't have a clear one, which are left out of reviews now
+- Making custom categories
 - Managing connected banks
 
 ## Hosting

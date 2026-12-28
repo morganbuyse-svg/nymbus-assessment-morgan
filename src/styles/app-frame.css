@@ -37,7 +37,27 @@ body {
 .app-frame__column {
   padding-bottom: var(--space-40);
 }
+/* The dashboard with its purple "Your values" section runs to the very bottom, so no white strip shows under it. */
+.app-frame__column:has(.dashboard--values) {
+  padding-bottom: 0;
+}
 /* The Dashboard's wrapper takes no space of its own, so it can be made inert while an ending plays. */
 .app-frame__host {
   display: contents;
+}
+
+/*
+  One short, soft fade for the screens that just swap: the dashboard, the review card screen, the loading and
+  problem screens, and 3.1. Screens with their own entrance (the introduction, setup picks, 4.1 and 4.2, the
+  endings and the sheets) are left out. Opacity only, so taps are never held up. The global reduced motion
+  guard switches it off.
+*/
+@keyframes screen-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+.app-frame__column > :is(.review, .load-state, .problem, .connect),
+.app-frame__host > .dashboard {
+  animation: screen-fade-in var(--time-exit) var(--ease-settle) both;
 }

@@ -63,9 +63,11 @@ const RING_TIME: Record<IntroScreenId, number> = {
   "1.3": motion("1.3", "ring-turn").duration,
 };
 const CARRY_DEG: Record<IntroScreenId, number> = { "1.1": 0, "1.2": 32, "1.3": 144 };
-const RING_OPACITY: Record<IntroScreenId, number> = { "1.1": 1, "1.2": 0.42, "1.3": 0.55 };
+const RING_OPACITY: Record<IntroScreenId, number> = { "1.1": 1, "1.2": 0.42, "1.3": 1 };
 const RING_SPEED: Record<IntroScreenId, number> = { "1.1": 1, "1.2": 1.25, "1.3": 1.73 };
 const CARD_TURN_SECONDS = COUNTER_TURN.duration;
+/** The big card's normal tilt (motion.css: counter-turn starts at -6deg). */
+const CARD_START_ANGLE = -6;
 const LAUNCH_GROW = motion("launch", "launch-grow");
 const LAUNCH_BURST = motion("launch", "launch-burst");
 /** The Launch lasts time-launch; the reducer finishes when this timer ends. */
@@ -108,11 +110,11 @@ interface View {
   cardAngle: number;
 }
 
+/** The badge that grows to fill the screen when 1.3 launches setup. White, as screens.md says. A gradient token cannot be an SVG fill. */
 function BadgeShape() {
   return (
     <svg viewBox="0 0 200 200" width="200" height="200" aria-hidden="true">
-      <path d={BADGE_PATH} fill="var(--sheen-lime)" />
-      <path d={BADGE_PATH} fill="var(--sheen-worth-it)" />
+      <path d={BADGE_PATH} fill="var(--surface)" />
     </svg>
   );
 }
@@ -151,13 +153,13 @@ export function IntroScene({
   );
   const { screen: step, still, phase } = machine.state;
   const launching = phase === "launching";
-  const [view, setView] = useState<View>({ flip: false, ringAngle: 0, cardAngle: -6 });
+  const [view, setView] = useState<View>({ flip: false, ringAngle: 0, cardAngle: CARD_START_ANGLE });
   const [entrance, setEntrance] = useState(initialScreen === "1.1");
   const [announcement, setAnnouncement] = useState("");
   const motionOff = reduced || paused;
 
   // Where the ring and the card are now, so the next screen starts exactly there.
-  const clock = useRef({ ring: 0, card: -6, since: Date.now(), stopped: motionOff, seconds: RING_TIME[initialScreen] });
+  const clock = useRef({ ring: 0, card: CARD_START_ANGLE, since: Date.now(), stopped: motionOff, seconds: RING_TIME[initialScreen] });
   const settle = useCallback(() => {
     const c = clock.current;
     const now = Date.now();
@@ -184,6 +186,8 @@ export function IntroScene({
     shown.current = step;
     settle();
     clock.current.seconds = RING_TIME[step];
+    // The big card turns only on 1.2, so it always opens upright at its normal tilt, however long 1.1 lasted.
+    if (step === "1.2") clock.current.card = CARD_START_ANGLE;
     moved.current = true;
     setCalm(true);
     if (step !== "1.1") setEntrance(false);
@@ -240,7 +244,10 @@ export function IntroScene({
     // 1.2: the speed change uses ring-speed-up-intro's length and curve. The angle is carried by the transition, not the keyframes.
     ...(step === "1.2" && !still && !reduced ? { transition: speedUpTransition(RING_SPEED_UP_INTRO) } : {}),
     // 1.3: the same, with ring-speed-up-transform's length and curve.
-    ...(step === "1.3" && !still && !reduced ? { transition: speedUpTransition(RING_SPEED_UP_TRANSFORM) } : {}),
+    // The cards are solid while they gather, so the opacity settles at once instead of over the whole carry.
+    ...(step === "1.3" && !still && !reduced
+      ? { transition: `transform ${RING_SPEED_UP_TRANSFORM.duration}s ${RING_SPEED_UP_TRANSFORM.curve}, opacity var(--time-press) var(--ease-settle)` }
+      : {}),
   };
   const spiral = entrance && !reduced;
 
@@ -358,6 +365,25 @@ export function IntroScene({
               </div>
             )}
 
+            {step === "1.3" && !still && !reduced && (
+              <div className="intro__origin">
+                {/* The big card from 1.2 and its check join the gathering cards, instead of vanishing. */}
+                <div
+                  className="intro__join motion-once"
+                  data-testid="intro-big-join"
+                  style={{ animation: animationValue({ ...GATHER_INTO_DECK, name: "intro-big-join" }, GATHER_INTO_DECK.delay as number, "both") }}
+                >
+                  <div className="intro__big">
+                    <div className="intro__big-face" style={{ transform: `rotate(${view.cardAngle}deg)` }}>
+                      <CategoryIcon id="music" size={92} strokeWidth={1.8} />
+                    </div>
+                  </div>
+                  <span className="intro__stamp">
+                    <CheckIcon size={40} strokeWidth={3} />
+                  </span>
+                </div>
+              </div>
+            )}
             {step === "1.3" && (
               <div className="intro__origin">
                 <div

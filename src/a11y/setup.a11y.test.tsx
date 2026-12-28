@@ -42,7 +42,6 @@ function makeProps(over: Partial<SetupScreenProps> = {}): SetupScreenProps {
     importState: initialImportState,
     dispatchImport: vi.fn(),
     bankAvailable: true,
-    notice: null,
     startFirstReview: vi.fn(),
     ...over,
   };
@@ -242,7 +241,7 @@ describe("layouts at 320, 390, 430 and 1280px (18.10, CSS text only)", () => {
     const wide: string[] = [];
     for (const r of rules) {
       for (const m of r.body.matchAll(/(?:^|[;\s])(?:min-)?width\s*:\s*(\d+)px/g)) {
-        if (Number(m[1]) > 280 && !/position:\s*absolute/.test(r.body) && !/max-width/.test(r.body) && !/\.gauge-frame|\.last-week__badge svg|\.ring\s*$|\.white-badge\s*$|\.ending__swell\s*$/.test(r.sel)) wide.push(`${r.sel}: ${m[1]}px`);
+        if (Number(m[1]) > 280 && !/position:\s*absolute/.test(r.body) && !/max-width/.test(r.body) && !/\.gauge-frame|\.last-week__badge svg|\.ring\s*$|\.white-badge\s*$|\.ending__swell\s*$|\.phone__screen\s*$/.test(r.sel)) wide.push(`${r.sel}: ${m[1]}px`);
       }
     }
     expect(wide).toEqual([]);
