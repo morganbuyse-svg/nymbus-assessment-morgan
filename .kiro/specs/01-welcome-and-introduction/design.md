@@ -158,6 +158,40 @@ The five retired keyframes (`check-card-leave`, `cards-part-left`, `cards-part-r
 
 Until those tasks are done, the intro keeps its current classes (`.icon-button`, `.intro__skip`, `.button-primary`). The tasks note where to swap.
 
+### Visual parity with the reference pages (Requirement 10)
+
+The reference pages `design-reference/screens/1.1-…html` to `1.3-…html` are the source for the look. The build keeps the structure above (one mounted scene, the reducer, the motion and copy tables, the design-system parts) and replaces the drawing data and CSS.
+
+**Gaps found on December 27, built app against reference:**
+
+| Area | In the app now | Reference page |
+|---|---|---|
+| Picture background | `brand-violet`, then `sheen-pink`, `category-rides` and `category-going-out` layers that fade per screen (`.intro__bg--1` to `--4`) | `light-purple` on all three, with `streak` and the top gloss |
+| Picture height | `picture-poster` (616px), centre point `.intro__origin` at 300px | `picture-xl` (560px), `radius-36` bottom corners, centre at 195, 272 |
+| 1.1 ring | 20 cards from a formula, with white cards in the color list | 35 cards, each with its own position, angle, size, color, icon and float time |
+| Icons | `CATEGORY_ICON_PATHS` has no `music`, `gift` or `star` | The page's icon sprite uses all three |
+| 1.2 card | Large card in `category-shopping` | 176 by 236px blue card with the music icon, and a 76px lime check with a 6px white edge |
+| 1.3 badge and bloom | Black badge. Eight bloom cards of mixed sizes, uneven angles, one white | White badge with a solid `ink` heart. Eight 78 by 120px cards, 45 degrees apart |
+| Heading | Breaks onto more lines | `heading-1` with `text-wrap: balance`, in the page's text width |
+
+**Data copied from the pages.** The ring cards (1.1), the blue card and check (1.2), and the bloom cards and badge (1.3) become typed tables in `src/screens/setup/introScene.data.ts`. Each entry is copied from the reference page's inline styles. Colors are written as tokens. The four raw colors become new system tokens in `design-reference/tokens.css`:
+
+| Token | Value | Used for |
+|---|---|---|
+| `--card-blue` | `#62A8FF` | The blue music card on 1.1 to 1.3 |
+| `--card-lavender` | `#B3A1FF` | The lavender gift card in the ring |
+| `--card-green` | `#009419` | The green subscriptions card in the ring and bloom |
+| `--badge-shade` | `#F4F0FF` | The lavender end of the white badge's gradient on 1.3 |
+
+**Visual check.** `scripts/visual-check.mjs`, run by `npm run visual`, uses the installed Chrome through `puppeteer-core` at 390 by 844 with reduced motion forced on, so both sides show the finished picture. For each screen it:
+
+1. Opens the reference page from `design-reference/screens/`, and waits for fonts to load.
+2. Opens the built app on the dev server, starts from a clear record, and taps forward to the screen.
+3. Compares the two screenshots with `pixelmatch` and `pngjs`, and writes `visual-results/<screen>-diff.png`.
+4. Fails the screen when more than 2% of pixels differ, and prints each screen's percentage.
+
+`visual-results/` is kept out of git. The check is not part of `npm test`, because it needs Chrome and the dev server. It is run at the checkpoint (Requirement 10.9). The owner chose this method and the 2% tolerance (open question 6 in the requirements).
+
 ### Start over (new function)
 
 `clearIntroForStartOver(rec: SetupRecord): SetupRecord` returns the record with `introDone: false` and `motionPaused` unchanged. The Connect with Plaid spec calls it from its Start over flow, so the rule lives in one place (Requirement 8.6).
@@ -238,6 +272,8 @@ Property tests use `fast-check`, which is installed, with vitest, at least 100 i
 | 7.1 | No control is disabled before the launch | Example |
 | 8.1 to 8.3 | No input element, and no network call while the screens are shown | Example |
 | 9.1, 9.3 | Design-system checks and, per screen, focus on the heading, keyboard use and spoken labels | Example |
+| 10.2 to 10.7 | Render each screen and compare the drawing tables, sizes, colors as tokens, and the picture class with values read from the reference page | Example |
+| 10.1, 10.8, 10.9 | `npm run visual`: screenshot each built screen and its reference page and compare pixels within the tolerance | Visual |
 
 Not mechanically testable: Requirement 3.6, which the design-system motion test covers once the intro animations are in its input.
 

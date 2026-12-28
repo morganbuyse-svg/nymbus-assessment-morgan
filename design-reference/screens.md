@@ -134,7 +134,7 @@ Setup is three steps: 2.1, 2.2, then 3.1, which is the first Plaid screen.
 ### 2.1 Onboarding: Choose spending types
 
 - **For:** letting people say which spending is discretionary.
-- **Words:** "Which of these feel like a choice?" Then "This is your discretionary spending: things you buy by choice. We picked the usual ones, and you can change them anytime." The change is in the Settings sheet.
+- **Words:** "Which of these feel like a choice?" Then "This is your discretionary spending: things you buy by choice. We picked the usual ones, so add or remove any you like."
 - **Choices:** Dining out, Fast food, Coffee, Going out, Shopping, Clothes, Electronics, Books, Games, Rides, Subscriptions, Gifts and giving, Home goods, Personal care, Fitness, Pets, Health, Travel, Groceries, Housing, Utilities, Gas and parking, Transit, Everything else. That is 24, in this order. "No category" never shows here.
 - **Already picked the first time:** the first 12, from Dining out to Gifts and giving. People can add or remove any of them.
 - **Button:** "Next" goes to 2.2. Back goes to 1.3. With nothing picked, the button still works: it stays on this screen and shows "Pick at least one to keep going" above the button, spoken as an alert. When this screen opens from the dashboard, there is no progress bar, the button says "Done", and both go back to the dashboard.
@@ -164,7 +164,7 @@ Plaid has 104 detailed categories. The rest keep the type they have today, and I
 ### 2.2 Onboarding: What feels rewarding
 
 - **For:** what matters to people, asked right after they choose their spending.
-- **Words:** "What feels the most rewarding?" Then "Pick anything you're glad to spend on. You can change these later."
+- **Words:** "What feels the most rewarding?" Then "Pick anything you’re glad to spend on."
 - **Choices:** Home, Good food, Getting around, Health, Entertainment, Technology, Travel, Style, Learning, Friends and family, Giving, Savings. The picture shows three picked.
 - **Button:** "Next" goes to 3.1. Back goes to 2.1. With nothing picked, it works the same way as 2.1.
 - **States:** the same tiles, picked look and sizes as 2.1. There is no maximum, so nothing fades. A line above the button says "3 picked" and is spoken. With nothing picked, it says "Pick as many as you like".
@@ -332,15 +332,17 @@ These rules cover 5.1, 5.2 and 5.3. Screen 5.4 opens from 5.1. The rate shows fr
   2. **Ring:** see below.
   3. **Two cards:** "$408.20 Worth it" and "$138.50 Not worth it", each with a small check or cross. They are totals, not buttons.
   4. **"Keep rating" banner:** `sheen-worth-it` with `streak-banner`, `radius-24`, 72px tall. An icon of stacked cards, "Keep rating", "17 purchases are ready", and a 44px `ink` circle with a white arrow. The whole banner is one button and opens 6.1. When nothing is left to rate, it isn't there.
-  5. **"All transactions":** a white card, 132px tall, with "19 in December" and the bank picture from 3.1. The three little cards above the bank hover up and down by about 5px, slowly and out of step, when the dashboard opens. They stop after 5 seconds (`card-hover`, played twice). It doesn't open anything in this version. See "Out of scope for now" at the end of this file.
-  6. **"Your recent ratings":** the four newest ratings, in one white card
-- **"Your values":** the last section, full width on `values-purple`. "What feels the most rewarding", then their answers from 2.2 as white tags with an icon, then "Update my values" (secondary), which opens 2.2 with "Done".
+  5. **"All transactions":** a white card, 132px tall, with "19 in December" and the bank picture from 3.1. The month comes from the `today` that `/api/purchases` sends, never from the browser's date. The three little cards above the bank hover up and down by about 5px, slowly and out of step, when the dashboard opens. They stop after 5 seconds (`card-hover`, played twice). It doesn't open anything in this version. See "Out of scope for now" at the end of this file.
+  6. **"Your recent ratings":** the four most recently rated, in one white card, newest first. A rating changed on 5.4 moves to the top. Ratings saved before the order was kept come after the ordered ones, by purchase date.
+- **"Your values":** the last section, full width on `values-purple`. The heading "Your values", then "What feels the most rewarding" under it, then their answers from 2.2 as white tags with an icon. There is no button.
+- **Heading:** the page has a heading, "Your dashboard", hidden from the eye (the pictures show none) but not from screen readers. It takes keyboard focus when an ending finishes or is skipped.
+- **Endings:** the middle of the ring carries `data-ending-target` on 5.1, 5.2 and 5.3. When an ending starts, the page scrolls to the top first, so the ring sits where the ending expects it.
 - **Cards:** white, `radius-24`, `raise-panel`. The space between them is 12 to 16px.
 
 **The ring**
 
-- One piece for each category with a rating, biggest first, clockwise from the top. `ringPieces` in `helpers.js` works out the pieces.
-- The size is the money rated in that category. A piece is never shorter than 8%, so very small ones look bigger than they are. The label always says the real numbers.
+- One piece for each of the seven categories with the most money rated, biggest first, clockwise from the top. Everything else comes last, in one piece that holds every other rated category and the Everything else spending type. That makes eight pieces at most, so the icons never crowd. `ringPieces` in `helpers.js` works out the pieces.
+- The size is the money rated in that piece. A piece is never shorter than 8% before the pieces are scaled to fit, and never shorter than 5% after, so very small ones look bigger than they are. The label always says the real numbers.
 - Each piece starts with its category's icon, 44px, white, on a wavy shape. The outline is `worth-it-edge` when anything in the category was worth it, and `not-worth-it-edge` when nothing was.
 - After the icon comes the worth it part (`worth-it-fill`), then the not worth it part (`not-worth-it-fill`). Each has a 2px outline in its edge color. The green part always comes first.
 - **Middle:** "75%", "worth-it rate", "Tap a category to learn more". It is money rated worth it, divided by money rated.
@@ -360,7 +362,7 @@ These rules cover 5.1, 5.2 and 5.3. Screen 5.4 opens from 5.1. The rate shows fr
 ### 5.2 Dashboard: Categories view
 
 - 5.1 with "Categories" chosen. Every piece is one color, `graph-blue`, and there is no worth it split.
-- **Middle:** "$546.70", "rated spending", "5 categories". Tapping an icon shows that category's money, its name, and "57% of rated spending".
+- **Middle:** "$546.70" (always cents), "rated spending", "5 categories". The count is every category, not the pieces. Tapping an icon shows that category's money, its name, and "57% of rated spending".
 
 ### 5.3 Dashboard: No ratings yet
 
@@ -379,15 +381,15 @@ These rules cover 5.1, 5.2 and 5.3. Screen 5.4 opens from 5.1. The rate shows fr
 - **Words:** "Would you buy it again?", with the same two rating tiles as 4.3. The rating now has a 3px `ink` outline, a solid corner shape and `aria-pressed`.
 - **"Leave out":** a small pill below the tiles. A purchase that is left out drops off the list on 5.1.
 - **A tap** changes the rating straight away and says so out loud. Tapping the current rating again clears it, and the purchase goes back to the cards waiting to be rated.
+- **After a clear or a leave out:** 5.4 stays open with no tile chosen. Tapping a tile rates the purchase again, and it comes back to the list.
 - **List:** Date, Card (masked, last two digits only) and Status.
 - **Reduced motion:** no slide.
 
 ### 5.5 Dashboard: Settings sheet
 
-- **For:** changing answers from setup, and starting over.
+- **For:** starting over.
 - **Opens from:** the Settings button (44 x 44px, spoken label "Settings") in the dashboard's menu row, top right. The pictures leave it out.
-- **Sheet:** a close button and three rows: "Change what feels rewarding", "Change my spending types" and "Start over".
-- **Rows:** "Change what feels rewarding" opens 2.2 and "Change my spending types" opens 2.1, each with the saved picks already chosen and no progress bar. The button says "Done". "Start over" opens 3.8.
+- **Sheet:** a close button and one row, "Start over", which opens 3.8. To change spending types or values, people start over.
 
 ---
 
@@ -450,7 +452,7 @@ People open these from "Keep rating" on 5.1. There is no limit: they can go thro
 These come from the dashboard but aren't in this version. Don't build them.
 
 - **All transactions:** the card shows how many there are, but it doesn't open a list yet. Show it without its arrow, and don't make it a button.
-- **Your values:** there is no details page, and nothing shows whether spending matches the values. "Update my values" does work.
+- **Your values:** there is no details page, and nothing shows whether spending matches the values. There is no "Update my values" button, and spending types and values can't be changed after setup: people start over.
 - **A Spending page or bottom tabs**
 - **Changing a purchase's category,** or making new categories
 - **Managing banks,** or adding a second one. "Start over" in Settings ends the connection

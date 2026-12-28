@@ -165,6 +165,24 @@ Not in this spec: choosing spending types and values (Onboarding), the shared ac
 
 *Carried from: getting-started R18. The shared rules now live in the design-system spec. Only the checks specific to these three screens remain here.*
 
+### Requirement 10: Look the same as the reference screens
+
+**User Story:** As the owner, I want each built intro screen to look like its reference picture, so that what people see is what was designed.
+
+#### Acceptance Criteria
+
+1. THE System SHALL build the look of each Intro_Screen from its reference page, `design-reference/screens/1.1-welcome-opening-screen.html`, `1.2-welcome-how-it-works.html` and `1.3-welcome-why-it-helps.html`, copying its layout, sizes, positions, colors, icons and drawings, as the header of each page says. The matching `.png` is the picture it must look like.
+2. THE System SHALL build each Intro_Screen from the design-system parts (`MenuRow`, `IconButton`, `PauseButton`, `QuietPill`, `PrimaryButton`) and tokens, and SHALL NOT restyle those parts for the intro. Where a reference page writes a raw value that a token already holds, THE System SHALL use the token.
+3. THE System SHALL show the Scene on `light-purple` on all three Intro_Screens, with `streak` and the top gloss over it, and SHALL NOT use a solid or per-screen background color.
+4. THE System SHALL show the Scene at the `picture-xl` height (560px) with `radius-36` bottom corners, and the heading, button and margins below it in the places the reference page puts them. The heading SHALL break into the same lines as the reference picture.
+5. THE System SHALL draw the ring on screen 1.1 as the reference page does: the same number of cards, each 92 by 124px with 20px corners, `streak-small` over its category color, a 44px outline icon in `ink`, and the same position, angle and size along the spiral. No card is plain white.
+6. THE System SHALL draw screen 1.2 as the reference page does: the ring faded to 42% behind one blue card, 176 by 236px, with the music icon, and a 76px lime check with a 6px white edge on its lower right corner.
+7. THE System SHALL draw screen 1.3 as the reference page does: the blue card gone, a white badge with a solid `ink` heart in the center, and eight cards, 78 by 120px, exactly 45 degrees apart behind it, in the reference page's colors and order.
+8. THE System SHALL include a visual check for each Intro_Screen that compares the built screen's Finished_Picture with its reference page at 390 by 844 pixels, and fails when they differ by more than the agreed tolerance.
+9. THE System SHALL run the visual checks as part of the spec's checkpoint, and SHALL report each screen's result.
+
+*New, approved by the owner. Added after the built screens kept the old look. The owner's side-by-side comparison shows a solid violet, pink and orange picture where the design has `light-purple`, the taller `picture-poster` height, white ring cards, an orange 1.2 card in place of the blue music card, a black 1.3 badge in place of the white one, and headings that break onto more lines. Criteria 4 and 5 replace the expected-failure tests for the picture height and the card count.*
+
 ## Open questions
 
 1. **Resolved: menu-button tint.** `.kiro/steering/design-system.md` says picture screens use round buttons tinted with `ink` at 8%. The design-system spec adds the token `--menu-button-tint` (its Requirement 1.5).
@@ -172,3 +190,6 @@ Not in this spec: choosing spending types and values (Onboarding), the shared ac
 3. **Resolved: pause choice after Start over.** The pause choice is kept (Requirement 8.6), to follow accessibility guidelines. It is a comfort setting, not personal data.
 4. **Resolved: spoken position ("Screen 1 of 3").** Decided in design-system Requirement 5.6: a position is spoken only where one is shown. The welcome screens show none, so they get none.
 5. **Resolved: dead code.** `Screen03.tsx` and the old four-screen words in `IntroScene.tsx` are removed during build. That is a build task, not a requirement. The tasks will include a check that nothing still imports the old screen 03.
+6. **Resolved: how the visual check works** (Requirement 10.8 and 10.9). Headless Chrome screenshots each built screen and its reference page at 390 by 844 with reduced motion on, and a pixel compare fails a screen above 2% of pixels different. It runs as `npm run visual`, outside `npm test`. The owner accepted the recommended option.
+7. **Resolved: raw colors in the reference pages.** The pages for 1.1 to 1.3 write `#62A8FF`, `#B3A1FF`, `#009419` and `#F4F0FF`, which no token holds. The owner chose new tokens for the system: `--card-blue`, `--card-lavender`, `--card-green` and `--badge-shade`, added to `design-reference/tokens.css` with a comment each, so the screens match the pictures and design-system rule 1 (no one-off values) still holds.
+8. **Resolved: ring speed.** `animations.md` said `ring-turn` is 90s a turn on all three screens, and the code uses 90s, 60s and 27s. The owner chose to update `animations.md` to match the code, because "the ring speeding up is what 'speeds up a little' in screens.md describes." `animations.md` now has one `ring-turn` row per screen.

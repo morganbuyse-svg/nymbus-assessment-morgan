@@ -39,6 +39,22 @@ if "$SCAN" "$TMP/types.ts" >/dev/null 2>&1; then ok "type declarations pass"; el
 lk="string""Hunter2Hunter2"
 printf 'password: %s\n' "$lk" >"$TMP/lookalike.md"
 if ! "$SCAN" "$TMP/lookalike.md" >/dev/null 2>&1; then ok "value starting with a type word still caught"; else bad "value starting with a type word still caught"; fi
+# CSS token names and code that reads them are not secrets
+cat >"$TMP/tokens.tsx" <<'EOT'
+  { label: "Travel", colorToken: "--brand-sky", iconPath: P.travel },
+  const token = categoryToken(category);
+  const token = t.match(/\bease-(carry|settle)\b/)?.[0];
+  const timeToken = t.match(/^(time-[\w-]+)/)?.[1];
+EOT
+if "$SCAN" "$TMP/tokens.tsx" >/dev/null 2>&1; then ok "css token names and readers pass"; else bad "css token names and readers pass"; fi
+# The token exemptions do not loosen anything else
+i=0
+tk="to""ken"; Tk="To""ken"
+for line in "color${Tk}: \"--$pw\"x" "$tk = \"$pw\"" "$tk = getToken(user)" "$tk = t.match(/abc$pw/)" "api${Tk}: \"--$pw$pw\"x"; do
+  i=$((i + 1))
+  printf '%s\n' "$line" >"$TMP/tok-leak.ts"
+  if ! "$SCAN" "$TMP/tok-leak.ts" >/dev/null 2>&1; then ok "token lookalike $i still caught"; else bad "token lookalike $i still caught"; fi
+done
 # Whole repo is clean right now
 if "$SCAN" >/dev/null 2>&1; then ok "repo scan clean"; else bad "repo scan clean"; fi
 

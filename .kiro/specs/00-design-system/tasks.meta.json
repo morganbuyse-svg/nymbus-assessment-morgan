@@ -1,0 +1,848 @@
+{
+  "pbtResults": {
+    "1.4 Write property test for contrast": {
+      "status": "passed",
+      "lastRunTimestamp": 1798424564799
+    },
+    "1.6 Write property test for the word counter": {
+      "status": "passed",
+      "lastRunTimestamp": 1798424571756
+    },
+    "1.2 Write property test for the literal scanner": {
+      "status": "passed",
+      "lastRunTimestamp": 1798424573211
+    },
+    "1.8 Write property test for the motion checker": {
+      "status": "passed",
+      "lastRunTimestamp": 1798424575990
+    },
+    "11.7 Write property test for the dollar formats": {
+      "status": "passed",
+      "lastRunTimestamp": 1798425985188
+    }
+  },
+  "executionHistory": {
+    "1.1 Write `scanLiterals(file, text)`": [
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424447710
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424454828
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424538599
+      }
+    ],
+    "1.2 Write property test for the literal scanner": [
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424447746
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424546474
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424658839
+      }
+    ],
+    "1.3 Move `contrast` out of `src/a11y/colors.test.ts` into `checks/contrast.ts`": [
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424447779
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424456554
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424539381
+      }
+    ],
+    "1.4 Write property test for contrast": [
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424447827
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424548836
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424659923
+      }
+    ],
+    "1.5 Write `countWords(label)`": [
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424447862
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424457913
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424540416
+      }
+    ],
+    "1.6 Write property test for the word counter": [
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424447896
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424550917
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424660926
+      }
+    ],
+    "1.7 Write `motionViolations(css)`": [
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424447935
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424459758
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424541217
+      }
+    ],
+    "1.8 Write property test for the motion checker": [
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424447971
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424553784
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424661716
+      }
+    ],
+    "2.1 Add the tokens to `design-reference/tokens.css`, each with a comment saying what it is for": [
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424448013
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424462081
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424542251
+      }
+    ],
+    "2.2 Write the token-usage test": [
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424448061
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424902799
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798425039105
+      }
+    ],
+    "3.1 Replace the white stops and computed alpha": [
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424448101
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424556050
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424662723
+      }
+    ],
+    "3.2 Replace the gloss, sheen edge and card tag values": [
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424448142
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424668649
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424730647
+      }
+    ],
+    "3.3 Replace the shadows": [
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424448179
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424736292
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424767701
+      }
+    ],
+    "3.4 Replace the menu-button tint": [
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424448212
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424775308
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424852023
+      }
+    ],
+    "3.5 Fix the problem picture and the ring shadow": [
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424448245
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424738905
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424769837
+      }
+    ],
+    "3.6 Replace the literals in the two design-reference files the app imports": [
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424448280
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424856793
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424898674
+      }
+    ],
+    "3.7 Write the repo-wide scan test and retire `src/styles/raw-hex.test.ts`": [
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424448396
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424906158
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798425038292
+      }
+    ],
+    "4. Checkpoint": [
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424448438
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798425045192
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798425116049
+      }
+    ],
+    "5.1 Create `ProgressBar` in `src/ui/ProgressBar.tsx`": [
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424448477
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424671830
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424731760
+      }
+    ],
+    "5.2 Create `Sheet` in `src/ui/Sheet.tsx`": [
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424448512
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424674057
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424732778
+      }
+    ],
+    "5.3 Rebuild `SettingsSheet` on `Sheet`": [
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424448545
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424740974
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424768997
+      }
+    ],
+    "6.1 Build the button parts: primary, secondary, secondary-on-color, tertiary, icon, quiet pill and large secondary": [
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424448587
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798425122365
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798425209692
+      }
+    ],
+    "6.2 Build the menu row variants: with steps, continuous and over a picture": [
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424448622
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798425125274
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798425211075
+      }
+    ],
+    "7.1 Build the review card and swipe labels": [
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424448663
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798425128230
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798425211791
+      }
+    ],
+    "7.2 Build the rating buttons (default, chosen and dragged) and the Leave out pill": [
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424448712
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798425131224
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798425212982
+      }
+    ],
+    "8.1 Build the choice tile": [
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424448753
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798425133649
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798425213835
+      }
+    ],
+    "8.2 Build the facts list": [
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424448795
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798425218092
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798425395998
+      }
+    ],
+    "8.3 Build the white badge": [
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424448836
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798425220834
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798425400280
+      }
+    ],
+    "9.1 Build the switch and the ring (worth it or not, categories, and no ratings yet)": [
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424448879
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798425224549
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798425395147
+      }
+    ],
+    "9.2 Build the banner, money cards and All transactions card": [
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424448930
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798425227178
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798425398241
+      }
+    ],
+    "9.3 Build the purchase row and recent ratings, detail rows, purchase details top and empty list": [
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424448969
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798425230934
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798425397040
+      }
+    ],
+    "9.4 Build the fresh login card, values section and \"your values\"": [
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424449021
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798425281723
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798425399318
+      }
+    ],
+    "10. Checkpoint": [
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424449093
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798425411207
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798425572959
+      }
+    ],
+    "11.1 Contrast, rating colors and color-never-alone": [
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424449139
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798425616022
+      },
+      {
+        "executionId": "9bff4ae4-288b-41aa-ba24-f6314b7499bd",
+        "chatSessionId": "sess_2648b642-fe6b-4b46-8fa6-a3741e2c38e5",
+        "timestamp": 1798425956186
+      },
+      {
+        "executionId": "9bff4ae4-288b-41aa-ba24-f6314b7499bd",
+        "chatSessionId": "sess_2648b642-fe6b-4b46-8fa6-a3741e2c38e5",
+        "timestamp": 1798425956301
+      },
+      {
+        "executionId": "9bff4ae4-288b-41aa-ba24-f6314b7499bd",
+        "chatSessionId": "sess_2648b642-fe6b-4b46-8fa6-a3741e2c38e5",
+        "timestamp": 1798425959628
+      },
+      {
+        "executionId": "1eb6788d-d629-4459-aa35-0fb08b98c0db",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798426119947
+      },
+      {
+        "executionId": "1eb6788d-d629-4459-aa35-0fb08b98c0db",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798426244808
+      }
+    ],
+    "11.2 Motion and reduced motion": [
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424449186
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798425612716
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798425797133
+      }
+    ],
+    "11.3 Button labels": [
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424449235
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798425618011
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798425798328
+      }
+    ],
+    "11.4 Layout and spoken position": [
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424449279
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798425621259
+      },
+      {
+        "executionId": "9bff4ae4-288b-41aa-ba24-f6314b7499bd",
+        "chatSessionId": "sess_2648b642-fe6b-4b46-8fa6-a3741e2c38e5",
+        "timestamp": 1798425956247
+      },
+      {
+        "executionId": "9bff4ae4-288b-41aa-ba24-f6314b7499bd",
+        "chatSessionId": "sess_2648b642-fe6b-4b46-8fa6-a3741e2c38e5",
+        "timestamp": 1798425956353
+      },
+      {
+        "executionId": "9bff4ae4-288b-41aa-ba24-f6314b7499bd",
+        "chatSessionId": "sess_2648b642-fe6b-4b46-8fa6-a3741e2c38e5",
+        "timestamp": 1798425961220
+      },
+      {
+        "executionId": "1eb6788d-d629-4459-aa35-0fb08b98c0db",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798426291138
+      },
+      {
+        "executionId": "1eb6788d-d629-4459-aa35-0fb08b98c0db",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798426373890
+      }
+    ],
+    "11.5 Focus, keyboard and swipe parity": [
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424449322
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798425623386
+      },
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798425799179
+      }
+    ],
+    "11.6 Sheen, numbers and tone": [
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424449388
+      },
+      {
+        "executionId": "9bff4ae4-288b-41aa-ba24-f6314b7499bd",
+        "chatSessionId": "sess_2648b642-fe6b-4b46-8fa6-a3741e2c38e5",
+        "timestamp": 1798425962813
+      },
+      {
+        "executionId": "1eb6788d-d629-4459-aa35-0fb08b98c0db",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798426378897
+      },
+      {
+        "executionId": "1eb6788d-d629-4459-aa35-0fb08b98c0db",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798426419690
+      }
+    ],
+    "11.7 Write property test for the dollar formats": [
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424449435
+      },
+      {
+        "executionId": "9bff4ae4-288b-41aa-ba24-f6314b7499bd",
+        "chatSessionId": "sess_2648b642-fe6b-4b46-8fa6-a3741e2c38e5",
+        "timestamp": 1798425964430
+      },
+      {
+        "executionId": "1eb6788d-d629-4459-aa35-0fb08b98c0db",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798426380801
+      },
+      {
+        "executionId": "1eb6788d-d629-4459-aa35-0fb08b98c0db",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798426420092
+      }
+    ],
+    "12. Checkpoint": [
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424449478
+      },
+      {
+        "executionId": "1eb6788d-d629-4459-aa35-0fb08b98c0db",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798426423987
+      },
+      {
+        "executionId": "1eb6788d-d629-4459-aa35-0fb08b98c0db",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798426533254
+      }
+    ],
+    "13. Clean up the deprecated tokens, after the journey specs have moved off the old tag": [
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424449836
+      },
+      {
+        "executionId": "76aed030-ba3f-40fa-9dd2-de089a093052",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798426634853
+      }
+    ],
+    "1. Build the check functions in `src/design-system/checks/`": [
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424661767
+      }
+    ],
+    "5. Build the shared infrastructure": [
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798424769045
+      }
+    ],
+    "3. Replace every raw color literal, following the mapping table in the design": [
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798425038375
+      }
+    ],
+    "2. Add the new tokens": [
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798425039157
+      }
+    ],
+    "6. Build the buttons and menu rows, from `buttons.html` and `components.html`": [
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798425211199
+      }
+    ],
+    "7. Build the review parts, from `components.html` and `buttons.html`": [
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798425213037
+      }
+    ],
+    "9. Build the dashboard parts": [
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798425399374
+      }
+    ],
+    "8. Build the setup and connect parts": [
+      {
+        "executionId": "f54506ee-5151-4a54-888b-c5f18352eaa3",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798425400324
+      }
+    ],
+    "11. Add a test for each shared rule": [
+      {
+        "executionId": "1eb6788d-d629-4459-aa35-0fb08b98c0db",
+        "chatSessionId": "sess_722de074-c15e-4397-ae85-416f362685a9",
+        "timestamp": 1798426420141
+      }
+    ]
+  }
+}

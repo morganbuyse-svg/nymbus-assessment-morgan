@@ -23,7 +23,9 @@ Every animation in the app, screen by screen. The keyframes are in `motion.css`,
 |---|---|---|---|
 | 1.1 | The spiral opens and turns | `spiral-open` | `time-welcome`, `cubic-bezier(0.2, 0.7, 0.2, 1)` |
 | 1.1 | 35 cards fly out from the middle | `card-deal` | 1.25s each, about 0.03s apart, Settle |
-| 1.1, 1.2, 1.3 | The ring keeps turning | `ring-turn` | 90s a turn, linear, loops |
+| 1.1 | The ring keeps turning | `ring-turn` | 90s a turn, linear, loops |
+| 1.2 | The ring keeps turning, a little faster | `ring-turn` | 60s a turn, linear, loops. It carries on from 1.1's angle |
+| 1.3 | The ring keeps turning, faster again | `ring-turn` | 27s a turn, linear, loops. It carries on from 1.2's angle |
 | 1.1, 1.2, 1.3 | Each card drifts a little | `card-float` | 3.3 to 5.8s, ease-in-out, back and forth, loops |
 | 1.2, 1.3 | The background fades to the new one | `background-fade` | 0.7s, ease-out |
 | 1.2 | The ring speeds up, then settles | `ring-speed-up-intro` | `time-carry`, `ease-carry` |

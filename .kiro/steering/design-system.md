@@ -29,6 +29,15 @@ It rewards people and never scolds them.
 7. With reduced motion on, each screen shows its finished state straight away and nothing is lost.
 8. Accounts appear only as ••42.
 
+## Building
+
+1. Match the reference page in the first build, at 390 x 844.
+2. Use the shared components first. If one is wrong, fix the shared one.
+3. Every value comes from `tokens.css`. Ask the owner before adding one.
+4. Point to a requirement, file or component that exists instead of writing it again.
+5. Keep code and tests that still work. Only write tasks for what's different, with the tests inside each task.
+6. While building, run only the tests for what changed. Run all of them once at the end.
+
 ## Layout
 
 - Mobile first, 390 x 844. **One screen layout, shared by every screen:** 20px side margins, 24px from a picture to the text below it, 40px under the last button, and one screen heading size, `heading-1`. Set these once in the layout, never screen by screen.
@@ -99,11 +108,11 @@ Every animation, with its length, delay, curve and reduced motion rule, is in `d
 ## Data
 
 1. One main number on each screen, with a plain label.
-2. Totals add up: discretionary + not on your list + needs a category - refunds = everything. Whatever is left out of a total is listed under it with the reason.
+2. Totals add up: worth it + not worth it = rated. Left-out purchases, unrated purchases, pending purchases and refunds are in no total, and are not listed under it.
 3. Pending purchases are never in a total. Show them in gray, and separately as "+ $72.00 pending".
 4. Refunds show a plus sign and are never put up for review.
-5. Cents in lists, whole dollars in headline numbers. Digits line up (`tabular-nums`).
-6. Stats show from the first rating, and always say how many ratings they rest on, such as "From 3 ratings".
+5. Cents in lists and on the dashboard, including its money cards and ring. Other headline numbers follow their screen's picture. Digits line up (`tabular-nums`).
+6. Stats show from the first rating. They don't say how many ratings they rest on.
 7. The worth-it rate is by amount: money rated worth it, divided by money rated. Left-out purchases count in neither.
 
 ## Voice

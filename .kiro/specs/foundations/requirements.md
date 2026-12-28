@@ -8,7 +8,7 @@ Almost all of it is carried over from the archived specs in `.kiro/specs-archive
 
 Checked against the code on this branch: the fixes for adversarial-review-fixes B1 to B6 are in place and their tests pass, so the requirements above describe current behavior.
 
-Not in this spec: screens, copy, the category mapping for Plaid purchases, Plaid Link and the connection flow, and accessibility and layout rules. Plaid Connection owns the first three. Accessibility and layout belong to a separate design-system spec, still to be written.
+Not in this spec: screens, copy, the category mapping for Plaid purchases, Plaid Link and the connection flow, and accessibility and layout rules. Plaid Connection owns the first three. Accessibility and layout are in the design-system spec (00-design-system).
 
 ## Glossary
 
@@ -166,7 +166,7 @@ Not in this spec: screens, copy, the category mapping for Plaid purchases, Plaid
 1. THE System SHALL keep a Setup_Record in the browser, and SHALL NOT put purchases, tokens or any secret in it.
 2. WHEN the app opens, THE System SHALL choose the first screen from the Setup_Record, using the first rule below that applies:
    1. No record, or the intro is not finished: the first Welcome screen (1.1).
-   2. A spending-types or values pick is not yet complete: the first Onboarding screen whose pick is not complete.
+   2. Onboarding is not finished: start over at the first Welcome screen (1.1). Only the pause choice is kept. The intro-finished flag, the spending-type picks and the values picks are cleared. This matches Onboarding Requirement 10.6.
    3. No Source is chosen: the Connect screen (3.1).
    4. A Source is chosen and the import has not finished: the importing screen (4.1), resuming the import.
    5. The import finished and the first review has not started: the count screen (4.2).
@@ -180,11 +180,9 @@ Not in this spec: screens, copy, the category mapping for Plaid purchases, Plaid
 *Carried from: getting-started R1 (start in the right place), reworded for the six journey specs. Criterion 4 comes from `.kiro/steering/architecture.md` (hosting).*
 
 ## Open questions
-
-These need your decision before design and tasks.
-
-1. **Category mapping and "income, transfers and card payments left out."** I put them in Plaid Connection, because they are about Plaid data. Rule 5.6 above keeps the store-name rule here, because the gate applies it. Confirm.
-2. **Accessibility and layout rules** (old getting-started R18 and review-and-dashboard R18). I left them out and suggested a separate design-system spec. Confirm, or fold them in here.
-3. **Start over.** Deleting a session on request touches sessions (here) and the screen 3.8 flow (Plaid Connection). I put it in Plaid Connection and kept only the 24-hour expiry here.
-4. **The client-date rule (B10)** and the contrast, arrow-key and raw-hex fixes (B7 to B9) are screen behavior, so they are not here. I'd carry them into the Reviews, Dashboard and design-system specs.
-5. **Your walkthrough changes to Foundations.** None are applied yet. Anything about the approved fields, sessions or `DATA_SOURCE` should come in now, since it ripples into every journey spec.
+All five are settled.
+1. **Resolved: category mapping and "income, transfers and card payments left out."** They stay in Plaid Connection, because they are about Plaid data. Requirement 5.6 keeps the store-name rule here, because the gate applies it.
+2. **Resolved: accessibility and layout rules.** They are in the design-system spec (00-design-system), not here.
+3. **Resolved: start over.** Deleting a session on request stays in Plaid Connection. Only the 24-hour expiry is here.
+4. **Resolved: the client-date rule (B10) and the contrast, arrow-key and raw-hex fixes (B7 to B9).** They are screen behavior and go into the Reviews, Dashboard and design-system specs.
+5. **Resolved: walkthrough changes to Foundations.** Requirement 9.2 is the only change.

@@ -101,7 +101,7 @@ Not in this spec: any screen's own words, pictures and flow, the drawings and co
 1. THE System SHALL put Back on the left of the Menu_Row, and Close, Skip, Pause or Manage on the right.
 2. WHILE a Screen is a Picture_Screen, THE System SHALL put the Menu_Row over the picture, and the heading below it. THE System SHALL draw the round buttons with the `--menu-button-tint` Token on `light-purple`, and with a white-at-55% Token on a bright color.
 3. THE System SHALL NOT show a step tag, such as "Step 1 of 3" or "1 of 5", above a heading. Progress belongs in the Menu_Row. This does not apply to the category tag on a review card.
-4. WHERE a Screen has steps, THE System SHALL show a progress bar in the Menu_Row after Back, 8px tall, `ink` on `track`. Setup and the first review SHALL have one bar for each step, 6px apart, with `ink` for finished and current steps. Later reviews SHALL have one continuous bar.
+4. WHERE a Screen has steps, THE System SHALL show a progress bar in the Menu_Row after Back, 8px tall, `ink` on `track`. Setup and the first review SHALL have one bar for each step, 6px apart. In setup, finished and current steps SHALL be full `ink`. In reviews, finished steps SHALL be full `ink` and the current step SHALL be half full. Later reviews SHALL have one continuous bar.
 5. THE System SHALL always show words with a progress bar, such as "1 of 3", and SHALL speak it as "Step 1 of 3" for setup.
 6. WHERE a Screen shows a position, such as "1 of 5" or a month with a count, THE System SHALL speak it. THE System SHALL NOT add a spoken-only position to a Screen that shows none, such as the three welcome screens.
 
@@ -187,7 +187,7 @@ Not in this spec: any screen's own words, pictures and flow, the drawings and co
 9. THE System SHALL make a switch with two choices, each 46px tall, the chosen one `ink` with white text, as a `radiogroup` of `radio` buttons.
 10. THE System SHALL make a choice tile 66px tall, `radius-22`, with a `line-tile` edge. A picked tile SHALL have a 2.5px `ink` edge, an `ink` check on its top right corner, and `aria-pressed`.
 11. THE System SHALL make a purchase row at least 68px tall, as one button, with an icon tile, store, date and category, amount, a small rating icon and an arrow.
-12. THE System SHALL make an All transactions card a white card 132px tall, as one button.
+12. THE System SHALL make an All transactions card a white card 132px tall. In this version it SHALL NOT be a button and SHALL NOT have an arrow.
 13. THE System SHALL make the ring in three states: worth it or not, categories, and no ratings yet. Each category on it SHALL be a 44px button with a spoken label and `aria-pressed`, and the text in the middle SHALL be announced when it changes. The ring SHALL be flat.
 14. THE System SHALL make a fresh login card in the amber `category-rides` color with the `--radius-26` corner and `role="status"`.
 15. THE System SHALL show an empty list as one short line on what will show up there.
@@ -196,6 +196,7 @@ Not in this spec: any screen's own words, pictures and flow, the drawings and co
 18. THE System SHALL draw category shapes with `categoryShape` and `CATEGORY_SHAPES` in `design-reference/helpers.js`, never as a plain square or circle. On the dashboard ring and list, every category SHALL use the same wavy shape with 7 points.
 19. THE System SHALL draw icons on a 24px grid with a 2px line and rounded ends.
 20. THE System SHALL include a conformance test for each Part that checks its sizes, corners, Token use, the states drawn on the Reference_Pages, and the `aria` attributes drawn there.
+21. THE System SHALL NOT show an "Update my values" button in the values section.
 
 *Carried from: steering "Components" and "Everything else", and `design-reference/system/`. Widened from my second draft, which built only the parts the whole app shares. Criteria 3 and 4 respond to the audit of the Reference_Pages, which draw some raw radii and some values that differ from the steering file.*
 
@@ -253,5 +254,5 @@ Not in this spec: any screen's own words, pictures and flow, the drawings and co
 6. **Resolved: unused tokens.** `--raise-counter`, `--gloss-edge` and `--raise-picked` stay in `tokens.css`, marked "not used now", and checks ignore them (Requirement 1.7). They are deprecated in the build plan (handoffs row 20). Deleting them is a later cleanup, once the three style rules stop using them.
 7. **Resolved: four-word limit.** The test counts whitespace-separated words on primary and secondary buttons only (Requirement 6.8). The longest labels in the designs are four words: "Log in with Plaid", "Connect a different bank" and "Yes, delete my data".
 8. **Handoffs.** Rules that belong to other specs are listed in `.kiro/specs/handoffs.md`.
-9. **Page values that differ from the steering file and tokens.** The audit of the Reference_Pages found: the values section draws a 32px top corner where the steering file says `radius-36`; the sheet page draws 32px and the dialog page 36px; the purchase details top draws 24px; the fresh login card is `radius-24` in `screens.md` and `radius-26` in `tokens.css` and on the foundations page (Requirement 10.14 uses `radius-26`); and radii of 6px, 8px, 9px and 12px have no token. Confirm each, or choose the value to use.
+9. **Resolved: page values that differ from the steering file and tokens.** Keep the values that are already built (the corners the audit found, such as the 32px values-section top, the sheet and dialog corners, the purchase details top and the fresh login card's `--radius-26`, and the radii with no token).
 10. **The pale category tint.** The purchase details top draws `#D4E5F9`, a tint of the dining color. It has no token, and `tint()` in `src/ui/color.ts` already computes this kind of value from a category color. Use the function, not a token.
