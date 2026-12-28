@@ -3,13 +3,19 @@ import "../styles/phone-frame.css";
 /** iPad mini upright and up: wide enough for the phone, and tall enough that a sideways phone does not count. */
 export const PHONE_FRAME_QUERY = "(min-width: 700px) and (min-height: 600px)";
 /** True when this page is itself inside a frame, so the phone is never drawn inside the phone. */
-function insideFrame(win: Window): boolean {
+export function insideFrame(win: Window = window): boolean {
   try {
     return win.self !== win.top;
   } catch {
     // A cross-origin parent throws on access, which also means we are framed.
     return true;
   }
+}
+/** The class on the html element of the app copy that runs inside the phone. */
+export const IN_PHONE_FRAME_CLASS = "in-phone-frame";
+/** Marks the app copy that runs inside the phone frame, so its top row can sit lower. Does nothing on a phone or a normal page. */
+export function markFramedCopy(win: Window = window): void {
+  if (insideFrame(win)) win.document.documentElement.classList.add(IN_PHONE_FRAME_CLASS);
 }
 /** Whether to show the app inside the phone: a big window, and not already inside a frame. */
 export function shouldShowPhoneFrame(win: Window = window): boolean {
@@ -30,7 +36,7 @@ export function useShowPhoneFrame(): boolean {
   return show;
 }
 /**
- * The real app in a same-origin iframe, 390 x 844, inside a plain phone, centered on a soft background.
+ * The real app in a same-origin iframe, 390 x 844, inside a plain phone, centered on a flat neutral background.
  * The whole phone shrinks to fit a shorter window, so its bottom is never cut off.
  */
 export function PhoneFrame() {

@@ -148,7 +148,7 @@
   box-shadow: var(--raise-card-framed);
 }
 .review-card--exiting {
-  animation: review-card-exit var(--time-rate-exit) var(--ease-exit) both;
+  animation: review-card-exit var(--time-rate-exit) var(--ease-rate-exit) both;
 }
 .review-card--shredding {
   animation: shred-feed var(--time-shred) var(--ease-shred) both;

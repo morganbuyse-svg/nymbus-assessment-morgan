@@ -358,11 +358,15 @@ describe("leaving", () => {
     const leaving = screen.getByTestId("review-leaving");
     expect(leaving.querySelector(".swipe-label--worth-it")).toHaveStyle({ opacity: "1" });
     const reviewCss = readFileSync("src/styles/review.css", "utf8");
-    expect(reviewCss).toMatch(/\.review-card--exiting \{[^}]*animation: review-card-exit var\(--time-rate-exit\) var\(--ease-exit\) both/);
+    expect(reviewCss).toMatch(/\.review-card--exiting \{[^}]*animation: review-card-exit var\(--time-rate-exit\) var\(--ease-rate-exit\) both/);
     expect(reviewCss).toMatch(/@keyframes review-card-exit \{\s*50% \{\s*opacity: 1;\s*\}\s*to \{[^}]*opacity: 0/);
     const tokens = readFileSync("design-reference/tokens.css", "utf8");
     expect(tokens).toMatch(/--time-rate-exit: 0\.55s/);
     expect(tokens).toMatch(/--time-exit: 0\.3s/);
+    expect(tokens).toMatch(/--ease-rate-exit: cubic-bezier\(0\.5, 0, 0\.7, 1\)/);
+    expect(tokens).toMatch(/--ease-exit: cubic-bezier\(0\.3, 0\.7, 0\.3, 1\)/);
+    // ease-exit stays for the spring back.
+    expect(reviewCss).toMatch(/transition: transform var\(--time-exit\) var\(--ease-exit\)/);
     expect(EXIT_FALLBACK_MS).toBeGreaterThan(550);
     act(() => {
       vi.advanceTimersByTime(EXIT_FALLBACK_MS - 1);

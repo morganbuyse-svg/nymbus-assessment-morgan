@@ -91,7 +91,7 @@ Frames: `motion/4.5-first-review-leaving-one-out.png`
 | The card follows the finger | `shapeTransform` in `helpers.js` | No delay. It tilts 1 degree for every 18px | Same. It follows the finger |
 | The label shows while dragging | Transition on opacity | 0.15s | No fade |
 | The matching button grows up to 6%, and its shape turns up to 24 degrees | Transition on transform | 0.3s, `cubic-bezier(0.3, 1.4, 0.5, 1)` | Only the color changes |
-| A rated card leaves toward its choice | `review-card-exit` | `time-rate-exit` (0.55s), `ease-exit`. Solid for the first half, then it fades. Its label shows until the card is gone | The next card replaces it |
+| A rated card leaves toward its choice | `review-card-exit` | `time-rate-exit` (0.55s), `ease-rate-exit`. Solid for the first half, then it fades. Its label shows until the card is gone | The next card replaces it |
 | A short drag springs back | Transition on transform | `time-exit` (0.3s), `ease-exit` | Jumps back |
 | Left out: the card feeds through the shredder | `shred-feed` | `time-shred`, `ease-shred` | The next card replaces it |
 | Left out: 14 clippings pop up and fall | `paper-clipping` | `time-clippings`, up to 0.15s apart | None |

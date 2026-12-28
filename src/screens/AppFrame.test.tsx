@@ -79,3 +79,9 @@ describe("the shared screen fade", () => {
     expect(rule).not.toMatch(/transition|animation-delay|pointer-events/);
   });
 });
+describe("the dashboard with its values section", () => {
+  it("drops the 40px under the column only then, so the purple runs to the bottom", () => {
+    expect(css).toMatch(/\.app-frame__column:has\(\.dashboard--values\) \{\s*padding-bottom: 0;\s*\}/);
+    expect(css).toMatch(/\.app-frame__column \{\s*padding-bottom: var\(--space-40\);\s*\}/);
+  });
+});

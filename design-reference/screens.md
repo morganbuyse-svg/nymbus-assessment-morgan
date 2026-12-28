@@ -285,7 +285,7 @@ These rules cover 3.2, 3.3, 3.4, 3.5 and 3.6. 3.7 is different: it sits on the d
 
 - **Category tag:** a label, not a button. There is no Skip.
 - **After the last card:** go to 4.6.
-- **Motion:** a rated card leaves toward its choice (`time-rate-exit`, 0.55s, `ease-exit`). It stays solid for the first half and then fades, and its label shows until it is gone. Leave out is screen 4.5.
+- **Motion:** a rated card leaves toward its choice (`time-rate-exit`, 0.55s, `ease-rate-exit`). It stays solid for the first half and then fades, and its label shows until it is gone. Leave out is screen 4.5.
 - **Spacing:** 16px between the words and the card, and 40px under "Leave out". The card fills the space that is left. The next card peeks out under it by about 8px.
 - **Swiping right:** see 4.4.
 - **Later reviews** are 6.1 to 6.6.
@@ -334,7 +334,7 @@ These rules cover 5.1, 5.2 and 5.3. Screen 5.4 opens from 5.1. The rate shows fr
   4. **"Keep rating" banner:** `sheen-worth-it` with `streak-banner`, `radius-24`, 72px tall. An icon of stacked cards, "Keep rating", "17 purchases are ready", and a 44px `ink` circle with a white arrow. The whole banner is one button and opens 6.1. When nothing is left to rate, it isn't there.
   5. **"All transactions":** a white card, 132px tall, with "19 in December" and the bank picture from 3.1. The month comes from the `today` that `/api/purchases` sends, never from the browser's date. The three little cards above the bank hover up and down by about 5px, slowly and out of step, when the dashboard opens. They stop after 5 seconds (`card-hover`, played twice). It shows a small `ink` circle with a white arrow beside the count, only as a picture to suggest it will open a list later. It isn't a button, doesn't take focus, and doesn't open anything in this version. See "Out of scope for now" at the end of this file.
   6. **"Your recent ratings":** the four most recently rated, in one white card, newest first. A rating changed on 5.4 moves to the top. Ratings saved before the order was kept come after the ordered ones, by purchase date.
-- **"Your values":** the last section, full width on `values-purple`. The heading "Your values", then "What feels the most rewarding" under it, then their answers from 2.2 as white tags with an icon, then the large secondary button "Update my values", 26px below them. It is a preview of what's next: it looks normal, is marked `aria-disabled`, and does nothing on tap.
+- **"Your values":** the last section, full width on `values-purple`, running to the very bottom with no white strip under it. The heading "Your values", then "What feels the most rewarding" under it, then their answers from 2.2 as white tags with an icon, then the large secondary button "Update my values", 26px below them. It is a preview of what's next: it looks normal, is marked `aria-disabled`, and does nothing on tap.
 - **Heading:** the page has a heading, "Your dashboard", hidden from the eye (the pictures show none) but not from screen readers. It takes keyboard focus when an ending finishes or is skipped.
 - **Endings:** the middle of the ring carries `data-ending-target` on 5.1, 5.2 and 5.3. When an ending starts, the page scrolls to the top first, so the ring sits where the ending expects it.
 - **Cards:** white, `radius-24`, `raise-panel`. The space between them is 12 to 16px.

@@ -37,7 +37,8 @@ The full list is in [`docs/product-context.md`](docs/product-context.md).
 4. **Review:** swipe through purchases. Each one is worth it, not worth it, or left out.
 5. **Dashboard:** see how much of your spending was worth it, by total and by category, then keep rating.
 
-On an iPad or a desktop, the app shows inside a simple phone frame on a soft purple background. It is the real app in an iframe, 390 by 844, scaled down to fit short windows. Phones, including a phone held sideways, get the plain app.
+On an iPad or a desktop, the app shows inside a simple phone frame on a light neutral background. It is the real app in an iframe, 390 by 844, scaled down to fit short windows. Phones, including a phone held sideways, get the plain app.
+
 It never scolds. "Not worth it" is lavender, never red, and nothing is called wasted.
 
 ### Edge cases it handles
@@ -173,7 +174,8 @@ Text in quotes comes from my prompts and answers in the [AI log](docs/ai-log/).
 - Changing spending types or values after onboarding
 - A details page for "Your values" that shows whether spending matches them
 - A Spending page, and tabs to reach it
-- Changing a purchase's category, and making custom ones
+- Changing a purchase's category from its details page. Plaid picks the category today, so this would fix a wrong one and give a category to purchases that don't have a clear one, which are left out of reviews now
+- Making custom categories
 - Managing connected banks
 
 ## Hosting

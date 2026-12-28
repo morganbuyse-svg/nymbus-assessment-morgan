@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { render, renderHook, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { PHONE_FRAME_QUERY, PhoneFrame, shouldShowPhoneFrame, useShowPhoneFrame } from "./PhoneFrame";
+import { IN_PHONE_FRAME_CLASS, PHONE_FRAME_QUERY, PhoneFrame, markFramedCopy, shouldShowPhoneFrame, useShowPhoneFrame } from "./PhoneFrame";
 /** A window of the given size, answering the frame's media query the way a browser would. */
 function fakeWindow(width: number, height: number, framed = false) {
   const top = {};
@@ -65,11 +65,13 @@ describe("the phone", () => {
     expect(src.startsWith("//")).toBe(false);
     expect(new URL(src, window.location.href).origin).toBe(window.location.origin);
   });
-  it("is drawn 390 x 844 on a soft white to light purple background, with no logo or image", () => {
+  it("is drawn 390 x 844 on a flat neutral background, with no logo or image", () => {
     const { container } = render(<PhoneFrame />);
     expect(css).toMatch(/\.phone__screen \{[^}]*width: 390px/);
     expect(css).toMatch(/\.phone__screen \{[^}]*height: var\(--picture-full\)/);
-    expect(css).toMatch(/\.phone-stage \{[^}]*background: var\(--light-purple\)/);
+    expect(css).toMatch(/\.phone-stage \{[^}]*background: var\(--phone-backdrop\);/);
+    expect(css).not.toMatch(/light-purple|gradient/);
+    expect(readFileSync("design-reference/tokens.css", "utf8")).toMatch(/--phone-backdrop: #F4F6F3;/);
     expect(css).toMatch(/\.phone-stage \{[^}]*align-items: center;[^}]*justify-content: center/);
     expect(container.querySelector("img, svg")).toBeNull();
   });
@@ -87,5 +89,29 @@ describe("the phone", () => {
     render(<PhoneFrame />);
     expect(screen.getAllByTestId("phone")[1].style.transform).toBe("scale(1)");
     vi.restoreAllMocks();
+  });
+});
+describe("the top row inside the phone", () => {
+  afterEach(() => document.documentElement.classList.remove(IN_PHONE_FRAME_CLASS));
+  const docFor = (framed: boolean) => {
+    const win = fakeWindow(390, 844, framed) as unknown as { document: Document };
+    win.document = document;
+    return win as unknown as Window;
+  };
+  it("marks the html element only of the copy that runs inside the frame", () => {
+    markFramedCopy(docFor(false));
+    expect(document.documentElement).not.toHaveClass(IN_PHONE_FRAME_CLASS);
+    markFramedCopy(docFor(true));
+    expect(document.documentElement).toHaveClass(IN_PHONE_FRAME_CLASS);
+  });
+  it("makes the three top rows 68px tall with 12px above them, only under that class", () => {
+    const rule = css.match(/\.in-phone-frame \.menu-row,\s*\.in-phone-frame \.load-state__menu-row,\s*\.in-phone-frame \.details-top__menu \{[^}]*\}/)?.[0] ?? "";
+    expect(rule).toMatch(/height: 68px/);
+    expect(rule).toMatch(/padding-top: var\(--space-12\)/);
+    expect(rule).toMatch(/box-sizing: border-box/);
+    // The plain rules stay 56px, so phones keep the spacing they have.
+    expect(readFileSync("src/styles/ui.css", "utf8")).toMatch(/\.menu-row \{[^}]*height: 56px/);
+    expect(readFileSync("src/styles/components.css", "utf8")).toMatch(/\.load-state__menu-row \{[^}]*height: 56px/);
+    expect(readFileSync("src/styles/purchase-list.css", "utf8")).toMatch(/\.details-top__menu \{[^}]*height: 56px/);
   });
 });

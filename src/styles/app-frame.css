@@ -37,6 +37,10 @@ body {
 .app-frame__column {
   padding-bottom: var(--space-40);
 }
+/* The dashboard with its purple "Your values" section runs to the very bottom, so no white strip shows under it. */
+.app-frame__column:has(.dashboard--values) {
+  padding-bottom: 0;
+}
 /* The Dashboard's wrapper takes no space of its own, so it can be made inert while an ending plays. */
 .app-frame__host {
   display: contents;

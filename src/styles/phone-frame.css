@@ -12,7 +12,7 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  background: var(--light-purple);
+  background: var(--phone-backdrop);
 }
 .phone {
   flex: none;
@@ -31,4 +31,16 @@
   border: 0;
   border-radius: var(--radius-36);
   background: var(--canvas);
+}
+/*
+  Inside the phone, the app copy is marked with `in-phone-frame` on the html element (src/main.tsx). The top row of
+  buttons (back, pause, skip, settings) gets 12px more above it, so it does not sit against the phone's edge.
+  Phones never get this class, so they keep the spacing they have.
+*/
+.in-phone-frame .menu-row,
+.in-phone-frame .load-state__menu-row,
+.in-phone-frame .details-top__menu {
+  box-sizing: border-box;
+  height: 68px;
+  padding-top: var(--space-12);
 }
