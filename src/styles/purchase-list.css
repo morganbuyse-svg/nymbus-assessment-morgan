@@ -1,0 +1,199 @@
+/* Purchase row, recent ratings, detail rows, purchase details top and empty list.
+   Drawn from design-reference/system/components.html. Values come from design-reference/tokens.css. */
+
+/* Purchase row */
+.purchase-row {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 68px;
+  padding: 10px var(--space-12) 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  text-align: left;
+  color: var(--ink);
+  border-radius: inherit;
+}
+.purchase-row:hover {
+  background: var(--button-secondary-hover);
+}
+.purchase-row:active {
+  background: var(--button-secondary-pressed);
+}
+.purchase-row__tile {
+  flex: none;
+  display: block;
+  margin: 0 -3px;
+}
+.purchase-row__text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.purchase-row__store {
+  font: var(--button-text);
+  font-size: 16px;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.purchase-row__meta {
+  font: var(--caption);
+  line-height: 1.2;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.purchase-row__amount {
+  font: var(--label);
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.purchase-row__amount--pending {
+  color: var(--ink-muted);
+}
+
+/* Small rating icon. Check, cross or arrow-down: never color alone. */
+.rating-mark {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+}
+.rating-mark--worth-it {
+  background: var(--streak-banner), var(--sheen-worth-it);
+}
+.rating-mark--not-worth-it {
+  background: var(--streak-banner), var(--sheen-not-worth-it-soft);
+}
+.rating-mark--left-out {
+  background: var(--fill);
+}
+.rating-mark--large {
+  width: 34px;
+  height: 34px;
+  outline: 3px solid var(--surface);
+}
+.rating-mark--overlap {
+  margin-left: -3px;
+}
+
+/* Recent ratings */
+.recent-ratings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: var(--radius-24);
+  background: var(--surface);
+  box-shadow: var(--raise-panel);
+}
+.recent-ratings__item {
+  display: flex;
+}
+.recent-ratings__item + .recent-ratings__item {
+  border-top: 1px solid var(--line-card);
+}
+
+/* Detail rows */
+.detail-rows {
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--radius-22);
+  background: var(--surface);
+}
+.detail-rows__row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-12);
+  padding: 14px var(--space-16);
+}
+.detail-rows__row + .detail-rows__row {
+  border-top: 1px solid var(--line);
+}
+.detail-rows__label {
+  color: var(--ink-muted);
+}
+.detail-rows__value {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+}
+
+/* Empty list */
+.empty-list {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 22px 18px;
+  border-radius: var(--radius-24);
+  background: var(--surface);
+  box-shadow: var(--raise-panel);
+}
+.empty-list__marks {
+  display: flex;
+}
+.empty-list__text {
+  font: var(--body);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+/* Purchase details top */
+.details-top {
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  padding: 6px var(--space-20) 28px;
+  border-radius: 0 0 var(--radius-36) var(--radius-36);
+  background: var(--streak-tint), var(--details-tint);
+  color: var(--ink);
+}
+.details-top__menu {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  margin: 0 -8px;
+}
+.details-top__back {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  display: grid;
+  place-items: center;
+  background: var(--menu-button-tint-bright);
+  color: var(--ink);
+}
+.details-top__body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-4);
+  margin-top: -10px;
+}
+.details-top__shape {
+  display: block;
+  margin-bottom: var(--space-8);
+}
+.details-top__store {
+  font: var(--heading-2);
+  letter-spacing: var(--heading-2-spacing);
+}
+.details-top__amount {
+  font: var(--number-total);
+  letter-spacing: var(--number-total-spacing);
+  font-variant-numeric: tabular-nums;
+}
+.details-top__category {
+  margin-top: var(--space-4);
+  font: var(--label);
+  font-size: 16px;
+}

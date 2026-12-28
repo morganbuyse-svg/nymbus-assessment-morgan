@@ -35,6 +35,19 @@ describe("realPlaidApi", () => {
     expect(JSON.stringify(call.body)).not.toContain("sec-1");
   });
 
+  it("makes an update-mode link token with the access token and no products", async () => {
+    const { calls, fetchFn } = stub(200, { link_token: "link-u" });
+    await realPlaidApi("id-1", "sec-1", fetchFn).createLinkToken("ref-1", { accessToken: "access-1" });
+    expect(calls[0].body).toEqual({
+      client_name: "Worth It",
+      country_codes: ["US"],
+      language: "en",
+      user: { client_user_id: "ref-1" },
+      access_token: "access-1",
+    });
+    expect(calls[0].body).not.toHaveProperty("products");
+    expect(calls[0].body).not.toHaveProperty("days_requested");
+  });
   it("keeps only error_type and error_code from a failure", async () => {
     const { fetchFn } = stub(400, {
       error_type: "ITEM_ERROR",

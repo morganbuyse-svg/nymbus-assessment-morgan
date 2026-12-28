@@ -4,12 +4,12 @@
  * feeds the results back in as events. No clock, network or storage in here.
  */
 
-/** Plaid says "not ready" for up to this long before screen 22. */
+/** Plaid says "not ready" for up to this long before screen 3.4. */
 export const SLOW_LIMIT_MS = 30_000;
 /** Time between checks for purchases. The caller waits this long on "check-after-3s". */
 export const CHECK_EVERY_MS = 3_000;
-/** A sample import shows screen 08 for at least this long. */
-export const SAMPLE_HOLD_MS = 1_500;
+/** Screen 4.1 shows for at least this long, for a Sample and a Bank import, so it never flashes. */
+export const INTRO_HOLD_MS = 2_500;
 
 export type Effect =
   | "request-token"
@@ -38,7 +38,8 @@ export type ImportState =
       failed?: Effect;
     };
 
-export type CheckResult = "waiting" | "failed" | { ready: number };
+/** `needs-login` is handled exactly like `failed`: the first import shows 3.3. */
+export type CheckResult = "waiting" | "failed" | "needs-login" | { ready: number };
 
 export type ImportEvent =
   | { t: "choose-bank" }
@@ -113,7 +114,7 @@ function handleCheck(
 ): Step {
   const { sampleSetup: _ignored, ...rest } = state;
   state = rest;
-  if (result === "failed") return step(problem("error"));
+  if (result === "failed" || result === "needs-login") return step(problem("error"));
   if (result === "waiting") {
     // Purchases already arrived and only the hold is left, so a late "waiting" is never a slow import.
     if (state.ready !== undefined) {
@@ -138,7 +139,7 @@ export function importReducer(state: ImportState, event: ImportEvent): Step {
 
     case "choose-sample":
       return state.tag === "idle" || state.tag === "problem"
-        ? startChecking(event.now, SAMPLE_HOLD_MS, "set-sample")
+        ? startChecking(event.now, INTRO_HOLD_MS, "set-sample")
         : step(state);
 
     case "token-ok":
@@ -156,7 +157,7 @@ export function importReducer(state: ImportState, event: ImportEvent): Step {
       return state.tag === "link-open" ? step(problem("error")) : step(state);
 
     case "exchange-ok":
-      return state.tag === "exchanging" ? startChecking(event.now, 0) : step(state);
+      return state.tag === "exchanging" ? startChecking(event.now, INTRO_HOLD_MS) : step(state);
 
     case "check":
       return state.tag === "importing" ? handleCheck(state, event.result, event.now) : step(state);
@@ -184,7 +185,7 @@ export function importReducer(state: ImportState, event: ImportEvent): Step {
     case "retry": {
       if (state.tag !== "problem") return step(state);
       if (state.kind === "closed" || state.kind === "error") return startBank();
-      if (state.kind === "slow" || state.kind === "no-recent") return startChecking(event.now, 0);
+      if (state.kind === "slow" || state.kind === "no-recent") return startChecking(event.now, INTRO_HOLD_MS);
       switch (state.failed) {
         case "request-token":
           return startBank();
@@ -193,9 +194,9 @@ export function importReducer(state: ImportState, event: ImportEvent): Step {
         case "exchange":
           return step({ tag: "exchanging" }, "exchange");
         case "set-sample":
-          return startChecking(event.now, SAMPLE_HOLD_MS, "set-sample");
+          return startChecking(event.now, INTRO_HOLD_MS, "set-sample");
         default:
-          return startChecking(event.now, 0);
+          return startChecking(event.now, INTRO_HOLD_MS);
       }
     }
   }

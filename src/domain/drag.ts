@@ -11,6 +11,16 @@ export function classifyDrag(dx: number, dy: number): Rating | null {
   return null;
 }
 
+/**
+ * How far each rating tile is pulled by a drag, 0 to 1. It reaches 1 at the 80px that records the rating.
+ * A drag away from a tile, or mostly downward (Leave out), gives that tile 0.
+ */
+export function pullToward(dx: number, dy: number): { worthIt: number; notWorthIt: number } {
+  if (classifyDrag(0, dy) === "left-out" && dy > Math.abs(dx)) return { worthIt: 0, notWorthIt: 0 };
+  const unit = (n: number) => Math.min(1, Math.max(0, n / 80));
+  return { worthIt: unit(dx), notWorthIt: unit(-dx) };
+}
+
 /** How the category shape follows the finger during a drag. */
 export function shapeTransform(dx: number, dy: number): string {
   const scale = Math.min(1.2, Math.max(0.8, 1 + dx / 500 - dy / 700));

@@ -1,0 +1,64 @@
+/* Values section and "your values". Page: design-reference/system/components.html, section "Values section". */
+.values-section {
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  margin: var(--space-4) calc(-1 * var(--space-20)) 0;
+  padding: var(--space-16) var(--space-20) var(--space-40);
+  /* Steering says radius-36. The page draws 32px. */
+  border-radius: var(--radius-36) var(--radius-36) 0 0;
+  background: var(--values-purple);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.values-section__handle {
+  width: 44px;
+  height: 5px;
+  border-radius: var(--radius-full);
+  background: var(--track);
+}
+.values-section__heading {
+  margin: var(--space-20) 0 0;
+  font: var(--heading-section);
+  letter-spacing: var(--heading-section-spacing);
+  text-align: center;
+}
+.values-section__lead {
+  margin: var(--space-8) 0 var(--space-16);
+  font: var(--title-banner);
+  letter-spacing: var(--title-banner-spacing);
+  text-align: center;
+}
+.your-values {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-12) var(--space-8);
+}
+.your-values__piece {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  height: 44px;
+  padding: 0 var(--space-16) 0 var(--space-8);
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  color: var(--ink);
+  font: var(--body);
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: var(--raise-piece);
+}
+.your-values__shape {
+  display: block;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  overflow: visible;
+}

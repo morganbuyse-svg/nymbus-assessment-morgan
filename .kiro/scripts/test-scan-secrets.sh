@@ -39,6 +39,46 @@ if "$SCAN" "$TMP/types.ts" >/dev/null 2>&1; then ok "type declarations pass"; el
 lk="string""Hunter2Hunter2"
 printf 'password: %s\n' "$lk" >"$TMP/lookalike.md"
 if ! "$SCAN" "$TMP/lookalike.md" >/dev/null 2>&1; then ok "value starting with a type word still caught"; else bad "value starting with a type word still caught"; fi
+# CSS token names and code that reads them are not secrets
+cat >"$TMP/tokens.tsx" <<'EOT'
+  { label: "Travel", colorToken: "--brand-sky", iconPath: P.travel },
+  const token = categoryToken(category);
+  const token = t.match(/\bease-(carry|settle)\b/)?.[0];
+  const timeToken = t.match(/^(time-[\w-]+)/)?.[1];
+EOT
+if "$SCAN" "$TMP/tokens.tsx" >/dev/null 2>&1; then ok "css token names and readers pass"; else bad "css token names and readers pass"; fi
+# The token exemptions do not loosen anything else
+i=0
+tk="to""ken"; Tk="To""ken"
+for line in "color${Tk}: \"--$pw\"x" "$tk = \"$pw\"" "$tk = getToken(user)" "$tk = t.match(/abc$pw/)" "api${Tk}: \"--$pw$pw\"x"; do
+  i=$((i + 1))
+  printf '%s\n' "$line" >"$TMP/tok-leak.ts"
+  if ! "$SCAN" "$TMP/tok-leak.ts" >/dev/null 2>&1; then ok "token lookalike $i still caught"; else bad "token lookalike $i still caught"; fi
+done
+# Code that passes a token along by name is not a value, and fixtures are short
+cat >"$TMP/refs.ts" <<'EOT'
+  const a = { accessToken: connection.accessToken };
+  send({ accessToken: tokenB });
+  const secret = secrets.secret;
+  const x = { linkToken: _allowed, publicToken: tokens[0] };
+  function readTime(token: EndingTimeToken): number {}
+  const accessToken = made.find((a) => a);
+  const c = { colorToken: tokenName(r.color) };
+  const o = { accessToken: "access-1" };
+  const token = /^var\((--[a-z-]+)\)$/.exec(v);
+EOT
+if "$SCAN" "$TMP/refs.ts" >/dev/null 2>&1; then ok "token references pass"; else bad "token references pass"; fi
+# Real-looking Plaid keys and tokens are still caught, in every shape the references use
+pt="access-""sandbox-0a1b2c3d-4e5f-6789-abcd-ef0123456789"
+sec="0123456789abcdef0123456789abcd"
+sn="sec""ret"
+i=0
+for line in "const t = \"$pt\";" "accessTo""ken: \"$pt\"" "plaid_${sn} = \"$sec\"" "${sn}: $sec" "PLAID_${sn}=$sec" "accessTo""ken: ${sn}$sec" "${tk}: \"abc-12-$sec\"" "${tk} = $pt"; do
+  i=$((i + 1))
+  printf '%s\n' "$line" >"$TMP/plaid-leak.ts"
+  out="$("$SCAN" "$TMP/plaid-leak.ts" 2>&1)"
+  if [ "$?" -eq 1 ] && ! grep -qF "$sec" <<<"$out"; then ok "plaid key shape $i still caught"; else bad "plaid key shape $i still caught"; fi
+done
 # Whole repo is clean right now
 if "$SCAN" >/dev/null 2>&1; then ok "repo scan clean"; else bad "repo scan clean"; fi
 

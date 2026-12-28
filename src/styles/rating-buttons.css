@@ -1,0 +1,118 @@
+/* Rating buttons and the Leave out pill (design-reference/system/buttons.html). */
+.rate-btns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-12);
+}
+.rate-btn {
+  position: relative;
+  overflow: hidden;
+  height: 92px;
+  min-width: 44px;
+  padding: 0 0 14px 18px;
+  border-radius: var(--radius-24);
+  color: var(--ink);
+  font: var(--heading-3);
+  font-size: 18px;
+  line-height: 1.1;
+  text-align: left;
+  display: flex;
+  align-items: flex-end;
+  box-shadow: var(--sheen-edge), var(--raise-card);
+  transition: transform var(--time-press) var(--ease-settle), box-shadow var(--time-press) var(--ease-settle);
+}
+.rate-btn--worth-it {
+  background: var(--streak-tag), var(--worth-it-fill);
+}
+.rate-btn--not-worth-it {
+  background: var(--streak-tag), var(--not-worth-it-fill);
+}
+.rate-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+/* Disabled: ink text stays at full strength (4.5 to 1). The gradient is dropped for a quiet fill. */
+.rate-btn:disabled {
+  background: var(--fill);
+  color: var(--ink);
+}
+/* Chosen: 3px ink edge and a solid ink corner with a white mark. */
+.rate-btn--chosen {
+  outline: 3px solid var(--ink);
+  outline-offset: -3px;
+}
+/* Pulled by a drag: --pull runs 0 to 1 and the tile grows up to 6%. */
+.rate-btn {
+  transform: scale(calc(1 + 0.06 * var(--pull, 0)));
+}
+.rate-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.rate-btn__label {
+  position: relative;
+  max-width: 5.5em;
+  text-wrap: balance;
+}
+.rate-btn__corner {
+  position: absolute;
+  right: -12px;
+  top: -16px;
+  width: 92px;
+  height: 92px;
+  transition: transform var(--time-press) var(--ease-settle);
+}
+/* The corner turns up to 24 degrees and grows up to 14%, from the same --pull. */
+.rate-btn__corner {
+  transform: rotate(calc(24deg * var(--pull, 0))) scale(calc(1 + 0.14 * var(--pull, 0)));
+}
+.rate-btn__shape {
+  display: block;
+  width: 92px;
+  height: 92px;
+  overflow: visible;
+  fill: var(--surface);
+  fill-opacity: 0.72;
+}
+.rate-btn__corner svg:not(.rate-btn__shape) {
+  color: var(--ink);
+}
+.rate-btn--chosen .rate-btn__shape {
+  fill: var(--ink);
+  fill-opacity: 1;
+}
+.rate-btn--chosen .rate-btn__corner svg:not(.rate-btn__shape) {
+  color: var(--surface);
+}
+
+.leave-pill {
+  min-height: 44px;
+  padding: 0 var(--space-20) 0 var(--space-16);
+  border-radius: var(--radius-full);
+  background: var(--fill);
+  color: var(--ink);
+  font: var(--label);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  transition: transform var(--time-press) var(--ease-settle), background var(--time-press) var(--ease-settle);
+}
+.leave-pill:hover:not(:disabled) {
+  background: var(--track);
+}
+.leave-pill:disabled {
+  color: var(--ink-muted);
+}
+.leave-pill--dragged {
+  background: var(--track);
+  transform: scale(1.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rate-btn,
+  .rate-btn__corner,
+  .leave-pill {
+    transition: none;
+  }
+  .rate-btn:active:not(:disabled) {
+    transform: none;
+  }
+}

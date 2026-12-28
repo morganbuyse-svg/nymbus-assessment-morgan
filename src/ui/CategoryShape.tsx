@@ -8,10 +8,12 @@ interface CategoryShapeProps {
   category: string;
   /** Pixel size. Default 178, as on the review card. */
   size?: number;
+  /** "card" (default) is the review card's sheen. "soft" is the lighter one on Purchase details (5.4). */
+  sheen?: "card" | "soft";
 }
 
 /** The wavy category shape in the category color, with a white sheen and the category icon on top. */
-export function CategoryShape({ category, size = 178 }: CategoryShapeProps) {
+export function CategoryShape({ category, size = 178, sheen = "card" }: CategoryShapeProps) {
   const gradientId = useId();
   const d = shapePath(categoryShapeKey(category));
   const color = `var(${categoryToken(category)})`;
@@ -23,8 +25,8 @@ export function CategoryShape({ category, size = 178 }: CategoryShapeProps) {
     >
       <defs>
         <linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#FFFFFF" stopOpacity=".95" />
-          <stop offset="1" stopColor="#FFFFFF" stopOpacity=".32" />
+          <stop offset="0" stopOpacity={sheen === "soft" ? ".5" : ".95"} style={{ stopColor: "var(--surface)" }} />
+          <stop offset="1" stopOpacity={sheen === "soft" ? "0" : ".32"} style={{ stopColor: "var(--surface)" }} />
         </linearGradient>
       </defs>
       <path d={d} fill={color} />

@@ -60,11 +60,16 @@ function knownReason(body: unknown): ReasonCode | null {
 }
 
 /** The browser's local date as YYYY-MM-DD. */
-function localDate(): string {
+export function localDate(): string {
   const now = new Date();
   const pad = (n: number) => String(n).padStart(2, "0");
   return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
 }
+/** Today for the dashboard: the server's `today` when it sent one, otherwise the browser's local date (Dashboard R11.8). */
+export function resolveToday(today: string | null | undefined): string {
+  return typeof today === "string" && today !== "" ? today : localDate();
+}
+
 async function request<T>(
   method: "GET" | "POST",
   path: string,
@@ -149,12 +154,17 @@ export function parsePurchases(body: unknown): Purchase[] | null {
   }));
 }
 
-export type ImportCheck = { status: "waiting" } | { status: "failed" } | { status: "ready"; lastWeekCount: number };
+export type ImportCheck =
+  | { status: "waiting" }
+  | { status: "failed" }
+  | { status: "needs-login" }
+  | { status: "ready"; lastWeekCount: number };
 
 function parseImportCheck(json: unknown): ImportCheck | null {
   if (!isObject(json)) return null;
   if (json.status === "waiting") return { status: "waiting" };
   if (json.status === "failed") return { status: "failed" };
+  if (json.status === "needs-login") return { status: "needs-login" };
   if (json.status === "ready" && typeof json.lastWeekCount === "number" && Number.isInteger(json.lastWeekCount) && json.lastWeekCount >= 0) {
     return { status: "ready", lastWeekCount: json.lastWeekCount };
   }
@@ -175,6 +185,15 @@ export const linkToken = (signal?: AbortSignal) =>
     signal,
   );
 
+/** A link token for Plaid's update window, made from this visitor's own connection. Sends nothing that names a token. */
+export const updateLinkToken = (signal?: AbortSignal) =>
+  request(
+    "POST",
+    "/api/plaid/update-link-token",
+    {},
+    (j) => (isObject(j) && typeof j.linkToken === "string" && j.linkToken !== "" ? { linkToken: j.linkToken } : null),
+    signal,
+  );
 export const exchange = (publicToken: string, signal?: AbortSignal) =>
   request("POST", "/api/plaid/exchange", { publicToken }, parseOk, signal);
 

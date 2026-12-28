@@ -1,6 +1,6 @@
 /**
  * The one reducer that owns all review state. Every input (swipe, button,
- * arrow key, undo, Back) becomes one of these actions, so each path gives the same result.
+ * arrow key, Back) becomes one of these actions, so each path gives the same result.
  * Pure: no React, no storage, no network.
  */
 import { progress } from "./progress";
@@ -10,12 +10,18 @@ type HasId = Pick<Purchase, "id">;
 
 const has = (ratings: object, id: string) => Object.prototype.hasOwnProperty.call(ratings, id);
 
-/** Drop `paused` rather than set it false, so unpaused states stay equal to saved ones. */
-function withoutPaused(state: ReviewState): ReviewState {
-  const { paused: _paused, ...rest } = state;
+/** Drop `ending` rather than set it undefined, so states stay equal to saved ones. */
+function withoutEnding(state: ReviewState): ReviewState {
+  const { ending: _ending, ...rest } = state;
   return rest;
 }
 
+/** The order with `id` removed, and put first when `front` is set. Absent when empty. */
+function reorder(state: ReviewState, id: string, front: boolean): Pick<ReviewState, "ratingOrder"> {
+  const rest = (state.ratingOrder ?? []).filter((x) => x !== id);
+  const order = front ? [id, ...rest] : rest;
+  return order.length > 0 ? { ratingOrder: order } : {};
+}
 /** Index of the first card still to show, or `ids.length` when every card has been gone through. */
 function cursorFor(ids: string[], current: string | null): number {
   return current === null ? ids.length : ids.indexOf(current);
@@ -33,74 +39,91 @@ export function createReviewReducer(purchases?: readonly HasId[]) {
     switch (action.type) {
       case "rate": {
         const { review } = state;
-        if (!review) return state;
+        if (!review || state.ending) return state;
         const now = progress(review, listFor(review.ids), state.ratings);
         if (now.current === null) return state;
         const ratings = { ...state.ratings, [now.current]: action.rating };
         const next = progress(review, listFor(review.ids), ratings);
-        const firstJustFinished = next.complete && review.kind === "first" && !state.firstReviewDone;
+        const { ratingOrder: _o, ...base } = state;
         return {
-          ...state,
+          ...base,
+          ...reorder(state, now.current, true),
           ratings,
           review: {
             ...review,
             cursor: cursorFor(review.ids, next.current),
             rated: [...(review.rated ?? []), now.current],
           },
-          niceJobPending: state.niceJobPending || firstJustFinished,
+          ...(next.complete ? { ending: review.kind } : {}),
+          ...(next.complete && review.kind === "first" ? { firstReviewDone: true } : {}),
         };
       }
-
-      case "undo":
       case "back": {
         const { review } = state;
-        // Back from the nice job screen is the same as undo.
-        // Back during a later review leaves it open and shows the dashboard.
-        if (action.type === "back" && !state.niceJobPending) {
-          if (!review || review.kind !== "later" || state.paused) return state;
-          if (progress(review, listFor(review.ids), state.ratings).complete) return state;
-          return { ...state, paused: true };
-        }
-        if (!review) return state;
-        // Undo takes back the last rating made in this review, found in its history.
+        if (!review || state.ending) return state;
+        const ids = listFor(review.ids);
+        if (progress(review, ids, state.ratings).complete) return state;
         const history = review.rated ?? [];
-        if (history.length === 0) return state;
+        // First card: throw the review away, so the next start picks again.
+        if (history.length === 0) return { ...state, review: null };
+        // Otherwise take back the last rating made in this review.
         const lastId = history[history.length - 1];
         const { [lastId]: _removed, ...ratings } = state.ratings;
         const { rated: _rated, ...reviewRest } = review;
         const rest = history.slice(0, -1);
-        const cursor = cursorFor(review.ids, progress(review, listFor(review.ids), ratings).current);
+        const cursor = cursorFor(review.ids, progress(review, ids, ratings).current);
+        const { ratingOrder: _o, ...base } = state;
         return {
-          ...state,
+          ...base,
+          ...reorder(state, lastId, false),
           ratings,
           review: { ...reviewRest, cursor, ...(rest.length > 0 ? { rated: rest } : {}) },
-          niceJobPending: false,
         };
       }
-
+      case "done": {
+        const { review } = state;
+        if (!review || review.kind !== "later" || state.ending) return state;
+        if (progress(review, listFor(review.ids), state.ratings).complete) return state;
+        const history = review.rated ?? [];
+        if (history.length === 0) return { ...state, review: null };
+        const kept = new Set(history);
+        const ids = review.ids.filter((id) => kept.has(id));
+        return { ...state, review: { ...review, ids, cursor: ids.length }, ending: "later" };
+      }
+      case "endEnding":
+        return state.ending ? withoutEnding(state) : state;
+      case "hintSeen":
+        return state.hintSeen ? state : { ...state, hintSeen: true };
       case "startReview": {
         if (action.ids.length === 0) return state;
         const review = { ids: [...action.ids], kind: action.kind, cursor: 0 };
         const { current } = progress(review, listFor(review.ids), state.ratings);
         review.cursor = cursorFor(review.ids, current);
-        return { ...withoutPaused(state), review, niceJobPending: false, selectedId: null };
+        return { ...withoutEnding(state), review, selectedId: null };
       }
-
-      case "continueReview":
-        return state.paused ? withoutPaused(state) : state;
-
       case "changeRating": {
         const flips: Rating[] = ["worth-it", "not-worth-it"];
-        const old = state.ratings[action.id];
-        if (!has(state.ratings, action.id) || !flips.includes(old) || !flips.includes(action.rating)) return state;
+        if (!flips.includes(action.rating)) return state;
+        const old = has(state.ratings, action.id) ? state.ratings[action.id] : undefined;
         if (old === action.rating) return state;
-        return { ...state, ratings: { ...state.ratings, [action.id]: action.rating } };
+        const { ratingOrder: _o, ...base } = state;
+        return {
+          ...base,
+          ...reorder(state, action.id, true),
+          ratings: { ...state.ratings, [action.id]: action.rating },
+        };
       }
-
-      case "finishNiceJob":
-        if (!state.niceJobPending) return state;
-        return { ...state, niceJobPending: false, firstReviewDone: true };
-
+      case "clearRating": {
+        if (!has(state.ratings, action.id)) return state;
+        const { [action.id]: _removed, ...ratings } = state.ratings;
+        const { ratingOrder: _o, ...base } = state;
+        return { ...base, ...reorder(state, action.id, false), ratings };
+      }
+      case "leaveOut": {
+        if (state.ratings[action.id] === "left-out" && has(state.ratings, action.id)) return state;
+        const { ratingOrder: _o, ...base } = state;
+        return { ...base, ...reorder(state, action.id, false), ratings: { ...state.ratings, [action.id]: "left-out" } };
+      }
       case "select":
         return { ...state, selectedId: action.id };
 

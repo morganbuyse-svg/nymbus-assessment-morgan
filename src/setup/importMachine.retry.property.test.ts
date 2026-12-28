@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import * as fc from "fast-check";
 import {
   importReducer,
-  SAMPLE_HOLD_MS,
+  INTRO_HOLD_MS,
   type Effect,
   type ImportState,
   type ProblemKind,
@@ -78,13 +78,14 @@ describe("Feature: getting-started, Property 10: retries keep ratings and picks"
                 expect(out.effects).toEqual(["request-token"]);
               } else if (current.kind === "slow" || current.kind === "no-recent") {
                 expect(out.state).toMatchObject({ tag: "importing", waitingSince: now });
+                expect(out.state).toMatchObject({ holdUntil: now + INTRO_HOLD_MS });
                 expect(out.effects).toEqual(["check-after-3s"]);
               } else {
                 // server-down: repeats the failed effect
                 const failed = current.failed!;
                 expect(out.effects[0]).toBe(failed);
                 if (failed === "set-sample") {
-                  expect(out.state).toMatchObject({ tag: "importing", holdUntil: now + SAMPLE_HOLD_MS });
+                  expect(out.state).toMatchObject({ tag: "importing", holdUntil: now + INTRO_HOLD_MS });
                 }
               }
             } else {

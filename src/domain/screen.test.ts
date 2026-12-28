@@ -23,48 +23,51 @@ describe("currentScreen", () => {
     expect(currentScreen(initialState(), [], disc)).toBe("dashboard");
     expect(dashboardMode(initialState(), none, disc)).toBe("empty");
     expect(ensureFirstReview(initialState(), none, disc)).toBeNull();
-    expect(reviewButton(initialState(), none, disc)).toEqual({ label: "Review 5 more", disabled: true });
+    expect(reviewButton(initialState(), none, disc)).toEqual({
+      label: "Keep rating",
+      disabled: true,
+      message: "You're all caught up.",
+    });
   });
-  it("routes a first review through review, nice job and dashboard", () => {
+  it("routes a first review through review, then the dashboard (the ending is drawn over it)", () => {
     let s = reviewReducer(initialState(), { type: "startReview", ids: ["a", "b"], kind: "first" });
     expect(currentScreen(s, six, disc)).toBe("review");
-    s = run(s, rate, rate);
-    expect(currentScreen(s, six, disc)).toBe("nice-job");
+    s = run(s, rate);
     s = run(s, { type: "back" });
     expect(currentScreen(s, six, disc)).toBe("review");
-    s = run(s, rate, { type: "finishNiceJob" });
+    s = run(s, rate, rate);
     expect(currentScreen(s, six, disc)).toBe("dashboard");
+    expect(s.ending).toBe("first");
   });
+
   it("treats missing ids as done", () => {
     const reducer = createReviewReducer(six);
     const s = reducer(initialState(), { type: "startReview", ids: ["a", "gone"], kind: "first" });
-    expect(currentScreen(reducer(s, rate), six, disc)).toBe("nice-job");
+    expect(currentScreen(reducer(s, rate), six, disc)).toBe("dashboard");
   });
-  it("later review: review while open, dashboard when finished or paused, never nice job", () => {
+  it("later review: review while open, dashboard when finished or thrown away", () => {
     const done: ReviewState = { ...initialState(), firstReviewDone: true };
     let s = reviewReducer(done, { type: "startReview", ids: ["a", "b"], kind: "later" });
     expect(currentScreen(s, six, disc)).toBe("review");
     s = run(s, rate);
-    s = run(s, { type: "back" });
+    expect(currentScreen(s, six, disc)).toBe("review");
+    s = run(s, { type: "done" });
     expect(currentScreen(s, six, disc)).toBe("dashboard");
-    s = run(s, { type: "continueReview" }, rate);
+    s = run(reviewReducer(done, { type: "startReview", ids: ["a", "b"], kind: "later" }), { type: "back" });
     expect(currentScreen(s, six, disc)).toBe("dashboard");
   });
 });
 
 describe("reviewButton", () => {
   const done: ReviewState = { ...initialState(), firstReviewDone: true };
-  it("offers Review 5 more when eligible purchases remain", () => {
-    expect(reviewButton(done, six, disc)).toEqual({ label: "Review 5 more", disabled: false });
+  it("always reads Keep rating, enabled when eligible purchases remain", () => {
+    expect(reviewButton(done, six, disc)).toEqual({ label: "Keep rating", disabled: false });
   });
-  it("offers Continue review for an unfinished later review", () => {
-    const s = run(reviewReducer(done, { type: "startReview", ids: ["a", "b"], kind: "later" }), rate, { type: "back" });
-    expect(reviewButton(s, six, disc)).toEqual({ label: "Continue review", disabled: false });
-  });
+
   it("is disabled with a message when all caught up", () => {
     const ratings = Object.fromEntries(six.map((x) => [x.id, "worth-it" as const]));
     expect(reviewButton({ ...done, ratings }, six, disc)).toEqual({
-      label: "Review 5 more",
+      label: "Keep rating",
       disabled: true,
       message: "You're all caught up.",
     });

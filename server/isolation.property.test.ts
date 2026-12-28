@@ -16,6 +16,7 @@ type Attack =
   | { kind: "exchange"; token: number }
   | { kind: "sample" }
   | { kind: "linkToken" }
+  | { kind: "updateLinkToken" }
   | { kind: "startOver" };
 type Where = "body" | "query" | "header";
 type Move = { attack: Attack; where: Where[]; field: "sid" | "token" | "item" };
@@ -25,6 +26,8 @@ const attackArb: fc.Arbitrary<Attack> = fc.oneof(
   fc.constant<Attack>({ kind: "importCheck" }),
   fc.integer({ min: 0, max: 2 }).map((token): Attack => ({ kind: "exchange", token })),
   fc.constant<Attack>({ kind: "linkToken" }),
+  fc.constant<Attack>({ kind: "updateLinkToken" }),
+  fc.constant<Attack>({ kind: "sample" }),
   fc.constant<Attack>({ kind: "startOver" }),
 );
 const moveArb: fc.Arbitrary<Move> = fc.record({
@@ -59,6 +62,10 @@ describe("Feature: getting-started, Property 17: Visitors never see each other",
         // B has imported nothing, so it sees nothing of A's.
         expect((await b.get("/api/purchases").expect(200)).body.purchases).toEqual([]);
 
+        // A's bank now needs a fresh login. Only A's own session holds that.
+        fake.requireLogin(1);
+        expect((await json(a.post("/api/import/check").send({})).expect(200)).body).toEqual({ status: "needs-login" });
+
         // B sends requests carrying A's session id, access token and Item id.
         const stolen = { sid: sidA, token: (tokenA), item: `item-${tokenA}` };
         for (const { attack, where, field } of moves) {
@@ -91,15 +98,34 @@ describe("Feature: getting-started, Property 17: Visitors never see each other",
             case "linkToken":
               res = await apply(b.post("/api/plaid/link-token"));
               break;
+            case "updateLinkToken":
+              res = await apply(b.post("/api/plaid/update-link-token"));
+              break;
+            case "sample":
+              res = await apply(b.post("/api/source/sample"));
+              break;
             case "startOver":
               res = await apply(b.post("/api/start-over"));
               break;
           }
+          // B's update window is never made for A's connection, whatever B names.
+          for (const u of fake.updateTokens) expect(u.accessToken).not.toBe(tokenA);
           // Whatever B did, A's connection is untouched.
           expect(fake.connectedTokens).toContain(tokenA);
           expect(JSON.stringify(res.body)).not.toContain(tokenA);
           expect(JSON.stringify(res.body)).not.toContain(sidA);
         }
+
+        // A's own update window is for A's own connection, and its login flag survived B.
+        const before = fake.updateTokens.length;
+        const mine = await json(a.post("/api/plaid/update-link-token").send({ accessToken: tokenB })).expect(200);
+        expect(mine.body.linkToken).toBeTruthy();
+        expect(fake.updateTokens).toHaveLength(before + 1);
+        expect(fake.updateTokens[before].accessToken).toBe(tokenA);
+        fake.requireLogin(1);
+        expect((await json(a.post("/api/import/check").send({ accessToken: tokenB })).expect(200)).body).toEqual({ status: "needs-login" });
+        fake.fixLogin();
+        expect((await json(a.post("/api/import/check").send({})).expect(200)).body.status).toBe("ready");
 
         // A still sees exactly what it saw, and its session still works.
         const aAfter = (await a.get("/api/purchases").expect(200)).body;

@@ -2,19 +2,70 @@
 
 A personal finance app that asks one question about each purchase: **was it worth it to you?**
 
-> **Status:** the specs are written. The app is being built. Anything marked **TODO** is not built or not confirmed yet, and gets checked at the end.
+<p>
+  <img src="design-reference/screens/1.1-welcome-opening-screen.png" width="180" alt="Design for the welcome screen">
+  <img src="design-reference/screens/2.1-onboarding-choose-spending-types.png" width="180" alt="Design for choosing which spending feels like a choice">
+  <img src="design-reference/screens/4.3-first-review-rate-a-purchase.png" width="180" alt="Design for rating a purchase">
+  <img src="design-reference/screens/5.1-dashboard-main-view.png" width="180" alt="Design for the dashboard">
+</p>
+
+*These are the designs the app is built to match.*
+
+- **Live demo:** TODO: add the link
+- **See how it was made:** the specs are in [`.kiro/specs/`](.kiro/specs/), and my prompts and decisions are in [`docs/ai-log/`](docs/ai-log/)
 
 ## The problem, and who it's for
 
 Someone spends more than they'd like and wants to get serious about their finances. It's hard for an app to guess which purchases are a choice, and looking back at spending can feel dreadful or punitive.
 
-The target is a New York City tech employee with no kids and a generous spending budget. They adopt new tech easily and like interactive, emotional experiences. None of this has been tested with real people yet (see `docs/product-context.md`, "Assumptions").
+I designed it for the "yuppie" profile: a young New York City professional in tech, with no kids and a generous spending budget, who adopts new tech easily and likes interactive, emotional experiences. Plaid's `user_yuppie` test account fits that person well, so the sample purchases come from it.
 
-**What it does:** a short intro, then you say what you value and which spending is a choice for you. You bring in purchases from sample data or a Plaid test bank, then swipe through five at a time: worth it, not worth it, or leave out. A dashboard shows your worth-it rate and what you'd happily spend again. It never scolds: "not worth it" is lavender, never red, and never called "wasted".
+I haven't tested it with real people yet, so these are still assumptions:
+
+- People can judge a purchase with one quick swipe, without a longer survey.
+- Five purchases are enough to see the point of the app.
+- People will connect a bank if the app is read-only, masks their details and lets them delete everything.
+- Seeing what was worth it will change how someone spends next time.
+
+The full list is in [`docs/product-context.md`](docs/product-context.md).
+
+## What it does
+
+1. **Welcome:** three short screens on the idea.
+2. **Onboarding:** choose which spending feels like a choice, then what feels the most rewarding.
+3. **Connect:** link a Plaid test bank, or try sample data.
+4. **Review:** swipe through purchases. Each one is worth it, not worth it, or left out.
+5. **Dashboard:** see how much of your spending was worth it, by total and by category, then keep rating.
+
+It never scolds. "Not worth it" is lavender, never red, and nothing is called wasted.
+
+### Edge cases it handles
+
+**Connecting a bank**
+
+- **Someone closes Plaid early:** nothing is imported, and they can pick up again.
+- **The bank or login fails:** they can try again or switch to sample data.
+- **The bank is slow:** after 30 seconds, the app says they're connected and offers to check again without a new login.
+- **There were no purchases this week:** they can check again or connect a different bank.
+- **The app's server can't be reached:** nothing is lost, and "Try again" repeats the step that failed.
+- **The bank needs a fresh login later:** a card on the dashboard asks for it. Ratings are safe, and the rest keeps working.
+- **There are no Plaid keys in this copy:** a short note points to sample data.
+- **A pending purchase posts with a new ID:** its rating stays with it.
+- **Deleting everything fails partway:** the app says what was and wasn't removed, and lets them try again.
+
+**Dashboard**
+
+- **There are no ratings yet:** an empty ring and "Start rating" show instead of zeros.
+- **There's only one rating:** the worth-it rate shows right away.
+- **Nothing was worth it:** it shows 0% and $0.00, with no scolding.
+- **There are more than seven categories:** the seven biggest show, and the rest go into "Everything else".
+- **A rating is changed, cleared or left out:** the ring, totals and list update together.
+- **There's nothing left to rate:** the "Keep rating" banner goes away.
+- **A purchase is pending or refunded:** it's left out of every total.
 
 ## Run it
 
-**TODO: confirm every command below once the app is built.**
+You need Node 20.12 or newer.
 
 ### With sample data (no keys, no account)
 
@@ -22,130 +73,124 @@ The target is a New York City tech employee with no kids and a generous spending
 npm start
 ```
 
-**TODO.** This installs what's missing, builds the screens and starts one server (port 3000, or `PORT`). Choose "Try sample data" on the last setup screen. The sample is a cleaned copy of Plaid Sandbox transactions in `data/sample-transactions.json`.
+This installs what's missing, builds the screens and starts one server at http://localhost:3000. On the Connect screen, choose **Try sample data**. The purchases are a cleaned copy of Plaid Sandbox transactions.
 
-### With Plaid Sandbox
+### With a Plaid test bank
 
-**TODO.**
+1. Copy `.env.example` to `.env`. Never commit `.env`.
+2. Set `DATA_SOURCE=plaid`, `PLAID_ENV=sandbox`, and your own Sandbox `PLAID_CLIENT_ID` and `PLAID_SECRET`.
+3. Run `npm start`, and choose **Choose my bank** on the Connect screen.
+4. In Plaid's window, pick **First Platypus Bank** and log in as `user_yuppie` with the password `pass_good`. These are Plaid's [public test logins](https://plaid.com/docs/sandbox/test-credentials/), not secrets.
 
-1. Copy `.env.example` to `.env` and fill in your own Plaid Sandbox keys. Never commit `.env`.
-2. Set `DATA_SOURCE=plaid`, `PLAID_ENV=sandbox`, `PLAID_CLIENT_ID` and `PLAID_SECRET`.
-3. Run `npm start`, then choose "Choose my bank".
-4. In Plaid's window, pick **First Platypus Bank** and log in as `user_yuppie` with `pass_good`. Plaid's [test credentials page](https://plaid.com/docs/sandbox/test-credentials/) lists `user_yuppie` as a persona user with realistic transaction history and says to use a non-OAuth bank like this one. Any non-blank password works for the transaction test users. If that user doesn't work, `user_good` with `pass_good` is Plaid's basic test login. These are public test values, not secrets. **TODO: confirm this works in the app.**
-
-Only Sandbox is supported. The server refuses to start with any other Plaid environment.
-
-### Hosting behind a proxy
-For a hosted copy, set these in the host's settings page (never in the repo):
-- `TRUST_PROXY=1` trusts one proxy hop, so the new-session limit sees each visitor's real address. Use a whole number from 1 to 10 that matches the number of proxies in front of the app. Unset (the default) ignores forwarded headers, which is right when nothing sits in front.
-- `HOSTED=true` always sets `Secure` on the session cookie, even if the proxy doesn't forward `X-Forwarded-Proto`.
-- The proxy must set `X-Forwarded-For` itself, replacing any value the visitor sent. If it passes a visitor's header through, the limit can be dodged.
-- The server holds at most 10,000 sessions (`MAX_SESSIONS`) and 10,000 limiter keys per limiter. When full it answers 503 `{ "reason": "busy" }` for new visitors and keeps existing ones.
+Only Sandbox is supported. The server won't start with any other Plaid environment.
 
 ### Tests
 
-**TODO:** `npm test`. Tests use a stand-in for Plaid, so they need no keys and make no network calls to Plaid.
+```sh
+npm test          # needs no keys, and never calls Plaid
+npm run visual    # compares the built screens with the designs (needs Chrome)
+```
 
-## How Plaid serves the product
+## How Plaid fits in
 
-Plaid is the supplier, and it only delivers to the server.
+People need to trust an app before they connect a bank, so the bank connection stays on the server.
 
 1. The browser asks our server for a short-lived link token.
-2. Plaid's own window opens. The person logs in there. The app never sees or asks for a bank login.
-3. The window hands back a one-time token. The server swaps it for an access token and keeps that token in memory, tied to that one visitor.
-4. The server pulls purchases with Plaid's transaction sync, maps Plaid's categories to ours (`docs/plaid-category-rules.md`), and sends the browser only an approved list of fields. Account numbers show as ••42.
-5. "Start over" asks Plaid to remove the connection, then clears everything.
+2. Plaid's own window opens, and the person logs in there. The app never sees or asks for a bank login.
+3. The server swaps Plaid's one-time token for an access token, and keeps it in memory for that visitor only.
+4. The server sorts the purchases into the app's spending types and sends the browser an approved list of fields. Anything not on the list is dropped. Account numbers show only their last two digits.
+5. "Start over" asks Plaid to end the connection, then clears everything.
 
-Keys and access tokens never reach the browser, the logs or this repo. On a hosted copy, one visitor can never see another's data. Details: `.kiro/steering/architecture.md`, `.kiro/steering/data-and-privacy.md`.
+Keys and access tokens never reach the browser, the logs or this repo. More detail: [architecture](.kiro/steering/architecture.md), [data and privacy](.kiro/steering/data-and-privacy.md) and [category rules](docs/plaid-category-rules.md).
 
-## My decisions, and why
+## Why I rebuilt it
 
-Quotes are from `docs/requirements.md` and `docs/ai-log/`. **TODO** means I haven't stated a reason yet.
+I built a first version, then used it from start to finish and took notes. The bones were good, but the visuals had drifted from my designs and a few moments broke UX best practices. So I changed the product and how I wrote the specs. That took longer than the suggested time, and it's a much better app for it.
 
-| Decision | Reason |
+| What I noticed | What I changed |
 |---|---|
-| People choose what's discretionary. The app doesn't assume | It's hard for an app to assume which purchases are a choice |
-| Custom categories wait for a later version | "the MVP needs to be constrained to the key parts of the experience; onboarding, a plaid connection, accurate categories, interactive classification, and a list of transactions retrieved" |
-| Every swipe has a button, an arrow key and undo | "Accessibility is key." |
-| No Skip on the first review | "the dashboard is about what was worth it to you, so it needs your judgments first" |
-| Leave-outs don't count toward the five ratings | "The gauge should only show a rate based on purchases someone actually judged." |
-| Leaving out covers one purchase only | "the same store can be worth it one time and not the next, so people should judge each purchase" |
-| First review: newest purchase from five different categories | "three subscriptions in a row is a weak first impression, and variety shows what the app does" |
-| Plaid income, transfers and card payments stay out of every total | "the app is about choices, not every movement of money" |
-| Ask once when Plaid gives no category or low confidence | "better to check once than wrongly assume, particularly if it's a recurring charge" |
-| Plaid Sandbox is in this version | "a Plaid connection is a key part of the experience" |
-| Sample data is a cleaned file in the repo | "anyone who clones this repo needs to run the app without keys" |
-| Two sample files, never mixed | "so we never mix the two" |
-| Review and dashboard are built before Plaid | "the review and dashboard are the heart of the idea, so I want them working before I connect Plaid" |
-| Phone layout, centered on a computer | "people will use this on their phones, but someone reviewing it may open it on a computer" |
-| Made-up rows only in tests, never in the Plaid sample | "made-up rows in the Plaid sample would make it look like Plaid sent them" |
-| Back from a later review keeps your ratings | "nobody should be locked out of a dashboard they've already earned" |
-| Tab bar hidden until Spending and All exist | "nothing on screen should lead nowhere" |
-| Kind copy when nothing was worth it | "$0 you'd happily spend again" "isn't kind" |
-| Slow-bank, no-purchases and start-over screens join this version | "once Plaid is real, a slow or empty bank can happen, and nobody should get stuck" |
-| Spending and All tabs, changing a category and manage bank wait for the next version | "I want the main experience working well before I add more" |
-| Log every prompt, change and decision | Anyone reading the repo can see how we worked together, as it happened |
-| The rate shows only after five ratings | TODO: reason |
-| Ratings stay in the browser for now | TODO: reason |
-| React with Vite for the screens | TODO: reason |
-| "Choose my bank" with no keys shows a notice and points to sample data | TODO: reason |
-| Settings button on the dashboard opens "Change my values", "Change my spending types" and "Start over" | TODO: reason |
-| Changing spending types later keeps existing ratings | TODO: reason |
-| A bank with nothing from the last 7 days shows screen 25 as designed | TODO: reason |
-| Work stays local, and I approve every commit and do every push | TODO: reason |
-| Working name "Worth It", placeholder icons | TODO: reason |
+| Colors, tiles, icons and padding kept changing from screen to screen | A design system spec comes first, and screens are compared with their designs |
+| The start felt redundant | Three short welcome screens, then three setup steps with a progress bar |
+| The dashboard kept asking for five ratings, even if you didn't have five purchases | Stats show from the first rating |
+| The first review was all subscriptions | It picks recent, varied purchases, and gives a quick hint on how to swipe |
+| Later reviews came in sets of five | You can keep rating for as long as you like, back into past months |
+| Two long specs covered many screens each | One spec for each part of the journey |
 
-Smaller choices Kiro made, such as time limits, one bank connection per visitor and 24-hour session expiry, are marked as Kiro's in `docs/requirements.md`.
+The first version's specs are in [`.kiro/specs-archive/`](.kiro/specs-archive/).
+
+## Decisions, and why
+
+Text in quotes comes from my prompts and answers in the [AI log](docs/ai-log/).
+
+| Decision | Why |
+|---|---|
+| People choose which spending is a choice | It's hard for an app to assume which purchases are discretionary |
+| Every swipe also has a button and a key | "Accessibility is key." |
+| The first review has no Skip | "the dashboard is about what was worth it to you, so it needs your judgments first" |
+| Leaving one out covers that purchase, not the whole store | "the same store can be worth it one time and not the next, so people should judge each purchase" |
+| Income, transfers and card payments are left out | "the app is about choices, not every movement of money" |
+| Plaid is in the first version | "a Plaid connection is a key part of the experience" |
+| Sample data comes with the repo | "anyone who clones this repo needs to run the app without keys" |
+| Every bank problem has its own screen | "once Plaid is real, a slow or empty bank can happen, and nobody should get stuck" |
+| Answers can't be edited after onboarding, and leaving halfway starts over | It keeps the first version small, and picks saved halfway through could leave someone in a confusing state |
+| Phone layout, centered on a computer | "people will use this on their phones, but someone reviewing it may open it on a computer" |
 
 ## How I used AI
 
-- **Kiro built it.** I work spec first: requirements, then design, then tasks, then code. The specs are in `.kiro/specs/` (`review-and-dashboard` and `getting-started`). I approve each stage before the next starts.
-- **Claude helped with the wireframes and my prompts.** The wireframes became `design-reference/`, and the first epics came out of that work (`docs/epics.md`).
-- **Every prompt is logged.** Kiro hooks write `docs/ai-log/YYYY-MM-DD.md` with my exact prompts, what changed (file names and a one-line summary, never contents) and the decisions with my reasons. A reason I didn't give is logged as "not stated", never invented. Secrets are replaced with `[REDACTED: secret]`.
-- **I decide, Kiro recommends.** Kiro asks one multiple-choice question at a time with its recommendation first, and runs a secret scan before any commit.
+- **Kiro wrote the specs and the app.** I work spec first: requirements, design, tasks, then code. I set the goals, answer Kiro's questions, and approve each spec before it's built.
+- **Claude was my wireframing partner.** I made the product and design decisions, and Claude drew the screens and helped me turn my notes into requirements. The wireframes became [`design-reference/`](design-reference/), which Kiro builds from. The app also uses its color and motion files directly.
+- **Claude also helped with reviews and writing.** It checked specs and finished screens against the designs, and helped draft many of my Kiro prompts and this README.
+- **The process is logged as it happened.** Kiro hooks save my prompts, what changed, and my decisions with their reasons. If I didn't give a reason, the log says "not stated". The hooks missed a few early prompts, and the log notes where.
+- **Nothing leaves my computer without me.** Kiro runs a secret scan before it commits, and I do every push.
+
+| Spec | Covers |
+|---|---|
+| [`00-design-system`](.kiro/specs/00-design-system/) | Colors, type, shared parts, motion and accessibility |
+| [`foundations`](.kiro/specs/foundations/) | Shared rules for data, sessions and saved ratings |
+| [`01-welcome-and-introduction`](.kiro/specs/01-welcome-and-introduction/) | Screens 1.1 to 1.3 |
+| [`02-onboarding`](.kiro/specs/02-onboarding/) | Screens 2.1 and 2.2 |
+| [`03-connect-with-plaid`](.kiro/specs/03-connect-with-plaid/) | Screens 3.1 to 3.8 |
+| [`04-reviews`](.kiro/specs/04-reviews/) | First review (4.1 to 4.6) and later reviews (6.1 to 6.6) |
+| [`05-dashboard`](.kiro/specs/05-dashboard/) | Screens 5.1 to 5.5 |
 
 ## Known limits
 
-**TODO: check this list against the finished app.**
-
-- Purchases with no category, or a low-confidence one, are skipped by the review, and nobody is asked about them yet. "Needs a category" comes in the next version.
-- A bank with purchases but none from the last 7 days shows screen 25 ("Nothing from this week yet"), and you can't go on to review older purchases yet.
-- The values you pick on screen 05 are saved and shown back, but nothing else uses them yet.
-- Plaid Sandbox only. OAuth banks aren't supported.
-- Bank connections live in server memory, so a restart ends them. The app says so and offers to connect again.
-- Ratings live in this browser only. There are no app accounts or logins.
-- The server-not-answering screen (26) reuses the picture from screen 21 and has no picture of its own yet. Icons are placeholders, and the final name isn't chosen.
-- Phone layout only. On a computer it's a centered phone-width column.
+- Only Plaid Sandbox works, and banks that use OAuth aren't supported.
+- Bank connections live in the server's memory, so a restart ends them. The app says so and offers to connect again.
+- Ratings stay in one browser. There are no accounts.
+- Purchases without a clear category are left out of reviews.
+- What people find rewarding is saved and shown on the dashboard, but it isn't used in any numbers yet.
+- To change spending types or values, people start over.
+- "All transactions" on the dashboard is a preview. Its arrow shows where the full list will open, but tapping it does nothing yet.
+- "Worth It" is a working name.
 
 ## What's next
 
-- Spending tab (ring chart by category) and All tab (every purchase, grouped by week)
-- Changing a purchase's category, and asking once for "Needs a category"
-- Manage bank (18) and the "needs a fresh login" state (23)
-- Custom categories, and CSV export
-- Showing how worth-it spending lines up with your values
-- Leaving out every purchase from a store
-- Final app name and icon set
+- Test it with real people
+- The full list behind "All transactions"
+- Changing spending types or values after onboarding
+- A details page for "Your values" that shows whether spending matches them
+- A Spending page, and tabs to reach it
+- Changing a purchase's category, and making custom ones
+- Managing connected banks
 
-## Repo map
+## Hosting
 
-| Path | What it is |
+Set these in the host's settings page, never in the repo. `.env.example` explains every setting.
+
+- `TRUST_PROXY=1` if one proxy sits in front of the app, so rate limits see each visitor's real address. That proxy must replace any `X-Forwarded-For` value a visitor sends.
+- `HOSTED=true` so the session cookie is always sent securely.
+- For the test bank, also set the four Plaid settings from "With a Plaid test bank".
+
+## Find your way around
+
+| Folder | What's in it |
 |---|---|
-| `docs/product-context.md` | Problem, audience, assumptions, scope, privacy rules and open questions |
-| `docs/epics.md` | The requirements, and which spec covers each one |
-| `docs/requirements.md` | The decided requirements, the build order and the owner's reasons |
-| `docs/plaid-category-rules.md` | How Plaid's categories map to the app's |
-| `.kiro/specs/` | The Kiro specs: requirements, design and tasks for each one |
-| `docs/ai-log/` | The running log of how we worked together |
-| `design-reference/` | The wireframed design: tokens, motion, helpers, sample data, screen specs and pictures. Start with `START-HERE.md` |
-| `.kiro/steering/` | Rules that guide every Kiro chat: design system, working style, architecture, data and privacy |
-| `.kiro/hooks/`, `.kiro/scripts/` | The hooks that write the AI log, and the secret scan |
-| `data/` | The cleaned sample purchases |
+| `src/`, `server/`, `shared/` | The screens, the server, and what they share |
+| `.kiro/specs/` | A spec for each part of the app |
+| `.kiro/steering/` | Rules that guide every Kiro chat |
+| `docs/ai-log/` | The log of how it was made |
+| `design-reference/` | Screens, colors, type and motion. Start with `START-HERE.md` |
+| `data/` | The sample purchases |
 
-## Secrets
-
-Secrets never go in this repo, the logs or chat. Plaid keys and tokens stay on the server. Use Plaid Sandbox or made-up data only. Before committing, run:
-
-```sh
-.kiro/scripts/scan-secrets.sh
-```
+`docs/epics.md` and `docs/requirements.md` describe the first version. Where they differ, the specs are right.

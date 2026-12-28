@@ -171,7 +171,7 @@ export class ImportRunner {
           const result =
             r.data.status === "ready"
               ? { ready: r.data.lastWeekCount }
-              : r.data.status === "failed"
+              : r.data.status === "failed" || r.data.status === "needs-login"
                 ? ("failed" as const)
                 : ("waiting" as const);
           this.send({ t: "check", result, now: this.now() });

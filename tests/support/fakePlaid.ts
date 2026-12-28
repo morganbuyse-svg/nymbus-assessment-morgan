@@ -57,6 +57,36 @@ export function txn(id: string, overrides: Partial<PlaidTxn> = {}): PlaidTxn {
   };
 }
 
+/** The app types added in this spec, each with a Plaid detailed category that classifies to it. */
+export const NEW_TYPE_DETAILED: Readonly<Record<string, { primary: string; detailed: string }>> = {
+  "fast-food": { primary: "FOOD_AND_DRINK", detailed: "FOOD_AND_DRINK_FAST_FOOD" },
+  clothes: { primary: "GENERAL_MERCHANDISE", detailed: "GENERAL_MERCHANDISE_CLOTHING_AND_ACCESSORIES" },
+  electronics: { primary: "GENERAL_MERCHANDISE", detailed: "GENERAL_MERCHANDISE_ELECTRONICS" },
+  books: { primary: "GENERAL_MERCHANDISE", detailed: "GENERAL_MERCHANDISE_BOOKSTORES_AND_NEWSSTANDS" },
+  games: { primary: "ENTERTAINMENT", detailed: "ENTERTAINMENT_VIDEO_GAMES" },
+  fitness: { primary: "PERSONAL_CARE", detailed: "PERSONAL_CARE_GYMS_AND_FITNESS_CENTERS" },
+  "gas-and-parking": { primary: "TRANSPORTATION", detailed: "TRANSPORTATION_GAS" },
+  pets: { primary: "GENERAL_MERCHANDISE", detailed: "GENERAL_MERCHANDISE_PET_SUPPLIES" },
+  gifts: { primary: "GENERAL_MERCHANDISE", detailed: "GENERAL_MERCHANDISE_GIFTS_AND_NOVELTIES" },
+  "personal-care": { primary: "PERSONAL_CARE", detailed: "PERSONAL_CARE_HAIR_AND_BEAUTY" },
+  "home-goods": { primary: "HOME_IMPROVEMENT", detailed: "HOME_IMPROVEMENT_FURNITURE" },
+};
+
+/** One made-up transaction for a new spending type. */
+export function newTypeTxn(type: keyof typeof NEW_TYPE_DETAILED, id: string, overrides: Partial<PlaidTxn> = {}): PlaidTxn {
+  const { primary, detailed } = NEW_TYPE_DETAILED[type];
+  return txn(id, { personal_finance_category: { primary, detailed, confidence_level: "HIGH" }, ...overrides });
+}
+
+/** A loan disbursement. The app leaves it out like income and transfers. */
+export function loanDisbursementTxn(id: string, overrides: Partial<PlaidTxn> = {}): PlaidTxn {
+  return txn(id, {
+    amount: -500,
+    personal_finance_category: { primary: "LOAN_DISBURSEMENTS", detailed: "LOAN_DISBURSEMENTS_PERSONAL_LOAN", confidence_level: "HIGH" },
+    ...overrides,
+  });
+}
+
 export function daysAgo(days: number, from: Date = new Date()): string {
   const d = new Date(from);
   d.setUTCDate(d.getUTCDate() - days);
@@ -74,6 +104,9 @@ export class FakePlaid implements PlaidApi {
   private readonly usedPublicTokens = new Set<string>();
   private readonly liveTokens = new Set<string>();
   private tokenCount = 0;
+  private loginRequiredLeft = 0;
+  /** Update-mode link tokens made so far (userRef and the access token asked for). */
+  readonly updateTokens: { userRef: string; accessToken: string }[] = [];
 
   constructor(options: FakePlaidOptions = {}) {
     this.rounds = options.rounds ?? [[{ added: [txn("t1"), txn("t2", { amount: 40 })] }]];
@@ -148,7 +181,24 @@ export class FakePlaid implements PlaidApi {
     return new FakePlaid({ itemGone: true });
   }
 
+  /** A connected bank whose sync fails with ITEM_LOGIN_REQUIRED until `fixLogin()`. */
+  static loginRequired(): FakePlaid {
+    return new FakePlaid().requireLogin();
+  }
+
   // ---- Scripting ----
+
+  /** Sync fails with ITEM_LOGIN_REQUIRED `times` times (default until fixed). */
+  requireLogin(times = Infinity): this {
+    this.loginRequiredLeft = times;
+    return this;
+  }
+
+  /** The login is fixed: sync works again. */
+  fixLogin(): this {
+    this.loginRequiredLeft = 0;
+    return this;
+  }
 
   /** Make a method fail `times` times (default every time) with `error`. */
   fail(method: FakeMethod, error: PlaidError = new PlaidError("API_ERROR", "INTERNAL_SERVER_ERROR"), times = Infinity): this {
@@ -190,9 +240,10 @@ export class FakePlaid implements PlaidApi {
 
   // ---- PlaidApi ----
 
-  async createLinkToken(userRef: string): Promise<{ linkToken: string }> {
-    this.record("createLinkToken", [userRef]);
+  async createLinkToken(userRef: string, update?: { accessToken: string }): Promise<{ linkToken: string }> {
+    this.record("createLinkToken", update ? [userRef, update] : [userRef]);
     this.maybeFail("createLinkToken");
+    if (update) this.updateTokens.push({ userRef, accessToken: update.accessToken });
     return { linkToken: (`fake-link-token-${++this.tokenCount}`) };
   }
 
@@ -211,6 +262,10 @@ export class FakePlaid implements PlaidApi {
     this.record("syncPage", [accessToken, cursor]);
     this.maybeFail("syncPage");
     if (this.itemGone || !this.liveTokens.has(accessToken)) throw ITEM_GONE_ERROR();
+    if (this.loginRequiredLeft > 0) {
+      this.loginRequiredLeft -= 1;
+      throw new PlaidError("ITEM_ERROR", "ITEM_LOGIN_REQUIRED");
+    }
 
     if (cursor === null && this.notReadyLeft > 0) {
       this.notReadyLeft -= 1;

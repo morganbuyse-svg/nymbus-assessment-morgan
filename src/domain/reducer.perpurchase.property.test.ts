@@ -1,13 +1,15 @@
 import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { createReviewReducer } from "./reducer";
-import { gaugeOrder } from "./stats";
 import { initialState } from "./storage";
 import type { Action, Purchase, Rating, Ratings, ReviewState } from "./types";
 
-// Feature: review-and-dashboard, Property 3: Ratings are per purchase
-// **Validates: Requirements 5.4, 7.7**
+// Feature: reviews, Property 6: A rating changes one purchase only
+// **Validates: Requirements 6.4, 6.5**
 
+/** Ids of purchases that count in the dashboard: not pending, not refunds, rated worth it or not worth it. */
+const countedIds = (ps: readonly Purchase[], ratings: Ratings): string[] =>
+  ps.filter((p) => !p.pending && !p.isRefund && (ratings[p.id] === "worth-it" || ratings[p.id] === "not-worth-it")).map((p) => p.id);
 const RUNS = { numRuns: 100 };
 const RATINGS: Rating[] = ["worth-it", "not-worth-it", "left-out"];
 const FLIPS: Rating[] = ["worth-it", "not-worth-it"];
@@ -54,7 +56,7 @@ const scramble = (p: Purchase, n: number): Purchase => ({
 const changedIds = (a: Ratings, b: Ratings): string[] =>
   [...new Set([...Object.keys(a), ...Object.keys(b)])].filter((id) => a[id] !== b[id]);
 
-describe("Property 3: Ratings are per purchase", () => {
+describe("Feature: reviews, Property 6: A rating changes one purchase only", () => {
   it("rate changes only the current purchase's entry, even among same-store purchases", () => {
     fc.assert(
       fc.property(purchasesArb, fc.array(ratingArb, { minLength: 1, maxLength: 12 }), (purchases, seq) => {
@@ -117,9 +119,9 @@ describe("Property 3: Ratings are per purchase", () => {
         expect(same.ratings).toEqual(s.ratings);
         purchases.forEach((p, i) => {
           expect(s.ratings[p.id]).toBe(ratings[i]);
-          expect(gaugeOrder(changed, s.ratings)).toContain(p.id);
+          expect(countedIds(changed, s.ratings)).toContain(p.id);
         });
-        expect([...gaugeOrder(changed, s.ratings)].sort()).toEqual([...gaugeOrder(purchases, s.ratings)].sort());
+        expect([...countedIds(changed, s.ratings)].sort()).toEqual([...countedIds(purchases, s.ratings)].sort());
       }),
       RUNS,
     );

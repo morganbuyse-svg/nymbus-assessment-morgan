@@ -26,7 +26,7 @@ describe("Feature: adversarial-review-fixes, Property 3: Session and limiter map
             if (list.length === 0) continue;
             const s = list[o.pick % list.length]!;
             if (o.kind === "touch") s.lastSeen = now;
-            else s.connection = { accessToken: "t", cursor: null };
+            else s.connection = { accessToken: "t", cursor: null, needsLogin: false };
           } else {
             const before = stored();
             const liveBefore = before.filter((s) => !expired(s));

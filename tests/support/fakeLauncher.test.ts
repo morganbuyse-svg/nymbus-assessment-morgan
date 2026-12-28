@@ -19,6 +19,18 @@ describe("FakeLauncher", () => {
     expect(await result).toEqual({ kind: "exit", hadError: false });
   });
 
+  it("plays an update window closed early", async () => {
+    const fake = new FakeLauncher();
+    const result = fake.open("t");
+    fake.closeUpdateEarly();
+    expect(await result).toEqual({ kind: "exit", hadError: false });
+  });
+  it("plays an update window that succeeds with a public token to ignore", async () => {
+    const fake = new FakeLauncher();
+    const result = fake.open("t");
+    fake.succeedUpdate();
+    expect(await result).toMatchObject({ kind: "success" });
+  });
   it("plays closed with an error", async () => {
     const fake = new FakeLauncher();
     const result = fake.open("t");

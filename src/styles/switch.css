@@ -1,0 +1,23 @@
+/* Switch. Page: design-reference/system/components.html */
+.switch {
+  align-self: stretch;
+  display: flex;
+  box-sizing: border-box;
+  background: var(--surface);
+  border-radius: var(--radius-full);
+  padding: var(--space-4);
+  box-shadow: var(--raise-panel);
+}
+.switch__option {
+  flex: 1;
+  min-height: 46px;
+  border-radius: var(--radius-full);
+  font: var(--body);
+  font-weight: 600;
+  background: none;
+  color: var(--ink);
+}
+.switch__option--checked {
+  background: var(--ink);
+  color: var(--surface);
+}

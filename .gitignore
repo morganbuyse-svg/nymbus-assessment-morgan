@@ -29,3 +29,6 @@ coverage/
 .env
 
 tsconfig.tsbuildinfo
+
+# Visual check output
+visual-results/

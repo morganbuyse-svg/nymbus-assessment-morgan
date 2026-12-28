@@ -38,8 +38,10 @@ for (const bg of [...tokens.keys()].filter((k) => k.startsWith("--category-") &&
   pairs.push([white ? "white" : "--ink", bg, white ? "#FFFFFF" : hex("--ink"), hex(bg)]);
 }
 describe("contrast preservation: every pair except dining", () => {
-  it("covers the 13 other category colors", () => {
-    expect(pairs.filter(([, bg]) => bg.startsWith("--category-"))).toHaveLength(13);
+  it("covers every other category color in tokens.css", () => {
+    const categories = [...tokens.keys()].filter((k) => k.startsWith("--category-"));
+    expect(categories.length).toBeGreaterThan(1);
+    expect(pairs.filter(([, bg]) => bg.startsWith("--category-"))).toHaveLength(categories.length - 1);
     expect(pairs.some(([, bg]) => bg === "--category-dining")).toBe(false);
   });
   it.each(pairs)("%s on %s is at least 4.5:1", (_fg, _bg, fgHex, bgHex) => {

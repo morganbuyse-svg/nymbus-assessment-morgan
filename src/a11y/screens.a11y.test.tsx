@@ -7,7 +7,7 @@ import { initialState } from "../domain/storage";
 import type { Purchase, Rating, ReviewState } from "../domain/types";
 import { Dashboard } from "../screens/Dashboard";
 import { LoadState } from "../screens/LoadState";
-import { NiceJobScreen } from "../screens/NiceJobScreen";
+import { ReviewEnding } from "../screens/ReviewEnding";
 import { ReviewScreen } from "../screens/ReviewScreen";
 
 const CATS = ["dining", "coffee", "shopping", "rides", "going-out", "health"];
@@ -58,16 +58,16 @@ describe("automated accessibility scan (14.2, 14.4)", () => {
     expect(await violations(container)).toEqual([]);
   });
 
-  it("NiceJobScreen", async () => {
-    const state = { ...rated(5), niceJobPending: true };
-    const { container } = render(<NiceJobScreen state={state} dispatch={vi.fn()} purchases={purchases} />);
+  it("ReviewEnding", async () => {
+    const state = { ...rated(5), ending: "first" as const };
+    const { container } = render(<ReviewEnding state={state} dispatch={vi.fn()} purchases={purchases} />);
     expect(await violations(container)).toEqual([]);
   });
 
   it.each([
     ["empty", initialState(), []],
-    ["before five ratings", rated(3), purchases],
-    ["with the gauge", rated(6), purchases],
+    ["one rating", rated(1), purchases],
+    ["with the ring", rated(6), purchases],
     ["with details open", rated(6, { selectedId: "p0" }), purchases],
   ] as const)("Dashboard %s", async (_name, state, list) => {
     const { container } = render(<Dashboard state={state} dispatch={vi.fn()} purchases={[...list]} />);

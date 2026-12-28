@@ -38,6 +38,25 @@ describe("useReviewStore", () => {
     expect(result.current.screen).toBe("dashboard");
   });
 
+  it("does not start the first review while the shell holds it back, then starts it when allowed", () => {
+    const { result, rerender } = renderHook(({ autoStart }) => useReviewStore(six, { autoStart }), {
+      initialProps: { autoStart: false },
+    });
+    expect(result.current.state.review).toBeNull();
+    rerender({ autoStart: true });
+    expect(result.current.state.review?.kind).toBe("first");
+  });
+
+  it("finishing the first review sets the ending, which is not saved", () => {
+    const { result } = renderHook(() => useReviewStore(six));
+    const n = result.current.state.review!.ids.length;
+    for (let i = 0; i < n; i++) act(() => result.current.dispatch({ type: "rate", rating: "worth-it" }));
+    expect(result.current.state.ending).toBe("first");
+    expect(result.current.state.firstReviewDone).toBe(true);
+    expect(result.current.screen).toBe("dashboard");
+    expect(window.localStorage.getItem(STORAGE_KEY)).not.toContain("ending");
+  });
+
   it("keeps working from memory when storage throws", () => {
     vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => { throw new Error("blocked"); });
     vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => { throw new Error("full"); });

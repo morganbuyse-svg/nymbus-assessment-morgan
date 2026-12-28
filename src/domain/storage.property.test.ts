@@ -15,9 +15,8 @@ const stateArb: fc.Arbitrary<ReviewState> = fc
     fc.constantFrom<Review["kind"]>("first", "later"),
     fc.boolean(),
     fc.boolean(),
-    fc.boolean(),
   )
-  .chain(([ids, extraIds, kind, hasReview, firstReviewDone, niceJobPending]) =>
+  .chain(([ids, extraIds, kind, hasReview, firstReviewDone]) =>
     fc
       .tuple(
         fc.array(fc.option(ratingArb, { nil: undefined }), { minLength: ids.length, maxLength: ids.length }),
@@ -37,7 +36,6 @@ const stateArb: fc.Arbitrary<ReviewState> = fc
           firstReviewDone,
           ratings,
           review: hasReview ? { ids, kind, cursor } : null,
-          niceJobPending,
           selectedId: null,
         };
       }),

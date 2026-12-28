@@ -27,3 +27,17 @@ body {
   flex-direction: column;
   background: var(--canvas);
 }
+
+/* Shared spacing (4.4, 4.5). Screens do not set these one by one. */
+/* 24px from a picture to the text below it. */
+[data-part^="picture-"] + * {
+  margin-top: var(--space-24);
+}
+/* 40px under the last button, on every screen. */
+.app-frame__column {
+  padding-bottom: var(--space-40);
+}
+/* The Dashboard's wrapper takes no space of its own, so it can be made inert while an ending plays. */
+.app-frame__host {
+  display: contents;
+}

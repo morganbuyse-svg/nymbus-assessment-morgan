@@ -73,7 +73,7 @@ describe("Feature: getting-started, Property 4: Spending types drive the review"
   });
 
   /** **Validates: Requirements 4.8, 6.1** */
-  it("with exactly one type, every member is of that type and the set has min(5, eligible) purchases", () => {
+  it("with exactly one type, every member is of that type and the set has min(5, eligible) purchases (first) or every eligible one (later)", () => {
     fc.assert(
       fc.property(oneTypeArb, ({ purchases, ratings, type, kind }) => {
         const result = selectReviewSet(purchases, ratings, new Set([type]), kind);
@@ -81,7 +81,7 @@ describe("Feature: getting-started, Property 4: Spending types drive the review"
         const eligible = purchases.filter(
           (p) => !p.pending && !p.isRefund && p.category === type && !Object.hasOwn(ratings, p.id),
         );
-        return result.every((id) => byId.get(id)!.category === type) && result.length === Math.min(5, eligible.length);
+        return result.every((id) => byId.get(id)!.category === type) && result.length === (kind === "later" ? eligible.length : Math.min(5, eligible.length));
       }),
       { numRuns: 200 },
     );

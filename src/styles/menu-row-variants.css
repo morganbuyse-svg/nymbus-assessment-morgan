@@ -1,0 +1,21 @@
+/* Menu row variants: the progress bar sits between Back and the right slot. Values from design-reference/tokens.css. */
+.menu-row__center {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  margin: 0 14px;
+}
+/* No right control: the bar keeps 14px from Back, and its words end 8px from the row's edge (2.1 and 2.2 pages). */
+.menu-row__center--to-edge {
+  margin-right: 0;
+}
+.menu-row__center--to-edge .progress-bar__words {
+  padding-right: var(--space-8);
+}
+.progress-bar__words {
+  flex: none;
+  margin-left: var(--space-8);
+  font: var(--label);
+  color: var(--ink);
+}

@@ -121,14 +121,22 @@ export function createApp(
         const ledger = session.ledger;
         try {
           const result = await syncAll(plaid, connection.accessToken, connection.cursor);
-          if (!result.ready) return void res.json({ status: "waiting" });
+          if (!result.ready) {
+            if (session.connection === connection) connection.needsLogin = false;
+            return void res.json({ status: "waiting" });
+          }
           // Only now, with every page read, do the purchases and the new cursor go in together.
           // A reconnect or a switch to sample data meanwhile makes this result stale: drop it.
           if (session.ledger !== ledger || session.connection !== connection) return void res.json({ status: "failed" });
           ledger.apply(result);
           connection.cursor = result.nextCursor;
+          connection.needsLogin = false;
         } catch (error) {
           noteError(res, error);
+          if (error instanceof PlaidError && error.code === "ITEM_LOGIN_REQUIRED") {
+            if (session.connection === connection) connection.needsLogin = true;
+            return void res.json({ status: "needs-login" });
+          }
           return void res.json({ status: "failed" });
         }
       }
@@ -174,6 +182,29 @@ export function createApp(
       }
     },
   );
+  // Update mode for the visitor's own connection. Reads no body: only the session names the token.
+  app.post(
+    "/api/plaid/update-link-token",
+    (req, res, next) => {
+      if (!bankAvailable || !plaid) return void res.status(404).json({ reason: "not-configured" });
+      const session = req.session;
+      if (!session || session.source !== "bank" || !session.connection) return void res.status(409).json({ reason: "no-source" });
+      next();
+    },
+    rateLimit(limiters.linkToken),
+    async (req, res) => {
+      const session = req.session!;
+      const connection = session.connection;
+      if (!connection) return void res.status(409).json({ reason: "no-source" });
+      try {
+        const { linkToken } = await plaid!.createLinkToken(session.userRef, { accessToken: connection.accessToken });
+        res.json({ linkToken });
+      } catch (error) {
+        noteError(res, error);
+        res.status(502).json({ reason: "link-token-failed" });
+      }
+    },
+  );
   app.post("/api/plaid/exchange", async (req, res) => {
     if (!bankAvailable || !plaid) return void res.status(404).json({ reason: "not-configured" });
     const session = req.session;
@@ -209,7 +240,7 @@ export function createApp(
               if (!isAlreadyGone(e)) session.retryRemoval.push(old.accessToken);
             }
           }
-          session.connection = { accessToken, cursor: null };
+          session.connection = { accessToken, cursor: null, needsLogin: false };
           session.source = "bank";
           session.ledger = createLedger();
           return "ok";

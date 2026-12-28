@@ -7,7 +7,7 @@ import { problemContent } from "./problems";
 // **Validates: Requirements 12.6, 12.14, 12.16**
 
 const KINDS: ProblemKind[] = ["closed", "error", "slow", "no-recent", "server-down"];
-const SAMPLE_SCREENS = [20, 21, 22, 25];
+const SAMPLE_SCREENS = ["3.2", "3.3", "3.4", "3.5"];
 
 const rawText = fc.string({ minLength: 6, maxLength: 40 });
 
@@ -77,7 +77,7 @@ describe("Property 9: No raw error text reaches the screen", () => {
     );
   });
 
-  it("'Try sample data' appears on screens 20, 21, 22 and 25 only, and every problem has a forward button", () => {
+  it("'Try sample data' appears on screens 3.2, 3.3, 3.4 and 3.5 only, and every problem has a forward button", () => {
     fc.assert(
       fc.property(fc.constantFrom(...KINDS), (kind) => {
         const content = problemContent(kind);

@@ -2,48 +2,45 @@
 .intro {
   position: relative;
   box-sizing: border-box;
-  min-height: 100%;
+  flex: 1;
+  min-height: 0;
+  margin: 0 calc(-1 * var(--space-20));
   display: flex;
   flex-direction: column;
   background: var(--canvas);
 }
 .intro__picture {
   position: relative;
-  height: var(--picture-poster);
+  height: var(--picture-xl);
   flex: none;
   border-radius: 0 0 var(--radius-36) var(--radius-36);
   overflow: hidden;
-  background: var(--brand-violet);
+  background: var(--light-purple);
 }
-.intro__bg {
+.intro__fade {
   position: absolute;
   inset: 0;
   opacity: 0;
-  transition: opacity var(--time-carry) var(--ease-carry);
+  pointer-events: none;
+  background: var(--light-purple);
 }
-.intro__bg.is-on { opacity: 1; }
-.intro__bg--1 { background: var(--brand-violet); }
-.intro__bg--2 { background: var(--sheen-pink); }
-.intro__bg--3 { background: var(--category-rides); }
-.intro__bg--4 { background: var(--category-going-out); }
-.intro--still .intro__bg { transition: none; }
 .intro__gloss {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: var(--streak), linear-gradient(rgb(255 255 255 / 20%), rgb(255 255 255 / 0%) 45%);
+  background: var(--streak), var(--gloss-top);
 }
 .intro__scene {
   position: absolute;
   left: 0;
   top: 0;
   width: 390px;
-  height: var(--picture-poster);
+  height: var(--picture-xl);
 }
 .intro__origin {
   position: absolute;
   left: 195px;
-  top: 300px;
+  top: 272px;
   width: 0;
   height: 0;
 }
@@ -78,53 +75,34 @@
 }
 .intro__big {
   position: absolute;
-  left: -85px;
-  top: -115px;
-  width: 170px;
-  height: 230px;
-  border-radius: var(--radius-32);
-  background: var(--streak), var(--category-shopping);
-  box-shadow: var(--raise-card);
-  display: grid;
-  place-items: center;
-  color: var(--ink);
+  left: -88px;
+  top: -104px;
+  width: 176px;
+  height: 236px;
 }
-.intro__pair {
+.intro__big-face {
   position: absolute;
-  left: -70px;
-  top: -100px;
-  width: 140px;
-  height: 190px;
-  border-radius: 28px;
+  inset: 0;
+  border-radius: 34px;
+  background: var(--streak-small), var(--card-blue);
   box-shadow: var(--raise-card);
   display: grid;
   place-items: center;
   color: var(--ink);
-}
-.intro__pair--no {
-  background: var(--streak), var(--category-coffee);
-  transform: translate(-62px, -6px) rotate(-6deg);
-}
-.intro__pair--yes {
-  background: var(--streak), var(--brand-sky);
-  transform: translate(62px, 22px) rotate(8deg);
 }
 .intro__stamp {
   position: absolute;
-  right: -14px;
-  bottom: -14px;
-  width: 56px;
-  height: 56px;
-  box-sizing: border-box;
+  left: 32px;
+  top: 62px;
+  width: 76px;
+  height: 76px;
   border-radius: 50%;
-  border: 5px solid var(--category-rides);
+  background: var(--worth-it);
+  outline: 6px solid var(--surface);
   display: grid;
   place-items: center;
   color: var(--ink);
 }
-.intro__pair--no .intro__stamp { left: -14px; right: auto; background: var(--not-worth-it); }
-.intro__pair--yes .intro__stamp { background: var(--worth-it); }
-.intro__big .intro__stamp { background: var(--worth-it); }
 .intro__deck {
   position: absolute;
   left: -55px;
@@ -140,14 +118,15 @@
   position: absolute;
   border-radius: 20px;
   background: var(--streak-small), var(--bloom-color);
-  box-shadow: rgb(18 20 19 / 45%) 0 6px 14px -4px;
+  box-shadow: var(--raise-small);
 }
 .intro__badge {
   position: absolute;
-  left: -90px;
-  top: -90px;
-  width: 180px;
-  height: 180px;
+  left: -100px;
+  top: -100px;
+  width: 200px;
+  height: 200px;
+  filter: var(--shadow-badge);
 }
 .intro__badge svg { display: block; overflow: visible; }
 .intro__heart { animation: heart-beat 0.6s var(--ease-settle) 1.15s backwards; }
@@ -162,10 +141,10 @@
 }
 .intro__grow {
   position: absolute;
-  left: -90px;
-  top: -90px;
-  width: 180px;
-  height: 180px;
+  left: -100px;
+  top: -100px;
+  width: 200px;
+  height: 200px;
   display: none;
 }
 .intro--launching .intro__grow {
@@ -173,33 +152,11 @@
   animation: launch-grow var(--time-launch) var(--ease-launch) both;
 }
 .intro--launching .intro__badge { visibility: hidden; }
-.intro__menu .icon-button,
-.intro__pause,
-.intro__skip {
-  background: rgb(255 255 255 / 55%);
-  color: var(--ink);
-}
-.intro__pause {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  flex: none;
-}
-.intro__skip {
-  min-height: 44px;
-  padding: 0 18px;
-  border-radius: var(--radius-full);
-  font: var(--label);
-}
-.intro__pause:focus-visible,
-.intro__skip:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .intro__body {
   flex: 1;
   min-height: 0;
   box-sizing: border-box;
-  padding: 24px var(--space-20) 28px;
+  padding: var(--space-24) var(--space-20) 0;
   display: flex;
   flex-direction: column;
   gap: var(--space-12);
@@ -211,7 +168,22 @@
 }
 .intro__heading:focus { outline: none; }
 .intro__actions { margin-top: auto; }
+.intro--calm .button-primary:hover:not(:disabled) { background: var(--ink) !important; }
 @media (prefers-reduced-motion: reduce) {
-  .intro__ring-wrap, .intro__ring-wrap--gather, .intro__bg { transition: none; }
+  .intro__ring-wrap, .intro__ring-wrap--gather { transition: none; }
   .intro__heart, .intro--launching .intro__grow { animation: none; }
+}
+/* Follows the setting in the app, so it also applies when the setting changes while the screen is open. */
+.is-reduced .ring-turn, .is-reduced .counter-turn, .is-reduced .card-float, .is-reduced .bloom-turn,
+.is-reduced .badge-turn, .is-reduced .badge-glint, .is-reduced .motion-once, .is-reduced .launch-burst {
+  animation: none !important;
+}
+.is-reduced .intro__ring-wrap, .is-reduced .motion-once { transition: none; }
+.intro__live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

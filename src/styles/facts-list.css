@@ -1,0 +1,34 @@
+/* Facts list. Page: design-reference/system/components.html, section "Facts". */
+.facts-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-8);
+}
+.facts-list__item {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  height: 44px;
+  padding: 0 var(--space-16) 0 var(--space-8);
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  color: var(--ink);
+  font: var(--body);
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: var(--raise-small);
+}
+.facts-list__icon {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--fact-color);
+}

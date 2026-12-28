@@ -1,0 +1,224 @@
+/* The endings: 4.6 and 6.4 to 6.6. Built from the four reference pages. Values come from design-reference/tokens.css and motion.css. */
+.ending {
+  /* Lengths and curves the pages use that have no token yet. They are listed for the owner, so none is a one-off in a rule. */
+  --ending-open: 0.7s;
+  --ending-open-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --ending-close: 0.6s;
+  --ending-close-ease: cubic-bezier(0.5, 0, 0.3, 1);
+  --ending-heading-first: 0.4s;
+  --ending-heading-later: 0.45s;
+  --ending-number: 0.3s;
+  --ending-burst: 0.8s;
+  --ending-burst-ease: cubic-bezier(0.2, 0.8, 0.3, 1);
+  --ending-words: 0.4s;
+  --ending-swap-out: 0.2s;
+  --ending-swap-in: 0.5s;
+  --ending-swap-in-ease: cubic-bezier(0.3, 1.25, 0.5, 1);
+  --ending-swell: 0.7s;
+  --ending-shape-out: 0.35s;
+  --ending-fade: 0.3s;
+  --ending-bg-fade: 0.6s;
+  --ending-badge-out: 0.85s;
+  --ending-badge-out-ease: cubic-bezier(0.45, 0, 0.2, 1);
+  --ending-orbit: 16s;
+  --ending-delay-number: 0.55s;
+  --ending-delay-swap: 0.16s;
+  --ending-delay-words: 0.32s;
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  color: var(--ink);
+}
+.ending__picture {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: transparent;
+}
+/* The light purple is its own layer, so it can fade while the badge is still moving. */
+.ending__bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--light-purple);
+}
+.ending__sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--streak), var(--gloss-top);
+}
+.ending--play .ending__picture {
+  animation: finish-open var(--ending-open) var(--ending-open-ease) both;
+}
+.ending__art {
+  position: absolute;
+  inset: 0;
+}
+/* Skip sits in the menu row over the picture, top right. */
+.ending__menu {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 56px;
+  z-index: 1;
+}
+/* A 390px stage, centered, so the badge and shapes keep the pages' positions on wider screens. */
+.ending__stage {
+  position: absolute;
+  top: 176px;
+  left: 50%;
+  width: 390px;
+  height: var(--picture-xl);
+  transform: translateX(-50%);
+}
+.ending__confetti {
+  position: absolute;
+  inset: 0;
+}
+.ending__piece {
+  position: absolute;
+  transform: rotate(var(--piece-rotate));
+}
+.ending--play .ending__piece {
+  animation: var(--burst) var(--ending-burst) var(--ending-burst-ease) var(--ending-delay-number) backwards;
+}
+.ending__piece--burst-1 { --burst: burst-in-1; }
+.ending__piece--burst-2 { --burst: burst-in-2; }
+.ending__piece--burst-3 { --burst: burst-in-3; }
+.ending__piece--burst-4 { --burst: burst-in-4; }
+.ending__badge {
+  position: absolute;
+  left: 50px;
+  top: 130px;
+  width: 290px;
+  height: 290px;
+}
+.ending--play .ending__badge {
+  animation: badge-spin-in var(--time-badge) var(--ease-settle) 0.15s both;
+}
+.ending__swell {
+  width: 290px;
+  height: 290px;
+}
+.ending--play .ending__swell--glide-1 {
+  animation: finish-badge-glide var(--ending-swell) var(--ease-settle);
+}
+.ending--play .ending__swell--glide-2 {
+  animation: finish-badge-glide-2 var(--ending-swell) var(--ease-settle);
+}
+/* The words on the badge. The first step rises in, later steps swap. */
+.ending--play .ending__swell--entry .white-badge__text {
+  animation: rise-in var(--ending-number) ease-out var(--ending-delay-number) both;
+}
+.ending--play .ending__swell--swapped .white-badge__number {
+  animation: finish-count-in var(--ending-swap-in) var(--ending-swap-in-ease) var(--ending-delay-swap) both;
+}
+.ending--play .ending__swell--swapped .white-badge__words {
+  animation: rise-in var(--ending-words) ease-out var(--ending-delay-words) both;
+}
+.ending--play .ending__swell--out .white-badge__text {
+  animation: finish-count-out var(--ending-swap-out) ease-in both;
+}
+/* 6.4 and 6.5 keep the words on one line. 6.6 and 4.6 let them wrap inside the badge. */
+.ending__swell--count .white-badge__words,
+.ending__swell--worth .white-badge__words {
+  width: auto;
+  white-space: nowrap;
+}
+/* 6.6: the amount is 60px, then 52px and 46px for longer text, set from the code as --amount-size. */
+.ending__swell--stats .white-badge__number {
+  font: var(--number-total);
+  font-size: var(--amount-size);
+  letter-spacing: var(--number-total-spacing);
+  font-variant-numeric: tabular-nums;
+}
+.ending__heading {
+  position: absolute;
+  top: 112px;
+  left: var(--space-20);
+  right: var(--space-20);
+  text-align: center;
+  color: var(--ink);
+  font: var(--heading-finish);
+  letter-spacing: var(--heading-finish-spacing);
+}
+.ending--play.ending--first .ending__heading {
+  animation: rise-in var(--ending-heading-first) ease-out 0.45s both;
+}
+.ending--play.ending--later .ending__heading {
+  animation: rise-in var(--ending-heading-later) ease-out 0.3s both;
+}
+/* A category shape: the pop-in is on the shape, the shadow on the same box. */
+.ending__shape {
+  position: absolute;
+  width: 84px;
+  height: 84px;
+  filter: var(--shadow-shape);
+}
+.ending--play .ending__shape {
+  animation: shape-pop-in var(--time-enter) var(--ease-settle) var(--pop-delay) both;
+}
+.ending__shape--1 { left: 14px; top: 104px; --pop-delay: 0.75s; }
+.ending__shape--2 { left: 292px; top: 108px; --pop-delay: 0.84s; }
+.ending__shape--3 { left: 10px; top: 362px; --pop-delay: 0.93s; }
+/* 6.4 to 6.6: five shapes circle the badge's middle, 160px out. Nothing here is keyed, so a turn never restarts between steps. */
+.ending__orbit {
+  position: absolute;
+  left: 195px;
+  top: 275px;
+  width: 0;
+  height: 0;
+  --ring-time: var(--ending-orbit);
+}
+.ending__orbit-arm {
+  position: absolute;
+  left: 0;
+  top: -160px;
+  width: 0;
+  height: 0;
+}
+.ending__orbit-arm.counter-turn {
+  animation-duration: var(--ending-orbit);
+}
+.ending__orbit .ending__shape {
+  left: -42px;
+  top: -42px;
+}
+.ending__live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+/* First review, leaving: the whole picture closes as a circle into the middle of the ring (--ring-middle is set in pixels). */
+.ending--play.ending--first.ending--leaving .ending__picture {
+  animation: finish-close var(--ending-close) var(--ending-close-ease) both;
+}
+/* Later review, leaving: shapes shrink, confetti and Skip fade, the heading lifts, the purple fades, the badge glides into the ring. */
+.ending--play.ending--later.ending--leaving .ending__shape {
+  animation: finish-shape-out var(--ending-shape-out) ease-in both;
+}
+.ending--play.ending--later.ending--leaving .ending__confetti,
+.ending--play.ending--later.ending--leaving .ending__menu {
+  animation: finish-fade-out var(--ending-fade) ease-out both;
+}
+.ending--play.ending--later.ending--leaving .ending__heading {
+  animation: finish-heading-out var(--ending-fade) ease-in both;
+}
+.ending--play.ending--later.ending--leaving .ending__bg,
+.ending--play.ending--later.ending--leaving .ending__sheen {
+  animation: finish-fade-out var(--ending-bg-fade) ease-in-out var(--ending-delay-words) both;
+}
+.ending--play.ending--later.ending--leaving .white-badge__shape {
+  animation: finish-badge-out var(--ending-badge-out) var(--ending-badge-out-ease) 0.15s both;
+}
+.ending--play.ending--later.ending--leaving .white-badge__text {
+  animation: finish-text-out var(--ending-badge-out) var(--ending-badge-out-ease) 0.15s both;
+}
+/* Nothing is clickable once the ending has started to leave the screen to the dashboard. */
+.ending--later.ending--leaving {
+  pointer-events: none;
+}

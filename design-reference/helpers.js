@@ -45,8 +45,8 @@ export function contrast(a, b) {
   return (hi + 0.05) / (lo + 0.05);
 }
 
-/** Lighten a category color until ink text reaches 5 to 1. Used on the spending cards in setup. */
-export function readableUnderInk(hex, ink = "#121413") {
+/** Lighten a category color until ink text reaches 5 to 1. Used on the spending cards in setup. The caller passes the ink color (the --ink token value). */
+export function readableUnderInk(hex, ink) {
   let amount = 0;
   while (contrast(tint(hex, amount), ink) < 5 && amount < 1) amount += 0.03;
   return tint(hex, amount);
@@ -55,7 +55,7 @@ export function readableUnderInk(hex, ink = "#121413") {
 /** The soft, blurred sheen on cards and bars. Peak is its strongest white, such as 0.26. */
 export function softSheen(peak) {
   const stops = [0, 0.12, 0.4, 0.75, 1, 0.75, 0.4, 0.12, 0];
-  return `linear-gradient(112deg, ${stops.map((s, i) => `rgb(255 255 255 / ${(s * peak * 100).toFixed(1)}%) ${i * 11}%`).join(", ")})`;
+  return `linear-gradient(112deg, ${stops.map((s, i) => `color-mix(in srgb, var(--surface) ${(s * peak * 100).toFixed(1)}%, transparent) ${i * 11}%`).join(", ")})`;
 }
 
 /**
@@ -98,4 +98,44 @@ export function gaugePiece(start, end, selected = false) {
     d: `M${point(ro, from, corner)}A${ro} ${ro} 0 0 1 ${point(ro, to, -corner)}L${point(ri, to, -corner)}A${ri} ${ri} 0 0 0 ${point(ri, from, corner)}Z`,
     strokeWidth: corner * 2,
   };
+}
+
+/**
+ * The pieces of the dashboard ring, for viewBox="0 0 296 296" with the center at 148,148 and a radius of 130.
+ * categories: [{ id, worthIt, notWorthIt }], in dollars, only ones with a rating.
+ * Draw each arc twice with round ends: 20 wide in the edge color, then 16 wide in the fill.
+ * Between two arcs of one category, draw `divider` 27 wide in white before the second arc.
+ * The icon badge is 44 x 44, centered on `icon`.
+ */
+export function ringPieces(categories) {
+  const point = (f) => {
+    const t = f * 2 * Math.PI;
+    return [+(148 + 130 * Math.sin(t)).toFixed(1), +(148 - 130 * Math.cos(t)).toFixed(1)];
+  };
+  const arc = (a, b) => `M${point(a).join(" ")}A130 130 0 ${b - a > 0.5 ? 1 : 0} 1 ${point(b).join(" ")}`;
+  const sorted = categories
+    .map((c) => ({ ...c, total: c.worthIt + c.notWorthIt }))
+    .filter((c) => c.total > 0)
+    .sort((a, b) => b.total - a.total);
+  const all = sorted.reduce((n, c) => n + c.total, 0);
+  const sizes = sorted.map((c) => Math.max(8, (c.total / all) * 100));
+  const sum = sizes.reduce((n, s) => n + s, 0);
+  let at = 0;
+  return sorted.map((c, i) => {
+    const length = sizes[i] / sum;
+    const from = at + 0.0165;
+    const to = at + length - 0.0165;
+    at += length;
+    const [x, y] = point(from + 0.0147);
+    const share = c.worthIt / c.total;
+    const piece = { id: c.id, icon: { x, y }, share, whole: arc(from, to), worthIt: null, divider: null, notWorthIt: null };
+    if (share === 1) piece.worthIt = piece.whole;
+    else if (share === 0) piece.notWorthIt = piece.whole;
+    else {
+      const split = Math.min(to - 0.012, Math.max(from + 0.066, from + 0.0416 + share * (to - from - 0.0416)));
+      piece.worthIt = arc(from, split);
+      piece.divider = piece.notWorthIt = arc(split, to);
+    }
+    return piece;
+  });
 }

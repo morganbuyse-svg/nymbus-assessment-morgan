@@ -30,7 +30,17 @@
   z-index: 1;
 }
 .menu-row--over-picture .icon-button {
-  background: rgb(255 255 255 / 55%);
+  background: var(--menu-button-tint);
+}
+.menu-row--over-picture .quiet-pill {
+  background: var(--menu-button-tint);
+}
+/* Only screens 3.8 and 5.4 sit over a bright color. */
+.menu-row--bright .icon-button {
+  background: var(--menu-button-tint-bright);
+}
+.menu-row--bright .quiet-pill {
+  background: var(--menu-button-tint-bright);
 }
 
 /* Tag: glossy pill above a heading. */
@@ -43,3 +53,13 @@
   background: var(--streak-tag), var(--sheen-worth-it);
   box-shadow: var(--gloss-edge), var(--raise-counter);
 }
+
+/* Progress bar: one bar per step, or one continuous bar */
+.progress-bar { display: flex; flex: 1 1 auto; align-items: center; gap: var(--space-8); min-width: 0; }
+.progress-bar--steps { gap: 6px; }
+.progress-bar__step { position: relative; flex: 1 1 0; height: 8px; border-radius: var(--radius-full); background: var(--track); overflow: hidden; }
+.progress-bar__step--done { background: var(--ink); }
+.progress-bar__step-fill { position: absolute; inset: 0; background: var(--ink); transform-origin: left center; transition: transform var(--time-tile-grow) var(--ease-settle); } /* PLACEHOLDER: the 0.35s width change has no token yet. --time-tile-grow is the same 0.35s. Owner to approve a token. */
+.progress-bar__track { position: relative; flex: 1 1 auto; height: 8px; border-radius: var(--radius-full); background: var(--track); overflow: hidden; }
+.progress-bar__fill { position: absolute; inset: 0; background: var(--ink); transform-origin: left center; transition: transform var(--time-tile-grow) var(--ease-settle); } /* PLACEHOLDER time, see above */
+@media (prefers-reduced-motion: reduce) { .progress-bar__fill, .progress-bar__step-fill { transition: none; } }

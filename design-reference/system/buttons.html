@@ -1,0 +1,349 @@
+<!doctype html>
+<!--
+  Design system: Buttons
+  Every piece here is taken from the final screens in ../screens. Copy its styles into your components.
+  The rules for each one: .kiro/steering/design-system.md. How they move: ../animations.md
+  Picture: buttons.png
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1240">
+  <title>Buttons</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&amp;display=swap">
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../motion.css">
+  <style>
+  body { line-height: normal; }
+  body {
+    margin:0
+  }
+  .btn-q {
+    border-radius:8px !important
+  }
+  .btn {
+    transition:background-color .15s,box-shadow .15s,transform .15s
+  }
+  .btn:focus-visible,.f {
+    outline:3px solid #121413 !important;
+    outline-offset:3px
+  }
+  .btn-p:active,.btn-s:active,.btn-q:active,.a {
+    transform:scale(.97)
+  }
+  .btn-p:active,.btn-p.a {
+    background:#4B534D !important
+  }
+  .btn-s:active,.btn-s.a {
+    background:rgba(18,20,19,.16) !important
+  }
+  .btn:disabled {
+    cursor:not-allowed
+  }
+  .btn-p:disabled:not([aria-busy=true]) {
+    background:#DFE4DD !important;
+    color:#586059 !important
+  }
+  .btn-s:disabled {
+    background:transparent !important;
+    color:#586059 !important;
+    box-shadow:inset 0 0 0 1.5px #C3CBC2 !important
+  }
+  .btn-q:disabled {
+    color:#586059 !important;
+    text-decoration:none !important
+  }
+  @media (hover:hover) {
+    .btn-p:hover:not(:disabled) {
+    background:#2E3330 !important
+  }
+  .btn-s:hover:not(:disabled) {
+    background:rgba(18,20,19,.08) !important
+  }
+  .btn-q:hover:not(:disabled) {
+    text-decoration-thickness:2.5px !important
+  }
+  }
+  .btn-p.h {
+    background:#2E3330 !important
+  }
+  .btn-s.h {
+    background:rgba(18,20,19,.08) !important
+  }
+  .btn-q.h {
+    text-decoration-thickness:2.5px !important
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .btn {
+    transition:none !important;
+    transform:none !important
+  }
+  }
+  .oncolor:disabled {
+    color:#4A3300 !important;
+    box-shadow:inset 0 0 0 1.5px rgba(18,20,19,.35) !important
+  }
+  .btn-s.ico:disabled {
+    background:#EEF1EC !important;
+    box-shadow:none !important
+  }
+  .ico.h {
+    background:#DCE1DA !important
+  }
+  .ico.a {
+    background:#C3CBC2 !important
+  }
+  .btn-s:disabled[aria-busy=true] {
+    color:#121413 !important;
+    box-shadow:inset 0 0 0 1.5px #6B746E !important
+  }
+  .dsv {
+    font-variant-numeric:tabular-nums
+  }
+  .dsv button {
+    margin:0;
+    border:0;
+    font-family:inherit;
+    letter-spacing:inherit;
+    font-size:16px;
+    line-height:inherit;
+    padding:0;
+    color:inherit;
+    cursor:pointer
+  }
+  .dsv button:focus-visible {
+    outline:3px solid #121413;
+    outline-offset:3px
+  }
+  @keyframes card-hover {
+    25% {
+    transform:translateY(-3px)
+  }
+  75% {
+    transform:translateY(2px)
+  }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    * {
+    animation:none !important
+  }
+  }
+  </style>
+</head>
+<body>
+<div style="width:1240px;height:2065px;box-sizing:border-box;background:#FFFFFF;color:#121413;font-family:'Bricolage Grotesque','Avenir Next',sans-serif;padding:44px 48px;display:flex;flex-direction:column;gap:36px"><div style="display:flex;flex-direction:column;gap:12px"><span style="align-self:flex-start;padding:4px 14px;border-radius:99px;font-weight:600;font-size:15px;background:linear-gradient(135deg,#D9F553,#86E6C0)">Design system</span><h1 style="margin:0;font-size:38px;line-height:1.08;font-weight:600;letter-spacing:-.02em">Buttons</h1>
+</div>
+<table style="border-collapse:collapse;width:100%"><thead><tr><th style="text-align:left;padding:0 12px 14px;font-size:15px;font-weight:600;color:#586059;padding-left:0">Button</th>
+<th scope="col" style="text-align:left;padding:0 12px 14px;font-size:15px;font-weight:600;color:#586059">Default</th>
+<th scope="col" style="text-align:left;padding:0 12px 14px;font-size:15px;font-weight:600;color:#586059">Hover</th>
+<th scope="col" style="text-align:left;padding:0 12px 14px;font-size:15px;font-weight:600;color:#586059">Keyboard focus</th>
+<th scope="col" style="text-align:left;padding:0 12px 14px;font-size:15px;font-weight:600;color:#586059">Pressed</th>
+<th scope="col" style="text-align:left;padding:0 12px 14px;font-size:15px;font-weight:600;color:#586059">Disabled</th>
+<th scope="col" style="text-align:left;padding:0 12px 14px;font-size:15px;font-weight:600;color:#586059">Loading</th>
+</tr>
+</thead>
+<tbody><tr><th scope="row" style="text-align:left;padding:20px 12px 20px 0;width:210px;border-top:1px solid #DFE4DD"><span style="display:block;font-size:19px;font-weight:600">Primary</span><span style="display:block;font-size:14px;font-weight:400;color:#586059;margin-top:2px">The one main action on a screen</span></th>
+<td style="padding:20px 12px;border-top:1px solid #DFE4DD;background:#FFFFFF"><button type="button" class="btn btn-p " style="font:inherit;color:inherit;border:0;cursor:pointer;margin:0;padding:0 20px;border-radius:99px;font-weight:600;font-size:17px;white-space:nowrap;min-height:54px;background:#121413;color:#FFFFFF">Connect</button>
+</td>
+<td style="padding:20px 12px;border-top:1px solid #DFE4DD;background:#FFFFFF"><button type="button" class="btn btn-p h" style="font:inherit;color:inherit;border:0;cursor:pointer;margin:0;padding:0 20px;border-radius:99px;font-weight:600;font-size:17px;white-space:nowrap;min-height:54px;background:#121413;color:#FFFFFF">Connect</button>
+</td>
+<td style="padding:20px 12px;border-top:1px solid #DFE4DD;background:#FFFFFF"><button type="button" class="btn btn-p f" style="font:inherit;color:inherit;border:0;cursor:pointer;margin:0;padding:0 20px;border-radius:99px;font-weight:600;font-size:17px;white-space:nowrap;min-height:54px;background:#121413;color:#FFFFFF">Connect</button>
+</td>
+<td style="padding:20px 12px;border-top:1px solid #DFE4DD;background:#FFFFFF"><button type="button" class="btn btn-p a" style="font:inherit;color:inherit;border:0;cursor:pointer;margin:0;padding:0 20px;border-radius:99px;font-weight:600;font-size:17px;white-space:nowrap;min-height:54px;background:#121413;color:#FFFFFF">Connect</button>
+</td>
+<td style="padding:20px 12px;border-top:1px solid #DFE4DD;background:#FFFFFF"><button type="button" class="btn btn-p " style="font:inherit;color:inherit;border:0;cursor:pointer;margin:0;padding:0 20px;border-radius:99px;font-weight:600;font-size:17px;white-space:nowrap;min-height:54px;background:#121413;color:#FFFFFF" disabled>Connect</button>
+</td>
+<td style="padding:20px 12px;border-top:1px solid #DFE4DD;background:#FFFFFF"><button type="button" class="btn btn-p " style="font:inherit;color:inherit;border:0;cursor:pointer;margin:0;padding:0 20px;border-radius:99px;font-weight:600;font-size:17px;white-space:nowrap;min-height:54px;background:#121413;color:#FFFFFF" disabled aria-busy="true">Opening…</button>
+</td>
+</tr>
+<tr><th scope="row" style="text-align:left;padding:20px 12px 20px 0;width:210px;border-top:1px solid #DFE4DD"><span style="display:block;font-size:19px;font-weight:600">Secondary</span><span style="display:block;font-size:14px;font-weight:400;color:#586059;margin-top:2px">Any other action beside it</span></th>
+<td style="padding:20px 12px;border-top:1px solid #DFE4DD;background:#FFFFFF"><button type="button" class="btn btn-s " style="font:inherit;color:inherit;border:0;cursor:pointer;margin:0;padding:0 20px;border-radius:99px;font-weight:600;font-size:17px;white-space:nowrap;min-height:50px;background:transparent;box-shadow:inset 0 0 0 1.5px #6B746E;color:#121413">Try sample</button>
+</td>
+<td style="padding:20px 12px;border-top:1px solid #DFE4DD;background:#FFFFFF"><button type="button" class="btn btn-s h" style="font:inherit;color:inherit;border:0;cursor:pointer;margin:0;padding:0 20px;border-radius:99px;font-weight:600;font-size:17px;white-space:nowrap;min-height:50px;background:transparent;box-shadow:inset 0 0 0 1.5px #6B746E;color:#121413">Try sample</button>
+</td>
+<td style="padding:20px 12px;border-top:1px solid #DFE4DD;background:#FFFFFF"><button type="button" class="btn btn-s f" style="font:inherit;color:inherit;border:0;cursor:pointer;margin:0;padding:0 20px;border-radius:99px;font-weight:600;font-size:17px;white-space:nowrap;min-height:50px;background:transparent;box-shadow:inset 0 0 0 1.5px #6B746E;color:#121413">Try sample</button>
+</td>
+<td style="padding:20px 12px;border-top:1px solid #DFE4DD;background:#FFFFFF"><button type="button" class="btn btn-s a" style="font:inherit;color:inherit;border:0;cursor:pointer;margin:0;padding:0 20px;border-radius:99px;font-weight:600;font-size:17px;white-space:nowrap;min-height:50px;background:transparent;box-shadow:inset 0 0 0 1.5px #6B746E;color:#121413">Try sample</button>
+</td>
+<td style="padding:20px 12px;border-top:1px solid #DFE4DD;background:#FFFFFF"><button type="button" class="btn btn-s " style="font:inherit;color:inherit;border:0;cursor:pointer;margin:0;padding:0 20px;border-radius:99px;font-weight:600;font-size:17px;white-space:nowrap;min-height:50px;background:transparent;box-shadow:inset 0 0 0 1.5px #6B746E;color:#121413" disabled>Try sample</button>
+</td>
+<td style="padding:20px 12px;border-top:1px solid #DFE4DD;background:#FFFFFF"><button type="button" class="btn btn-s " style="font:inherit;color:inherit;border:0;cursor:pointer;margin:0;padding:0 20px;border-radius:99px;font-weight:600;font-size:17px;white-space:nowrap;min-height:50px;background:transparent;box-shadow:inset 0 0 0 1.5px #6B746E;color:#121413" disabled aria-busy="true">Opening…</button>
+</td>
+</tr>
+<tr><th scope="row" style="text-align:left;padding:20px 12px 20px 0;width:210px;border-top:1px solid #DFE4DD"><span style="display:block;font-size:19px;font-weight:600">Secondary on color</span><span style="display:block;font-size:14px;font-weight:400;color:#586059;margin-top:2px">The same button on a colored background</span></th>
+<td style="padding:20px 12px;border-top:1px solid #DFE4DD;background:#f2a600"><button type="button" class="btn btn-s oncolor " style="font:inherit;color:inherit;border:0;cursor:pointer;margin:0;padding:0 20px;border-radius:99px;font-weight:600;font-size:17px;white-space:nowrap;min-height:50px;background:transparent;box-shadow:inset 0 0 0 1.5px #121413;color:#121413">Log in</button>
+</td>
+<td style="padding:20px 12px;border-top:1px solid #DFE4DD;background:#f2a600"><button type="button" class="btn btn-s oncolor h" style="font:inherit;color:inherit;border:0;cursor:pointer;margin:0;padding:0 20px;border-radius:99px;font-weight:600;font-size:17px;white-space:nowrap;min-height:50px;background:transparent;box-shadow:inset 0 0 0 1.5px #121413;color:#121413">Log in</button>
+</td>
+<td style="padding:20px 12px;border-top:1px solid #DFE4DD;background:#f2a600"><button type="button" class="btn btn-s oncolor f" style="font:inherit;color:inherit;border:0;cursor:pointer;margin:0;padding:0 20px;border-radius:99px;font-weight:600;font-size:17px;white-space:nowrap;min-height:50px;background:transparent;box-shadow:inset 0 0 0 1.5px #121413;color:#121413">Log in</button>
+</td>
+<td style="padding:20px 12px;border-top:1px solid #DFE4DD;background:#f2a600"><button type="button" class="btn btn-s oncolor a" style="font:inherit;color:inherit;border:0;cursor:pointer;margin:0;padding:0 20px;border-radius:99px;font-weight:600;font-size:17px;white-space:nowrap;min-height:50px;background:transparent;box-shadow:inset 0 0 0 1.5px #121413;color:#121413">Log in</button>
+</td>
+<td style="padding:20px 12px;border-top:1px solid #DFE4DD;background:#f2a600"><button type="button" class="btn btn-s oncolor " style="font:inherit;color:inherit;border:0;cursor:pointer;margin:0;padding:0 20px;border-radius:99px;font-weight:600;font-size:17px;white-space:nowrap;min-height:50px;background:transparent;box-shadow:inset 0 0 0 1.5px #121413;color:#121413" disabled>Log in</button>
+</td>
+<td style="padding:20px 12px;border-top:1px solid #DFE4DD;background:#f2a600"><button type="button" class="btn btn-s oncolor " style="font:inherit;color:inherit;border:0;cursor:pointer;margin:0;padding:0 20px;border-radius:99px;font-weight:600;font-size:17px;white-space:nowrap;min-height:50px;background:transparent;box-shadow:inset 0 0 0 1.5px #121413;color:#121413" disabled aria-busy="true">Opening…</button>
+</td>
+</tr>
+<tr><th scope="row" style="text-align:left;padding:20px 12px 20px 0;width:210px;border-top:1px solid #DFE4DD"><span style="display:block;font-size:19px;font-weight:600">Tertiary</span><span style="display:block;font-size:14px;font-weight:400;color:#586059;margin-top:2px">A small, optional action</span></th>
+<td style="padding:20px 12px;border-top:1px solid #DFE4DD;background:#FFFFFF"><button type="button" class="btn btn-q " style="font:inherit;color:inherit;border:0;cursor:pointer;margin:0;min-height:44px;padding:0 8px;background:transparent;font-weight:600;font-size:15px;color:#121413;text-decoration:underline;text-underline-offset:4px">Try sample</button>
+</td>
+<td style="padding:20px 12px;border-top:1px solid #DFE4DD;background:#FFFFFF"><button type="button" class="btn btn-q h" style="font:inherit;color:inherit;border:0;cursor:pointer;margin:0;min-height:44px;padding:0 8px;background:transparent;font-weight:600;font-size:15px;color:#121413;text-decoration:underline;text-underline-offset:4px">Try sample</button>
+</td>
+<td style="padding:20px 12px;border-top:1px solid #DFE4DD;background:#FFFFFF"><button type="button" class="btn btn-q f" style="font:inherit;color:inherit;border:0;cursor:pointer;margin:0;min-height:44px;padding:0 8px;background:transparent;font-weight:600;font-size:15px;color:#121413;text-decoration:underline;text-underline-offset:4px">Try sample</button>
+</td>
+<td style="padding:20px 12px;border-top:1px solid #DFE4DD;background:#FFFFFF"><button type="button" class="btn btn-q a" style="font:inherit;color:inherit;border:0;cursor:pointer;margin:0;min-height:44px;padding:0 8px;background:transparent;font-weight:600;font-size:15px;color:#121413;text-decoration:underline;text-underline-offset:4px">Try sample</button>
+</td>
+<td style="padding:20px 12px;border-top:1px solid #DFE4DD;background:#FFFFFF"><button type="button" class="btn btn-q " style="font:inherit;color:inherit;border:0;cursor:pointer;margin:0;min-height:44px;padding:0 8px;background:transparent;font-weight:600;font-size:15px;color:#121413;text-decoration:underline;text-underline-offset:4px" disabled>Try sample</button>
+</td>
+<td style="padding:20px 12px;border-top:1px solid #DFE4DD;background:#FFFFFF"><span style="color:#586059;font-size:14px">Not used</span></td>
+</tr>
+<tr><th scope="row" style="text-align:left;padding:20px 12px 20px 0;width:210px;border-top:1px solid #DFE4DD"><span style="display:block;font-size:19px;font-weight:600">Icon</span><span style="display:block;font-size:14px;font-weight:400;color:#586059;margin-top:2px">Back, close, pause</span></th>
+<td style="padding:20px 12px;border-top:1px solid #DFE4DD;background:#FFFFFF"><button type="button" class="btn btn-s ico " style="font:inherit;color:inherit;border:0;cursor:pointer;margin:0;width:44px;height:44px;border-radius:50%;background:#E8ECE6;color:#121413;display:grid;place-items:center" aria-label="Back"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><path d="m15 18-6-6 6-6"></path></svg>
+</button>
+</td>
+<td style="padding:20px 12px;border-top:1px solid #DFE4DD;background:#FFFFFF"><button type="button" class="btn btn-s ico h" style="font:inherit;color:inherit;border:0;cursor:pointer;margin:0;width:44px;height:44px;border-radius:50%;background:#E8ECE6;color:#121413;display:grid;place-items:center" aria-label="Back"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><path d="m15 18-6-6 6-6"></path></svg>
+</button>
+</td>
+<td style="padding:20px 12px;border-top:1px solid #DFE4DD;background:#FFFFFF"><button type="button" class="btn btn-s ico f" style="font:inherit;color:inherit;border:0;cursor:pointer;margin:0;width:44px;height:44px;border-radius:50%;background:#E8ECE6;color:#121413;display:grid;place-items:center" aria-label="Back"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><path d="m15 18-6-6 6-6"></path></svg>
+</button>
+</td>
+<td style="padding:20px 12px;border-top:1px solid #DFE4DD;background:#FFFFFF"><button type="button" class="btn btn-s ico a" style="font:inherit;color:inherit;border:0;cursor:pointer;margin:0;width:44px;height:44px;border-radius:50%;background:#E8ECE6;color:#121413;display:grid;place-items:center" aria-label="Back"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><path d="m15 18-6-6 6-6"></path></svg>
+</button>
+</td>
+<td style="padding:20px 12px;border-top:1px solid #DFE4DD;background:#FFFFFF"><button type="button" class="btn btn-s ico " style="font:inherit;color:inherit;border:0;cursor:pointer;margin:0;width:44px;height:44px;border-radius:50%;background:#E8ECE6;color:#121413;display:grid;place-items:center" disabled aria-label="Back"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><path d="m15 18-6-6 6-6"></path></svg>
+</button>
+</td>
+<td style="padding:20px 12px;border-top:1px solid #DFE4DD;background:#FFFFFF"><span style="color:#586059;font-size:14px">Not used</span></td>
+</tr>
+<tr><th scope="row" style="text-align:left;padding:20px 12px 20px 0;width:210px;border-top:1px solid #DFE4DD"><span style="display:block;font-size:19px;font-weight:600">Quiet pill</span><span style="display:block;font-size:14px;font-weight:400;color:#586059;margin-top:2px">Leave out, Done, Skip</span></th>
+<td style="padding:20px 12px;border-top:1px solid #DFE4DD;background:#FFFFFF"><button type="button" class="btn btn-s ico " style="font:inherit;color:inherit;border:0;cursor:pointer;margin:0;min-height:44px;padding:0 20px;border-radius:99px;font-weight:600;font-size:15px;background:#E8ECE6;color:#121413;white-space:nowrap">Done</button>
+</td>
+<td style="padding:20px 12px;border-top:1px solid #DFE4DD;background:#FFFFFF"><button type="button" class="btn btn-s ico h" style="font:inherit;color:inherit;border:0;cursor:pointer;margin:0;min-height:44px;padding:0 20px;border-radius:99px;font-weight:600;font-size:15px;background:#E8ECE6;color:#121413;white-space:nowrap">Done</button>
+</td>
+<td style="padding:20px 12px;border-top:1px solid #DFE4DD;background:#FFFFFF"><button type="button" class="btn btn-s ico f" style="font:inherit;color:inherit;border:0;cursor:pointer;margin:0;min-height:44px;padding:0 20px;border-radius:99px;font-weight:600;font-size:15px;background:#E8ECE6;color:#121413;white-space:nowrap">Done</button>
+</td>
+<td style="padding:20px 12px;border-top:1px solid #DFE4DD;background:#FFFFFF"><button type="button" class="btn btn-s ico a" style="font:inherit;color:inherit;border:0;cursor:pointer;margin:0;min-height:44px;padding:0 20px;border-radius:99px;font-weight:600;font-size:15px;background:#E8ECE6;color:#121413;white-space:nowrap">Done</button>
+</td>
+<td style="padding:20px 12px;border-top:1px solid #DFE4DD;background:#FFFFFF"><button type="button" class="btn btn-s ico " style="font:inherit;color:inherit;border:0;cursor:pointer;margin:0;min-height:44px;padding:0 20px;border-radius:99px;font-weight:600;font-size:15px;background:#E8ECE6;color:#121413;white-space:nowrap" disabled>Done</button>
+</td>
+<td style="padding:20px 12px;border-top:1px solid #DFE4DD;background:#FFFFFF"><span style="color:#586059;font-size:14px">Not used</span></td>
+</tr>
+</tbody>
+</table>
+<section class="dsv" style="display:flex;flex-direction:column;gap:22px;font-size:16px;line-height:1.35"><div style="display:flex;flex-direction:column;gap:4px"><h2 style="margin:0;font-size:24px;font-weight:600;letter-spacing:-.01em;line-height:1.1">Buttons made for one job</h2>
+<p style="margin:0;color:#586059;max-width:760px">Taken from the final screens. They share the focus ring above, and they are all at least 44px tall.</p>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3,350px);justify-content:space-between;align-items:start"><div style="display:flex;flex-direction:column;gap:30px;min-width:0"><section style="display:flex;flex-direction:column;gap:12px"><div><h3 style="margin:0;font-size:19px;font-weight:600;line-height:1.2">Rating buttons</h3>
+<p style="margin:2px 0 0;color:#586059;font-size:14px">Not worth it and Worth it. 92px tall, on every purchase</p>
+</div>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><path id="rate-shape-dining" d="M50.0 3.0L54.0 3.8L57.8 6.0L61.1 8.7L64.2 11.0L67.6 12.4L71.4 13.0L75.6 13.4L79.8 14.5L83.2 16.8L85.5 20.2L86.6 24.4L87.0 28.6L87.6 32.4L89.0 35.8L91.3 38.9L94.0 42.2L96.2 46.0L97.0 50.0L96.2 54.0L94.0 57.8L91.3 61.1L89.0 64.2L87.6 67.6L87.0 71.4L86.6 75.6L85.5 79.8L83.2 83.2L79.8 85.5L75.6 86.6L71.4 87.0L67.6 87.6L64.2 89.0L61.1 91.3L57.8 94.0L54.0 96.2L50.0 97.0L46.0 96.2L42.2 94.0L38.9 91.3L35.8 89.0L32.4 87.6L28.6 87.0L24.4 86.6L20.2 85.5L16.8 83.2L14.5 79.8L13.4 75.6L13.0 71.4L12.4 67.6L11.0 64.2L8.7 61.1L6.0 57.8L3.8 54.0L3.0 50.0L3.8 46.0L6.0 42.2L8.7 38.9L11.0 35.8L12.4 32.4L13.0 28.6L13.4 24.4L14.5 20.2L16.8 16.8L20.2 14.5L24.4 13.4L28.6 13.0L32.4 12.4L35.8 11.0L38.9 8.7L42.2 6.0L46.0 3.8L50.0 3.0Z"></path><path id="rate-shape-other" d="M50.0 3.0L54.0 3.8L57.8 5.8L61.1 8.6L64.1 11.3L67.1 13.4L70.4 14.6L74.3 15.3L78.5 16.1L82.6 17.4L86.0 19.8L88.2 23.2L89.3 27.3L89.4 31.6L89.1 35.8L89.2 39.5L90.0 42.9L91.7 46.4L93.7 50.0L95.4 54.0L96.1 58.1L95.3 62.1L93.1 65.7L89.9 68.6L86.4 71.0L83.4 73.4L81.0 76.0L79.3 79.3L77.7 83.0L75.9 86.9L73.3 90.3L69.9 92.6L65.8 93.4L61.5 93.0L57.4 91.9L53.6 90.9L50.0 90.4L46.4 90.9L42.6 91.9L38.5 93.0L34.2 93.4L30.1 92.6L26.7 90.3L24.1 86.9L22.3 83.0L20.7 79.3L19.0 76.0L16.6 73.4L13.6 71.0L10.1 68.6L6.9 65.7L4.7 62.1L3.9 58.1L4.6 54.0L6.3 50.0L8.3 46.4L10.0 42.9L10.8 39.5L10.9 35.8L10.6 31.6L10.7 27.3L11.8 23.2L14.0 19.8L17.4 17.4L21.5 16.1L25.7 15.3L29.6 14.6L32.9 13.4L35.9 11.3L38.9 8.6L42.2 5.8L46.0 3.8L50.0 3.0Z"></path></defs></svg>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; opacity: 1;"> <button type="button" style="position: relative; overflow: hidden; height: 92px; border-radius: var(--radius-24); padding: 0px 0px 14px 18px; background: linear-gradient(112deg, rgb(255 255 255 / 0%) 26%, rgb(255 255 255 / 50%) 42%, rgb(255 255 255 / 10%) 53%, rgb(255 255 255 / 0%) 54%), var(--sheen-not-worth-it-soft); box-shadow: rgba(255, 255, 255, 0.85) 0px 1.5px 0px inset, rgba(90, 70, 190, 0.8) 0px 14px 22px -16px; transform: scale(1); animation: auto ease 0s 1 normal none running none; color: var(--ink); font-weight: 600; font-size: 18px; line-height: 1.1; text-align: left; display: flex; align-items: flex-end;"> <span aria-hidden="true" style="position: absolute; right: -12px; top: -16px; width: 92px; height: 92px; transform: rotate(0deg) scale(1);"> <svg viewBox="0 0 100 100" width="92" height="92" style="display: block; overflow: visible"> <use href="#rate-shape-dining" fill="var(--surface)" fill-opacity=".72"></use> <g transform="translate(29 30) scale(1.7)"> <path d="M18 6 6 18M6 6l12 12" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path> </g> </svg> </span> <span style="position: relative">Not<br>worth it</span> </button> <button type="button" style="position: relative; overflow: hidden; height: 92px; border-radius: var(--radius-24); padding: 0px 0px 14px 18px; background: var(--streak-tag), var(--sheen-worth-it); box-shadow: rgba(255, 255, 255, 0.85) 0px 1.5px 0px inset, rgba(70, 140, 90, 0.85) 0px 14px 22px -16px; transform: scale(1); animation: auto ease 0s 1 normal none running none; color: var(--ink); font-weight: 600; font-size: 18px; line-height: 1.1; text-align: left; display: flex; align-items: flex-end;"> <span aria-hidden="true" style="position: absolute; right: -12px; top: -16px; width: 92px; height: 92px; transform: rotate(0deg) scale(1);"> <svg viewBox="0 0 100 100" width="92" height="92" style="display: block; overflow: visible"> <use href="#rate-shape-other" fill="var(--surface)" fill-opacity=".72"></use> <g transform="translate(29 30) scale(1.7)"> <path d="M20 6 9 17l-5-5" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path> </g> </svg> </span> <span style="position: relative">Worth it</span> </button> </div>
+</section>
+<section style="display:flex;flex-direction:column;gap:12px"><div><h3 style="margin:0;font-size:19px;font-weight:600;line-height:1.2">Rating buttons, chosen</h3>
+<p style="margin:2px 0 0;color:#586059;font-size:14px">Purchase details. A 3px black edge and a solid corner</p>
+</div>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><path id="rated-shape-dining" d="M50.0 3.0L54.0 3.8L57.8 6.0L61.1 8.7L64.2 11.0L67.6 12.4L71.4 13.0L75.6 13.4L79.8 14.5L83.2 16.8L85.5 20.2L86.6 24.4L87.0 28.6L87.6 32.4L89.0 35.8L91.3 38.9L94.0 42.2L96.2 46.0L97.0 50.0L96.2 54.0L94.0 57.8L91.3 61.1L89.0 64.2L87.6 67.6L87.0 71.4L86.6 75.6L85.5 79.8L83.2 83.2L79.8 85.5L75.6 86.6L71.4 87.0L67.6 87.6L64.2 89.0L61.1 91.3L57.8 94.0L54.0 96.2L50.0 97.0L46.0 96.2L42.2 94.0L38.9 91.3L35.8 89.0L32.4 87.6L28.6 87.0L24.4 86.6L20.2 85.5L16.8 83.2L14.5 79.8L13.4 75.6L13.0 71.4L12.4 67.6L11.0 64.2L8.7 61.1L6.0 57.8L3.8 54.0L3.0 50.0L3.8 46.0L6.0 42.2L8.7 38.9L11.0 35.8L12.4 32.4L13.0 28.6L13.4 24.4L14.5 20.2L16.8 16.8L20.2 14.5L24.4 13.4L28.6 13.0L32.4 12.4L35.8 11.0L38.9 8.7L42.2 6.0L46.0 3.8L50.0 3.0Z"></path><path id="rated-shape-other" d="M50.0 3.0L54.0 3.8L57.8 5.8L61.1 8.6L64.1 11.3L67.1 13.4L70.4 14.6L74.3 15.3L78.5 16.1L82.6 17.4L86.0 19.8L88.2 23.2L89.3 27.3L89.4 31.6L89.1 35.8L89.2 39.5L90.0 42.9L91.7 46.4L93.7 50.0L95.4 54.0L96.1 58.1L95.3 62.1L93.1 65.7L89.9 68.6L86.4 71.0L83.4 73.4L81.0 76.0L79.3 79.3L77.7 83.0L75.9 86.9L73.3 90.3L69.9 92.6L65.8 93.4L61.5 93.0L57.4 91.9L53.6 90.9L50.0 90.4L46.4 90.9L42.6 91.9L38.5 93.0L34.2 93.4L30.1 92.6L26.7 90.3L24.1 86.9L22.3 83.0L20.7 79.3L19.0 76.0L16.6 73.4L13.6 71.0L10.1 68.6L6.9 65.7L4.7 62.1L3.9 58.1L4.6 54.0L6.3 50.0L8.3 46.4L10.0 42.9L10.8 39.5L10.9 35.8L10.6 31.6L10.7 27.3L11.8 23.2L14.0 19.8L17.4 17.4L21.5 16.1L25.7 15.3L29.6 14.6L32.9 13.4L35.9 11.3L38.9 8.6L42.2 5.8L46.0 3.8L50.0 3.0Z"></path></defs></svg>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px"> <button type="button" aria-pressed="false" style="position: relative; overflow: hidden; height: 92px; border-radius: var(--radius-24); padding: 0 0 14px 18px; background: linear-gradient(112deg, rgb(255 255 255 / 0%) 26%, rgb(255 255 255 / 55%) 42%, rgb(255 255 255 / 12%) 53%, rgb(255 255 255 / 0%) 54%), var(--sheen-not-worth-it-soft); box-shadow: var(--ink) 0 0 0 0, rgb(255 255 255 / 85%) 0 1.5px 0 inset, rgb(90 70 190 / 80%) 0 14px 22px -16px; font-weight: 600; font-size: 18px; line-height: 1.1; text-align: left; display: flex; align-items: flex-end"> <span aria-hidden="true" style="position: absolute; right: -12px; top: -16px; width: 92px; height: 92px"> <svg viewBox="0 0 100 100" width="92" height="92" style="display: block; overflow: visible"> <use href="#rated-shape-dining" fill="var(--surface)" fill-opacity=".72"></use> <g transform="translate(29 30) scale(1.7)"> <path d="M18 6 6 18M6 6l12 12" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path> </g> </svg> </span> <span style="position: relative">Not<br>worth it</span> </button> <button type="button" aria-pressed="true" style="position: relative; overflow: hidden; height: 92px; border-radius: var(--radius-24); padding: 0 0 14px 18px; background: linear-gradient(112deg, rgb(255 255 255 / 0%) 26%, rgb(255 255 255 / 55%) 42%, rgb(255 255 255 / 12%) 53%, rgb(255 255 255 / 0%) 54%), var(--sheen-worth-it); box-shadow: var(--ink) 0 0 0 3px inset, rgb(255 255 255 / 85%) 0 1.5px 0 inset, rgb(70 140 90 / 85%) 0 14px 22px -16px; font-weight: 600; font-size: 18px; line-height: 1.1; text-align: left; display: flex; align-items: flex-end"> <span aria-hidden="true" style="position: absolute; right: -12px; top: -16px; width: 92px; height: 92px"> <svg viewBox="0 0 100 100" width="92" height="92" style="display: block; overflow: visible"> <use href="#rated-shape-other" fill="var(--ink)" fill-opacity="1"></use> <g transform="translate(29 30) scale(1.7)"> <path d="M20 6 9 17l-5-5" fill="none" stroke="var(--surface)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path> </g> </svg> </span> <span style="position: relative">Worth it</span> </button> </div>
+</section>
+<section style="display:flex;flex-direction:column;gap:12px"><div><h3 style="margin:0;font-size:19px;font-weight:600;line-height:1.2">While a card is dragged</h3>
+<p style="margin:2px 0 0;color:#586059;font-size:14px">The one it moves toward grows by 6 to 8%</p>
+</div>
+<div style="display:flex;align-items:center;gap:16px"><svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><path id="rateGrow-shape-other" d="M50.0 3.0L54.0 3.8L57.8 5.8L61.1 8.6L64.1 11.3L67.1 13.4L70.4 14.6L74.3 15.3L78.5 16.1L82.6 17.4L86.0 19.8L88.2 23.2L89.3 27.3L89.4 31.6L89.1 35.8L89.2 39.5L90.0 42.9L91.7 46.4L93.7 50.0L95.4 54.0L96.1 58.1L95.3 62.1L93.1 65.7L89.9 68.6L86.4 71.0L83.4 73.4L81.0 76.0L79.3 79.3L77.7 83.0L75.9 86.9L73.3 90.3L69.9 92.6L65.8 93.4L61.5 93.0L57.4 91.9L53.6 90.9L50.0 90.4L46.4 90.9L42.6 91.9L38.5 93.0L34.2 93.4L30.1 92.6L26.7 90.3L24.1 86.9L22.3 83.0L20.7 79.3L19.0 76.0L16.6 73.4L13.6 71.0L10.1 68.6L6.9 65.7L4.7 62.1L3.9 58.1L4.6 54.0L6.3 50.0L8.3 46.4L10.0 42.9L10.8 39.5L10.9 35.8L10.6 31.6L10.7 27.3L11.8 23.2L14.0 19.8L17.4 17.4L21.5 16.1L25.7 15.3L29.6 14.6L32.9 13.4L35.9 11.3L38.9 8.6L42.2 5.8L46.0 3.8L50.0 3.0Z"></path></defs></svg>
+<button type="button" style="width:169px;margin-left:5px;position: relative; overflow: hidden; height: 92px; border-radius: var(--radius-24); padding: 0px 0px 14px 18px; background: var(--streak-tag), var(--sheen-worth-it); box-shadow: rgba(255, 255, 255, 0.85) 0px 1.5px 0px inset, rgba(70, 140, 90, 0.85) 0px 14px 22px -16px; transform: scale(1.06); color: var(--ink); font-weight: 600; font-size: 18px; line-height: 1.1; text-align: left; display: flex; align-items: flex-end;"> <span aria-hidden="true" style="position: absolute; right: -12px; top: -16px; width: 92px; height: 92px; transform: rotate(24deg) scale(1.14);"> <svg viewBox="0 0 100 100" width="92" height="92" style="display: block; overflow: visible"> <use href="#rateGrow-shape-other" fill="var(--surface)" fill-opacity=".72"></use> <g transform="translate(29 30) scale(1.7)"> <path d="M20 6 9 17l-5-5" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path> </g> </svg> </span> <span style="position: relative">Worth it</span> </button>
+<button type="button" style="margin-left:8px;min-height: 44px; padding: 0px 20px 0px 16px; border-radius: var(--radius-full); background: var(--track); color: var(--ink); transform: scale(1.08); font-weight: 600; font-size: 15px; display: flex; align-items: center; gap: 8px;"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"></path></svg>Leave out</button>
+</div>
+</section>
+<section style="display:flex;flex-direction:column;gap:12px"><div><h3 style="margin:0;font-size:19px;font-weight:600;line-height:1.2">Leave out</h3>
+<p style="margin:2px 0 0;color:#586059;font-size:14px">A quiet pill with an icon, under the rating buttons</p>
+</div>
+<div><button type="button" style="min-height: 44px; padding: 0px 20px 0px 16px; border-radius: var(--radius-full); background: var(--fill); color: var(--ink); transform: scale(1); font-weight: 600; font-size: 15px; display: flex; align-items: center; gap: 8px;"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"></path></svg>Leave out</button>
+</div>
+</section>
+</div>
+<div style="display:flex;flex-direction:column;gap:30px;min-width:0"><section style="display:flex;flex-direction:column;gap:12px"><div><h3 style="margin:0;font-size:19px;font-weight:600;line-height:1.2">Banner</h3>
+<p style="margin:2px 0 0;color:#586059;font-size:14px">Keep rating and Start rating. 72px tall, the whole banner is the button</p>
+</div>
+<button type="button" aria-label="Keep rating, 5 purchases are ready" style="position: relative; width: 100%; height: 72px; padding: 0; text-align: left; border-radius: var(--radius-24); overflow: hidden; background: linear-gradient(112deg, rgb(255 255 255 / 0%) 24%, rgb(255 255 255 / 34%) 46%, rgb(255 255 255 / 0%) 60%), var(--sheen-worth-it); box-shadow: var(--raise-panel); color: var(--ink)"> <svg aria-hidden="true" width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="flex: none; position: absolute; left: 18px; top: 13px"> <path d="M12.65 7.65a2 2 0 0 1 2.629-1.046l5.51 2.374a2 2 0 0 1 1.046 2.628l-3.957 9.184a2 2 0 0 1-2.628 1.046l-5.51-2.374a2 2 0 0 1-1.046-2.628zM18 7.777V4a2 2 0 0 0-2-2h-6a2 2 0 0 0-2 2v10a2 2 0 0 0 1.137 1.805M8 4.389l-4.364.809a2 2 0 0 0-1.602 2.33l1.822 9.833a2 2 0 0 0 2.331 1.602l2.542-.47"></path> </svg> <span style="position: absolute; inset: 0 62px 0 80px; display: flex; flex-direction: column; justify-content: center; gap: 3px"> <span style="font-size: 20px; line-height: 1.1; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap">Keep rating</span> <span style="font-size: 14px; line-height: 1.2; font-weight: 500; white-space: nowrap">5 purchases are ready</span> </span> <span aria-hidden="true" style="position: absolute; right: 14px; top: 14px; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: var(--surface); display: grid; place-items: center"> <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none"> <path d="M5 12h14M13 6l6 6-6 6"></path> </svg> </span> </button>
+</section>
+<section style="display:flex;flex-direction:column;gap:12px"><div><h3 style="margin:0;font-size:19px;font-weight:600;line-height:1.2">All transactions</h3>
+<p style="margin:2px 0 0;color:#586059;font-size:14px">132px tall, the whole card is the button. The little cards hover for 5 seconds</p>
+</div>
+<button type="button" aria-label="All transactions, 19 so far in December" style="margin: 0; position: relative; width: 100%; height: 132px; padding: 0; text-align: left; border-radius: var(--radius-24); overflow: hidden; background: var(--surface); box-shadow: var(--raise-panel); color: var(--ink); flex: none"> <svg aria-hidden="true" viewBox="0 0 350 124" width="350" height="124" style="position: absolute; right: 0; top: 4px"> <defs> <linearGradient id="all-dpW" gradientUnits="userSpaceOnUse" x1="20" y1="90" x2="190" y2="260"> <stop offset="0" stop-color="#8FC4FF"></stop> <stop offset=".38" stop-color="#267EE0"></stop> <stop offset=".46" stop-color="#7DB6F7"></stop> <stop offset=".56" stop-color="#267EE0"></stop> <stop offset="1" stop-color="#7C64E8"></stop> </linearGradient> </defs> <g style="animation: card-hover 2.4s ease-in-out 2"> <g transform="translate(312 26) rotate(14)"> <rect x="-15.5" y="-20.5" width="31" height="40.9" rx="4.4" fill="var(--category-coffee)"></rect> <polygon points="-0.7,-20.5 7.4,-20.5 -1.7,20.5 -9.8,20.5" fill="var(--surface)" fill-opacity=".3"></polygon> <circle cx="-8.8" cy="-13.8" r="2.8" fill="var(--ink)"></circle> <rect x="-11.5" y="5.7" width="16.2" height="3.7" rx="1.7" fill="var(--ink)"></rect> <rect x="-11.5" y="12.1" width="10.4" height="2.4" rx="1.0" fill="var(--ink)" fill-opacity=".5"></rect> </g> </g> <g style="animation: card-hover 2.2s ease-in-out 0.4s 2"> <g transform="translate(262 24) rotate(-10)"> <rect x="-13.0" y="-17.2" width="26" height="34.3" rx="3.7" fill="var(--category-rides)"></rect> <polygon points="-0.6,-17.2 6.2,-17.2 -1.4,17.2 -8.2,17.2" fill="var(--surface)" fill-opacity=".3"></polygon> <circle cx="-7.3" cy="-11.6" r="2.3" fill="var(--ink)"></circle> <rect x="-9.6" y="4.8" width="13.6" height="3.1" rx="1.4" fill="var(--ink)"></rect> <rect x="-9.6" y="10.2" width="8.8" height="2.0" rx="0.8" fill="var(--ink)" fill-opacity=".5"></rect> </g> </g> <g style="animation: card-hover 2.3s ease-in-out 0.2s 2"> <g transform="translate(224 42) rotate(9)"> <rect x="-10.5" y="-13.9" width="21" height="27.7" rx="3.0" fill="var(--worth-it)"></rect> <polygon points="-0.5,-13.9 5.0,-13.9 -1.1,13.9 -6.6,13.9" fill="var(--surface)" fill-opacity=".3"></polygon> <circle cx="-5.9" cy="-9.4" r="1.9" fill="var(--ink)"></circle> <rect x="-7.8" y="3.9" width="11.0" height="2.5" rx="1.1" fill="var(--ink)"></rect> <rect x="-7.8" y="8.2" width="7.1" height="1.6" rx="0.7" fill="var(--ink)" fill-opacity=".5"></rect> </g> </g> <g transform="translate(222 2) scale(.44)"> <polygon points="24,150 108,92 192,150" fill="url(#all-dpW)"></polygon> <circle cx="108" cy="130" r="9" fill="var(--ink)"></circle> <rect x="30" y="156" width="156" height="16" rx="5" fill="url(#all-dpW)"></rect> <rect x="42" y="178" width="20" height="58" rx="5" fill="url(#all-dpW)"></rect> <rect x="78" y="178" width="20" height="58" rx="5" fill="url(#all-dpW)"></rect> <rect x="118" y="178" width="20" height="58" rx="5" fill="url(#all-dpW)"></rect> <rect x="154" y="178" width="20" height="58" rx="5" fill="url(#all-dpW)"></rect> <rect x="22" y="242" width="172" height="18" rx="6" fill="var(--ink)"></rect> </g> </svg> <span style="position: absolute; left: 20px; top: 19px; bottom: 17px; display: flex; flex-direction: column; align-items: flex-start"> <span style="font-size: 24px; line-height: 1.05; font-weight: 600; letter-spacing: -0.01em">All<br>transactions</span> <span style="margin-top: auto; display: flex; align-items: center; gap: 8px; font-size: 15px; line-height: 1.2; font-weight: 500"> <span style="width: 32px; height: 32px; border-radius: 50%; background: var(--ink); color: var(--surface); display: grid; place-items: center"> <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none"> <path d="M5 12h14M13 6l6 6-6 6"></path> </svg> </span> <span>19 in December</span> </span> </span> </button>
+</section>
+<section style="display:flex;flex-direction:column;gap:12px"><div><h3 style="margin:0;font-size:19px;font-weight:600;line-height:1.2">Switch</h3>
+<p style="margin:2px 0 0;color:#586059;font-size:14px">Two choices, 46px tall each. The chosen one is black</p>
+</div>
+<div role="radiogroup" aria-label="Color the graph by" style="align-self: stretch; display: flex; background: var(--surface); border-radius: var(--radius-full); padding: 4px; box-shadow: var(--raise-panel)"> <button type="button" role="radio" aria-checked="true" style="flex: 1; min-height: 46px; border-radius: var(--radius-full); font-weight: 600; font-size: 16px; background: var(--ink); color: var(--surface)">Worth it or not</button> <button type="button" role="radio" aria-checked="false" style="flex: 1; min-height: 46px; border-radius: var(--radius-full); font-weight: 600; font-size: 16px; background: none; color: var(--ink)">Categories</button> </div>
+</section>
+<section style="display:flex;flex-direction:column;gap:12px"><div><h3 style="margin:0;font-size:19px;font-weight:600;line-height:1.2">Purchase row</h3>
+<p style="margin:2px 0 0;color:#586059;font-size:14px">At least 68px tall, the whole row is the button</p>
+</div>
+<ul style="list-style:none;margin:0;padding:0;border-radius:24px;overflow:hidden;box-shadow:var(--raise-panel)"><svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><path id="row1-shape-other" d="M50.0 3.0L54.0 3.8L57.8 5.8L61.1 8.6L64.1 11.3L67.1 13.4L70.4 14.6L74.3 15.3L78.5 16.1L82.6 17.4L86.0 19.8L88.2 23.2L89.3 27.3L89.4 31.6L89.1 35.8L89.2 39.5L90.0 42.9L91.7 46.4L93.7 50.0L95.4 54.0L96.1 58.1L95.3 62.1L93.1 65.7L89.9 68.6L86.4 71.0L83.4 73.4L81.0 76.0L79.3 79.3L77.7 83.0L75.9 86.9L73.3 90.3L69.9 92.6L65.8 93.4L61.5 93.0L57.4 91.9L53.6 90.9L50.0 90.4L46.4 90.9L42.6 91.9L38.5 93.0L34.2 93.4L30.1 92.6L26.7 90.3L24.1 86.9L22.3 83.0L20.7 79.3L19.0 76.0L16.6 73.4L13.6 71.0L10.1 68.6L6.9 65.7L4.7 62.1L3.9 58.1L4.6 54.0L6.3 50.0L8.3 46.4L10.0 42.9L10.8 39.5L10.9 35.8L10.6 31.6L10.7 27.3L11.8 23.2L14.0 19.8L17.4 17.4L21.5 16.1L25.7 15.3L29.6 14.6L32.9 13.4L35.9 11.3L38.9 8.6L42.2 5.8L46.0 3.8L50.0 3.0Z"></path><path id="row1-icon-coffee" d="M3 8h14v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5zM17 9h1a3.5 3.5 0 0 1 0 7h-1M6 2v3M10 2v3M14 2v3"></path></defs></svg>
+<li style="border-top: 0; display: flex; min-height: 68px; box-sizing: border-box"> <button type="button" style="background: none; text-align: left; flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; box-sizing: border-box; padding: 10px 12px 10px 14px"> <svg aria-hidden="true" viewBox="0 0 100 100" width="46" height="46" style="display: block; flex: none; margin: 0 -3px; overflow: visible"> <defs> <linearGradient id="row1-rw0" x1="0" y1=".12" x2="1" y2=".88"> <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.14"></stop> <stop offset="0.28" stop-color="#FFFFFF" stop-opacity="0.04"></stop> <stop offset="0.48" stop-color="#FFFFFF" stop-opacity="0.26"></stop> <stop offset="0.58" stop-color="#FFFFFF" stop-opacity="0.3"></stop> <stop offset="0.66" stop-color="#FFFFFF" stop-opacity="0.04"></stop> <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop> </linearGradient> </defs> <use href="#row1-shape-other" fill="#E95B95"></use> <use href="#row1-shape-other" fill="url(#row1-rw0)"></use> <g transform="translate(26 26) scale(2)"> <use href="#row1-icon-coffee" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></use> </g> </svg> <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"> <span style="font-weight: 600; font-size: 16px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Corner Espresso</span> <span style="font-size: 14px; line-height: 1.2; color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Dec 21 · Coffee</span> </span> <span style="font-weight: 600; font-size: 16px; font-variant-numeric: tabular-nums">$7.25</span> <span role="img" aria-label="Not worth it" style="width: 24px; height: 24px; border-radius: 50%; background: var(--streak-banner), var(--sheen-not-worth-it-soft); display: grid; place-items: center; flex: none"> <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none"> <path d="M18 6 6 18M6 6l12 12"></path> </svg> </span> <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--ink-muted)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-left: -4px"> <path d="m9 6 6 6-6 6"></path> </svg> </button> </li>
+</ul>
+</section>
+</div>
+<div style="display:flex;flex-direction:column;gap:30px;min-width:0"><section style="display:flex;flex-direction:column;gap:12px"><div><h3 style="margin:0;font-size:19px;font-weight:600;line-height:1.2">Choice tile</h3>
+<p style="margin:2px 0 0;color:#586059;font-size:14px">Spending types and what feels rewarding. 66px tall</p>
+</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:8px 6px 0 0"><svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><path id="tiles-shape-dining" d="M50.0 3.0L54.0 3.8L57.8 6.0L61.1 8.7L64.2 11.0L67.6 12.4L71.4 13.0L75.6 13.4L79.8 14.5L83.2 16.8L85.5 20.2L86.6 24.4L87.0 28.6L87.6 32.4L89.0 35.8L91.3 38.9L94.0 42.2L96.2 46.0L97.0 50.0L96.2 54.0L94.0 57.8L91.3 61.1L89.0 64.2L87.6 67.6L87.0 71.4L86.6 75.6L85.5 79.8L83.2 83.2L79.8 85.5L75.6 86.6L71.4 87.0L67.6 87.6L64.2 89.0L61.1 91.3L57.8 94.0L54.0 96.2L50.0 97.0L46.0 96.2L42.2 94.0L38.9 91.3L35.8 89.0L32.4 87.6L28.6 87.0L24.4 86.6L20.2 85.5L16.8 83.2L14.5 79.8L13.4 75.6L13.0 71.4L12.4 67.6L11.0 64.2L8.7 61.1L6.0 57.8L3.8 54.0L3.0 50.0L3.8 46.0L6.0 42.2L8.7 38.9L11.0 35.8L12.4 32.4L13.0 28.6L13.4 24.4L14.5 20.2L16.8 16.8L20.2 14.5L24.4 13.4L28.6 13.0L32.4 12.4L35.8 11.0L38.9 8.7L42.2 6.0L46.0 3.8L50.0 3.0Z"></path><path id="tiles-icon-dining" d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"></path><path id="tiles-shape-other" d="M50.0 3.0L54.0 3.8L57.8 5.8L61.1 8.6L64.1 11.3L67.1 13.4L70.4 14.6L74.3 15.3L78.5 16.1L82.6 17.4L86.0 19.8L88.2 23.2L89.3 27.3L89.4 31.6L89.1 35.8L89.2 39.5L90.0 42.9L91.7 46.4L93.7 50.0L95.4 54.0L96.1 58.1L95.3 62.1L93.1 65.7L89.9 68.6L86.4 71.0L83.4 73.4L81.0 76.0L79.3 79.3L77.7 83.0L75.9 86.9L73.3 90.3L69.9 92.6L65.8 93.4L61.5 93.0L57.4 91.9L53.6 90.9L50.0 90.4L46.4 90.9L42.6 91.9L38.5 93.0L34.2 93.4L30.1 92.6L26.7 90.3L24.1 86.9L22.3 83.0L20.7 79.3L19.0 76.0L16.6 73.4L13.6 71.0L10.1 68.6L6.9 65.7L4.7 62.1L3.9 58.1L4.6 54.0L6.3 50.0L8.3 46.4L10.0 42.9L10.8 39.5L10.9 35.8L10.6 31.6L10.7 27.3L11.8 23.2L14.0 19.8L17.4 17.4L21.5 16.1L25.7 15.3L29.6 14.6L32.9 13.4L35.9 11.3L38.9 8.6L42.2 5.8L46.0 3.8L50.0 3.0Z"></path><path id="tiles-icon-fast-food" d="M4 11a8 6 0 0 1 16 0zM3 15h18M5 19h14a1 1 0 0 0 1-1H4a1 1 0 0 0 1 1"></path><path id="tiles-shape-coffee" d="M50.0 3.0L54.0 3.7L57.8 5.8L61.1 8.7L63.9 11.8L66.5 14.6L69.3 16.6L72.4 18.0L76.1 18.9L80.2 19.8L84.4 21.1L88.0 23.4L90.7 26.5L92.1 30.4L92.2 34.6L91.3 38.9L90.0 42.9L89.0 46.6L88.5 50.0L89.0 53.4L90.0 57.1L91.3 61.1L92.2 65.4L92.1 69.6L90.7 73.5L88.0 76.6L84.4 78.9L80.2 80.2L76.1 81.1L72.4 82.0L69.3 83.4L66.5 85.4L63.9 88.2L61.1 91.3L57.8 94.2L54.0 96.3L50.0 97.0L46.0 96.3L42.2 94.2L38.9 91.3L36.1 88.2L33.5 85.4L30.7 83.4L27.6 82.0L23.9 81.1L19.8 80.2L15.6 78.9L12.0 76.6L9.3 73.5L7.9 69.6L7.8 65.4L8.7 61.1L10.0 57.1L11.0 53.4L11.5 50.0L11.0 46.6L10.0 42.9L8.7 38.9L7.8 34.6L7.9 30.4L9.3 26.5L12.0 23.4L15.6 21.1L19.8 19.8L23.9 18.9L27.6 18.0L30.7 16.6L33.5 14.6L36.1 11.8L38.9 8.7L42.2 5.8L46.0 3.7L50.0 3.0Z"></path><path id="tiles-icon-coffee" d="M3 8h14v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5zM17 9h1a3.5 3.5 0 0 1 0 7h-1M6 2v3M10 2v3M14 2v3"></path><path id="tiles-shape-going-out" d="M50.0 3.0L54.1 3.7L57.8 5.7L61.1 8.6L63.8 12.1L66.1 15.4L68.2 18.4L70.5 20.7L73.2 22.4L76.4 23.6L80.2 24.7L84.3 26.0L88.3 27.9L91.7 30.6L94.1 34.0L95.2 37.9L95.0 42.1L93.6 46.2L91.4 50.0L88.8 53.4L86.5 56.4L84.7 59.3L83.6 62.2L83.3 65.5L83.4 69.3L83.5 73.4L83.2 77.8L82.1 82.1L80.0 85.7L76.9 88.5L73.1 90.0L68.8 90.4L64.5 89.8L60.3 88.5L56.6 87.2L53.2 86.1L50.0 85.7L46.8 86.1L43.4 87.2L39.7 88.5L35.5 89.8L31.2 90.4L26.9 90.0L23.1 88.5L20.0 85.7L17.9 82.1L16.8 77.8L16.5 73.4L16.6 69.3L16.7 65.5L16.4 62.2L15.3 59.3L13.5 56.4L11.2 53.4L8.6 50.0L6.4 46.2L5.0 42.1L4.8 37.9L5.9 34.0L8.3 30.6L11.7 27.9L15.7 26.0L19.8 24.7L23.6 23.6L26.8 22.4L29.5 20.7L31.8 18.4L33.9 15.4L36.2 12.1L38.9 8.6L42.2 5.7L45.9 3.7L50.0 3.0Z"></path><path id="tiles-icon-going-out" d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2zM13 5v2M13 17v2M13 11v2"></path><path id="tiles-shape-shopping" d="M50.0 3.0L54.1 3.4L58.0 4.7L61.6 6.6L64.9 9.1L67.8 11.9L70.3 14.8L72.7 17.6L74.9 20.3L77.3 22.7L79.7 25.1L82.4 27.3L85.2 29.7L88.1 32.2L90.9 35.1L93.4 38.4L95.3 42.0L96.6 45.9L97.0 50.0L96.6 54.1L95.3 58.0L93.4 61.6L90.9 64.9L88.1 67.8L85.2 70.3L82.4 72.7L79.7 74.9L77.3 77.3L74.9 79.7L72.7 82.4L70.3 85.2L67.8 88.1L64.9 90.9L61.6 93.4L58.0 95.3L54.1 96.6L50.0 97.0L45.9 96.6L42.0 95.3L38.4 93.4L35.1 90.9L32.2 88.1L29.7 85.2L27.3 82.4L25.1 79.7L22.7 77.3L20.3 74.9L17.6 72.7L14.8 70.3L11.9 67.8L9.1 64.9L6.6 61.6L4.7 58.0L3.4 54.1L3.0 50.0L3.4 45.9L4.7 42.0L6.6 38.4L9.1 35.1L11.9 32.2L14.8 29.7L17.6 27.3L20.3 25.1L22.7 22.7L25.1 20.3L27.3 17.6L29.7 14.8L32.2 11.9L35.1 9.1L38.4 6.6L42.0 4.7L45.9 3.4L50.0 3.0Z"></path><path id="tiles-icon-shopping" d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"></path><path id="tiles-icon-clothes" d="M8 3 2 6l2 5 3-1v11h10V10l3 1 2-5-6-3a4 4 0 0 1-8 0"></path><path id="tiles-icon-electronics" d="M7 2h10v20H7zM11 18h2"></path><path id="tiles-icon-learning" d="M12 7v14M3 5h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H3zM21 5h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"></path><path id="tiles-icon-games" d="M7 7h10a5 5 0 0 1 5 5l-1 5a2.5 2.5 0 0 1-4.5 1L15 16H9l-1.5 2A2.5 2.5 0 0 1 3 17l-1-5a5 5 0 0 1 5-5M7 10v3M5.5 11.5h3M16 11h.01M18 13h.01"></path><path id="tiles-shape-rides" d="M50.0 3.0L54.1 3.3L58.1 4.3L61.8 5.9L65.3 8.0L68.4 10.6L71.1 13.4L73.6 16.3L75.7 19.4L77.6 22.4L79.3 25.4L80.9 28.3L82.6 31.2L84.2 34.0L85.9 36.9L87.6 39.9L89.3 43.1L90.9 46.4L92.3 50.0L93.4 53.8L94.0 57.8L94.1 61.8L93.6 65.9L92.5 69.8L90.7 73.5L88.4 76.9L85.5 79.8L82.3 82.3L78.7 84.2L75.0 85.6L71.1 86.6L67.4 87.2L63.7 87.5L60.1 87.6L56.6 87.6L53.3 87.6L50.0 87.6L46.7 87.6L43.4 87.6L39.9 87.6L36.3 87.5L32.6 87.2L28.8 86.6L25.0 85.6L21.3 84.2L17.7 82.3L14.5 79.8L11.6 76.9L9.3 73.5L7.5 69.8L6.4 65.9L5.9 61.8L6.0 57.8L6.6 53.8L7.7 50.0L9.1 46.4L10.7 43.1L12.4 39.9L14.1 36.9L15.8 34.0L17.4 31.2L19.1 28.3L20.7 25.4L22.4 22.4L24.3 19.4L26.4 16.3L28.8 13.4L31.6 10.6L34.7 8.0L38.2 5.9L41.9 4.3L45.9 3.3L50.0 3.0Z"></path><path id="tiles-icon-rides" d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11M3 11h18v6H3zM6 17v2M18 17v2M7 14h.01M17 14h.01"></path><path id="tiles-shape-subscriptions" d="M50.0 3.0L54.0 4.0L57.7 6.4L61.0 8.8L64.5 10.1L68.5 10.3L72.9 10.3L76.9 11.5L79.9 14.4L81.6 18.4L82.8 22.5L84.7 25.7L87.7 28.3L91.2 30.8L94.0 34.0L95.1 37.9L94.4 42.2L93.0 46.2L92.3 50.0L93.0 53.8L94.4 57.8L95.1 62.1L94.0 66.0L91.2 69.2L87.7 71.7L84.7 74.3L82.8 77.5L81.6 81.6L79.9 85.6L76.9 88.5L72.9 89.7L68.5 89.7L64.5 89.9L61.0 91.2L57.7 93.6L54.0 96.0L50.0 97.0L46.0 96.0L42.3 93.6L39.0 91.2L35.5 89.9L31.5 89.7L27.1 89.7L23.1 88.5L20.1 85.6L18.4 81.6L17.2 77.5L15.3 74.3L12.3 71.7L8.8 69.2L6.0 66.0L4.9 62.1L5.6 57.8L7.0 53.8L7.7 50.0L7.0 46.2L5.6 42.2L4.9 37.9L6.0 34.0L8.8 30.8L12.3 28.3L15.3 25.7L17.2 22.5L18.4 18.4L20.1 14.4L23.1 11.5L27.1 10.3L31.5 10.3L35.5 10.1L39.0 8.8L42.3 6.4L46.0 4.0L50.0 3.0Z"></path><path id="tiles-icon-subscriptions" d="m17 2 4 4-4 4M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v1a4 4 0 0 1-4 4H3"></path><path id="tiles-icon-gift" d="M3 8h18v4H3zM12 8v13M5 12v9h14v-9M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"></path><path id="tiles-icon-home-goods" d="M8 3h8l3 9H5zM12 12v8M8 21h8"></path><path id="tiles-icon-personal-care" d="M6 9a3 3 0 1 0 0-6a3 3 0 0 0 0 6M6 21a3 3 0 1 0 0-6a3 3 0 0 0 0 6M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"></path><path id="tiles-icon-fitness" d="M6.5 6.5v11M17.5 6.5v11M3 9.5v5M21 9.5v5M6.5 12h11"></path><path id="tiles-icon-pets" d="M12 12c-2.8 0-5 2.6-5 5a2.5 2.5 0 0 0 3.2 2.4 6.5 6.5 0 0 1 3.6 0A2.5 2.5 0 0 0 17 17c0-2.4-2.2-5-5-5M5 9.5v1M9 5v1.5M15 5v1.5M19 9.5v1"></path><path id="tiles-icon-health" d="M12 21C5 15.5 2 12 2 8.5A5.5 5.5 0 0 1 12 5a5.5 5.5 0 0 1 10 3.5C22 12 19 15.5 12 21z"></path><path id="tiles-icon-travel" d="M22 2 11 13M22 2l-7 20-4-9-9-4z"></path><path id="tiles-icon-groceries" d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L22 7H6M8 21h.01M18 21h.01"></path><path id="tiles-icon-housing" d="m3 10 9-7 9 7v11H3zM9 21v-8h6v8"></path><path id="tiles-icon-utilities" d="M13 2 3 14h9l-1 8 10-12h-9z"></path><path id="tiles-icon-gas-and-parking" d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M4 10h10M14 13h2a2 2 0 0 1 2 2v2a1.5 1.5 0 0 0 3 0V9l-3-3"></path><path id="tiles-icon-transit" d="M5 3h14v13H5zM5 11h14M12 3v8M8 19l-2 3M18 22l-2-3M8 14h.01M16 14h.01"></path><path id="tiles-icon-everything-else" d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"></path></defs></svg>
+<button type="button" aria-pressed="false" style="position: relative; height: 66px; border-radius: var(--radius-22); padding: 8px 12px 8px 9px; transform: none; z-index: 0; background: none; color: var(--ink); box-shadow: var(--line-tile) 0 0 0 1.5px inset; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; line-height: 1.2; text-align: left;"> <span aria-hidden="true" style="position: relative; flex: none"> <svg aria-hidden="true" viewBox="0 0 100 100" style="display: block; width: 40px; height: 40px; overflow: visible"> <defs> <linearGradient id="tiles-oG12" x1="0" y1="0" x2="1" y2="1"> <stop offset="0" stop-color="#FFFFFF" stop-opacity=".6"></stop> <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop> </linearGradient> </defs> <use href="#tiles-shape-other" fill="var(--category-home-goods)"></use> <use href="#tiles-shape-other" fill="url(#tiles-oG12)"></use> <g transform="translate(23.0 23.0) scale(2.25)"> <use href="#tiles-icon-home-goods" fill="none" stroke="var(--ink)" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"></use> </g> </svg> </span> <span style="min-width: 0; flex: 1">Home goods</span> </button>
+<button type="button" aria-pressed="true" style="position: relative; height: 66px; border-radius: var(--radius-22); padding: 8px 12px 8px 9px; transform: scale(1.03); z-index: 1; background: var(--surface); color: var(--ink); box-shadow: var(--ink) 0 0 0 2.5px inset; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; line-height: 1.2; text-align: left;"> <span aria-hidden="true" style="position: relative; flex: none"> <svg aria-hidden="true" viewBox="0 0 100 100" style="display: block; width: 40px; height: 40px; overflow: visible"> <defs> <linearGradient id="tiles-oG0" x1="0" y1="0" x2="1" y2="1"> <stop offset="0" stop-color="#FFFFFF" stop-opacity=".6"></stop> <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop> </linearGradient> </defs> <use href="#tiles-shape-dining" fill="var(--category-dining)"></use> <use href="#tiles-shape-dining" fill="url(#tiles-oG0)"></use> <g transform="translate(23.0 23.0) scale(2.25)"> <use href="#tiles-icon-dining" fill="none" stroke="var(--ink)" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"></use> </g> </svg> </span> <span style="min-width: 0; flex: 1">Dining out</span> <span aria-hidden="true" style="position: absolute; top: -8px; right: -7px; width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: var(--surface); box-shadow: var(--surface) 0 0 0 2px; display: grid; place-items: center"> <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none"> <path d="M20 6 9 17l-5-5"></path> </svg> </span> </button>
+</div>
+</section>
+<section style="display:flex;flex-direction:column;gap:12px"><div><h3 style="margin:0;font-size:19px;font-weight:600;line-height:1.2">Category on the graph</h3>
+<p style="margin:2px 0 0;color:#586059;font-size:14px">44px. Tapped, it turns black</p>
+</div>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><path id="mark-shape-other" d="M50.0 3.0L54.0 3.8L57.8 5.8L61.1 8.6L64.1 11.3L67.1 13.4L70.4 14.6L74.3 15.3L78.5 16.1L82.6 17.4L86.0 19.8L88.2 23.2L89.3 27.3L89.4 31.6L89.1 35.8L89.2 39.5L90.0 42.9L91.7 46.4L93.7 50.0L95.4 54.0L96.1 58.1L95.3 62.1L93.1 65.7L89.9 68.6L86.4 71.0L83.4 73.4L81.0 76.0L79.3 79.3L77.7 83.0L75.9 86.9L73.3 90.3L69.9 92.6L65.8 93.4L61.5 93.0L57.4 91.9L53.6 90.9L50.0 90.4L46.4 90.9L42.6 91.9L38.5 93.0L34.2 93.4L30.1 92.6L26.7 90.3L24.1 86.9L22.3 83.0L20.7 79.3L19.0 76.0L16.6 73.4L13.6 71.0L10.1 68.6L6.9 65.7L4.7 62.1L3.9 58.1L4.6 54.0L6.3 50.0L8.3 46.4L10.0 42.9L10.8 39.5L10.9 35.8L10.6 31.6L10.7 27.3L11.8 23.2L14.0 19.8L17.4 17.4L21.5 16.1L25.7 15.3L29.6 14.6L32.9 13.4L35.9 11.3L38.9 8.6L42.2 5.8L46.0 3.8L50.0 3.0Z"></path><path id="mark-icon-shopping" d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"></path></defs></svg>
+<div style="display:flex;align-items:center;gap:16px"><div style="display:flex;flex-direction:column;align-items:flex-start;gap:8px"><button type="button" aria-pressed="false" aria-label="Shopping: $312.00, 79% worth it" style="position: relative; flex: none; width: 44px; height: 44px; transform: none; padding: 0px; background: none; color: var(--ink); display: grid; place-items: center; margin: 0px;"> <svg aria-hidden="true" viewBox="0 0 100 100" style="position: absolute; left: -1px; top: -1px; width: calc(100% + 2px); height: calc(100% + 2px); overflow: visible"><use href="#mark-shape-other" fill="var(--surface)" stroke="var(--worth-it-edge)" stroke-width="5" stroke-linejoin="round"></use></svg> <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; position: relative"><use href="#mark-icon-shopping"></use></svg> </button>
+<span style="color:#586059;font-size:14px;line-height:1.2">Default</span></div>
+<div style="display:flex;flex-direction:column;align-items:flex-start;gap:8px"><button type="button" aria-pressed="true" aria-label="Shopping: $312.00, 79% worth it" style="position: relative; flex: none; width: 44px; height: 44px; transform: none; padding: 0px; background: none; color: #FFFFFF; display: grid; place-items: center; margin: 0px;"> <svg aria-hidden="true" viewBox="0 0 100 100" style="position: absolute; left: -1px; top: -1px; width: calc(100% + 2px); height: calc(100% + 2px); overflow: visible"><use href="#mark-shape-other" fill="var(--ink)" stroke="var(--worth-it-edge)" stroke-width="5" stroke-linejoin="round"></use></svg> <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; position: relative"><use href="#mark-icon-shopping"></use></svg> </button>
+<span style="color:#586059;font-size:14px;line-height:1.2">Tapped</span></div>
+</div>
+</section>
+<section style="display:flex;flex-direction:column;gap:12px"><div><h3 style="margin:0;font-size:19px;font-weight:600;line-height:1.2">On a picture, light purple</h3>
+<p style="margin:2px 0 0;color:#586059;font-size:14px">Pause, Back and Skip. Black at 8%</p>
+</div>
+<div style="padding:14px 16px;border-radius:24px;background:var(--light-purple);display:flex;gap:12px;align-items:center"><button type="button" aria-label="Pause background motion" style="width: 44px; height: 44px; border-radius: 50%; background: rgb(18 20 19 / 8%); color: var(--ink); display: grid; place-items: center; flex: none"> <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"> <path d="M9 6v12M15 6v12"></path> </svg> </button>
+<button type="button" style="min-height: 44px; padding: 0 18px; border-radius: var(--radius-full); background: rgb(18 20 19 / 8%); color: var(--ink); font-weight: 600; font-size: 15px">Skip</button>
+</div>
+</section>
+<section style="display:flex;flex-direction:column;gap:12px"><div><h3 style="margin:0;font-size:19px;font-weight:600;line-height:1.2">On a picture, bright color</h3>
+<p style="margin:2px 0 0;color:#586059;font-size:14px">Back and close. White at 55%</p>
+</div>
+<div style="padding:14px 16px;border-radius:24px;background:var(--category-rides);display:flex;gap:12px;align-items:center"><button type="button" aria-label="Back to connect" style="width: 44px; height: 44px; border-radius: 50%; background: rgb(255 255 255 / 55%); color: var(--ink); display: grid; place-items: center; flex: none"> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"> <path d="m15 18-6-6 6-6"></path> </svg> </button>
+<button type="button" style="min-height: 50px; padding: 0 20px; border-radius: var(--radius-full); background: none; box-shadow: var(--ink) 0 0 0 1.5px inset; color: var(--ink); font-weight: 600">Log in with Plaid</button>
+</div>
+</section>
+<section style="display:flex;flex-direction:column;gap:12px"><div><h3 style="margin:0;font-size:19px;font-weight:600;line-height:1.2">Update my values</h3>
+<p style="margin:2px 0 0;color:#586059;font-size:14px">The large secondary. 54px tall, 20px bold, 2px black edge</p>
+</div>
+<button type="button" style="margin: 0; width: 350px; min-height: 54px; border-radius: var(--radius-full); background: none; color: var(--ink); font-weight: 700; font-size: 20px; letter-spacing: -0.01em; box-shadow: var(--ink) 0 0 0 2px inset">Update my values</button>
+</section>
+</div>
+</div>
+</section>
+<section style="display:flex;flex-direction:column;gap:18px"><h2 style="margin:0;font-size:24px;font-weight:600;letter-spacing:-.01em;line-height:1.1">Stacked buttons</h2>
+<div style="display:flex;justify-content:space-between"><div style="display:flex;gap:28px;align-items:center"><div style="display:flex;flex-direction:column;align-items:center"><button type="button" class="btn" style="font:inherit;border:0;margin:0;width:350px;min-height:54px;padding:0 20px;border-radius:99px;background:#121413;color:#FFFFFF;font-weight:600;font-size:17px">Choose my bank</button>
+<span style="height:16px;width:350px;display:flex;align-items:center;justify-content:center;background:#CFE4FF;font-size:12px;line-height:1;font-weight:600">16</span><button type="button" class="btn" style="font:inherit;border:0;margin:0;min-height:44px;padding:0 8px;background:transparent;color:#121413;font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:4px;box-shadow:0 0 0 1px #B7D3F5">Try sample data</button>
+</div>
+<div style="width:176px"><b style="display:block;font-weight:600;font-size:17px">16px above a tertiary</b><span style="color:#586059;font-size:14px;line-height:1.35">Measured from the button to the 44px tap area, so the two don’t crowd each other.</span></div>
+</div>
+<div style="display:flex;gap:28px;align-items:center"><div style="display:flex;flex-direction:column;align-items:center"><button type="button" class="btn" style="font:inherit;border:0;margin:0;width:350px;min-height:54px;padding:0 20px;border-radius:99px;background:#121413;color:#FFFFFF;font-weight:600;font-size:17px">Try again</button>
+<span style="height:10px;width:350px;display:flex;align-items:center;justify-content:center;background:#CFE4FF;font-size:12px;line-height:1;font-weight:600">10</span><button type="button" class="btn" style="font:inherit;border:0;margin:0;width:350px;min-height:50px;padding:0 20px;border-radius:99px;background:transparent;box-shadow:inset 0 0 0 1.5px #6B746E;color:#121413;font-weight:600;font-size:16px">Try sample data</button>
+</div>
+<div style="width:176px"><b style="display:block;font-weight:600;font-size:17px">10px above a secondary</b><span style="color:#586059;font-size:14px;line-height:1.35">They read as one pair of choices.</span></div>
+</div>
+</div>
+</section>
+<ul style="margin:0;padding:0 0 0 20px;font-size:16px;line-height:1.6"><li>Primary and secondary labels are four words or fewer.</li>
+<li>The last button on a screen always has 40px of space under it.</li>
+<li>Every button is at least 44px tall, and icon buttons always have a spoken label.</li>
+<li>Text contrast is at least 4.5 to 1 in every state, including disabled.</li>
+<li>The focus ring is 3px, sits 3px outside the button and shows for keyboard users.</li>
+<li>Loading keeps the button in place, changes its label and is announced as busy.</li>
+<li>With reduced motion on, the press effect changes color only.</li>
+</ul>
+</div>
+</body>
+</html>

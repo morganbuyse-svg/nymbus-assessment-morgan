@@ -5,8 +5,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { initialState } from "../domain/storage";
 import type { Action, Purchase, Rating, ReviewState } from "../domain/types";
-import { Dashboard } from "./Dashboard";
-import { NiceJobScreen } from "./NiceJobScreen";
+import { ReviewEnding } from "./ReviewEnding";
 import { ReviewScreen } from "./ReviewScreen";
 
 const mk = (id: string, i = 0): Purchase => ({
@@ -35,38 +34,22 @@ describe("reduced motion: finished states show (5.7, 8.11, 11.5)", () => {
     expect(container.querySelector(".motion-once")).toBeNull();
   });
 
-  it("nice job: finished picture, no motion-once, confetti at rest, text visible", () => {
+  it("ending: nothing is drawn, the result is announced and the ending ends", () => {
     const list = [mk("a"), mk("b", 1), mk("c", 2)];
     const state: ReviewState = {
       ...initialState(),
       ratings: { a: "worth-it", b: "worth-it", c: "worth-it" },
       review: { ids: ["a", "b", "c"], kind: "first", cursor: 3, rated: ["a", "b", "c"] },
-      niceJobPending: true,
+      ending: "first",
     };
-    const { container } = render(<NiceJobScreen state={state} dispatch={vi.fn()} purchases={list} />);
+    const dispatch = vi.fn<(a: Action) => void>();
+    const { container } = render(<ReviewEnding state={state} dispatch={dispatch} purchases={list} />);
     expect(container.querySelector(".motion-once")).toBeNull();
-    expect(container.querySelector(".badge-turn")).toBeNull();
-    expect(screen.getByTestId("nice-job-confetti").children.length).toBeGreaterThan(0);
-    expect(screen.getByText("purchases worth it to you")).toBeVisible();
-  });
-
-  it("dashboard: knob sits at the rate by inline transform, total and bars are present", () => {
-    const list = Array.from({ length: 7 }, (_, i) => mk(`p${i}`, i));
-    const ratings: Rating[] = ["worth-it", "worth-it", "not-worth-it", "worth-it", "not-worth-it"];
-    const ids = list.slice(0, 5).map((p) => p.id);
-    const state: ReviewState = {
-      ...initialState(), firstReviewDone: true,
-      ratings: Object.fromEntries(ids.map((id, i) => [id, ratings[i]])),
-      review: { ids, kind: "first", cursor: 5, rated: ids },
-    };
-    const { container } = render(<Dashboard state={state} dispatch={vi.fn<(a: Action) => void>()} purchases={list} />);
-    const knob = container.querySelector(".gauge__knob") as HTMLElement;
-    expect(knob.style.transform).toMatch(/^rotate\(\d+(\.\d+)?deg\)$/);
-    expect(container.querySelector(".dashboard__total")).not.toBeNull();
-    expect(container.querySelectorAll(".dashboard__bar-fill").length).toBeGreaterThan(0);
+    expect(screen.queryByTestId("review-ending")).toBeNull();
+    expect(dispatch).toHaveBeenCalledWith({ type: "endEnding" });
+    expect(document.querySelector("[data-ending-announcer]")?.textContent).toMatch(/3/);
   });
 });
-
 describe("reduced motion: global CSS guard", () => {
   const root = resolve(__dirname, "..");
   const css = readFileSync(resolve(root, "styles/reduced-motion.css"), "utf8");

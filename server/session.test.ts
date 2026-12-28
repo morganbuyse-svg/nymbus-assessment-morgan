@@ -24,7 +24,7 @@ describe("session store", () => {
     const removed: string[] = [];
     const store = createSessionStore(fakePlaid(async (tok) => void removed.push(tok)), () => t);
     const s = store.create()!;
-    s.connection = { accessToken: "tok", cursor: null };
+    s.connection = { accessToken: "tok", cursor: null, needsLogin: false };
     await store.sweep(t + IDLE_MS - 1);
     expect(store.get(s.id)).toBeDefined();
     await store.sweep(t + IDLE_MS);

@@ -35,37 +35,27 @@ const ratingArb: fc.Arbitrary<Rating> = fc.constantFrom("worth-it", "not-worth-i
 
 type Step =
   | { kind: "rate"; rating: Rating }
-  | { kind: "undo" | "back" | "continue" | "finish" | "later" | "close" };
+  | { kind: "back" | "done" | "endEnding" | "later" | "close" };
 const stepArb: fc.Arbitrary<Step> = fc.oneof(
   { weight: 6, arbitrary: ratingArb.map((rating): Step => ({ kind: "rate", rating })) },
   {
     weight: 4,
-    arbitrary: fc.constantFrom<Step["kind"]>("undo", "back", "continue", "finish", "later", "close").map(
+    arbitrary: fc.constantFrom<Step["kind"]>("back", "done", "endEnding", "later", "close").map(
       (kind) => ({ kind }) as Step,
     ),
   },
 );
 
-const complete = (s: ReviewState): boolean =>
-  s.review !== null && s.review.ids.every((id) => Object.prototype.hasOwnProperty.call(s.ratings, id));
 
 /** The rule from the design, written independently of the implementation. */
 function check(s: ReviewState, purchases: Purchase[], disc: Set<string>): void {
-  const eligible = selectReviewSet(purchases, s.ratings, disc, "later", 1).length > 0;
+  const eligible = selectReviewSet(purchases, s.ratings, disc, "later").length > 0;
   const result = reviewButton(s, purchases, disc);
-  if (!s.firstReviewDone && s.review === null && !eligible) {
-    expect(result.disabled).toBe(true);
-    expect(result.message).toBeUndefined();
-  } else if (s.review?.kind === "later" && !complete(s)) {
-    expect(result).toEqual({ label: "Continue review", disabled: false });
-  } else if (eligible) {
-    expect(result).toEqual({ label: "Review 5 more", disabled: false });
+  if (eligible) {
+    expect(result).toEqual({ label: "Keep rating", disabled: false });
   } else {
-    expect(result).toEqual({ label: "Review 5 more", disabled: true, message: "You're all caught up." });
+    expect(result).toEqual({ label: "Keep rating", disabled: true, message: "You're all caught up." });
   }
-  // Continue is only ever offered enabled; a message only accompanies the caught-up state.
-  if (result.label === "Continue review") expect(result.disabled).toBe(false);
-  if (result.message !== undefined) expect(result.disabled).toBe(true);
 }
 
 describe("Feature: review-and-dashboard, Property 11: Review button state", () => {
@@ -90,10 +80,9 @@ describe("Feature: review-and-dashboard, Property 11: Review button state", () =
             let action: Action | null = null;
             switch (step.kind) {
               case "rate": action = { type: "rate", rating: step.rating }; break;
-              case "undo": action = { type: "undo" }; break;
               case "back": action = { type: "back" }; break;
-              case "continue": action = { type: "continueReview" }; break;
-              case "finish": action = { type: "finishNiceJob" }; break;
+              case "done": action = { type: "done" }; break;
+              case "endEnding": action = { type: "endEnding" }; break;
               case "close": action = { type: "close" }; break;
               case "later": {
                 const ids = selectReviewSet(purchases, state.ratings, disc, "later");
@@ -133,7 +122,6 @@ describe("Feature: review-and-dashboard, Property 11: Review button state", () =
                 r.reviewKind === "none" || r.reviewIds.length === 0
                   ? null
                   : { ids: r.reviewIds, kind: r.reviewKind as "first" | "later", cursor: Math.min(r.cursor, r.reviewIds.length) },
-              niceJobPending: false,
               selectedId: null,
             };
             return { state, purchases, disc: new Set(discretionary) };
