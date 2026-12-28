@@ -144,7 +144,7 @@ Text in quotes comes from my prompts and answers in the [AI log](docs/ai-log/).
 - **Claude was my wireframing partner.** I made the product and design decisions, and Claude drew the screens and helped me turn my notes into requirements. The wireframes became [`design-reference/`](design-reference/), which Kiro builds from. The app also uses its color and motion files directly.
 - **Claude also helped with research, reviews and writing.** It helped with product and market research, checked specs and finished screens against the designs, and helped draft many of my Kiro prompts and this README.
 - **The process is logged as it happened.** Kiro hooks save my prompts, what changed, and my decisions with their reasons. If I didn't give a reason, the log says "not stated". The hooks missed a few early prompts, and the log notes where.
-- **Nothing leaves my computer without me.** Kiro runs a secret scan before it commits, and I do every push.
+- **Nothing leaves my computer without me.** Kiro runs a secret scan before it commits, and nothing is pushed until I say so.
 
 | Spec | Covers |
 |---|---|
