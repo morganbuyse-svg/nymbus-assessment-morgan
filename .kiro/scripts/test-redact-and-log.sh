@@ -12,7 +12,7 @@ trap 'rm -rf "$TMP"' EXIT
 export AI_LOG_DIR="$TMP/log"
 export AI_LOG_TRACE="$TMP/trace.log"
 export AI_LOG_STDIN_TIMEOUT=3
-LOG="$AI_LOG_DIR/$(date +%F).md"
+LOG="$AI_LOG_DIR/ai-log.md"
 
 pass=0
 fail=0
@@ -40,7 +40,7 @@ pem_end="-----END ""PRIVATE KEY-----"
 reset
 p='Please add a "budget" page, $(whoami) `ls` it'"'"'s fine & more'
 run "$p"
-if has "$p" && has '# AI log:' && ! has 'REDACTED'; then ok "clean prompt kept verbatim"; else bad "clean prompt kept verbatim"; fi
+if has "$p" && has '# AI log' && ! has 'REDACTED'; then ok "clean prompt kept verbatim"; else bad "clean prompt kept verbatim"; fi
 
 # 2. One secret per shape is redacted, text around it is kept
 for pair in "aws:$aws" "github:$gh" "sk:$sk" "jwt:$jwt" "plaid:$plaid"; do
@@ -106,18 +106,24 @@ export AI_LOG_REDACTOR=false
 run "my secret $sk"
 if has "[prompt withheld: redaction error]" && ! has "$sk" && ! has "my secret"; then ok "fails closed on redactor error"; else bad "fails closed on redactor error"; fi
 
-# 10. Entries append to the same day file
+# 10. Entries append to the one log file, each headed with its date and time
 reset
 run "first"
 run "second"
-if [ "$(grep -c '^## ' "$LOG")" -eq 2 ] && [ "$(grep -c '^# AI log:' "$LOG")" -eq 1 ]; then ok "appends to one daily file"; else bad "appends to one daily file"; fi
+if [ "$(grep -c '^## ' "$LOG")" -eq 2 ] && [ "$(grep -c '^# AI log$' "$LOG")" -eq 1 ] && [ "$(grep -c '^## [0-9]\{4\}-[0-9][0-9]-[0-9][0-9] [0-9][0-9]:[0-9][0-9] Prompt$' "$LOG")" -eq 2 ]; then ok "appends to one log file with dated headings"; else bad "appends to one log file with dated headings"; fi
+# 10b. A later day goes into the same file, not a new one
+reset
+run "today"
+sed -i.bak 's/^## \([0-9-]*\) /## 2020-01-01 /' "$LOG" && rm -f "$LOG.bak"
+run "tomorrow"
+if [ "$(ls "$AI_LOG_DIR" | wc -l | tr -d ' ')" -eq 1 ] && [ "$(grep -c '^## ' "$LOG")" -eq 2 ]; then ok "every day goes into the same file"; else bad "every day goes into the same file"; fi
 
 # 11. Stdin JSON payload (the IDE 1.x channel) is logged verbatim with chat id
 reset
 p='Fix the "gauge", it'"'"'s off by $(1) & `two`
 second line'
 run_stdin "$(json "$p")"
-if has "$p" && grep -q '^## [0-9][0-9]:[0-9][0-9] Prompt (chat 5f689216)$' "$LOG"; then ok "stdin JSON prompt logged verbatim with chat id"; else bad "stdin JSON prompt logged verbatim with chat id"; fi
+if has "$p" && grep -q '^## [0-9]\{4\}-[0-9][0-9]-[0-9][0-9] [0-9][0-9]:[0-9][0-9] Prompt (chat 5f689216)$' "$LOG"; then ok "stdin JSON prompt logged verbatim with chat id"; else bad "stdin JSON prompt logged verbatim with chat id"; fi
 
 # 12. Secrets arriving on stdin are redacted
 reset
