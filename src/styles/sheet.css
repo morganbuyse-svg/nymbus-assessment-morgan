@@ -1,0 +1,44 @@
+/* Sheet: rises from the bottom over a dark overlay. Values come from design-reference/tokens.css. */
+.sheet-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: color-mix(in srgb, var(--ink) 55%, transparent);
+}
+.sheet {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 430px;
+  max-height: 100%;
+  overflow-y: auto;
+  padding: var(--space-16) var(--space-20) var(--space-40);
+  border-radius: var(--radius-36) var(--radius-36) 0 0;
+  background: var(--surface);
+  color: var(--ink);
+  animation: sheet-rise var(--time-enter) var(--ease-settle) both;
+}
+/* Reduced motion: open straight away, no rise. */
+.sheet--static {
+  animation: none;
+}
+.sheet__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+}
+.sheet__title {
+  font: var(--heading-2);
+  letter-spacing: var(--heading-2-spacing);
+}
+@keyframes sheet-rise {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}

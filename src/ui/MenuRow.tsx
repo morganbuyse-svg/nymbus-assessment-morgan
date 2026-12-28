@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import "../styles/ui.css";
+import "../styles/menu-row-variants.css";
 
 interface MenuRowProps {
   /** Usually a Back button. Leave empty to keep the space. */
@@ -8,13 +9,20 @@ interface MenuRowProps {
   right?: ReactNode;
   /** Set on picture screens, where the row sits over the picture. */
   overPicture?: boolean;
+  /** `bright` is for a picture with a bright color behind the buttons (3.8 and 5.4 only). */
+  tone?: "default" | "bright";
+  /** Between the slots: the progress bar, with its words. */
+  children?: ReactNode;
 }
 
 /** The 56px row at the top of every screen. It keeps its space when both slots are empty. */
-export function MenuRow({ left, right, overPicture }: MenuRowProps) {
+export function MenuRow({ left, right, overPicture, tone = "default", children }: MenuRowProps) {
   return (
-    <div className={overPicture ? "menu-row menu-row--over-picture" : "menu-row"} data-part="menu-row">
+    <div className={
+        (overPicture ? "menu-row menu-row--over-picture" : "menu-row") + (tone === "bright" ? " menu-row--bright" : "")
+      } data-part="menu-row">
       <div className="menu-row__slot">{left}</div>
+      {children ? <div className="menu-row__center">{children}</div> : null}
       <div className="menu-row__slot menu-row__slot--right">{right}</div>
     </div>
   );

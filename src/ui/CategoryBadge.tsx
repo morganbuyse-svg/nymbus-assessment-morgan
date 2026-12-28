@@ -15,8 +15,8 @@ export function CategoryBadge({ category, size = 44 }: { category: string; size?
     >
       <defs>
         <linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#FFFFFF" stopOpacity=".6" />
-          <stop offset="1" stopColor="#FFFFFF" stopOpacity="0" />
+          <stop offset="0" stopOpacity=".6" style={{ stopColor: "var(--surface)" }} />
+          <stop offset="1" stopOpacity="0" style={{ stopColor: "var(--surface)" }} />
         </linearGradient>
       </defs>
       <path d={d} fill={`var(${categoryToken(category)})`} />

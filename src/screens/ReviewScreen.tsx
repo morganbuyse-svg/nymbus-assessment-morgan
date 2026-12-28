@@ -162,7 +162,7 @@ function ReviewCard({ purchase, kind, onRate, leaving, popShape, onExitEnd }: Ca
         <span className="review-card__amount">{formatMoney(purchase.amount)}</span>
         <span className="review-card__meta">
           {formatDate(purchase.date)}
-          {purchase.account ? ` · Card ${purchase.account}` : ""}
+          {/^••.{2}$/u.test(purchase.account) ? ` · Card ${purchase.account}` : ""}
         </span>
       </div>
       {current || isLeaving ? (

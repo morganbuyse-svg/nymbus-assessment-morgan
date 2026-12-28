@@ -45,8 +45,8 @@ export function contrast(a, b) {
   return (hi + 0.05) / (lo + 0.05);
 }
 
-/** Lighten a category color until ink text reaches 5 to 1. Used on the spending cards in setup. */
-export function readableUnderInk(hex, ink = "#121413") {
+/** Lighten a category color until ink text reaches 5 to 1. Used on the spending cards in setup. The caller passes the ink color (the --ink token value). */
+export function readableUnderInk(hex, ink) {
   let amount = 0;
   while (contrast(tint(hex, amount), ink) < 5 && amount < 1) amount += 0.03;
   return tint(hex, amount);
@@ -55,7 +55,7 @@ export function readableUnderInk(hex, ink = "#121413") {
 /** The soft, blurred sheen on cards and bars. Peak is its strongest white, such as 0.26. */
 export function softSheen(peak) {
   const stops = [0, 0.12, 0.4, 0.75, 1, 0.75, 0.4, 0.12, 0];
-  return `linear-gradient(112deg, ${stops.map((s, i) => `rgb(255 255 255 / ${(s * peak * 100).toFixed(1)}%) ${i * 11}%`).join(", ")})`;
+  return `linear-gradient(112deg, ${stops.map((s, i) => `color-mix(in srgb, var(--surface) ${(s * peak * 100).toFixed(1)}%, transparent) ${i * 11}%`).join(", ")})`;
 }
 
 /**

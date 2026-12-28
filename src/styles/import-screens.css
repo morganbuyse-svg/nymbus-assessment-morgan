@@ -19,7 +19,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: var(--streak), linear-gradient(rgb(255 255 255 / 20%), rgb(255 255 255 / 0%) 45%);
+  background: var(--streak), var(--gloss-top);
 }
 .import-screen__stage {
   position: absolute;
@@ -32,21 +32,8 @@
 .import-screen > .menu-row {
   z-index: 3;
 }
-.import-screen__pause {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--import-control);
-  color: var(--ink);
-  display: grid;
-  place-items: center;
-}
-.import-screen--last-week .import-screen__pause {
-  background: rgb(255 255 255 / 55%);
-}
-.import-screen__pause:focus-visible {
-  outline: 3px solid var(--ink);
-  outline-offset: 3px;
+.import-screen .pause-button {
+  background: var(--menu-button-tint);
 }
 .import-screen__body {
   position: absolute;
@@ -73,7 +60,6 @@
 .import-screen__heading {
   font: var(--heading-1);
   letter-spacing: var(--heading-1-spacing);
-  font-size: 32px;
   text-wrap: balance;
 }
 
@@ -109,7 +95,7 @@
 }
 .import-step--active .import-step__icon {
   background: var(--import-step-active);
-  box-shadow: var(--ink) 0 0 0 3px;
+  box-shadow: var(--ring-step-active);
 }
 .import-step__mark {
   position: absolute;
@@ -139,8 +125,8 @@
   border-radius: 62px;
   display: grid;
   place-items: center;
-  background: linear-gradient(112deg, rgb(255 255 255 / 0%) 26%, rgb(255 255 255 / 45%) 42%, rgb(255 255 255 / 8%) 53%, rgb(255 255 255 / 0%) 54%), linear-gradient(rgb(255 255 255 / 22%), rgb(255 255 255 / 0%) 50%), var(--picture-yellow-card);
-  box-shadow: var(--raise-card), rgb(18 20 19 / 12%) 0 -10px 0 inset;
+  background: var(--streak-small), var(--gloss-top), var(--picture-yellow-card);
+  box-shadow: var(--raise-card), var(--inset-shade);
 }
 .lock-shackle {
   position: absolute;
@@ -172,7 +158,7 @@
 }
 .lock-sticker {
   position: absolute;
-  filter: drop-shadow(rgb(18 20 19 / 28%) 0 8px 8px);
+  filter: var(--shadow-shape);
 }
 /* Finished picture: shackle down (locked), stickers out, cards gone. Also used for reduced motion. */
 .lock-sticker {
@@ -186,7 +172,7 @@
   top: 170px;
   width: 290px;
   height: 290px;
-  filter: drop-shadow(rgb(18 20 19 / 35%) 0 18px 22px);
+  filter: var(--shadow-badge);
 }
 .last-week__badge svg {
   width: 290px;
@@ -211,10 +197,11 @@
   text-align: center;
 }
 .last-week__words .import-screen__heading {
-  font-size: 26px;
+  font: var(--heading-1);
+  letter-spacing: var(--heading-1-spacing);
   color: var(--surface);
 }
 .last-week__shape {
   position: absolute;
-  filter: drop-shadow(rgb(18 20 19 / 30%) 0 8px 10px);
+  filter: var(--shadow-shape);
 }

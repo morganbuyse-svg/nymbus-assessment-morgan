@@ -19,7 +19,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: var(--streak), linear-gradient(rgb(255 255 255 / 20%), rgb(255 255 255 / 0%) 45%);
+  background: var(--streak), var(--gloss-top);
 }
 /* A 390px stage, centered, so the badge and shapes keep the design's positions on wider screens. */
 .nice-job__stage {
@@ -42,7 +42,7 @@
   width: 100%;
   height: 100%;
   overflow: visible;
-  filter: drop-shadow(rgb(18 20 19 / 35%) 0 18px 22px);
+  filter: var(--shadow-badge);
 }
 .nice-job__badge-text {
   position: absolute;
@@ -60,6 +60,7 @@
 .nice-job__badge-number {
   font: var(--number-badge);
   letter-spacing: var(--number-badge-spacing);
+  font-variant-numeric: tabular-nums;
 }
 .nice-job__badge-words {
   width: 150px;
@@ -72,7 +73,7 @@
   position: absolute;
   width: 84px;
   height: 84px;
-  filter: drop-shadow(rgb(18 20 19 / 30%) 0 8px 10px);
+  filter: var(--shadow-shape);
 }
 .nice-job__shape--1 { left: 14px; top: 104px; }
 .nice-job__shape--2 { left: 292px; top: 108px; }

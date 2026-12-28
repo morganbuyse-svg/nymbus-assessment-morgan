@@ -29,6 +29,7 @@
 .dashboard__rate-number {
   font: var(--number-hero);
   letter-spacing: var(--number-hero-spacing);
+  font-variant-numeric: tabular-nums;
 }
 .dashboard__rate-label {
   font: var(--heading-3);
@@ -68,6 +69,7 @@
 .dashboard__total-amount {
   font: var(--number-total);
   letter-spacing: var(--number-total-spacing);
+  font-variant-numeric: tabular-nums;
 }
 .dashboard__total-text {
   margin-top: 10px;

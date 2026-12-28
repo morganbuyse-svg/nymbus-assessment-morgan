@@ -14,7 +14,7 @@ export function tint(hex: string, amount: number): string {
 /** The soft, blurred sheen on cards and bars. Peak is its strongest white, such as 0.26. */
 export function softSheen(peak: number): string {
   const stops = [0, 0.12, 0.4, 0.75, 1, 0.75, 0.4, 0.12, 0];
-  const parts = stops.map((s, i) => `rgb(255 255 255 / ${(s * peak * 100).toFixed(1)}%) ${i * 11}%`);
+  const parts = stops.map((s, i) => `color-mix(in srgb, var(--surface) ${(s * peak * 100).toFixed(1)}%, transparent) ${i * 11}%`);
   return `linear-gradient(112deg, ${parts.join(", ")})`;
 }
 

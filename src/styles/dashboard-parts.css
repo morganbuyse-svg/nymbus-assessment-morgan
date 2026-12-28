@@ -1,0 +1,173 @@
+/* Banner, money cards and the All transactions card (design-reference/system/components.html and buttons.html). */
+
+/* Banner: 72px, sheen with the quieter streak, one button. */
+.banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  width: 100%;
+  height: 72px;
+  padding: 0 var(--space-16);
+  box-sizing: border-box;
+  border-radius: var(--radius-24);
+  overflow: hidden;
+  background: var(--streak-banner), var(--sheen-worth-it);
+  box-shadow: var(--raise-panel);
+  color: var(--ink);
+  text-align: left;
+  transition: transform var(--time-press) var(--ease-settle);
+}
+.banner:active {
+  transform: scale(0.98);
+}
+.banner__icon {
+  flex: none;
+}
+.banner__text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.banner__title {
+  font: var(--title-banner);
+  letter-spacing: var(--title-banner-spacing);
+  white-space: nowrap;
+}
+.banner__detail {
+  font: var(--caption);
+  white-space: nowrap;
+}
+.banner__arrow {
+  flex: none;
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--ink);
+}
+
+/* Money cards. */
+.money-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-12);
+}
+.money-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  padding: var(--space-20) var(--space-16);
+  background: var(--surface);
+  border-radius: var(--radius-24);
+  box-shadow: var(--raise-panel);
+  color: var(--ink);
+}
+.money-card__amount {
+  font: var(--number-small);
+  letter-spacing: var(--number-small-spacing);
+  font-variant-numeric: tabular-nums;
+}
+.money-card__label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  font: var(--support);
+}
+.money-card__icon {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-full);
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+}
+.money-card__icon--worth-it {
+  background: var(--streak-banner), var(--sheen-worth-it);
+}
+.money-card__icon--not-worth-it {
+  background: var(--streak-banner), var(--sheen-not-worth-it-soft);
+}
+
+/* All transactions card: white, 132px, one button. */
+.all-tx {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 132px;
+  padding: 0;
+  box-sizing: border-box;
+  border-radius: var(--radius-24);
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: var(--raise-panel);
+  color: var(--ink);
+  text-align: left;
+  transition: transform var(--time-press) var(--ease-settle);
+}
+.all-tx:active {
+  transform: scale(0.99);
+}
+.all-tx__picture {
+  position: absolute;
+  right: 0;
+  top: var(--space-4);
+}
+.all-tx__text {
+  position: absolute;
+  left: var(--space-20);
+  top: var(--space-20);
+  bottom: var(--space-16);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.all-tx__title {
+  font: var(--heading-2);
+  letter-spacing: var(--heading-2-spacing);
+}
+.all-tx__meta {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  font: var(--support);
+}
+.all-tx__arrow {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  background: var(--ink);
+  color: var(--surface);
+  display: grid;
+  place-items: center;
+}
+
+/* The three little cards hover for about 5 seconds, then stay still. Transform only. */
+@keyframes all-tx-hover {
+  25% {
+    transform: translateY(-3px);
+  }
+  75% {
+    transform: translateY(2px);
+  }
+}
+.all-tx__hover--1 {
+  animation: all-tx-hover 2.4s ease-in-out 2;
+}
+.all-tx__hover--2 {
+  animation: all-tx-hover 2.2s ease-in-out 0.4s 2;
+}
+.all-tx__hover--3 {
+  animation: all-tx-hover 2.3s ease-in-out 0.2s 2;
+}
+@media (prefers-reduced-motion: reduce) {
+  .all-tx__hover--1,
+  .all-tx__hover--2,
+  .all-tx__hover--3 {
+    animation: none;
+  }
+}

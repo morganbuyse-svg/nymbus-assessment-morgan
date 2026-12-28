@@ -72,6 +72,12 @@
   --empty-ring: #F4F6F3;            /* the ring before any ratings */
   --empty-ring-edge: #C9CFC8;
 
+  /* Color: intro pictures, added for screens 1.1 to 1.3. Text and icons on the cards are ink */
+  --card-blue: #62A8FF;         /* the blue music card on 1.1, 1.2 and 1.3 */
+  --card-lavender: #B3A1FF;     /* the lavender gift card in the ring */
+  --card-green: #009419;        /* the green subscriptions card in the ring and the bloom */
+  --badge-shade: #F4F0FF;       /* the lavender end of the white badge gradient on 1.3 */
+
   /* Sheen: the glossy finish */
   --sheen-lime: #D9F553;
   --sheen-mint: #86E6C0;
@@ -88,6 +94,14 @@
   --streak-soft: linear-gradient(112deg, rgb(255 255 255 / 0%) 28%, rgb(255 255 255 / 34%) 50%, rgb(255 255 255 / 0%) 66%); /* icons, checks and crosses */
   --streak-tint: linear-gradient(112deg, rgb(255 255 255 / 0%) 22%, rgb(255 255 255 / 80%) 40%, rgb(255 255 255 / 18%) 52%, rgb(255 255 255 / 0%) 53%); /* over a pale category tint, the top of Purchase details */
   --streak-banner: linear-gradient(118deg, rgb(255 255 255 / 0%) 28%, rgb(255 255 255 / 30%) 54%, rgb(255 255 255 / 0%) 64%); /* the Keep rating banner */
+  --menu-button-tint: rgb(18 20 19 / 8%);        /* round menu buttons (Back, Skip, Pause) over a picture */
+  --menu-button-tint-bright: rgb(255 255 255 / 55%); /* the same buttons over a bright color. Only 3.8 and 5.4 */
+  --gloss-top: linear-gradient(rgb(255 255 255 / 20%), rgb(255 255 255 / 0%) 45%); /* soft white shine over the top of a sheen shape */
+  --card-tag-fill: rgb(18 20 19 / 92%);          /* category tag on a review card */
+  --button-primary-hover: #2E3330;               /* primary button background on hover */
+  --button-primary-pressed: #4B534D;             /* primary button background while pressed */
+  --button-secondary-hover: rgb(18 20 19 / 8%);  /* secondary button fill on hover */
+  --button-secondary-pressed: rgb(18 20 19 / 16%); /* secondary button fill while pressed */
 
   /* Type: size / line height. Weight and letter spacing follow */
   --font: "Bricolage Grotesque", "Avenir Next", sans-serif;
@@ -145,6 +159,17 @@
 
   --raise-panel: 0 0 0 1px #E1E6DF, 0 10px 20px -12px rgb(18 20 19 / 24%); /* every white card, with radius-24 */
   --raise-piece: 0 0 0 1px #E1E6DF, 0 5px 10px -6px rgb(18 20 19 / 24%);   /* small white pieces, such as the values */
+  --ring-tile: inset 0 0 0 1.5px var(--line-tile);       /* outline of an unpicked choice tile */
+  --ring-tile-picked: inset 0 0 0 2.5px var(--ink);      /* outline of a picked choice tile */
+  --ring-secondary: inset 0 0 0 1.5px var(--line-strong); /* secondary button outline */
+  --ring-disabled: inset 0 0 0 1.5px var(--track);       /* disabled secondary button outline */
+  --ring-step-active: 0 0 0 3px var(--ink);              /* outline of the active import step icon */
+  --raise-card-framed: var(--raise-card), 0 0 0 4px var(--canvas); /* review card with a white frame around it */
+  --sheen-edge: inset 0 1.5px 0 rgb(255 255 255 / 60%);  /* thin light edge along the top of a review card */
+  --inset-shade: inset 0 -10px 0 rgb(18 20 19 / 12%);    /* soft shade along the bottom inside a card */
+  --shadow-badge: drop-shadow(0 18px 22px rgb(18 20 19 / 35%)); /* shadow under a white badge. Use with filter */
+  --shadow-shape: drop-shadow(0 8px 10px rgb(18 20 19 / 30%));  /* shadow under a category shape. Use with filter */
+  --shadow-sort-card: 0 12px 20px -8px rgb(18 20 19 / 50%);     /* the card being sorted in the motion demo */
 
   /* Motion: curves and lengths. The keyframes are in motion.css */
   --ease-settle: cubic-bezier(0.3, 0.8, 0.3, 1);  /* default for shapes, bars and entrances */

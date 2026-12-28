@@ -1,0 +1,51 @@
+/* Choice tile. Page: design-reference/system/components.html */
+.choice-tile {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  height: 66px;
+  padding: var(--space-8) var(--space-12) var(--space-8) var(--space-8);
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  border-radius: var(--radius-22);
+  background: none;
+  box-shadow: var(--ring-tile);
+  color: var(--ink);
+  font: var(--label);
+  text-align: left;
+  transition: transform var(--time-press) var(--ease-settle), opacity var(--time-press) var(--ease-settle);
+}
+.choice-tile--picked {
+  z-index: 1;
+  background: var(--surface);
+  box-shadow: var(--ring-tile-picked);
+  transform: scale(1.03);
+}
+/* Faded: solid fill and the quieter track outline instead of opacity. The label stays ink on fill (4.5 to 1). */
+.choice-tile--faded {
+  background: var(--fill);
+  box-shadow: var(--ring-disabled);
+}
+.choice-tile__shape {
+  flex: none;
+  display: block;
+}
+.choice-tile__label {
+  min-width: 0;
+  flex: 1;
+}
+.choice-tile__check {
+  position: absolute;
+  top: calc(var(--space-8) * -1);
+  right: calc(var(--space-8) * -1);
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--surface);
+  border-radius: var(--radius-full);
+  background: var(--ink);
+  color: var(--surface);
+  display: grid;
+  place-items: center;
+}

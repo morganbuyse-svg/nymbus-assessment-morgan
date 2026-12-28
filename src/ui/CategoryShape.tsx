@@ -23,8 +23,8 @@ export function CategoryShape({ category, size = 178 }: CategoryShapeProps) {
     >
       <defs>
         <linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#FFFFFF" stopOpacity=".95" />
-          <stop offset="1" stopColor="#FFFFFF" stopOpacity=".32" />
+          <stop offset="0" stopOpacity=".95" style={{ stopColor: "var(--surface)" }} />
+          <stop offset="1" stopOpacity=".32" style={{ stopColor: "var(--surface)" }} />
         </linearGradient>
       </defs>
       <path d={d} fill={color} />

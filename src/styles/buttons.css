@@ -1,0 +1,118 @@
+/* Button parts (task 6.1). Values come from design-reference/tokens.css.
+   Loads after components.css and refines its primary, secondary, tertiary and icon
+   buttons with the button tokens, then adds the on-color, quiet pill and large secondary. */
+
+/* Primary: hover and pressed use the button tokens */
+.button-primary:hover:not(:disabled):not([aria-busy="true"]) {
+  background: var(--button-primary-hover);
+  opacity: 1;
+}
+.button-primary:active:not(:disabled):not([aria-busy="true"]) {
+  background: var(--button-primary-pressed);
+}
+.button-primary[aria-busy="true"]:hover {
+  background: var(--ink);
+}
+
+/* Secondary: hover and pressed use the button tokens */
+.button-secondary:hover:not(:disabled):not([aria-busy="true"]) {
+  background: var(--button-secondary-hover);
+}
+.button-secondary:active:not(:disabled):not([aria-busy="true"]) {
+  background: var(--button-secondary-pressed);
+}
+
+/* Secondary on a bright card: outline and text are ink */
+.button-secondary--on-color,
+.button-secondary--on-color:disabled {
+  box-shadow: none;
+  border: 1.5px solid var(--ink);
+  color: var(--ink);
+}
+/* Disabled on a bright card: ink text stays (4.5 to 1), the outline softens to track. */
+.button-secondary--on-color:disabled {
+  border-color: var(--track);
+  color: var(--ink);
+}
+
+/* Tertiary keeps 16px (space-16) above it when it follows another button */
+.button-primary + .button-tertiary,
+.button-secondary + .button-tertiary {
+  margin-top: var(--space-16);
+}
+
+/* Quiet pill: Leave out, Done, Skip */
+.quiet-pill {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  min-height: 44px;
+  padding: 0 var(--space-20);
+  border-radius: var(--radius-full);
+  background: var(--fill);
+  color: var(--ink);
+  font: var(--label);
+  letter-spacing: inherit;
+  white-space: nowrap;
+  transition: transform var(--time-press) var(--ease-settle);
+}
+.quiet-pill:hover:not(:disabled) {
+  background: var(--line);
+}
+.quiet-pill:active:not(:disabled) {
+  background: var(--track);
+  transform: scale(0.98);
+}
+.quiet-pill:disabled {
+  color: var(--ink-muted);
+}
+.quiet-pill:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* Large secondary: the one "Update my values" button */
+.button-large-secondary {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 54px;
+  padding: 0 var(--space-20);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-full);
+  background: none;
+  color: var(--ink);
+  font: 700 20px/1.35 var(--font);
+  letter-spacing: var(--heading-2-spacing);
+  transition: transform var(--time-press) var(--ease-settle);
+}
+.button-large-secondary:hover:not(:disabled) {
+  background: var(--button-secondary-hover);
+}
+.button-large-secondary:active:not(:disabled) {
+  background: var(--button-secondary-pressed);
+  transform: scale(0.98);
+}
+.button-large-secondary:disabled {
+  border-color: var(--track);
+  color: var(--ink-muted);
+}
+.button-large-secondary:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quiet-pill,
+  .button-large-secondary {
+    transition: none;
+  }
+  .quiet-pill:active:not(:disabled),
+  .button-large-secondary:active:not(:disabled) {
+    transform: none;
+  }
+}

@@ -94,7 +94,7 @@ describe("Settings flow inside App", () => {
     await user.click(screen.getByRole("button", { name: "Start over" }));
     expect(screen.getByRole("heading", { name: "Delete everything?" })).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Yes, delete my data" }));
-    expect(await screen.findByTestId("setup-screen-01")).toBeInTheDocument();
+    expect(await screen.findByTestId("setup-screen-1.1")).toBeInTheDocument();
     expect(loadSetup()).toEqual(emptySetup());
     expect(deserialize(window.localStorage.getItem(STORAGE_KEY)).ratings).toEqual({});
     expect(window.localStorage.getItem("elsewhere")).toBe("keep");
@@ -133,7 +133,7 @@ describe("Settings flow inside App", () => {
     });
     await user.click(screen.getByRole("button", { name: "Yes, delete my data" }));
     await waitFor(() => expect(screen.getByText(DEVICE_FAILED)).toBeInTheDocument());
-    expect(screen.queryByTestId("setup-screen-01")).toBeNull();
+    expect(screen.queryByTestId("setup-screen-1.1")).toBeNull();
     remove.mockRestore();
   });
 });

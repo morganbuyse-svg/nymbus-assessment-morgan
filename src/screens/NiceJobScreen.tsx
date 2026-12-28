@@ -130,9 +130,9 @@ export function NiceJobScreen({ state, dispatch, purchases }: NiceJobScreenProps
             <svg viewBox="0 0 200 200">
               <defs>
                 <linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="1">
-                  <stop offset=".3" stopColor="#FFFFFF" stopOpacity="0" />
-                  <stop offset=".45" stopColor="#FFFFFF" stopOpacity=".6" />
-                  <stop offset=".6" stopColor="#FFFFFF" stopOpacity="0" />
+                  <stop offset=".3" stopOpacity="0" style={{ stopColor: "var(--surface)" }} />
+                  <stop offset=".45" stopOpacity=".6" style={{ stopColor: "var(--surface)" }} />
+                  <stop offset=".6" stopOpacity="0" style={{ stopColor: "var(--surface)" }} />
                 </linearGradient>
               </defs>
               <path d={BADGE_PATH} fill="var(--worth-it)" />

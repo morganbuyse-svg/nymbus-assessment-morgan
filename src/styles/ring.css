@@ -1,0 +1,91 @@
+/* Ring. Page: design-reference/system/components.html. Flat: no shadow anywhere on it. */
+.ring {
+  position: relative;
+  width: 316px;
+  height: 316px;
+  margin: 0 auto;
+  flex: none;
+  border-radius: 50%;
+}
+.ring__inner {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  width: 296px;
+  height: 296px;
+}
+.ring__svg {
+  display: block;
+  overflow: visible;
+}
+.ring__middle {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+}
+.ring__big {
+  display: block;
+  font: var(--number-hero);
+  letter-spacing: var(--number-hero-spacing);
+  font-variant-numeric: tabular-nums;
+}
+.ring__big--money {
+  font: var(--number-chart);
+  letter-spacing: var(--number-chart-spacing);
+  font-variant-numeric: tabular-nums;
+}
+.ring__name {
+  display: block;
+  margin-top: var(--space-4);
+  font: var(--heading-3);
+}
+.ring__note {
+  margin-top: var(--space-4);
+  font: var(--caption);
+  color: var(--ink-muted);
+}
+.ring__empty-title {
+  font: var(--heading-section);
+  letter-spacing: var(--heading-section-spacing);
+}
+.ring__empty-note {
+  margin-top: var(--space-8);
+  font: var(--support);
+  color: var(--ink-muted);
+}
+.ring__icons {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ring__icon {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+  padding: 0;
+  display: grid;
+  place-items: center;
+  background: none;
+  color: var(--ink);
+}
+.ring__icon--picked {
+  color: var(--surface);
+}
+.ring__badge {
+  position: absolute;
+  left: -1px;
+  top: -1px;
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
+  overflow: visible;
+}
+.ring__glyph {
+  position: relative;
+  flex: none;
+}

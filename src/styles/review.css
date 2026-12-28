@@ -56,7 +56,7 @@
   color: var(--surface);
 }
 .review-card--current {
-  box-shadow: var(--raise-card), var(--canvas) 0 0 0 4px;
+  box-shadow: var(--raise-card-framed);
 }
 .review-card--current {
   touch-action: none;
@@ -113,8 +113,8 @@
   inset: 0;
   pointer-events: none;
   border-radius: var(--radius-32);
-  background: var(--streak), linear-gradient(rgb(255 255 255 / 20%), rgb(255 255 255 / 0%) 40%);
-  box-shadow: rgb(255 255 255 / 60%) 0 1.5px 0 inset;
+  background: var(--streak), var(--gloss-top);
+  box-shadow: var(--sheen-edge);
 }
 .review-card__shape {
   position: absolute;
@@ -135,7 +135,7 @@
   min-height: 44px;
   padding: 0 16px;
   border-radius: var(--radius-full);
-  background: rgb(18 20 19 / 92%);
+  background: var(--card-tag-fill);
   color: var(--surface);
   font: var(--label);
 }
@@ -154,6 +154,7 @@
 .review-card__amount {
   font: var(--number-card);
   letter-spacing: var(--number-card-spacing);
+  font-variant-numeric: tabular-nums;
 }
 .review-card__meta {
   margin-top: 6px;
@@ -265,7 +266,7 @@
   inset: 600px 60px 400px;
 }
 .review-card--leaving {
-  box-shadow: var(--raise-card), var(--canvas) 0 0 0 4px;
+  box-shadow: var(--raise-card-framed);
 }
 .review-card--exiting {
   animation: review-card-exit var(--time-exit) var(--ease-exit) both;

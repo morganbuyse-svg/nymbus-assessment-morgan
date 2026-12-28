@@ -1,5 +1,5 @@
-import { createContext, useContext, useEffect, useRef, type KeyboardEvent as ReactKeyboardEvent } from "react";
-import { CrossIcon } from "../ui/icons";
+import { createContext, useContext } from "react";
+import { Sheet } from "../ui/Sheet";
 import "../styles/components.css";
 import "../styles/settings-sheet.css";
 
@@ -31,71 +31,19 @@ const ROWS: readonly { choice: SettingsChoice; label: string }[] = [
   { choice: "start-over", label: "Start over" },
 ];
 
-const FOCUSABLE = "button:not(:disabled), [href], input:not(:disabled), [tabindex]:not([tabindex='-1'])";
-
-/**
- * The Settings sheet: rises from the bottom over a dark overlay. Focus moves in on open, stays
- * inside while open, and goes back to whatever opened it on close.
- */
+/** The Settings sheet, built on the shared Sheet. */
 export function SettingsSheet({ onChoose, onClose }: SettingsSheetProps) {
-  const sheetRef = useRef<HTMLDivElement>(null);
-  const closeRef = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    closeRef.current?.focus();
-    return () => {
-      if (opener?.isConnected) opener.focus();
-    };
-  }, []);
-
-  const onKeyDown = (e: ReactKeyboardEvent<HTMLDivElement>) => {
-    if (e.key === "Escape") {
-      e.stopPropagation();
-      onClose();
-      return;
-    }
-    if (e.key !== "Tab") return;
-    const items = Array.from(sheetRef.current?.querySelectorAll<HTMLElement>(FOCUSABLE) ?? []);
-    if (items.length === 0) return;
-    const first = items[0];
-    const last = items[items.length - 1];
-    const active = document.activeElement;
-    if (e.shiftKey && (active === first || !sheetRef.current?.contains(active))) {
-      e.preventDefault();
-      last.focus();
-    } else if (!e.shiftKey && (active === last || !sheetRef.current?.contains(active))) {
-      e.preventDefault();
-      first.focus();
-    }
-  };
-
   return (
-    <div className="settings-overlay" data-testid="settings-overlay" onKeyDown={onKeyDown}>
-      <div
-        className="settings-sheet"
-        ref={sheetRef}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="settings-sheet-title"
-        data-testid="settings-sheet"
-      >
-        <div className="settings-sheet__head">
-          <h2 id="settings-sheet-title">Settings</h2>
-          <button type="button" className="icon-button" aria-label="Close" ref={closeRef} onClick={onClose}>
-            <CrossIcon size={20} />
-          </button>
-        </div>
-        <ul className="settings-sheet__rows">
-          {ROWS.map(({ choice, label }) => (
-            <li key={choice}>
-              <button type="button" className="settings-sheet__row" onClick={() => onChoose(choice)}>
-                {label}
-              </button>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
+    <Sheet title="Settings" onClose={onClose}>
+      <ul className="settings-sheet__rows">
+        {ROWS.map(({ choice, label }) => (
+          <li key={choice}>
+            <button type="button" className="settings-sheet__row" onClick={() => onChoose(choice)}>
+              {label}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </Sheet>
   );
 }

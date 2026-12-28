@@ -24,7 +24,6 @@
   pointer-events: none;
 }
 .gauge__piece {
-  filter: drop-shadow(0 5px 5px rgb(18 20 19 / 16%));
 }
 .gauge__knob {
   transform-origin: 150px 150px;
@@ -48,6 +47,7 @@
   display: block;
   font: var(--number-hero);
   letter-spacing: var(--number-hero-spacing);
+  font-variant-numeric: tabular-nums;
 }
 .gauge__rate-label {
   display: block;

@@ -69,6 +69,7 @@
 .purchase-details__amount {
   margin-top: 2px;
   font: var(--support);
+  font-variant-numeric: tabular-nums;
   color: var(--ink-muted);
 }
 .purchase-details__mark {

@@ -44,7 +44,7 @@
 }
 .settings-sheet__row:focus-visible {
   outline: 3px solid var(--ink);
-  outline-offset: -3px;
+  outline-offset: 3px;
   border-radius: var(--radius-14);
 }
 @keyframes settings-sheet-rise {

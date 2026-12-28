@@ -29,7 +29,7 @@ describe("App shell routing", () => {
   it("opens screen 01 for a new person, with no tab bar", async () => {
     stubServer({ "/api/config": () => json({ bankAvailable: false }) });
     render(<App launcher={new FakeLauncher()} />);
-    expect(await screen.findByTestId("setup-screen-01")).toBeInTheDocument();
+    expect(await screen.findByTestId("setup-screen-1.1")).toBeInTheDocument();
     expect(screen.queryByRole("navigation")).toBeNull();
   });
 
@@ -38,7 +38,7 @@ describe("App shell routing", () => {
     window.localStorage.setItem(STORAGE_KEY, serialize({ ...initialState(), ratings: { p1: "worth-it" } }));
     stubServer({ "/api/config": () => json({ bankAvailable: false }) });
     render(<App launcher={new FakeLauncher()} />);
-    expect(await screen.findByTestId("setup-screen-01")).toBeInTheDocument();
+    expect(await screen.findByTestId("setup-screen-1.1")).toBeInTheDocument();
     expect(screen.queryByText(/error/i)).toBeNull();
     expect(deserialize(window.localStorage.getItem(STORAGE_KEY)).ratings).toEqual({ p1: "worth-it" });
   });

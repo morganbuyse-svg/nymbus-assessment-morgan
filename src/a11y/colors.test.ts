@@ -1,19 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-
-/** Ported from design-reference/helpers.js. */
-const channels = (hex: string): number[] => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
-function luminance(hex: string): number {
-  const [r, g, b] = channels(hex).map((c) => {
-    const v = c / 255;
-    return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
-  });
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-}
-function contrast(a: string, b: string): number {
-  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
-  return (hi + 0.05) / (lo + 0.05);
-}
+import { channels, contrast } from "../design-system/checks/contrast";
 
 function hsl(hex: string): { h: number; s: number; l: number } {
   const [r, g, b] = channels(hex).map((c) => c / 255);
@@ -44,9 +31,16 @@ const hex = (name: string): string => {
 };
 
 describe("tokens.css parsing", () => {
-  it("finds the tokens and the two white-text categories", () => {
+  it("finds the tokens and the six white-text categories named in design-system.md", () => {
     expect(tokens.size).toBeGreaterThan(30);
-    expect([...whiteTextTokens].sort()).toEqual(["--category-subscriptions", "--category-utilities"]);
+    expect([...whiteTextTokens].sort()).toEqual([
+      "--category-clothes",
+      "--category-gas-and-parking",
+      "--category-gifts",
+      "--category-home-goods",
+      "--category-pets",
+      "--category-subscriptions",
+    ]);
   });
 });
 

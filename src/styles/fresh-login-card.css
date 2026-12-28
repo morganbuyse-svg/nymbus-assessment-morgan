@@ -1,0 +1,37 @@
+/* Fresh login card. Page: design-reference/system/components.html, section "Fresh login card". */
+.fresh-login-card {
+  position: relative;
+  overflow: hidden;
+  flex: none;
+  box-sizing: border-box;
+  margin: 0;
+  padding: var(--space-16);
+  border-radius: var(--radius-26);
+  background: var(--category-rides);
+  color: var(--ink);
+}
+.fresh-login-card__sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--streak), var(--gloss-top);
+}
+.fresh-login-card__picture {
+  position: absolute;
+  right: calc(-1 * var(--space-16));
+  top: 0;
+  width: 128px;
+  height: 150px;
+}
+.fresh-login-card__body {
+  position: relative;
+  width: 226px;
+}
+.fresh-login-card__title {
+  font: var(--title-banner);
+  letter-spacing: var(--title-banner-spacing);
+}
+.fresh-login-card__text {
+  margin: var(--space-8) 0 var(--space-16);
+  font: var(--support);
+}

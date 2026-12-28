@@ -1,4 +1,4 @@
-import { useMemo, type CSSProperties, type Dispatch } from "react";
+import { useEffect, useMemo, useRef, type CSSProperties, type Dispatch } from "react";
 import { categoryToken } from "../domain/categories";
 import { dashboardMode, reviewButton } from "../domain/screen";
 import { selectReviewSet } from "../domain/selectReviewSet";
@@ -51,9 +51,15 @@ export function Dashboard({ state, dispatch, purchases, discretionary, onChangeS
     }
   };
 
+  // Back from a review lands here with a review still open: return focus to the button that opened it (7.4).
+  const reviewButtonRef = useRef<HTMLButtonElement>(null);
+  const cameBack = button.label === "Continue review";
+  useEffect(() => {
+    if (cameBack) reviewButtonRef.current?.focus();
+  }, [cameBack]);
   const reviewControls = (
     <>
-      <button type="button" className="button-primary" disabled={button.disabled} onClick={onReview}>
+      <button type="button" className="button-primary" ref={reviewButtonRef} disabled={button.disabled} onClick={onReview}>
         {button.label}
       </button>
       {button.message && <p className="dashboard__message">{button.message}</p>}

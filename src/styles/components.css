@@ -50,7 +50,7 @@
   padding: 0 var(--space-20);
   border-radius: var(--radius-full);
   background: none;
-  box-shadow: inset 0 0 0 1.5px var(--line-strong);
+  box-shadow: var(--ring-secondary);
   color: var(--ink);
   font: 600 16px/1.35 var(--font);
 }
@@ -62,7 +62,7 @@
   background: var(--line);
 }
 .button-secondary:disabled {
-  box-shadow: inset 0 0 0 1.5px var(--track);
+  box-shadow: var(--ring-disabled);
   color: var(--ink-muted);
 }
 
@@ -108,7 +108,6 @@
 }
 .icon-button:disabled {
   color: var(--ink-muted);
-  opacity: 0.6;
 }
 
 /* Loading (primary and secondary): the label changes and aria-busy is set. */

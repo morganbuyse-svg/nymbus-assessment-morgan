@@ -1,0 +1,50 @@
+/* White badge. Built from design-reference/system/components.html ("White badge"). Values come from design-reference/tokens.css. */
+.white-badge {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 290px;
+  height: 290px;
+  flex: none;
+  text-align: center;
+  color: var(--ink);
+}
+.white-badge__shape {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: var(--shadow-badge);
+}
+.white-badge__text {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 240px;
+  height: 180px;
+}
+.white-badge__number {
+  font: var(--number-badge);
+  letter-spacing: var(--number-badge-spacing);
+  font-variant-numeric: tabular-nums;
+}
+.white-badge__words {
+  width: 140px;
+  margin-top: var(--space-12);
+  font: var(--title-banner);
+  letter-spacing: var(--title-banner-spacing);
+  text-wrap: balance;
+}
+.white-badge__icon {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
