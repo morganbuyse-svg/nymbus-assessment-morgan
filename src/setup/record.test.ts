@@ -1,6 +1,8 @@
 import { describe, it, expect } from "vitest";
 import * as fc from "fast-check";
-import { deserializeSetup, serializeSetup, emptySetup, type SetupRecord } from "./record";
+import { deserializeSetup, serializeSetup, emptySetup, startOverIfUnfinished, type SetupRecord } from "./record";
+import { startScreen } from "./route";
+import { initialState } from "../domain/storage";
 
 const recordArb: fc.Arbitrary<SetupRecord> = fc.record({
   version: fc.constant(1 as const),
@@ -106,5 +108,24 @@ describe("Feature: getting-started, Property 2: Setup record round trip and robu
       { numRuns: 100 },
     );
     expect(deserializeSetup(null)).toEqual(emptySetup());
+  });
+});
+describe("Feature: onboarding, Property 9: An unfinished onboarding starts over, and a finished one is left alone", () => {
+  /** **Validates: Requirements 10.6, 10.7** */
+  it("leaves a finished record alone and clears an unfinished one, keeping everything else", () => {
+    fc.assert(
+      fc.property(recordArb, (rec) => {
+        const out = startOverIfUnfinished(rec);
+        if (rec.spendingTypes.length > 0 && rec.values.length > 0) {
+          expect(out).toEqual(rec);
+        } else {
+          expect(out).toEqual({ ...rec, introDone: false, spendingTypes: [], values: [] });
+          expect(out.motionPaused).toBe(rec.motionPaused);
+          expect(startScreen(out, initialState(), { available: false })).toBe("1.1");
+        }
+        expect(startOverIfUnfinished(out)).toEqual(out);
+      }),
+      { numRuns: 100 },
+    );
   });
 });

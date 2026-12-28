@@ -18,7 +18,8 @@ import { ImportRunner } from "./setup/importRunner";
 import { initialImportState, type ImportEvent, type ImportState } from "./setup/importMachine";
 import { noSourceNotice, resolveNoSource, type NoSourceNotice } from "./setup/noSource";
 import { problemContent } from "./setup/problems";
-import { loadSetup, saveSetup, type SetupRecord } from "./setup/record";
+import { loadSetup, saveSetup, startOverIfUnfinished, type SetupRecord } from "./setup/record";
+import { resetOnboardingMemory } from "./setup/visitPicks";
 import { startScreen } from "./setup/route";
 import { firstReviewStarted } from "./setup/settings";
 import { discretionaryFromSetup } from "./setup/spendingTypes";
@@ -52,7 +53,10 @@ function useBankAvailable(): boolean {
 /** Remounting the app on a reset gives a person with no saved data: screen 01. */
 export function App(props: AppProps = {}) {
   const [visit, setVisit] = useState(0);
-  const reset = useCallback(() => setVisit((n) => n + 1), []);
+  const reset = useCallback(() => {
+    resetOnboardingMemory();
+    setVisit((n) => n + 1);
+  }, []);
   return (
     <ResetAppContext.Provider value={reset}>
       <AppBody key={visit} {...props} firstReviewOpen={visit === 0 ? props.firstReviewOpen : false} />
@@ -62,7 +66,16 @@ export function App(props: AppProps = {}) {
 
 function AppBody({ launcher = realLauncher, firstReviewOpen = false }: AppProps) {
   // A missing or damaged record loads as the empty record, which opens screen 01.
-  const [record, setRecordState] = useState<SetupRecord>(loadSetup);
+  // An onboarding left unfinished starts over, once, on the record that loads (Requirement 10.6).
+  const [record, setRecordState] = useState<SetupRecord>(() => {
+    const loaded = loadSetup();
+    const checked = startOverIfUnfinished(loaded);
+    if (checked !== loaded) {
+      resetOnboardingMemory();
+      saveSetup(checked);
+    }
+    return checked;
+  });
   const recordRef = useRef(record);
   const updateRecord = useCallback((update: (r: SetupRecord) => SetupRecord) => {
     const next = update(recordRef.current);

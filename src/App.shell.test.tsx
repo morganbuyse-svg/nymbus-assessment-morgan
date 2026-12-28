@@ -44,8 +44,19 @@ describe("App shell routing", () => {
   });
 
   it.each([
-    ["2.1", { introDone: true }],
-    ["2.2", { introDone: true, spendingTypes: ["coffee"] }],
+    ["left on 2.1", { introDone: true }],
+    ["left on 2.2", { introDone: true, spendingTypes: ["coffee"] }],
+  ])("starts over at 1.1 when onboarding was %s, and keeps the pause choice", async (_name, patch) => {
+    saveSetup({ ...emptySetup(), ...patch, motionPaused: true });
+    stubServer({
+      "/api/config": () => json({ bankAvailable: false }),
+      "/api/purchases": () => json({ purchases: [] }),
+    });
+    render(<App launcher={new FakeLauncher()} />);
+    expect(await screen.findByTestId("setup-screen-1.1")).toBeInTheDocument();
+    expect(loadSetup()).toMatchObject({ introDone: false, spendingTypes: [], values: [], motionPaused: true });
+  });
+  it.each([
     ["07", { introDone: true, values: ["a"], spendingTypes: ["coffee"] }],
     ["09", { ...finished }],
   ])("opens screen %s from the record", async (id, patch) => {
