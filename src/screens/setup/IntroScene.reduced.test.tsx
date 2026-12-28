@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { useState } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { clearArrival, peekArrivalFromLaunch } from "../../setup/arrival";
 import { emptySetup, type SetupRecord } from "../../setup/record";
 import { INTRO_COPY } from "./introCopy";
 import { SETUP_SCREENS } from "./registry";
@@ -66,6 +67,7 @@ describe("Intro screens with reduced motion", () => {
   });
 
   it("Let’s go opens 2.1 at once, with no Launch and no timers", () => {
+    clearArrival();
     controlReduced(true);
     vi.useFakeTimers();
     const navigate = vi.fn();
@@ -80,6 +82,7 @@ describe("Intro screens with reduced motion", () => {
     expect(navigate).toHaveBeenCalledWith("2.1");
     expect(last.introDone).toBe(true);
     expect(container.querySelector(".is-launching")).toBeNull();
+    expect(peekArrivalFromLaunch()).toBe(false); // no Launch ran, so 2.1 has no opening motion
     expect(screen.getByRole("button", { name: "Let’s go" })).not.toHaveAttribute("aria-busy", "true");
   });
 

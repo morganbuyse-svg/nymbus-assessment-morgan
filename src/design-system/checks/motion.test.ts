@@ -100,6 +100,21 @@ describe("intro animations (welcome-and-introduction requirement 3.8)", () => {
   });
 });
 
+describe("onboarding animations (onboarding requirement 9.3)", () => {
+  const scanned = () => cssFiles.map(read).join("\n");
+  it("has keyframes for circle-reveal and tile-rise, and neither uses a property other than transform, opacity or the one clip-path", () => {
+    for (const name of ["circle-reveal", "tile-rise"]) expect(scanned()).toMatch(new RegExp(`@keyframes\\s+${name}\\b`));
+    expect(motionViolations(read("design-reference/motion.css")).filter((v) => /circle-reveal|tile-rise/.test(v.keyframes))).toEqual([]);
+  });
+  it("the tile growth and the tile rise take their length and curve from tokens", () => {
+    const tile = read("src/styles/choice-tile.css");
+    expect(tile).toMatch(/transition:\s*transform var\(--time-tile-grow\) var\(--ease-tile-grow\)/);
+    expect(read("src/screens/setup/onboarding.css")).toMatch(/animation:\s*tile-rise var\(--time-tile-rise\) var\(--ease-tile-rise\)/);
+    for (const name of ["--time-tile-grow", "--ease-tile-grow", "--time-tile-rise", "--ease-tile-rise"]) {
+      expect(tokens).toContain(`${name}:`);
+    }
+  });
+});
 describe("reduced motion", () => {
   const guard = read("src/styles/reduced-motion.css");
 
