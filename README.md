@@ -11,7 +11,7 @@ A personal finance app that asks one question about each purchase: **was it wort
 
 *These are the designs the app is built to match.*
 
-- **Live demo:** https://nymbus-assessment-morgan-production.up.railway.app. Choose **Try sample data**, or connect a test bank with the logins in [With a Plaid test bank](#with-a-plaid-test-bank).
+- **Live demo:** https://nymbus-assessment-morgan-production.up.railway.app. Choose **Try sample data**, or connect First Platypus Bank as Plaid's test user, `user_yuppie`, with the password `pass_good`. The [full steps](#with-a-plaid-test-bank) are below.
 - **See how it was made:** the specs are in [`.kiro/specs/`](.kiro/specs/), and my prompts and decisions are in [`docs/ai-log/`](docs/ai-log/)
 
 ## The problem, and who it's for
