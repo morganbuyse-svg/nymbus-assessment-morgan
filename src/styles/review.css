@@ -86,6 +86,10 @@
   margin-top: var(--space-8);
   transition: opacity var(--time-press);
 }
+/* Following a drag down: the tiles and the pill fade with it, so they have no delay of their own. */
+.review__controls--following {
+  transition: none;
+}
 .review__controls--hidden {
   opacity: 0;
   pointer-events: none;
@@ -133,19 +137,12 @@
   animation: practice-button-left 4.2s cubic-bezier(0.45, 0, 0.25, 1) 0.5s both;
 }
 /* The rated card leaves toward its choice. It sits above the next card and never takes touches. */
+.review-shredder,
 .review-leaving {
   position: absolute;
   inset: 0;
   z-index: 2;
   pointer-events: none;
-}
-.review-leaving__mask {
-  position: absolute;
-  inset: -600px -60px -400px;
-}
-.review-leaving__inner {
-  position: absolute;
-  inset: 600px 60px 400px;
 }
 .review-card--leaving {
   box-shadow: var(--raise-card-framed);
@@ -162,7 +159,7 @@
     opacity: 0;
   }
 }
-/* The slits and the ground under the shredder (4.5 page). The ground has no token of its own: menu-button-tint is the nearest. */
+/* The slits and the ground under the shredder (4.5 page). While the card is dragged down, --open runs 0 to 1: the cuts widen and fade in. */
 .review-leaving__slits {
   position: absolute;
   left: 0;
@@ -171,6 +168,12 @@
   aspect-ratio: 350 / 230;
   overflow: visible;
   fill: var(--surface);
+  opacity: var(--open, 1);
+}
+.review-leaving__slits path {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scaleX(var(--open, 1));
 }
 .review-leaving__ground {
   position: absolute;
@@ -179,7 +182,8 @@
   top: calc(100% + 18px);
   height: 10px;
   border-radius: 50%;
-  background: var(--menu-button-tint);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--ink) 20%, transparent), transparent);
+  opacity: var(--open, 1);
 }
 /* Clippings pop up from the bottom edge of the card area and fall. */
 .review-clippings {
@@ -227,6 +231,7 @@
   .review-clipping {
     animation: none !important;
   }
+  .review-shredder,
   .review-leaving,
   .review-clippings {
     display: none;

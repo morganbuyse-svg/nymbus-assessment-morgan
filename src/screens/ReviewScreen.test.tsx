@@ -280,6 +280,32 @@ describe("dragging the card", () => {
     expect(screen.getByTestId("review-grey").style.opacity).toBe("1");
   });
 
+  it("fades the tiles and the pill and opens the cuts over the first 70px down, before the card is let go", () => {
+    render(<Harness start={startState()} />);
+    const card = screen.getByRole("group");
+    const controls = screen.getByRole("button", { name: "Leave out" }).closest(".review__controls") as HTMLElement;
+    expect(screen.queryByTestId("review-shredder")).toBeNull();
+    expect(controls.style.opacity).toBe("");
+    fireEvent.pointerDown(card, { pointerId: 1, clientX: 100, clientY: 100, button: 0 });
+    fireEvent.pointerMove(card, { pointerId: 1, clientX: 100, clientY: 135 });
+    expect(Number(controls.style.opacity)).toBeCloseTo(0.5, 5);
+    expect(Number(within(screen.getByTestId("review-shredder")).getByTestId("review-slits").style.getPropertyValue("--open"))).toBeCloseTo(0.5, 5);
+    fireEvent.pointerMove(card, { pointerId: 1, clientX: 100, clientY: 170 });
+    expect(controls.style.opacity).toBe("0");
+    expect(within(screen.getByTestId("review-shredder")).getByTestId("review-slits").style.getPropertyValue("--open")).toBe("1");
+    fireEvent.pointerMove(card, { pointerId: 1, clientX: 100, clientY: 130 });
+    fireEvent.pointerUp(card, { pointerId: 1, clientX: 100, clientY: 130 });
+    expect(controls.style.opacity).toBe("");
+    expect(screen.queryByTestId("review-shredder")).toBeNull();
+  });
+  it("sideways drags leave the tiles and the cuts alone", () => {
+    render(<Harness start={startState()} />);
+    const card = screen.getByRole("group");
+    fireEvent.pointerDown(card, { pointerId: 1, clientX: 100, clientY: 100, button: 0 });
+    fireEvent.pointerMove(card, { pointerId: 1, clientX: 180, clientY: 120 });
+    expect(screen.queryByTestId("review-shredder")).toBeNull();
+    expect(screen.getByRole("button", { name: "Leave out" }).closest<HTMLElement>(".review__controls")!.style.opacity).toBe("");
+  });
   it("the card tilts one degree for every 18px, and the shape follows shapeTransform", () => {
     render(<Harness start={startState()} />);
     const card = screen.getByRole("group");
@@ -325,12 +351,16 @@ describe("leaving", () => {
     expect(screen.queryByTestId("review-leaving")).toBeNull();
   });
 
-  it("feeds a left-out card through the shred mask as a grey card with 14 clippings, and removes both on the fallback timer", () => {
+  it("feeds a left-out card through the slits, with no mask, as a grey card with 14 clippings, and removes both on the fallback timer", () => {
     vi.useFakeTimers();
     render(<Harness start={startState()} />);
     fireEvent.click(screen.getByRole("button", { name: "Leave out" }));
     const leaving = screen.getByTestId("review-leaving");
-    expect(leaving.querySelector(".shred-mask .review-card--shredding")).not.toBeNull();
+    expect(leaving.querySelector(".review-card--shredding")).not.toBeNull();
+    expect(leaving.querySelector(".shred-mask, .review-leaving__mask")).toBeNull();
+    expect(leaving.querySelectorAll(".review-leaving__slits path")).toHaveLength(10);
+    expect(within(leaving).getByTestId("review-slits").style.getPropertyValue("--open")).toBe("1");
+    expect(leaving.querySelector(".review-leaving__ground")).not.toBeNull();
     expect(within(leaving).getByTestId("review-grey").style.opacity).toBe("1");
     expect(screen.getByTestId("review-clippings").children).toHaveLength(14);
     act(() => {

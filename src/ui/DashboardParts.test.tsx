@@ -57,12 +57,18 @@ describe("MoneyCard", () => {
 });
 
 describe("AllTransactionsCard", () => {
-  it("holds no button or arrow, and reads as text with the count and month", () => {
+  it("shows the arrow as a picture only, holds no button, and reads as text with the count and month", () => {
     const { container } = render(<AllTransactionsCard count={19} month="December" />);
     expect(container.querySelector("button, a, [tabindex]")).toBeNull();
     expect(screen.queryByRole("button")).toBeNull();
-    expect(container.querySelector(".all-tx__arrow")).toBeNull();
+    const arrow = container.querySelector(".all-tx__arrow");
+    expect(arrow).not.toBeNull();
+    expect(arrow).toHaveAttribute("aria-hidden", "true");
+    expect(arrow!.querySelector("path")).toHaveAttribute("d", "M5 12h14M13 6l6 6-6 6");
+    expect(container.querySelector(".all-tx")?.tagName).toBe("DIV");
+    expect(rule(".all-tx__arrow")).toMatch(/background: var\(--ink\)/);
     expect(container.querySelector(".all-tx")).toHaveTextContent("19 in December");
+    expect(container.querySelector(".all-tx__meta > span:last-child")).toHaveTextContent("19 in December");
     expect(container.querySelector(".all-tx")).toHaveTextContent("All transactions");
   });
   it("styles: white card, 132px, radius-24, raise-panel; hover animates transform only and stops", () => {

@@ -102,7 +102,7 @@ The language is TypeScript, tested with vitest, fast-check and Testing Library, 
   - Open each screen beside its page, list every difference, and fix it or ask the owner. Check pressed, focus, dragged, leaving and reduced-motion states too. Report each screen's percentage and diff image, and fix any above 2%
   - At the end, list for the owner every new token the pages need, with its value and where it is used
   - _Requirements: 17.1, 17.2, 17.3, 17.4, 17.5, 17.6_
-- [ ] 11. Docs, handoffs and the owner's test
+- [x] 11. Docs, handoffs and the owner's test
   - In `.kiro/specs/handoffs.md`, mark rows 7 (Later reviews part), 11 (Reviews part), 12, 15, 16 and the Reviews part of 25 as done. Change Connect with Plaid Requirement 4.5 to 2.5 seconds, as the owner confirmed, and mark row 33 done
   - Check `README.md` and `docs/` for the old words ("Review 5 more", "Undo last", the nice job screen) and list what to update. Do not rewrite the old numbered docs, row 19 covers them
   - Run `npm test`, `npm run build` and `npm run visual`, and `.kiro/scripts/scan-secrets.sh` before offering a local commit. Ask the owner to run the First review on sample data, go back from card one, finish it, use "Keep rating", change months, tap Done, and watch 6.4 to 6.6 land on the graph. Do not push

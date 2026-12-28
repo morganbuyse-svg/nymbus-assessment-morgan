@@ -127,7 +127,7 @@ function MiniCard({ x, y, rot, scale, fill, hover }: { x: number; y: number; rot
   );
 }
 
-/** A white card, 132px tall, with the bank picture. Plain text: no button, no arrow, not focusable. */
+/** A white card, 132px tall, with the bank picture and an arrow. The arrow is only a picture: no button, not focusable, nothing happens on tap. */
 export function AllTransactionsCard({ count, month }: AllTransactionsCardProps) {
   const gid = `all-tx-${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
   const fill = `url(#${gid})`;
@@ -164,6 +164,11 @@ export function AllTransactionsCard({ count, month }: AllTransactionsCardProps) 
           transactions
         </span>
         <span className="all-tx__meta">
+          <span className="all-tx__arrow" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </span>
           <span>
             {count} in {month}
           </span>

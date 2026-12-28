@@ -142,6 +142,23 @@ const SLITS = [
   "M370 0L350 0L341 230L370 230Z",
 ];
 
+/**
+ * The slits and the soft ground under the shredder. `open` runs 0 to 1: the cuts widen and fade in
+ * while the card is dragged down, and are fully open once it feeds through.
+ */
+export function Shredder({ open = 1 }: { open?: number }) {
+  const style = { "--open": open } as CSSProperties;
+  return (
+    <>
+      <svg className="review-leaving__slits" viewBox="0 0 350 230" aria-hidden="true" data-testid="review-slits" style={style}>
+        {SLITS.map((d, i) => (
+          <path key={i} d={d} />
+        ))}
+      </svg>
+      <span className="review-leaving__ground" style={style} />
+    </>
+  );
+}
 interface LeavingCardProps {
   leaving: Leaving;
   /** The card has finished leaving (animationend, or the fallback timer in the screen). */
@@ -163,24 +180,15 @@ export function LeavingCard({ leaving, onDone }: LeavingCardProps) {
     return (
       <>
         <div className="review-leaving review-leaving--shred" aria-hidden="true" data-testid="review-leaving">
-          <div className="shred-mask review-leaving__mask">
-            <div className="review-leaving__inner">
-              <div
-                className="review-card review-card--leaving review-card--shredding motion-once"
-                style={{ transform: `translate(0px, ${Math.max(0, dy)}px)` }}
-                onAnimationEnd={onEnd}
-              >
-                <CardFace purchase={purchase} />
-                <GreyCard purchase={purchase} opacity={1} />
-              </div>
-            </div>
+          <div
+            className="review-card review-card--leaving review-card--shredding motion-once"
+            style={{ transform: `translate(0px, ${Math.max(0, dy)}px)` }}
+            onAnimationEnd={onEnd}
+          >
+            <CardFace purchase={purchase} />
+            <GreyCard purchase={purchase} opacity={1} />
           </div>
-          <svg className="review-leaving__slits" viewBox="0 0 350 230" aria-hidden="true">
-            {SLITS.map((d, i) => (
-              <path key={i} d={d} />
-            ))}
-          </svg>
-          <span className="review-leaving__ground" />
+          <Shredder />
         </div>
         <Clippings />
       </>

@@ -100,7 +100,7 @@ export function ringTotals(totals: CategoryTotal[]): CategoryTotal[]; // the cap
 | `Ring` | design-system R10.13, changed | `totals` (the `ringTotals`), `categoryCount`, `view`, `selected`, `onSelect`. It works out pieces and middle text. Carries `data-ending-target` on its middle in every state |
 | `MoneyCards` | design-system R10.1 | `worthCents`, `notWorthCents` |
 | `Banner` | design-system R10.8 | `label`, `readyCount`, `onOpen` |
-| `AllTransactionsCard` | design-system R10.12, changed | `count`, `month`. No button, no arrow, no `onClick` |
+| `AllTransactionsCard` | design-system R10.12, changed | `count`, `month`. A picture-only arrow, no button, no `onClick` |
 | `RecentList`, `PurchaseRow` | design-system R10.11 and R10.15 | `ids`, `onOpen` |
 | `ValuesSection` | design-system R10.1, changed | `answers`. Heading "Your values", line "What feels the most rewarding". No button |
 | `Sheet` | design-system R10.16 and R11 | used by `SettingsSheet` |

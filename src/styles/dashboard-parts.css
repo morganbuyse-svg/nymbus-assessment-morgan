@@ -96,7 +96,7 @@
   background: var(--streak-banner), var(--sheen-not-worth-it-soft);
 }
 
-/* All transactions card: white, 132px, plain text (no button, no arrow). */
+/* All transactions card: white, 132px, plain text, with an arrow that is only a picture (no button). */
 .all-tx {
   position: relative;
   display: block;
@@ -128,6 +128,16 @@
 .all-tx__title {
   font: var(--heading-2);
   letter-spacing: var(--heading-2-spacing);
+}
+.all-tx__arrow {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  background: var(--ink);
+  color: var(--surface);
 }
 .all-tx__meta {
   margin-top: auto;

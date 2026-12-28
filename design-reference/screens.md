@@ -332,7 +332,7 @@ These rules cover 5.1, 5.2 and 5.3. Screen 5.4 opens from 5.1. The rate shows fr
   2. **Ring:** see below.
   3. **Two cards:** "$408.20 Worth it" and "$138.50 Not worth it", each with a small check or cross. They are totals, not buttons.
   4. **"Keep rating" banner:** `sheen-worth-it` with `streak-banner`, `radius-24`, 72px tall. An icon of stacked cards, "Keep rating", "17 purchases are ready", and a 44px `ink` circle with a white arrow. The whole banner is one button and opens 6.1. When nothing is left to rate, it isn't there.
-  5. **"All transactions":** a white card, 132px tall, with "19 in December" and the bank picture from 3.1. The month comes from the `today` that `/api/purchases` sends, never from the browser's date. The three little cards above the bank hover up and down by about 5px, slowly and out of step, when the dashboard opens. They stop after 5 seconds (`card-hover`, played twice). It doesn't open anything in this version. See "Out of scope for now" at the end of this file.
+  5. **"All transactions":** a white card, 132px tall, with "19 in December" and the bank picture from 3.1. The month comes from the `today` that `/api/purchases` sends, never from the browser's date. The three little cards above the bank hover up and down by about 5px, slowly and out of step, when the dashboard opens. They stop after 5 seconds (`card-hover`, played twice). It shows a small `ink` circle with a white arrow beside the count, only as a picture to suggest it will open a list later. It isn't a button, doesn't take focus, and doesn't open anything in this version. See "Out of scope for now" at the end of this file.
   6. **"Your recent ratings":** the four most recently rated, in one white card, newest first. A rating changed on 5.4 moves to the top. Ratings saved before the order was kept come after the ordered ones, by purchase date.
 - **"Your values":** the last section, full width on `values-purple`. The heading "Your values", then "What feels the most rewarding" under it, then their answers from 2.2 as white tags with an icon. There is no button.
 - **Heading:** the page has a heading, "Your dashboard", hidden from the eye (the pictures show none) but not from screen readers. It takes keyboard focus when an ending finishes or is skipped.
@@ -451,7 +451,7 @@ People open these from "Keep rating" on 5.1. There is no limit: they can go thro
 
 These come from the dashboard but aren't in this version. Don't build them.
 
-- **All transactions:** the card shows how many there are, but it doesn't open a list yet. Show it without its arrow, and don't make it a button.
+- **All transactions:** the card shows how many there are, but it doesn't open a list yet. Show it with its arrow, but only as a picture: don't make it a button, don't let it take focus, and do nothing on tap.
 - **Your values:** there is no details page, and nothing shows whether spending matches the values. There is no "Update my values" button, and spending types and values can't be changed after setup: people start over.
 - **A Spending page or bottom tabs**
 - **Changing a purchase's category,** or making new categories

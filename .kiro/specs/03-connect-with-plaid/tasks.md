@@ -106,7 +106,7 @@ The language is TypeScript, tested with vitest, fast-check and Testing Library, 
   - Add every file this spec adds (`ConnectPicture.tsx`, `ProblemPictures.tsx`, `ShredderPicture.tsx`, `DeleteSheet.tsx`, `Screen3_1.tsx`, `deleteRunner.ts`, `clearDevice.ts`, `freshLogin.ts`, `useFreshLogin.ts` and their CSS) to `src/design-system/checks/noLiterals.test.ts`, and fix any raw value it finds
   - _Requirements: 15.1, 15.3, 15.4, 15.5, 15.8, 15.9, 15.10_
 
-- [ ] 12. Checkpoint: run everything and connect the test bank
+- [x] 12. Checkpoint: run everything and connect the test bank
   - Run `npm test` and `npm run build`, and confirm the visual check passes for 3.1 to 3.5, the 3.7 card and the 3.8 sheet. Run `.kiro/scripts/scan-secrets.sh` before offering a local commit. Ask the owner to connect First Platypus Bank (`user_yuppie`, `pass_good`) and to see 3.3 by logging in as `user_good` with the password `error_ITEM_LOCKED` and closing the window. Do not push
   - _Requirements: 14.2, 15.1_
 

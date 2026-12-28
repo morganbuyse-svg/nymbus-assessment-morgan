@@ -14,7 +14,7 @@ import { MenuRow } from "../ui/MenuRow";
 import { ProgressBar } from "../ui/ProgressBar";
 import { LeaveOutPill, RatingButton, RatingButtons } from "../ui/RatingButtons";
 import { prefersReducedMotion, useReducedMotion } from "../ui/useReducedMotion";
-import { CardFace, EXIT_FALLBACK_MS, formatDate, GreyCard, LeavingCard, SHRED_FALLBACK_MS, type Leaving } from "./review/LeavingCard";
+import { CardFace, EXIT_FALLBACK_MS, formatDate, GreyCard, LeavingCard, SHRED_FALLBACK_MS, Shredder, type Leaving } from "./review/LeavingCard";
 import { clamp01, DRAG_START, GREY_DISTANCE, LABEL_DISTANCE, useCardDrag } from "./review/useCardDrag";
 import { useSwipeHint } from "./review/useSwipeHint";
 
@@ -205,6 +205,11 @@ export function ReviewScreen({ state, dispatch, purchases }: ReviewScreenProps) 
           <CardFace purchase={current} labels={labels} shapeStyle={shapeStyle} popShape={!reduced} />
           {down > 0 ? <GreyCard purchase={current} opacity={down} shapeStyle={shapeStyle} /> : null}
         </div>
+        {down > 0 && !reduced ? (
+          <div className="review-shredder" aria-hidden="true" data-testid="review-shredder">
+            <Shredder open={down} />
+          </div>
+        ) : null}
         {leaving && !reduced ? (
           <LeavingCard
             key={`leaving-${leaving.key}`}
@@ -213,7 +218,11 @@ export function ReviewScreen({ state, dispatch, purchases }: ReviewScreenProps) 
           />
         ) : null}
       </div>
-      <div className={leavingOut ? "review__controls review__controls--hidden" : "review__controls"} data-card-area>
+      <div
+        className={leavingOut ? "review__controls review__controls--hidden" : down > 0 ? "review__controls review__controls--following" : "review__controls"}
+        style={down > 0 && !leavingOut ? { opacity: 1 - down } : undefined}
+        data-card-area
+      >
         <RatingButtons>
           <RatingButton rating="not-worth-it" pull={pull.notWorthIt} onClick={() => rate("not-worth-it")} />
           <RatingButton rating="worth-it" pull={pull.worthIt} onClick={() => rate("worth-it")} />

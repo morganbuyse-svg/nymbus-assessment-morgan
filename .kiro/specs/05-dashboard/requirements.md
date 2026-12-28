@@ -249,7 +249,7 @@ Where the owner's brief and `design-reference/screens.md` disagreed, the brief w
 #### Acceptance Criteria
 
 1. THE All_Transactions_Card SHALL be a white card 132px tall that shows the count of purchases in the month of Today, as "19 in December", and the bank picture.
-2. THE All_Transactions_Card SHALL NOT contain a button, SHALL NOT take focus and SHALL NOT show an arrow.
+2. THE All_Transactions_Card SHALL show an `ink` circle with a white arrow beside the count, as on screen 5.1, to suggest what it will do later. THE arrow SHALL be only a picture: THE All_Transactions_Card SHALL NOT contain a button, SHALL NOT take focus, and SHALL do nothing on tap.
 3. THE All_Transactions_Card SHALL be read by a screen reader as text, and SHALL NOT be announced as a control.
 4. WHEN the Dashboard opens and Reduced_Motion is off, THE All_Transactions_Card SHALL hover its three small cards up and down about 5px, out of step, twice (`card-hover`), and then stop.
 5. WHERE Reduced_Motion is on, THE All_Transactions_Card SHALL show the cards still.
