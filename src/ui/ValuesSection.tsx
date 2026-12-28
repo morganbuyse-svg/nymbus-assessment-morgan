@@ -1,4 +1,5 @@
 import { useId } from "react";
+import { LargeSecondaryButton } from "./Buttons";
 import { softSheen } from "./color";
 import { shapePath } from "./shapes";
 import "../styles/values-section.css";
@@ -67,7 +68,10 @@ interface ValuesSectionProps {
   heading?: string;
   lead?: string;
 }
-/** The last dashboard section: full width on values-purple, with the person's values. No button. */
+/**
+ * The last dashboard section: full width on values-purple, with the person's values and an "Update my values"
+ * button. The button is a preview of what's next: it looks normal, is marked aria-disabled, and does nothing on tap.
+ */
 export function ValuesSection({
   values,
   heading = "Your values",
@@ -80,6 +84,9 @@ export function ValuesSection({
       <h2 id={headingId} className="values-section__heading">{heading}</h2>
       <p className="values-section__lead">{lead}</p>
       <YourValues values={values} label={heading} />
+      <div className="values-section__update">
+        <LargeSecondaryButton aria-disabled="true">Update my values</LargeSecondaryButton>
+      </div>
     </section>
   );
 }
