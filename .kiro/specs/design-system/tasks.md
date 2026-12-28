@@ -67,7 +67,7 @@ The plan builds the check functions first, adds the new tokens, replaces every r
   - [ ] 3.6 Replace the literals in the two design-reference files the app imports
     - `design-reference/motion.css`: the button hover and pressed colors and the sort-card shadow use the new tokens
     - `design-reference/helpers.js`: the sheen uses `color-mix`, and `readableUnderInk` takes its ink as an argument
-    - Confirm with the owner first, because these are design-reference files
+    - The owner approved these edits to the design-reference files
     - _Requirements: 1.2, 1.3, 1.9_
   - [ ] 3.7 Write the repo-wide scan test and retire `src/styles/raw-hex.test.ts`
     - Run `scanLiterals` over every Source_Code file, including `motion.css` and `helpers.js`, and fail with the file and line
@@ -176,7 +176,8 @@ The plan builds the check functions first, adds the new tokens, replaces every r
 - Each part is built from the reference pages, which are made from the final screens. Where a page value has no token or differs from the steering file, the build lists it for the owner and does not guess (Requirements 10.3 and 10.4).
 - Parts that take data, such as the ring and the purchase row, take it as props. The Dashboard spec supplies the data and the logic for it.
 - Journey specs depend on tasks 5 to 9, and replace their own step tags with `ProgressBar` or plain text when they assemble their screens.
-- Editing `design-reference/motion.css` and `helpers.js` (task 3.6) needs the owner's go-ahead.
+- The owner approved editing `design-reference/motion.css` and `helpers.js` (task 3.6).
+- Open questions 9 and 10 in the requirements (page corners that differ from the steering file, and radii with no token) are decided at the task 10 checkpoint. Each part's build lists what it found instead of guessing.
 
 ## Task Dependency Graph
 
