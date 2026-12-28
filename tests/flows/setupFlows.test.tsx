@@ -494,7 +494,7 @@ describe("replacing one bank with another and starting over", () => {
     await click("Start over");
     await until(onScreen("19"), "screen 19");
     await click("Yes, delete my data");
-    await until(onScreen("01"), "screen 01");
+    await until(onScreen("1.1"), "screen 1.1");
     expect(plaid.count("removeItem")).toBe(1);
     expect(plaid.connectedTokens).toHaveLength(0);
     // The fresh app writes its empty records back. Nothing from before is left in them.

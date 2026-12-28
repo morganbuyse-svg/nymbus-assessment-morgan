@@ -21,7 +21,7 @@ function mockReduced(on: boolean) {
   }));
 }
 
-function Harness({ id, initial, navigate = vi.fn() }: { id: "01" | "05" | "06" | "07"; initial?: Partial<SetupRecord>; navigate?: SetupScreenProps["navigate"] }) {
+function Harness({ id, initial, navigate = vi.fn() }: { id: "1.1" | "05" | "06" | "07"; initial?: Partial<SetupRecord>; navigate?: SetupScreenProps["navigate"] }) {
   const [record, setRecord] = useState<SetupRecord>({ ...emptySetup(), ...initial });
   const Screen = SETUP_SCREENS[id];
   const props: SetupScreenProps = {
@@ -61,28 +61,31 @@ describe("screens 01 to 07 in the app", () => {
 describe("intro screens", () => {
   it("moves focus to the heading after each step and has 44px pause and skip targets", () => {
     mockReduced(false);
-    render(<Harness id="01" />);
+    render(<Harness id="1.1" />);
+    const now = vi.spyOn(Date, "now").mockReturnValue(1000);
     fireEvent.click(screen.getByRole("button", { name: "Get started" }));
     expect(screen.getByRole("heading", { level: 1 })).toHaveFocus();
-    fireEvent.click(screen.getByRole("button", { name: "Back" }));
+    now.mockReturnValue(2000);
+    fireEvent.click(screen.getByRole("button", { name: "Back to welcome" }));
+    now.mockRestore();
     expect(screen.getByRole("heading", { level: 1 })).toHaveFocus();
     const intro = css("./intro.css");
-    expect(intro).toMatch(/\.intro__pause\s*\{[^}]*width:\s*44px;[^}]*height:\s*44px/);
-    expect(intro).toMatch(/\.intro__skip\s*\{[^}]*min-height:\s*44px/);
+    expect(intro).not.toContain("intro__skip");
+    expect(css("../../styles/buttons.css")).toMatch(/\.quiet-pill\s*\{[^}]*min-height:\s*44px/);
   });
 
   it("keeps the pause choice when the scene is mounted again from the same record", () => {
     mockReduced(false);
-    const { unmount } = render(<Harness id="01" initial={{ motionPaused: true }} />);
+    const { unmount } = render(<Harness id="1.1" initial={{ motionPaused: true }} />);
     expect(screen.getByRole("button", { name: "Play background motion" })).toHaveAttribute("aria-pressed", "true");
     unmount();
-    render(<Harness id="01" initial={{ motionPaused: true }} />);
+    render(<Harness id="1.1" initial={{ motionPaused: true }} />);
     expect(screen.getByRole("button", { name: "Play background motion" })).toHaveAttribute("aria-pressed", "true");
   });
 
   it("with reduced motion the primary button works, no pause is offered, and Skip stays", () => {
     mockReduced(true);
-    render(<Harness id="01" />);
+    render(<Harness id="1.1" />);
     expect(screen.queryByRole("button", { name: /background motion/ })).toBeNull();
     expect(screen.getByRole("button", { name: "Skip" })).toBeInTheDocument();
   });

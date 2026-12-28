@@ -15,6 +15,7 @@
 }
 .picks-screen__count {
   font: var(--caption);
+  font-variant-numeric: tabular-nums;
   color: var(--ink-muted);
 }
 .picks-screen__heading {
@@ -45,7 +46,7 @@
   gap: var(--space-8);
   border-radius: var(--radius-22);
   background: var(--fill);
-  box-shadow: inset 0 0 0 1.5px var(--line-tile);
+  box-shadow: var(--ring-tile);
   color: var(--ink);
   font: 600 14px/1.35 var(--font);
   text-align: left;
@@ -53,7 +54,7 @@
 }
 .value-tile--picked {
   background: var(--surface);
-  box-shadow: inset 0 0 0 2.5px var(--ink);
+  box-shadow: var(--ring-tile-picked);
   transform: scale(1.05);
 }
 .value-tile--faded {

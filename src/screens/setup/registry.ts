@@ -16,10 +16,9 @@ import type { SetupScreenId, SetupScreenProps } from "./types";
 
 /** One component for each setup screen id. */
 export const SETUP_SCREENS: Record<SetupScreenId, ComponentType<SetupScreenProps>> = {
-  "01": IntroScreen,
-  "02": IntroScreen,
-  "03": IntroScreen,
-  "04": IntroScreen,
+  "1.1": IntroScreen,
+  "1.2": IntroScreen,
+  "1.3": IntroScreen,
   "05": Screen05,
   "06": Screen06,
   "07": Screen07,

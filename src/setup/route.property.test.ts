@@ -52,7 +52,7 @@ describe("Feature: getting-started, Property 1", () => {
       fc.property(recordArb, reviewArb, fc.boolean(), purchasesArb, (rec, review, available, purchases) => {
         const got = startScreen(rec, review, { available }, purchases);
         let want: string;
-        if (!rec.introDone) want = "01";
+        if (!rec.introDone) want = "1.1";
         else if (rec.values.length === 0) want = "05";
         else if (rec.spendingTypes.length === 0) want = "06";
         else if (rec.source === null) want = "07";
@@ -60,7 +60,7 @@ describe("Feature: getting-started, Property 1", () => {
         else if (review.review === null && !review.firstReviewDone) want = "09";
         else want = currentScreen(review, purchases, DISCRETIONARY);
         expect(got).toBe(want);
-        if (rec.introDone) expect(got).not.toBe("01");
+        if (rec.introDone) expect(got).not.toBe("1.1");
       }),
       { numRuns: 200 },
     );

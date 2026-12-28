@@ -8,7 +8,7 @@ import type { Purchase, ReviewState, Screen } from "../domain/types";
 import type { SetupRecord } from "./record";
 
 /** Setup screens by their number in `design-reference/screens.md`, then the review spec's screens. */
-export type ScreenId = "01" | "05" | "06" | "07" | "08" | "09" | Screen;
+export type ScreenId = "1.1" | "05" | "06" | "07" | "08" | "09" | Screen;
 
 /**
  * Pick the first screen the person still needs: intro (01), values (05), spending
@@ -25,7 +25,7 @@ export function startScreen(
   purchases: readonly Purchase[] = [],
   discretionary: ReadonlySet<string> = DISCRETIONARY,
 ): ScreenId {
-  if (!rec.introDone) return "01";
+  if (!rec.introDone) return "1.1";
   if (rec.values.length === 0) return "05";
   if (rec.spendingTypes.length === 0) return "06";
   if (rec.source === null) return "07";

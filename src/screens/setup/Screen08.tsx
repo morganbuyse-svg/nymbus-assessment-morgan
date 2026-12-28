@@ -7,7 +7,7 @@ import { CheckIcon } from "../../ui/icons";
 import { MenuRow } from "../../ui/MenuRow";
 import { useReducedMotion } from "../../ui/useReducedMotion";
 import type { ImportState } from "../../setup/importMachine";
-import { PauseButton } from "./PauseButton";
+import { PauseButton } from "../../ui/Buttons";
 import type { SetupScreenProps } from "./types";
 
 type StepStatus = "done" | "active" | "waiting";

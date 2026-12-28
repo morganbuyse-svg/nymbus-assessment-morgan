@@ -1,67 +1,106 @@
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useLayoutEffect, useReducer, useRef, useState, type CSSProperties } from "react";
 import "../../../design-reference/motion.css";
 import "../../styles/components.css";
 import "../../styles/ui.css";
 import "./intro.css";
 import { BADGE_PATH } from "../../ui/badgeShape";
-import { BackIcon, CategoryIcon, CheckIcon, CrossIcon } from "../../ui/icons";
+import { BackIcon, CategoryIcon, CheckIcon } from "../../ui/icons";
+import { IconButton, PauseButton, PrimaryButton, QuietPill } from "../../ui/Buttons";
 import { MenuRow } from "../../ui/MenuRow";
 import { useReducedMotion } from "../../ui/useReducedMotion";
+import { introReducer, type IntroEffect, type IntroEvent, type IntroScreenId, type IntroState } from "../../setup/introReducer";
+import { INTRO_COPY } from "./introCopy";
+import { INTRO_RING_CARDS } from "./introScene.data";
+import { INTRO_MOTION, type IntroAnimation, type IntroMotionKey } from "./introMotion";
 import type { SetupScreenProps } from "./types";
 
-export type IntroStep = 1 | 2 | 3 | 4;
-
-/** Words and buttons from design-reference/screens.md, sections 01 to 04. */
-export const INTRO_COPY: Record<IntroStep, { heading: string; button: string }> = {
-  1: { heading: "There\u2019s so much in the world. What matters is what\u2019s worth it to you.", button: "Get started" },
-  2: { heading: "Take hold of your finances by identifying your values.", button: "Show me how" },
-  3: { heading: "Take a close look at what you chose to buy", button: "Continue" },
-  4: { heading: "And see how your life and finances can transform", button: "Start my transformation" },
-};
+export { INTRO_COPY };
 
 /** Seconds a turn of the ring takes on each screen, and how far the ring has been carried by then. */
-const RING_TIME: Record<IntroStep, number> = { 1: 90, 2: 60, 3: 40, 4: 27 };
-const CARRY_DEG: Record<IntroStep, number> = { 1: 0, 2: 32, 3: 80, 4: 144 };
-const RING_OPACITY: Record<IntroStep, number> = { 1: 1, 2: 0.55, 3: 0.4, 4: 0 };
-const RING_SPEED: Record<IntroStep, number> = { 1: 1, 2: 1.25, 3: 1.5, 4: 1.73 };
-const CARD_TURN_SECONDS = 45;
-const LAUNCH_MS = 950;
+/** One named animation from INTRO_MOTION. Throws if the table loses it, so a rename cannot go unnoticed. */
+function motion(screen: IntroMotionKey, name: string): IntroAnimation {
+  const found = INTRO_MOTION[screen].find((a) => a.name === name);
+  if (!found) throw new Error(`INTRO_MOTION has no ${name} for ${screen}`);
+  return found;
+}
+/** `name duration curve delay fill`, as a CSS animation value. */
+function animationValue(a: IntroAnimation, delay = typeof a.delay === "number" ? a.delay : 0, fill = "backwards"): string {
+  return `${a.name} ${a.duration}s ${a.curve} ${delay}s ${fill}`;
+}
+const SPIRAL_OPEN = motion("1.1", "spiral-open");
+const CARD_DEAL = motion("1.1", "card-deal");
+const RING_TURN = motion("1.1", "ring-turn");
+const CARD_FLOAT = motion("1.1", "card-float");
+const BACKGROUND_FADE = motion("1.2", "background-fade");
+const RING_SPEED_UP_INTRO = motion("1.2", "ring-speed-up-intro");
+const CARD_LAND = motion("1.2", "card-land");
+const COUNTER_TURN = motion("1.2", "counter-turn");
+const SHAPE_POP_IN = motion("1.2", "shape-pop-in");
+/** Transition value that uses an animation's length and curve (the ring angle is carried, so no keyframes run). */
+const speedUpTransition = (a: IntroAnimation) =>
+  `transform ${a.duration}s ${a.curve}, opacity ${a.duration}s ${a.curve}`;
 
-const RING_COLORS = [
-  "var(--category-rides)", "var(--category-coffee)", "var(--worth-it)", "var(--category-shopping)",
-  "var(--category-going-out)", "var(--surface)", "var(--brand-sky)",
+const BACKGROUND_FADE_TRANSFORM = motion("1.3", "background-fade");
+const RING_SPEED_UP_TRANSFORM = motion("1.3", "ring-speed-up-transform");
+const GATHER_INTO_DECK = motion("1.3", "gather-into-deck");
+const BLOOM_FAN_OUT = motion("1.3", "bloom-fan-out");
+const BLOOM_TURN = motion("1.3", "bloom-turn");
+const BADGE_SPIN_IN = motion("1.3", "badge-spin-in");
+const HEART_BEAT = motion("1.3", "heart-beat");
+const BADGE_GLINT = motion("1.3", "badge-glint");
+const BADGE_SPARKLE = motion("1.3", "badge-sparkle");
+const BADGE_TURN = motion("1.3", "badge-turn");
+/** Where the three sparkles sit, in the badge's 200 x 200 box. One delay each from badge-sparkle. */
+const SPARKLES = [
+  { x: 20, y: 40, r: 11 },
+  { x: 184, y: 66, r: 9 },
+  { x: 156, y: 172, r: 12 },
 ];
-const RING_ICONS = ["coffee", "shopping", "subscriptions", "going-out", "dining", "health", "rides", "travel", "housing", "groceries"];
-const RING_CARDS = Array.from({ length: 20 }, (_, i) => {
-  const angle = i * 30;
-  const radius = 30 + i * 13;
-  const scale = 0.22 + i * 0.045;
-  const rad = (angle * Math.PI) / 180;
+const RING_TIME: Record<IntroScreenId, number> = {
+  "1.1": RING_TURN.duration,
+  "1.2": motion("1.2", "ring-turn").duration,
+  "1.3": motion("1.3", "ring-turn").duration,
+};
+const CARRY_DEG: Record<IntroScreenId, number> = { "1.1": 0, "1.2": 32, "1.3": 144 };
+const RING_OPACITY: Record<IntroScreenId, number> = { "1.1": 1, "1.2": 0.42, "1.3": 0.55 };
+const RING_SPEED: Record<IntroScreenId, number> = { "1.1": 1, "1.2": 1.25, "1.3": 1.73 };
+const CARD_TURN_SECONDS = COUNTER_TURN.duration;
+const LAUNCH_GROW = motion("launch", "launch-grow");
+const LAUNCH_BURST = motion("launch", "launch-burst");
+/** The Launch lasts time-launch; the reducer finishes when this timer ends. */
+const LAUNCH_MS = Math.round(Math.max(LAUNCH_GROW.duration, LAUNCH_BURST.duration) * 1000);
+
+interface Machine {
+  state: IntroState;
+  /** Effects from the last event. A new array each time, so the scene acts on each once. */
+  effects: IntroEffect[];
+}
+
+const RING_CARDS = INTRO_RING_CARDS.map((c) => {
+  const transform = (x: number, y: number) => `translate(${x}px, ${y}px) rotate(${c.angle}deg) scale(${c.scale})`;
   return {
-    place: `translate(${(radius * Math.sin(rad)).toFixed(1)}px, ${(-radius * Math.cos(rad)).toFixed(1)}px) rotate(${angle}deg) scale(${scale.toFixed(3)})`,
-    color: RING_COLORS[i % RING_COLORS.length],
-    icon: RING_ICONS[i % RING_ICONS.length],
-    delay: i * 0.02,
-    floatTime: 3.3 + (i % 5) * 0.6,
+    rest: transform(0, 0),
+    place: transform(c.x, c.y),
+    color: c.color,
+    icon: c.icon,
+    delay: c.delay,
+    floatTime: c.floatTime,
   };
 });
 
-/** The bloom behind the badge on screen 04: eight cards, each a different size. */
-const BLOOM = [
-  { turn: 0, w: 78, h: 120, reach: 150, tilt: 8, color: "var(--category-coffee)" },
-  { turn: 47, w: 60, h: 104, reach: 134, tilt: -6, color: "var(--category-rides)" },
-  { turn: 88, w: 92, h: 126, reach: 160, tilt: 12, color: "var(--brand-sky)" },
-  { turn: 137, w: 66, h: 100, reach: 130, tilt: -9, color: "var(--surface)" },
-  { turn: 181, w: 84, h: 132, reach: 154, tilt: 6, color: "var(--category-shopping)" },
-  { turn: 228, w: 58, h: 108, reach: 140, tilt: 14, color: "var(--brand-violet)" },
-  { turn: 270, w: 90, h: 112, reach: 146, tilt: -7, color: "var(--category-rides)" },
-  { turn: 318, w: 64, h: 122, reach: 157, tilt: 10, color: "var(--brand-sky)" },
+/** The bloom behind the badge on screen 1.3: eight cards, all 78 by 120px, 45 degrees apart, in the reference page's order. */
+const BLOOM_COLORS = [
+  "var(--category-coffee)",
+  "var(--category-rides)",
+  "var(--category-dining)",
+  "var(--category-going-out)",
+  "var(--category-shopping)",
+  "var(--brand-violet)",
+  "var(--card-blue)",
+  "var(--card-green)",
 ];
-
+const BLOOM = BLOOM_COLORS.map((color, i) => ({ turn: i * 45, w: 78, h: 120, reach: 150, tilt: 0, color }));
 interface View {
-  step: IntroStep;
-  /** Arrived by going back: show the finished picture with no replay. */
-  still: boolean;
   /** Swaps between two identical keyframes so the ring restarts its turn from the new angle. */
   flip: boolean;
   ringAngle: number;
@@ -70,25 +109,54 @@ interface View {
 
 function BadgeShape() {
   return (
-    <svg viewBox="0 0 200 200" width="180" height="180" aria-hidden="true">
+    <svg viewBox="0 0 200 200" width="200" height="200" aria-hidden="true">
       <path d={BADGE_PATH} fill="var(--sheen-lime)" />
       <path d={BADGE_PATH} fill="var(--sheen-worth-it)" />
     </svg>
   );
 }
+/** The white badge on 1.3: white fading to --badge-shade at the far corner. */
+function WhiteBadgeShape() {
+  return (
+    <svg viewBox="0 0 200 200" width="200" height="200" aria-hidden="true">
+      <defs>
+        <linearGradient id="intro-badge-white" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="var(--surface)" />
+          <stop offset="0.5" stopColor="var(--surface)" />
+          <stop offset="1" stopColor="var(--badge-shade)" />
+        </linearGradient>
+      </defs>
+      <path d={BADGE_PATH} fill="url(#intro-badge-white)" />
+    </svg>
+  );
+}
 
-/** Screens 01 to 04. One mounted scene, so the ring never restarts between screens. */
-export function IntroScene({ record, updateRecord, navigate, initialStep = 1 }: SetupScreenProps & { initialStep?: IntroStep }) {
+/** Screens 1.1 to 1.3. One mounted scene, so the ring never restarts between screens. */
+export function IntroScene({
+  record,
+  updateRecord,
+  navigate,
+  initialScreen = "1.1",
+}: SetupScreenProps & { initialScreen?: IntroScreenId }) {
   const reduced = useReducedMotion();
   const paused = record.motionPaused;
-  const [view, setView] = useState<View>({ step: initialStep, still: false, flip: false, ringAngle: 0, cardAngle: -6 });
-  const [entrance, setEntrance] = useState(initialStep === 1);
-  const [launching, setLaunching] = useState(false);
-  const { step, still } = view;
+  const [machine, send] = useReducer(
+    (m: Machine, e: IntroEvent): Machine => introReducer(m.state, e, { reduced }),
+    undefined,
+    (): Machine => ({
+      state: { screen: initialScreen, still: false, phase: "idle", lockedUntil: 0, paused: record.motionPaused },
+      effects: [],
+    }),
+  );
+  const { screen: step, still, phase } = machine.state;
+  const launching = phase === "launching";
+  const [view, setView] = useState<View>({ flip: false, ringAngle: 0, cardAngle: -6 });
+  const [entrance, setEntrance] = useState(initialScreen === "1.1");
+  const [announcement, setAnnouncement] = useState("");
   const motionOff = reduced || paused;
 
   // Where the ring and the card are now, so the next screen starts exactly there.
-  const clock = useRef({ ring: 0, card: -6, since: Date.now(), stopped: motionOff, seconds: RING_TIME[initialStep] });
+  const clock = useRef({ ring: 0, card: -6, since: Date.now(), stopped: motionOff, seconds: RING_TIME[initialScreen] });
   const settle = useCallback(() => {
     const c = clock.current;
     const now = Date.now();
@@ -104,60 +172,88 @@ export function IntroScene({ record, updateRecord, navigate, initialStep = 1 }: 
     clock.current.stopped = motionOff;
   }, [motionOff, settle]);
 
-  const launchTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  useEffect(() => () => clearTimeout(launchTimer.current), []);
-
+  // The screen changed: carry the ring's angle across, before the next paint.
+  const shown = useRef(step);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const moved = useRef(false);
+  // After a screen change the pointer has not moved over the new button yet, so it does not show its hover color until it does.
+  const [calm, setCalm] = useState(false);
+  useLayoutEffect(() => {
+    if (shown.current === step) return;
+    shown.current = step;
+    settle();
+    clock.current.seconds = RING_TIME[step];
+    moved.current = true;
+    setCalm(true);
+    if (step !== "1.1") setEntrance(false);
+    setView((v) => ({ flip: !v.flip, ringAngle: clock.current.ring, cardAngle: clock.current.card }));
+  }, [step, settle]);
   useEffect(() => {
     if (moved.current) headingRef.current?.focus();
   }, [step]);
 
-  function go(next: IntroStep, back: boolean) {
-    settle();
-    clock.current.seconds = RING_TIME[next];
-    moved.current = true;
-    if (next !== 1) setEntrance(false);
-    setView((v) => ({ step: next, still: back, flip: !v.flip, ringAngle: clock.current.ring, cardAngle: clock.current.card }));
-  }
-
-  function finish() {
-    updateRecord((r) => ({ ...r, introDone: true }));
-    navigate("05");
-  }
-
-  function onPrimary() {
-    if (step < 4) return go((step + 1) as IntroStep, false);
-    if (reduced || launching) {
-      if (!launching) finish();
+  // The launch runs for LAUNCH_MS, then the reducer finishes. Cleared on unmount.
+  useEffect(() => {
+    if (!launching) return;
+    // Reduced motion turned on during the Launch: skip the rest of it.
+    if (reduced) {
+      send({ t: "launch-end" });
       return;
     }
-    setLaunching(true);
-    launchTimer.current = setTimeout(finish, LAUNCH_MS);
-  }
+    const timer = setTimeout(() => send({ t: "launch-end" }), LAUNCH_MS);
+    return () => clearTimeout(timer);
+  }, [launching, reduced]);
+
+  // Act on `finish` once, and only while mounted (effects do not run after unmount).
+  const finished = useRef(false);
+  useEffect(() => {
+    if (finished.current || !machine.effects.some((e) => e.t === "finish")) return;
+    finished.current = true;
+    updateRecord((r) => ({ ...r, introDone: true }));
+    navigate("05");
+  }, [machine.effects, updateRecord, navigate]);
+
+  const copy = INTRO_COPY[step];
+  const onPrimary = () => send({ t: "forward", now: Date.now() });
+  const onBack = () => send({ t: "back", now: Date.now() });
+  const onSkip = () => send({ t: "skip" });
+  const onTogglePause = () => {
+    setAnnouncement(paused ? "Background motion playing" : "Background motion paused");
+    send({ t: "toggle-pause" });
+    updateRecord((r) => ({ ...r, motionPaused: !r.motionPaused }));
+  };
 
   const once = (extra = "") => (still || reduced ? extra : `motion-once ${extra}`.trim());
-  const rootClass = ["intro", paused ? "is-paused" : "", still ? "is-still intro--still" : "", launching ? "is-launching intro--launching" : ""]
+  const rootClass = ["intro", reduced ? "is-reduced" : "", paused ? "is-paused" : "", still ? "is-still intro--still" : "", launching ? "is-launching intro--launching" : "", calm ? "intro--calm" : ""]
     .filter(Boolean)
     .join(" ");
   const ringWrapStyle: CSSProperties = {
-    transform: `rotate(${CARRY_DEG[step]}deg) scale(${step === 4 ? 0.1 : 1})`,
+    transform: `rotate(${CARRY_DEG[step]}deg)`,
     opacity: RING_OPACITY[step],
+    // 1.2: the speed change uses ring-speed-up-intro's length and curve. The angle is carried by the transition, not the keyframes.
+    ...(step === "1.2" && !still && !reduced ? { transition: speedUpTransition(RING_SPEED_UP_INTRO) } : {}),
+    // 1.3: the same, with ring-speed-up-transform's length and curve.
+    ...(step === "1.3" && !still && !reduced ? { transition: speedUpTransition(RING_SPEED_UP_TRANSFORM) } : {}),
   };
   const spiral = entrance && !reduced;
 
   return (
-    <section data-testid={`setup-screen-0${step}`} data-intro-step={step} className={`setup-screen ${rootClass}`}>
-      <div className="intro__picture" data-part="picture-poster">
-        {([1, 2, 3, 4] as const).map((n) => (
-          <span key={n} aria-hidden="true" className={`intro__bg intro__bg--${n}${n === step ? " is-on" : ""}`} />
-        ))}
+    <section data-testid={`setup-screen-${step}`} data-intro-step={step} className={`setup-screen ${rootClass}`} onPointerMove={calm ? () => setCalm(false) : undefined}>
+      <div className="intro__picture" data-part="picture-xl">
+        {(step === "1.2" || step === "1.3") && !still && !reduced && (
+          <span
+            key={step}
+            aria-hidden="true"
+            className="intro__fade motion-once"
+            style={{ animation: animationValue(step === "1.3" ? BACKGROUND_FADE_TRANSFORM : BACKGROUND_FADE) }}
+          />
+        )}
         <span aria-hidden="true" className="intro__gloss" />
         <div className="intro__scene" aria-hidden="true">
-          <div className={`launch-burst`}>
+          <div className="launch-burst" style={launching ? { animation: animationValue(LAUNCH_BURST, 0, "both") } : undefined}>
             <div className="intro__origin">
-              <div className="bloom-turn" style={{ display: step === 4 ? undefined : "none" }}>
-                {step === 4 &&
+              <div className="bloom-turn" style={{ display: step === "1.3" ? undefined : "none", animationDuration: `${BLOOM_TURN.duration}s` }}>
+                {step === "1.3" &&
                   BLOOM.map((b, i) => (
                     <span key={b.turn} style={{ position: "absolute", left: 0, top: 0, transform: `rotate(${b.turn}deg)` }}>
                       <span
@@ -169,7 +265,7 @@ export function IntroScene({ record, updateRecord, navigate, initialStep = 1 }: 
                           height: b.h,
                           transformOrigin: `50% ${b.reach}px`,
                           transform: `rotate(${b.tilt}deg)`,
-                          animation: still || reduced ? undefined : `bloom-fan-out 0.75s cubic-bezier(0.3, 1.25, 0.5, 1) ${(1 + i * 0.04).toFixed(2)}s backwards`,
+                          animation: still || reduced ? undefined : animationValue(BLOOM_FAN_OUT, Number(((BLOOM_FAN_OUT.delay as number) + i * (BLOOM_FAN_OUT.stagger?.gap ?? 0)).toFixed(2))),
                           ["--bloom-color" as string]: b.color,
                         }}
                       />
@@ -178,7 +274,7 @@ export function IntroScene({ record, updateRecord, navigate, initialStep = 1 }: 
               </div>
             </div>
             <div className="intro__origin">
-              {step === 4 && (
+              {step === "1.3" && (
                 <>
                   <span className="intro__deck intro__deck--a" />
                   <span className="intro__deck intro__deck--b" />
@@ -186,15 +282,15 @@ export function IntroScene({ record, updateRecord, navigate, initialStep = 1 }: 
               )}
             </div>
 
-            {/* The ring: one element for all four screens. Only its angle, speed and look change. */}
+            {/* The ring: one element for all three screens. Only its angle, speed and look change. */}
             <div className="intro__origin">
               <div
-                className={`intro__ring-wrap${step === 4 ? " intro__ring-wrap--gather" : ""}`}
+                className="intro__ring-wrap"
                 style={{ ...ringWrapStyle, ["--ring-speed" as string]: RING_SPEED[step] }}
               >
                 <div
                   className={`${spiral ? "motion-once " : ""}`}
-                  style={spiral ? { animation: "spiral-open var(--time-welcome) cubic-bezier(0.2, 0.7, 0.2, 1) both" } : undefined}
+                  style={spiral ? { animation: animationValue(SPIRAL_OPEN, 0, "both").replace(`${SPIRAL_OPEN.duration}s`, "var(--time-welcome)") } : undefined}
                 >
                   <div
                     className={`ring-turn${view.flip ? " is-flip" : ""}`}
@@ -204,12 +300,25 @@ export function IntroScene({ record, updateRecord, navigate, initialStep = 1 }: 
                       <span
                         key={i}
                         className={`intro__ring-card${spiral ? " motion-once" : ""}`}
-                        style={{
-                          transform: c.place,
-                          animation: spiral ? `card-deal 0.9s var(--ease-settle) ${c.delay.toFixed(2)}s backwards` : undefined,
-                        }}
+                        style={
+                          step === "1.3"
+                            ? {
+                                // Rests in the middle, hidden. gather-into-deck flies it in from its ring place.
+                                transform: c.rest,
+                                opacity: 0,
+                                ["--start-place" as string]: c.place,
+                                animation:
+                                  still || reduced
+                                    ? undefined
+                                    : animationValue(GATHER_INTO_DECK, Number(((GATHER_INTO_DECK.delay as number) + i * (GATHER_INTO_DECK.stagger?.gap ?? 0)).toFixed(3))),
+                              }
+                            : {
+                                transform: c.place,
+                                animation: spiral ? animationValue(CARD_DEAL, c.delay) : undefined,
+                              }
+                        }
                       >
-                        <span className="card-float" style={{ ["--float-time" as string]: `${c.floatTime}s`, ["--card-color" as string]: c.color }}>
+                        <span className="card-float" style={{ ["--float-time" as string]: `${c.floatTime.toFixed(2)}s`, ["--card-color" as string]: c.color }}>
                           <CategoryIcon id={c.icon} size={44} />
                         </span>
                       </span>
@@ -219,67 +328,42 @@ export function IntroScene({ record, updateRecord, navigate, initialStep = 1 }: 
               </div>
             </div>
 
-            {(step === 2 || step === 3) && (
+            {step === "1.2" && (
               <div className="intro__origin">
-                <div
-                  className="counter-turn"
-                  style={{ ["--card-angle" as string]: `${view.cardAngle}deg`, ["--card-angle-end" as string]: `${view.cardAngle}deg` }}
-                >
-                  {step === 2 && (
-                    <div className={once("intro__big")} style={{ animation: still || reduced ? undefined : "card-land 0.8s var(--ease-settle) backwards" }}>
-                      <CategoryIcon id="shopping" size={72} />
-                      <span className="intro__stamp"><CheckIcon size={26} strokeWidth={3} /></span>
-                    </div>
-                  )}
-                  {step === 3 && !still && !reduced && (
-                    <div
-                      className="intro__big motion-once"
-                      style={{ animation: "check-card-leave 0.9s var(--ease-carry) both" }}
-                    >
-                      <CategoryIcon id="shopping" size={72} />
-                    </div>
-                  )}
+                <div className={once("intro__big")} style={{ animation: still || reduced ? undefined : animationValue(CARD_LAND) }}>
+                  <div
+                    className="counter-turn intro__big-face"
+                    style={{
+                      ["--card-angle" as string]: `${view.cardAngle}deg`,
+                      ["--card-angle-end" as string]: `${view.cardAngle}deg`,
+                      animationDuration: `${COUNTER_TURN.duration}s`,
+                    }}
+                  >
+                    <CategoryIcon id="music" size={92} strokeWidth={1.8} />
+                  </div>
                 </div>
-              </div>
-            )}
-            {step === 3 && (
-              <div className="intro__origin">
-                <div
-                  className={once("intro__pair intro__pair--no")}
-                  style={{ animation: still || reduced ? undefined : "cards-part-left 0.8s var(--ease-settle) 0.2s backwards", ["--card-angle-end" as string]: "-6deg" }}
+                <span
+                  className={once("intro__stamp")}
+                  style={{ animation: still || reduced ? undefined : animationValue(SHAPE_POP_IN) }}
                 >
-                  <CategoryIcon id="shopping" size={64} />
-                  <span className="intro__stamp"><CrossIcon size={26} strokeWidth={3} /></span>
-                </div>
-                <div
-                  className={once("intro__pair intro__pair--yes")}
-                  style={{ animation: still || reduced ? undefined : "cards-part-right 0.8s var(--ease-settle) 0.2s backwards", ["--card-angle-end" as string]: "8deg" }}
-                >
-                  <CategoryIcon id="going-out" size={64} />
-                  <span className="intro__stamp"><CheckIcon size={26} strokeWidth={3} /></span>
-                </div>
+                  <CheckIcon size={40} strokeWidth={3} />
+                </span>
               </div>
             )}
 
-            {step === 4 && (
+            {step === "1.3" && (
               <div className="intro__origin">
-                {!still && !reduced && (
-                  <>
-                    <span className="intro__pair intro__pair--no motion-once" style={{ animation: "cards-join-left 1.1s var(--ease-settle) both", transform: "none" }} />
-                    <span className="intro__pair intro__pair--yes motion-once" style={{ animation: "cards-join-right 1.1s var(--ease-settle) both", transform: "none" }} />
-                  </>
-                )}
                 <div
                   className={`intro__badge launch-badge ${once()}`}
-                  style={{ animation: still || reduced ? undefined : "card-land 0.7s var(--ease-settle) 0.9s backwards" }}
+                  style={{ animation: still || reduced ? undefined : animationValue(BADGE_SPIN_IN) }}
                 >
-                  <div className="badge-turn" style={still || reduced ? { animation: "none" } : undefined}>
-                    <BadgeShape />
+                  <div className="badge-turn" style={still || reduced ? { animation: "none" } : { animationDuration: `${BADGE_TURN.duration}s` }}>
+                    <WhiteBadgeShape />
                   </div>
                   <svg
                     viewBox="0 0 200 200"
-                    width="180"
-                    height="180"
+                    width="200"
+                    height="200"
                     style={{ position: "absolute", inset: 0 }}
                     aria-hidden="true"
                   >
@@ -287,23 +371,40 @@ export function IntroScene({ record, updateRecord, navigate, initialStep = 1 }: 
                       className="intro__glint badge-glint"
                       d={BADGE_PATH}
                       pathLength={100}
-                      style={still || reduced ? undefined : { animation: "badge-glint 1.4s ease-in-out 2s both" }}
+                      style={still || reduced ? undefined : { animation: animationValue(BADGE_GLINT, BADGE_GLINT.delay as number, "both") }}
                     />
-                    <g transform="translate(100 104)">
+                    {!(still || reduced) &&
+                      SPARKLES.map((sp, i) => (
+                        <g key={i} transform={`translate(${sp.x} ${sp.y})`}>
+                          <path
+                            d={`M0 ${-sp.r}Q0 0 ${sp.r} 0Q0 0 0 ${sp.r}Q0 0 ${-sp.r} 0Q0 0 0 ${-sp.r}Z`}
+                            fill="var(--surface)"
+                            style={{
+                              transformBox: "fill-box",
+                              transformOrigin: "center",
+                              animation: animationValue(BADGE_SPARKLE, (BADGE_SPARKLE.delay as readonly number[])[i]),
+                            }}
+                          />
+                        </g>
+                      ))}
+                    <g transform="translate(50 52)">
                       <path
                         className="intro__heart"
                         style={
                           still || reduced
                             ? { animation: "none" }
-                            : { transformBox: "fill-box", transformOrigin: "center" }
+                            : { transformBox: "fill-box", transformOrigin: "center", animation: animationValue(HEART_BEAT) }
                         }
-                        d="M0 36C-30 14-44 -2-44 -20c0-14 10-24 22-24 9 0 17 5 22 14 5-9 13-14 22-14 12 0 22 10 22 24C44-2 30 14 0 36z"
+                        d="M50 84 19 53a20 20 0 0 1 0-29 20.5 20.5 0 0 1 29 0l2 2 2-2a20.5 20.5 0 0 1 29 0 20 20 0 0 1 0 29z"
                         fill="var(--ink)"
+                        stroke="var(--ink)"
+                        strokeWidth={7}
+                        strokeLinejoin="round"
                       />
                     </g>
                   </svg>
                 </div>
-                <div className="intro__grow">
+                <div className="intro__grow" style={launching ? { animation: animationValue(LAUNCH_GROW, 0, "both") } : undefined}>
                   <BadgeShape />
                 </div>
               </div>
@@ -313,51 +414,43 @@ export function IntroScene({ record, updateRecord, navigate, initialStep = 1 }: 
         <div className="intro__menu">
           <MenuRow
             overPicture
+            tone="default"
             left={
-              step > 1 ? (
-                <button type="button" className="icon-button" aria-label="Back" onClick={() => go((step - 1) as IntroStep, true)}>
+              copy.backLabel ? (
+                <IconButton label={copy.backLabel} onClick={onBack}>
                   <BackIcon />
-                </button>
+                </IconButton>
               ) : null
             }
             right={
               <>
                 {!reduced && (
-                  <button
-                    type="button"
-                    className="intro__pause pause-button"
-                    aria-label={paused ? "Play background motion" : "Pause background motion"}
-                    aria-pressed={paused}
-                    onClick={() => updateRecord((r) => ({ ...r, motionPaused: !r.motionPaused }))}
-                  >
-                    <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
-                      {paused ? <path d="M8 5l11 7-11 7z" /> : <path d="M9 5v14M15 5v14" />}
-                    </svg>
-                  </button>
+                  <PauseButton paused={paused} onToggle={onTogglePause} />
                 )}
-                <button type="button" className="intro__skip" onClick={finish}>
-                  Skip
-                </button>
+                <QuietPill onClick={onSkip}>Skip</QuietPill>
               </>
             }
           />
         </div>
       </div>
+      <div className="intro__live" role="status" aria-live="polite" data-testid="intro-live-region">
+        {announcement}
+      </div>
       <div className="intro__body">
         <h1 ref={headingRef} className="intro__heading" tabIndex={-1}>
-          {INTRO_COPY[step].heading}
+          {copy.heading}
         </h1>
         <div className="intro__actions">
-          <button type="button" className="button-primary" onClick={onPrimary} disabled={launching} aria-busy={launching || undefined}>
-            {INTRO_COPY[step].button}
-          </button>
+          <PrimaryButton onClick={onPrimary} loading={launching}>
+            {copy.button}
+          </PrimaryButton>
         </div>
       </div>
     </section>
   );
 }
 
-/** The registry uses this for screens 01 to 04, so React keeps one scene mounted across them. */
+/** The registry uses this for screens 1.1 to 1.3, so React keeps one scene mounted across them. */
 export function IntroScreen(props: SetupScreenProps) {
   return <IntroScene {...props} />;
 }

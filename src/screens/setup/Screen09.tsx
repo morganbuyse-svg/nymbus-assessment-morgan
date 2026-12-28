@@ -6,7 +6,7 @@ import { BADGE_PATH } from "../../ui/badgeShape";
 import { CategoryShape } from "../../ui/CategoryShape";
 import { MenuRow } from "../../ui/MenuRow";
 import { useReducedMotion } from "../../ui/useReducedMotion";
-import { PauseButton } from "./PauseButton";
+import { PauseButton } from "../../ui/Buttons";
 import type { SetupScreenProps } from "./types";
 
 const SHAPES = [

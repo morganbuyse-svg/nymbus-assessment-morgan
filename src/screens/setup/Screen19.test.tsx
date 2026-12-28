@@ -137,7 +137,7 @@ describe("Screen 19", () => {
     clearDeviceData();
     vi.stubGlobal("fetch", vi.fn(async (url: string) => (url === "/api/config" ? json({ bankAvailable: false }) : json({}, 500))));
     render(<App launcher={new FakeLauncher()} />);
-    expect(await screen.findByTestId("setup-screen-01")).toBeInTheDocument();
+    expect(await screen.findByTestId("setup-screen-1.1")).toBeInTheDocument();
     expect(loadSetup()).toEqual(emptySetup());
     expect(deserialize(window.localStorage.getItem(STORAGE_KEY)).ratings).toEqual({});
   });

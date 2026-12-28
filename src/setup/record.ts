@@ -38,6 +38,14 @@ export function emptySetup(): SetupRecord {
   };
 }
 
+/**
+ * Start over: the intro shows again, and the pause choice is kept.
+ * The pause choice is a comfort setting, not personal data (Requirement 8.6).
+ * Returns a new record. Other fields are carried as they are.
+ */
+export function clearIntroForStartOver(rec: SetupRecord): SetupRecord {
+  return { ...rec, introDone: false };
+}
 /** Turn a record into stored text. Writes only the record's own keys. */
 export function serializeSetup(rec: SetupRecord): string {
   return JSON.stringify({

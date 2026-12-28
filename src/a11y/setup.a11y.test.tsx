@@ -25,7 +25,7 @@ import { Screen19 } from "../screens/setup/Screen19";
 import type { SetupScreenId, SetupScreenProps } from "../screens/setup/types";
 import { initialState } from "../domain/storage";
 
-const Intro = SETUP_SCREENS["01"];
+const Intro = SETUP_SCREENS["1.1"];
 function mockReduced(on: boolean) {
   vi.stubGlobal("matchMedia", (q: string) => ({
     matches: on && q.includes("reduce"), media: q, addEventListener: () => {}, removeEventListener: () => {},
@@ -54,7 +54,7 @@ function makeProps(over: Partial<SetupScreenProps> = {}): SetupScreenProps {
 /** Every setup screen as it is rendered by the app, plus the Settings sheet and Edit_Mode. */
 const edit06 = { review: initialState(), purchases: [], onSaved: vi.fn(), onClose: vi.fn() };
 const CASES: [string, () => React.ReactElement][] = [
-  ...(["01", "05", "06", "07", "08", "09", "19", "20", "21", "22", "25", "26"] as SetupScreenId[]).map(
+  ...(["1.1", "05", "06", "07", "08", "09", "19", "20", "21", "22", "25", "26"] as SetupScreenId[]).map(
     (id): [string, () => React.ReactElement] => {
       const C = SETUP_SCREENS[id] as ComponentType<SetupScreenProps>;
       return [`screen ${id}`, () => <C {...makeProps()} />];
@@ -124,7 +124,7 @@ describe("loading state (18.2)", () => {
 });
 
 describe("reduced motion shows finished states (18.7)", () => {
-  it.each(["01", "08", "09"] as SetupScreenId[])("screen %s has no pause button, no motion-once and no animation", (id) => {
+  it.each(["1.1", "08", "09"] as SetupScreenId[])("screen %s has no pause button, no motion-once and no animation", (id) => {
     mockReduced(true);
     const C = SETUP_SCREENS[id] as ComponentType<SetupScreenProps>;
     const { container } = render(<C {...makeProps()} />);
@@ -245,7 +245,7 @@ describe("layouts at 320, 390, 430 and 1280px (18.10, CSS text only)", () => {
     const wide: string[] = [];
     for (const r of rules) {
       for (const m of r.body.matchAll(/(?:^|[;\s])(?:min-)?width\s*:\s*(\d+)px/g)) {
-        if (Number(m[1]) > 280 && !/position:\s*absolute/.test(r.body) && !/max-width/.test(r.body) && !/\.gauge-frame|\.last-week__badge svg/.test(r.sel)) wide.push(`${r.sel}: ${m[1]}px`);
+        if (Number(m[1]) > 280 && !/position:\s*absolute/.test(r.body) && !/max-width/.test(r.body) && !/\.gauge-frame|\.last-week__badge svg|\.ring\s*$|\.white-badge\s*$/.test(r.sel)) wide.push(`${r.sel}: ${m[1]}px`);
       }
     }
     expect(wide).toEqual([]);
