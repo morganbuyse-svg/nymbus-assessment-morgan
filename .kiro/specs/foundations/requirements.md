@@ -6,6 +6,8 @@ Foundations holds the rules every journey spec depends on: how the app runs, whe
 
 Almost all of it is carried over from the archived specs in `.kiro/specs-archive/`. Each requirement ends with a "Carried from" line so the trail back to the old numbering stays clear. The standing rules are in `.kiro/steering/architecture.md` and `.kiro/steering/data-and-privacy.md`. This spec turns them into things that can be checked.
 
+Checked against the code on this branch: the fixes for adversarial-review-fixes B1 to B6 are in place and their tests pass, so the requirements above describe current behavior.
+
 Not in this spec: screens, copy, the category mapping for Plaid purchases, Plaid Link and the connection flow, and accessibility and layout rules. Plaid Connection owns the first three. Accessibility and layout belong to a separate design-system spec, still to be written.
 
 ## Glossary
@@ -53,8 +55,9 @@ Not in this spec: screens, copy, the category mapping for Plaid purchases, Plaid
 6. WHILE Bank_Available is false, THE Server SHALL start, serve everything else, and SHALL NOT call Plaid.
 7. WHILE a visitor's Source is Sample, THE System SHALL NOT contact Plaid for that visitor.
 8. THE System SHALL NOT receive any key or secret in order to learn Bank_Available.
+9. WHEN the `TRUST_PROXY` environment variable is not set, THE Server SHALL ignore forwarded headers, and WHEN it is set, THE Server SHALL trust exactly the number of proxy hops it names.
 
-*Carried from: getting-started R15.3, R15.10, R20.1 to R20.3, R10.3, R9.3, R8.5.*
+*Carried from: getting-started R15.3, R15.10, R20.1 to R20.3, R10.3, R9.3, R8.5; adversarial-review-fixes 2.11 (B5).*
 
 ### Requirement 3: Keep keys and tokens on the server
 
@@ -84,13 +87,18 @@ Not in this spec: screens, copy, the category mapping for Plaid purchases, Plaid
 3. THE Server SHALL NOT accept a session identifier, access token or Item identifier from the request's body, query or headers.
 4. IF a request has no cookie or an unknown one, THEN THE Server SHALL answer `/api/purchases` with a fixed reason code meaning no Source is chosen, and no purchases.
 5. THE Server SHALL keep each Visitor_Session's access token and purchases in separate records, so that no code path can read another visitor's, and SHALL NOT use another visitor's purchases to answer any request.
-6. WHEN a Visitor_Session has been idle for 24 hours, THE Server SHALL delete it and ask Plaid to remove its Connection.
-7. THE Server SHALL keep Visitor_Sessions in memory only, so that a restart ends every Connection.
-8. THE Server SHALL reject a state-changing request that comes from another origin.
-9. THE Server SHALL limit how often one visitor can ask for link tokens and fetch purchases.
-10. THE System SHALL include a test with two Visitor_Sessions, each with its own Connection, that checks neither can read, change or remove the other's data.
+6. WHILE the Server is running, THE Server SHALL sweep Visitor_Sessions on a timer, and for each one idle for 24 hours or more, ask Plaid to remove its Connection and then delete the session. THE Server SHALL stop the timer on shutdown.
+7. IF a request carries the cookie of a Visitor_Session idle for 24 hours or more, THEN THE Server SHALL treat that session as missing, return no data, and not reset its idle clock.
+8. IF a Connection removal fails, THEN THE Server SHALL keep the session or the parked token and retry on the next sweep.
+9. IF a sync or a token exchange finishes after the Visitor_Session or ledger that started it has been replaced or deleted, THEN THE Server SHALL discard the result and leave the current state unchanged, and for an exchange SHALL ask Plaid to remove the new Connection.
+10. THE Server SHALL keep Visitor_Sessions in memory only, so that a restart ends every Connection.
+11. THE Server SHALL cap the number of Visitor_Sessions and rate-limit entries, evict expired entries first, and refuse a new entry rather than grow past the cap.
+12. WHEN the app is configured as hosted, THE Server SHALL set `Secure` on the session cookie whether or not the proxy forwards `X-Forwarded-Proto`, and the proxy settings the host must provide SHALL be documented.
+13. THE Server SHALL reject a state-changing request that comes from another origin.
+14. THE Server SHALL limit how often one visitor can ask for link tokens and fetch purchases.
+15. THE System SHALL include a test with two Visitor_Sessions, each with its own Connection, that checks neither can read, change or remove the other's data.
 
-*Carried from: getting-started R16. Start over (deleting a session on request) moves to Plaid Connection.*
+*Carried from: getting-started R16; adversarial-review-fixes 2.1 to 2.3 (B1), 2.9 and 2.10 (B3, B4), 2.12 and 2.13 (B5). Start over (deleting a session on request) moves to Plaid Connection.*
 
 ### Requirement 5: Send only approved fields to the browser
 
@@ -103,11 +111,13 @@ Not in this spec: screens, copy, the category mapping for Plaid purchases, Plaid
 3. THE Masking_Gate SHALL output `account` as "••" followed by the last two characters of the account's mask, and no other characters of it.
 4. IF a purchase has no account mask, THEN THE Masking_Gate SHALL set `account` to an empty string.
 5. THE Masking_Gate SHALL set `isRefund` to true exactly when `amount` is negative, `needsCategory` to true exactly when there is no category, and `pending` to true exactly when the purchase is pending.
-6. THE Masking_Gate SHALL take `store` from the merchant name when Plaid has one, and otherwise from the transaction name, with every run of four or more digits removed and the result no longer than 40 characters.
+6. THE Masking_Gate SHALL take `store` from the merchant name when Plaid has one, and otherwise from the transaction name, and SHALL itself remove every run of four or more digits, limit the result to 40 characters, and use the fallback name when nothing remains.
 7. IF a source purchase is missing a required value or has one of the wrong type, THEN THE Masking_Gate SHALL leave that purchase out rather than send a partial one.
-8. THE System SHALL include a test that feeds the Masking_Gate messy Plaid-shaped data, including account IDs, full account numbers, locations, raw Plaid categories, tokens, pending items, refunds, missing categories and unknown fields, and checks that only the Approved_Fields come out.
+8. THE Masking_Gate SHALL check values as well as field names. IF `date` is not strictly `YYYY-MM-DD` and a real calendar date, or `id` is neither an Opaque_Id nor a Sample_Data id, THEN THE Masking_Gate SHALL leave that purchase out.
+9. IF `category` is not empty and is not one of the app's category ids, THEN THE Masking_Gate SHALL send an empty category. IF `account` is not "••" followed by two digits, THEN THE Masking_Gate SHALL send an empty `account`.
+10. THE System SHALL include a test that feeds the Masking_Gate messy Plaid-shaped data, including account IDs, full account numbers, locations, raw Plaid categories, tokens, pending items, refunds, missing categories and unknown fields, and checks that only the Approved_Fields come out.
 
-*Carried from: review-and-dashboard R16; getting-started R17.1 to R17.4, R17.8 to R17.10.*
+*Carried from: review-and-dashboard R16; getting-started R17.1 to R17.4, R17.8 to R17.10; adversarial-review-fixes 2.4 to 2.8 (B2).*
 
 ### Requirement 6: Keep each purchase's id stable
 
@@ -117,10 +127,10 @@ Not in this spec: screens, copy, the category mapping for Plaid purchases, Plaid
 
 1. THE Server SHALL give every purchase an Opaque_Id, and SHALL NOT use a Plaid transaction ID as `id`.
 2. THE Server SHALL keep each purchase's Opaque_Id the same between requests.
-3. WHEN a pending purchase posts and its Plaid transaction ID changes, THE Server SHALL keep the same Opaque_Id.
+3. WHEN a pending purchase posts and its Plaid transaction ID changes, whether in the same sync or a later one, THE Server SHALL keep the same Opaque_Id and the same place in the order.
 4. THE System SHALL include a test that checks Opaque_Id continuity across a pending purchase that posts with a new Plaid transaction ID.
 
-*Carried from: review-and-dashboard R16.5; data-and-privacy rule 3; the ledger id-continuity tests.*
+*Carried from: review-and-dashboard R16.5; data-and-privacy rule 3; adversarial-review-fixes 2.14 and 3.8 (B6); the ledger id-continuity tests.*
 
 ### Requirement 7: Answer the screens in one shape
 
@@ -153,4 +163,5 @@ These need your decision before design and tasks.
 1. **Category mapping and "income, transfers and card payments left out."** I put them in Plaid Connection, because they are about Plaid data. Rule 5.6 above keeps the store-name rule here, because the gate applies it. Confirm.
 2. **Accessibility and layout rules** (old getting-started R18 and review-and-dashboard R18). I left them out and suggested a separate design-system spec. Confirm, or fold them in here.
 3. **Start over.** Deleting a session on request touches sessions (here) and the screen 19 flow (Plaid Connection). I put it in Plaid Connection and kept only the 24-hour expiry here.
-4. **Your walkthrough changes to Foundations.** None are applied yet. Anything about the approved fields, sessions or `DATA_SOURCE` should come in now, since it ripples into every journey spec.
+4. **The client-date rule (B10)** and the contrast, arrow-key and raw-hex fixes (B7 to B9) are screen behavior, so they are not here. I'd carry them into the Reviews, Dashboard and design-system specs.
+5. **Your walkthrough changes to Foundations.** None are applied yet. Anything about the approved fields, sessions or `DATA_SOURCE` should come in now, since it ripples into every journey spec.
