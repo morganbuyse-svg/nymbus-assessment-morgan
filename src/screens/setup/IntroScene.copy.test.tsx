@@ -79,7 +79,7 @@ describe("Intro words, buttons and registry (Requirements 1.1 to 1.4, 5.3)", () 
 
   it("the registry has exactly three intro ids, and no screen 03 or old 01 to 04", () => {
     const introIds = Object.entries(SETUP_SCREENS)
-      .filter(([, component]) => component === IntroScreen)
+      .filter(([, component]) => component === IntroScreen || component.name === "IntroAtWhy")
       .map(([id]) => id)
       .sort();
     expect(introIds).toEqual(["1.1", "1.2", "1.3"]);

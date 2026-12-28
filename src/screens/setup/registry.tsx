@@ -1,7 +1,6 @@
 import type { ComponentType } from "react";
-import { IntroScreen } from "./IntroScene";
-import { Screen05 } from "./Screen05";
-import { Screen06 } from "./Screen06";
+import { IntroScene, IntroScreen } from "./IntroScene";
+import { RewardsScreen, SpendingTypesScreen } from "./PicksScreen";
 import { Screen07 } from "./Screen07";
 import { Screen08 } from "./Screen08";
 import { Screen09 } from "./Screen09";
@@ -14,13 +13,17 @@ import { Screen26 } from "./Screen26";
 import { SettingsScreen } from "./SettingsScreen";
 import type { SetupScreenId, SetupScreenProps } from "./types";
 
+/** Back from 2.1 opens the last introduction screen, 1.3 (Onboarding Requirement 5.6). */
+function IntroAtWhy(props: SetupScreenProps) {
+  return <IntroScene {...props} initialScreen="1.3" />;
+}
 /** One component for each setup screen id. */
 export const SETUP_SCREENS: Record<SetupScreenId, ComponentType<SetupScreenProps>> = {
   "1.1": IntroScreen,
   "1.2": IntroScreen,
-  "1.3": IntroScreen,
-  "2.2": Screen05,
-  "2.1": Screen06,
+  "1.3": IntroAtWhy,
+  "2.1": SpendingTypesScreen,
+  "2.2": RewardsScreen,
   "07": Screen07,
   "08": Screen08,
   "09": Screen09,

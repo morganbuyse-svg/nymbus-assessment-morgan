@@ -17,8 +17,6 @@ import { LoadState } from "../screens/LoadState";
 import { NiceJobScreen } from "../screens/NiceJobScreen";
 import { ReviewScreen } from "../screens/ReviewScreen";
 import { SETUP_SCREENS } from "../screens/setup/registry";
-import { Screen05 } from "../screens/setup/Screen05";
-import { Screen06 } from "../screens/setup/Screen06";
 import type { SetupScreenId, SetupScreenProps } from "../screens/setup/types";
 import { initialImportState } from "../setup/importMachine";
 import { emptySetup, type SetupRecord } from "../setup/record";
@@ -309,7 +307,6 @@ const setupCase = (id: SetupScreenId): [string, () => ReactElement] => {
   const C = SETUP_SCREENS[id] as ComponentType<SetupScreenProps>;
   return [`screen ${id}`, () => <C {...makeProps()} />];
 };
-const edit06 = { review: initialState(), purchases: [], onSaved: vi.fn(), onClose: vi.fn() };
 
 /** Every journey screen, as the app renders it. */
 const JOURNEY: [string, () => ReactElement][] = [
@@ -324,8 +321,6 @@ const JOURNEY: [string, () => ReactElement][] = [
   setupCase("22"),
   setupCase("25"),
   setupCase("26"),
-  ["screen 05 edit mode", () => <Screen05 {...makeProps()} editMode />],
-  ["screen 06 edit mode", () => <Screen06 {...makeProps()} edit={edit06} />],
   ["review screen", () => <ReviewHarness />],
   ["nice job screen", () => <NiceJobHarness />],
   ["load state", () => <LoadState status="loading" onRetry={() => {}} />],
@@ -381,16 +376,11 @@ describe("order: menu row, heading, supporting text (4.2)", () => {
  * Each entry must still render a tag. When a screen is moved, the test below fails until the entry is
  * deleted, so this list can only shrink. Do not add to it.
  *
- * - screen 2.2 (old 05): "Step 1 of 3" (Edit_Mode has none)
- * - screen 2.1 (old 06): "Step 2 of 3", and the "N picked" tag in Edit_Mode
  * - screen 07: "Step 3 of 3"
  * - review screen: "1 of 5"
  * - nice job screen: "5 of 5"
  */
 const STEP_TAG_ALLOWLIST: ReadonlySet<string> = new Set([
-  "screen 2.2",
-  "screen 2.1",
-  "screen 06 edit mode",
   "screen 07",
   "review screen",
   "nice job screen",
@@ -423,8 +413,6 @@ describe("no step tag above a heading (5.3)", () => {
     const ALLOWED_FILES = new Set([
       "src/screens/ReviewScreen.tsx",
       "src/screens/NiceJobScreen.tsx",
-      "src/screens/setup/Screen05.tsx",
-      "src/screens/setup/Screen06.tsx",
       "src/screens/setup/Screen07.tsx",
     ]);
     const importers = walk("src")

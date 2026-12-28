@@ -69,7 +69,6 @@ describe("motion styles", () => {
     "src/styles/nice-job.css animation: var(--burst) 0.8s cubic-bezier(0.2, 0.8, 0.3, 1) 0.3s backwards",
     "src/styles/purchase-details.css animation: rise-in 0.25s ease-out both",
     "src/styles/review.css animation: shape-pop-in var(--time-enter) var(--ease-settle) both, shape-breathe 2s ease-in-out 0.6s 2",
-    "src/styles/setup-screen06.css transition: transform 0.35s var(--ease-settle), box-shadow 0.35s var(--ease-settle)",
   ]);
 
   it("takes every duration from a token", () => {

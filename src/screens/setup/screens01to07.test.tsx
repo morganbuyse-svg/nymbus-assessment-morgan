@@ -44,8 +44,6 @@ const json = (body: unknown) => ({ ok: true, status: 200, json: async () => body
 
 describe("screens 01 to 07 in the app", () => {
   it.each([
-    ["2.1", { introDone: true }],
-    ["2.2", { introDone: true, spendingTypes: ["coffee"] }],
     ["07", { introDone: true, values: ["home"], spendingTypes: ["coffee"] }],
   ])("screen %s shows no tab bar", async (id, patch) => {
     mockReduced(false);
@@ -58,6 +56,19 @@ describe("screens 01 to 07 in the app", () => {
   });
 });
 
+describe("screens 2.1 and 2.2 in the app", () => {
+  it("show no tab bar, reached by tapping through from 1.1", async () => {
+    mockReduced(true);
+    vi.stubGlobal("fetch", vi.fn(async (url: string) => json(url === "/api/config" ? { bankAvailable: false } : { purchases: [] })));
+    render(<App launcher={new FakeLauncher()} />);
+    fireEvent.click(await screen.findByRole("button", { name: "Skip" }));
+    expect(await screen.findByTestId("setup-screen-2.1")).toBeInTheDocument();
+    expect(screen.queryByRole("navigation")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Next" }));
+    expect(await screen.findByTestId("setup-screen-2.2")).toBeInTheDocument();
+    expect(screen.queryByRole("navigation")).toBeNull();
+  });
+});
 describe("intro screens", () => {
   it("moves focus to the heading after each step and has 44px pause and skip targets", () => {
     mockReduced(false);
@@ -88,30 +99,6 @@ describe("intro screens", () => {
     render(<Harness id="1.1" />);
     expect(screen.queryByRole("button", { name: /background motion/ })).toBeNull();
     expect(screen.getByRole("button", { name: "Skip" })).toBeInTheDocument();
-  });
-});
-
-describe("screen 2.2 states", () => {
-  it("announces the count in one polite live region and exposes aria-pressed on every tile", () => {
-    render(<Harness id="2.2" />);
-    const status = screen.getByRole("status");
-    expect(status).toHaveAttribute("aria-live", "polite");
-    fireEvent.click(screen.getByRole("button", { name: "Home" }));
-    expect(status).toHaveTextContent("1 of 5 picked");
-    expect(screen.getAllByRole("button", { pressed: true })).toHaveLength(1);
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("What do you value most?");
-  });
-
-  it("tile and Next targets are at least 44px", () => {
-    expect(css("./screen05.css")).toMatch(/min-height:\s*66px/);
-  });
-});
-
-describe("screen 2.1 states", () => {
-  it("keeps every card pressable at 44px and the menu row Back", () => {
-    render(<Harness id="2.1" />);
-    expect(screen.getByRole("button", { name: "Back" })).toBeInTheDocument();
-    expect(css("../../styles/setup-screen06.css")).toMatch(/min-height:\s*118px/);
   });
 });
 

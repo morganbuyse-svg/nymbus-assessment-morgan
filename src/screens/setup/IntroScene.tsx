@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useReducer, useRef, useState, type CSSProperties } from "react";
+import { markArrivalFromLaunch } from "../../setup/arrival";
 import "../../../design-reference/motion.css";
 import "../../styles/components.css";
 import "../../styles/ui.css";
@@ -192,6 +193,8 @@ export function IntroScene({
     if (moved.current) headingRef.current?.focus();
   }, [step]);
 
+  // True only when the whole Launch played (not Skip, and not reduced motion). Screen 2.1 opens with motion only then.
+  const launchPlayed = useRef(false);
   // The launch runs for LAUNCH_MS, then the reducer finishes. Cleared on unmount.
   useEffect(() => {
     if (!launching) return;
@@ -200,7 +203,10 @@ export function IntroScene({
       send({ t: "launch-end" });
       return;
     }
-    const timer = setTimeout(() => send({ t: "launch-end" }), LAUNCH_MS);
+    const timer = setTimeout(() => {
+      launchPlayed.current = true;
+      send({ t: "launch-end" });
+    }, LAUNCH_MS);
     return () => clearTimeout(timer);
   }, [launching, reduced]);
 
@@ -210,6 +216,7 @@ export function IntroScene({
     if (finished.current || !machine.effects.some((e) => e.t === "finish")) return;
     finished.current = true;
     updateRecord((r) => ({ ...r, introDone: true }));
+    if (launchPlayed.current) markArrivalFromLaunch();
     navigate("2.1");
   }, [machine.effects, updateRecord, navigate]);
 

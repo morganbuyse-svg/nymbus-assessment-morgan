@@ -17,13 +17,10 @@ import { initialImportState, type ImportState } from "../setup/importMachine";
 import { emptySetup, type SetupRecord } from "../setup/record";
 import { SettingsSheet } from "../screens/SettingsSheet";
 import { SETUP_SCREENS } from "../screens/setup/registry";
-import { Screen05 } from "../screens/setup/Screen05";
-import { Screen06 } from "../screens/setup/Screen06";
 import { Screen08 } from "../screens/setup/Screen08";
 import { Screen09 } from "../screens/setup/Screen09";
 import { Screen19 } from "../screens/setup/Screen19";
 import type { SetupScreenId, SetupScreenProps } from "../screens/setup/types";
-import { initialState } from "../domain/storage";
 
 const Intro = SETUP_SCREENS["1.1"];
 function mockReduced(on: boolean) {
@@ -52,7 +49,6 @@ function makeProps(over: Partial<SetupScreenProps> = {}): SetupScreenProps {
   };
 }
 /** Every setup screen as it is rendered by the app, plus the Settings sheet and Edit_Mode. */
-const edit06 = { review: initialState(), purchases: [], onSaved: vi.fn(), onClose: vi.fn() };
 const CASES: [string, () => React.ReactElement][] = [
   ...(["1.1", "2.1", "2.2", "07", "08", "09", "19", "20", "21", "22", "25", "26"] as SetupScreenId[]).map(
     (id): [string, () => React.ReactElement] => {
@@ -62,8 +58,6 @@ const CASES: [string, () => React.ReactElement][] = [
   ),
   ["screen 08 mid-import", () => <Screen08 {...makeProps({ importState: { tag: "importing", ready: 3 } as ImportState })} />],
   ["screen 09 no purchases", () => <Screen09 {...makeProps({ record: { ...emptySetup(), ...FULL, lastWeekCount: 0 } })} />],
-  ["screen 05 Edit_Mode", () => <Screen05 {...makeProps()} editMode />],
-  ["screen 06 Edit_Mode", () => <Screen06 {...makeProps()} edit={edit06} />],
   ["Settings sheet", () => <SettingsSheet onChoose={() => {}} onClose={() => {}} />],
 ];
 
@@ -217,7 +211,8 @@ describe("no red anywhere (18.6)", () => {
 
 describe("color never works alone (18.5)", () => {
   it("every value tile and spending card shows a check or label when picked", () => {
-    render(<Screen05 {...makeProps()} />);
+    const C = SETUP_SCREENS["2.1"] as ComponentType<SetupScreenProps>;
+    render(<C {...makeProps()} />);
     const picked = screen.getAllByRole("button", { pressed: true });
     expect(picked.length).toBeGreaterThan(0);
     for (const b of picked) expect(b.textContent?.trim().length).toBeGreaterThan(0);
@@ -262,7 +257,8 @@ describe("Settings sheet focus order (18.3)", () => {
     render(<SheetHarness />);
     expect(screen.getByRole("button", { name: "Close" })).toHaveFocus();
     const names = screen.getAllByRole("button").map((b) => b.textContent?.trim() || b.getAttribute("aria-label"));
-    expect(names).toEqual(expect.arrayContaining(["Change my values", "Change my spending types", "Start over"]));
-    expect(names.indexOf("Change my values")).toBeLessThan(names.indexOf("Start over"));
+    expect(names).toEqual(expect.arrayContaining(["Close", "Start over"]));
+    expect(names).not.toContain("Change my values");
+    expect(names).not.toContain("Change my spending types");
   });
 });

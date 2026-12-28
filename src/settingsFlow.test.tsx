@@ -68,22 +68,12 @@ describe("Settings flow inside App", () => {
     expect(screen.getByRole("button", { name: "Settings" })).toHaveFocus();
   });
 
-  it("Edit_Mode values: Close discards the draft, Save keeps it and shows the dashboard (7.5, 7.6, 7.7)", async () => {
+  it("no Settings row opens screen 2.1 or 2.2 (Requirement 6 is benched)", async () => {
     const user = await toDashboard();
-    // Discard
     await user.click(screen.getByRole("button", { name: "Settings" }));
-    await user.click(screen.getByRole("button", { name: "Change my values" }));
-    await user.click(screen.getByRole("button", { name: "Giving" }));
-    await user.click(screen.getByRole("button", { name: "Close" }));
-    expect(screen.getByTestId("dashboard")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Change my values" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Change my spending types" })).toBeNull();
     expect(loadSetup().values).toEqual(["home"]);
-    // Save
-    await user.click(screen.getByRole("button", { name: "Settings" }));
-    await user.click(screen.getByRole("button", { name: "Change my values" }));
-    await user.click(screen.getByRole("button", { name: "Giving" }));
-    await user.click(screen.getByRole("button", { name: "Save" }));
-    expect(screen.getByTestId("dashboard")).toBeInTheDocument();
-    expect(loadSetup().values).toEqual(["home", "giving"]);
   });
 
   it("Start over: Settings → Start over → Yes, delete my data shows screen 01 and clears storage (14.1, 14.2, 14.7)", async () => {

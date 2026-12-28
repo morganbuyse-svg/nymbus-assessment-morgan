@@ -9,8 +9,6 @@ import { NiceJobScreen } from "./screens/NiceJobScreen";
 import { ReviewScreen } from "./screens/ReviewScreen";
 import { OpenSettingsContext, SettingsSheet, type SettingsChoice } from "./screens/SettingsSheet";
 import { ResetAppContext, Screen19 } from "./screens/setup/Screen19";
-import { Screen05 } from "./screens/setup/Screen05";
-import { Screen06 } from "./screens/setup/Screen06";
 import { SETUP_SCREENS } from "./screens/setup/registry";
 import type { ScreenImportEvent, SetupScreenId, SetupScreenProps, ShellScreen } from "./screens/setup/types";
 import { SETUP_SCREEN_IDS } from "./screens/setup/types";
@@ -163,25 +161,15 @@ function AppBody({ launcher = realLauncher, firstReviewOpen = false }: AppProps)
     }
   }, [id, importState.tag, record.source, record.importDone, runner]);
 
-  // Settings sheet, and which setup screen it opened in Edit_Mode (any other navigation ends Edit_Mode).
+  // Settings sheet.
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const [editScreen, setEditScreen] = useState<"2.1" | "2.2" | null>(null);
   const openSettings = useCallback(() => setSettingsOpen(true), []);
   const closeSettings = useCallback(() => setSettingsOpen(false), []);
-  const navigate = useCallback((next: ShellScreen | null) => {
-    setEditScreen(null);
-    setView(next);
-  }, []);
+  const navigate = useCallback((next: ShellScreen | null) => setView(next), []);
   const chooseSetting = useCallback((choice: SettingsChoice) => {
     setSettingsOpen(false);
-    if (choice === "start-over") {
-      setEditScreen(null);
-      setView("19");
-    } else {
-      const screenId = choice === "values" ? "2.2" : "2.1";
-      setEditScreen(screenId);
-      setView(screenId);
-    }
+    // Changing values or spending types from Settings is benched (Onboarding Requirement 6).
+    if (choice === "start-over") setView("19");
   }, []);
   const dispatchImport = useCallback(
     (event: ScreenImportEvent) => runner.send(event),
@@ -215,25 +203,7 @@ function AppBody({ launcher = realLauncher, firstReviewOpen = false }: AppProps)
   } else if (isSetupScreen(id) && !(id === "09" && firstReviewAllowed && status !== "ready")) {
     const Screen = SETUP_SCREENS[id];
     // No tab bar on any setup screen (Requirement 1.9): the shell never renders one here.
-    if (id === "2.2" && editScreen === "2.2") body = <Screen05 {...props} editMode />;
-    else if (id === "2.1" && editScreen === "2.1") {
-      body = (
-        <Screen06
-          {...props}
-          edit={{
-            review: state,
-            purchases,
-            // Keep the ratings; only a review that Save just started is stored.
-            onSaved: (next) => {
-              if (next.review && next.review !== state.review) {
-                dispatch({ type: "startReview", ids: next.review.ids, kind: next.review.kind });
-              }
-            },
-            onClose: () => navigate("dashboard"),
-          }}
-        />
-      );
-    } else body = <Screen {...props} />;
+    body = <Screen {...props} />;
   } else if (status !== "ready") {
     // A Sample record whose source could not be set again is a load failure, not a setup step.
     body = <LoadState status={status === "failed" || status === "no-source" ? "failed" : "loading"} onRetry={retry} />;
@@ -246,7 +216,6 @@ function AppBody({ launcher = realLauncher, firstReviewOpen = false }: AppProps)
         dispatch={dispatch}
         purchases={purchases}
         discretionary={discretionary}
-        onChangeSpendingTypes={() => chooseSetting("spending-types")}
       />
     );
   } else {

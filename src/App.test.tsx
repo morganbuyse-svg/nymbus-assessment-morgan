@@ -66,7 +66,7 @@ describe("App", () => {
     expect(screen.getByText("You're all caught up.")).toBeInTheDocument();
   });
 
-  it("opens Settings from the dashboard and reaches Edit_Mode screens 05 and 06, closing back to the dashboard (11.10)", async () => {
+  it("opens Settings from the dashboard and has no row that opens screen 2.1 or 2.2 (onboarding Requirement 6 is benched)", async () => {
     const mk = (id: string, amount: number, category: string, day: string) => ({
       id, store: `Store ${id}`, amount, date: `2026-01-${day}`, category,
       isRefund: false, needsCategory: false, pending: false, account: "••42",
@@ -82,19 +82,13 @@ describe("App", () => {
     expect(screen.getByTestId("dashboard")).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: "Settings" }));
-    await user.click(screen.getByRole("button", { name: "Change my values" }));
-    expect(screen.getByTestId("setup-screen-2.2")).toBeInTheDocument();
-    expect(screen.queryByText("Step 1 of 3")).toBeNull();
+    expect(screen.queryByRole("button", { name: "Change my values" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Change my spending types" })).toBeNull();
     await user.click(screen.getByRole("button", { name: "Close" }));
     expect(screen.getByTestId("dashboard")).toBeInTheDocument();
-
-    await user.click(screen.getByRole("button", { name: "Settings" }));
-    await user.click(screen.getByRole("button", { name: "Change my spending types" }));
-    expect(screen.getByTestId("setup-screen-2.1")).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Close" }));
-    expect(screen.getByTestId("dashboard")).toBeInTheDocument();
+    expect(screen.queryByTestId("setup-screen-2.1")).toBeNull();
+    expect(screen.queryByTestId("setup-screen-2.2")).toBeNull();
   });
-
   it("shows only the loading state while purchases load (17.1)", () => {
     vi.stubGlobal("fetch", vi.fn(() => new Promise(() => {})));
     render(<App firstReviewOpen />);
