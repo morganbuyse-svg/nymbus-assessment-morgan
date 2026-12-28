@@ -6,7 +6,11 @@ The short version of what each part of the app must do. It matches the App flow 
 
 Someone opens the app for the first time. Three short screens share the idea, show how it works, and explain what they’ll get from it.
 
-Screens: 01, 02, 04
+**Screens**
+
+- 1.1 Welcome: Opening screen
+- 1.2 Welcome: How it works
+- 1.3 Welcome: Why it helps
 
 **Key requirements**
 
@@ -25,7 +29,10 @@ Screens: 01, 02, 04
 
 People choose the kinds of spending they want to look at, then what feels the most rewarding to them.
 
-Screens: 05, 06
+**Screens**
+
+- 2.1 Onboarding: Choose spending types
+- 2.2 Onboarding: What feels rewarding
 
 **Key requirements**
 
@@ -46,7 +53,16 @@ Screens: 05, 06
 
 People link their bank through Plaid, which shares their purchases but never their login. The first three screens are the usual path. The rest show what happens if something goes wrong.
 
-Screens: 07, 19, 20, 21, 22, 25, 26, 34
+**Screens**
+
+- 3.1 Plaid: Connect your bank
+- 3.2 Plaid: Closed before finishing
+- 3.3 Plaid: Connection failed
+- 3.4 Plaid: Bank is slow
+- 3.5 Plaid: No purchases this week
+- 3.6 Plaid: Server not answering
+- 3.7 Plaid: Bank needs a fresh login
+- 3.8 Plaid: Delete my data
 
 **Key requirements**
 
@@ -70,7 +86,14 @@ Screens: 07, 19, 20, 21, 22, 25, 26, 34
 
 The app sorts last week’s purchases into categories. People then go through five of them, one at a time, and decide if each was worth it. It ends with a small celebration.
 
-Screens: 08, 09, 10, 11, 24, 39
+**Screens**
+
+- 4.1 First review: Categorizing purchases
+- 4.2 First review: Ready to start
+- 4.3 First review: Rate a purchase
+- 4.4 First review: Swiping to worth it
+- 4.5 First review: Leaving one out
+- 4.6 First review: Ending
 
 **Key requirements**
 
@@ -94,7 +117,12 @@ Screens: 08, 09, 10, 11, 24, 39
 
 This is the home screen. It shows how much spending felt worth it, and lets people look closer at a category or a purchase, or change a rating.
 
-Screens: 12, 29, 31, 40
+**Screens**
+
+- 5.1 Dashboard: Main view
+- 5.2 Dashboard: Categories view
+- 5.3 Dashboard: No ratings yet
+- 5.4 Dashboard: Purchase details
 
 **Key requirements**
 
@@ -125,7 +153,14 @@ Screens: 12, 29, 31, 40
 
 People can come back and rate as many purchases as they like, even from past months. They can stop anytime with Done. A short ending shows how many they reviewed, how many were worth it and the dollars well spent. Then it opens the dashboard.
 
-Screens: 35, 36, 37, 38, 42, 41
+**Screens**
+
+- 6.1 Later reviews: Rate a purchase
+- 6.2 Later reviews: Swiping to worth it
+- 6.3 Later reviews: Older months
+- 6.4 Later reviews: Ending, purchases reviewed
+- 6.5 Later reviews: Ending, how many were worth it
+- 6.6 Later reviews: Ending, dollars well spent
 
 **Key requirements**
 

@@ -165,15 +165,15 @@ Not in this spec: screens, copy, the category mapping for Plaid purchases, Plaid
 
 1. THE System SHALL keep a Setup_Record in the browser, and SHALL NOT put purchases, tokens or any secret in it.
 2. WHEN the app opens, THE System SHALL choose the first screen from the Setup_Record, using the first rule below that applies:
-   1. No record, or the intro is not finished: the first Welcome screen (01).
+   1. No record, or the intro is not finished: the first Welcome screen (1.1).
    2. A spending-types or values pick is not yet complete: the first Onboarding screen whose pick is not complete.
-   3. No Source is chosen: the Connect screen (07).
-   4. A Source is chosen and the import has not finished: the importing screen (08), resuming the import.
-   5. The import finished and the first review has not started: the count screen (09).
+   3. No Source is chosen: the Connect screen (3.1).
+   4. A Source is chosen and the import has not finished: the importing screen (4.1), resuming the import.
+   5. The import finished and the first review has not started: the count screen (4.2).
    6. The first review has started and is not finished: the first review, at the purchase where the person stopped.
-   7. The first review is finished: the dashboard (12).
-3. IF the Setup_Record is missing, damaged or has an unknown version, THEN THE System SHALL treat the person as new and show screen 01, without an error message, and SHALL NOT delete saved ratings.
-4. IF the Setup_Record says the Source is Bank and the Server answers that no Source is chosen, because it restarted or the session expired, THEN THE System SHALL show the Connect screen (07) with a plain notice that the bank connection ended and an offer to connect again, and SHALL keep the person's picks and ratings.
+   7. The first review is finished: the dashboard (5.1).
+3. IF the Setup_Record is missing, damaged or has an unknown version, THEN THE System SHALL treat the person as new and show screen 1.1, without an error message, and SHALL NOT delete saved ratings.
+4. IF the Setup_Record says the Source is Bank and the Server answers that no Source is chosen, because it restarted or the session expired, THEN THE System SHALL show the Connect screen (3.1) with a plain notice that the bank connection ended and an offer to connect again, and SHALL keep the person's picks and ratings.
 5. THE System SHALL treat setup as finished once a Source is chosen and the import has finished.
 6. EACH journey spec SHALL state only its own entry and exit screens and SHALL NOT repeat these rules.
 
@@ -185,6 +185,6 @@ These need your decision before design and tasks.
 
 1. **Category mapping and "income, transfers and card payments left out."** I put them in Plaid Connection, because they are about Plaid data. Rule 5.6 above keeps the store-name rule here, because the gate applies it. Confirm.
 2. **Accessibility and layout rules** (old getting-started R18 and review-and-dashboard R18). I left them out and suggested a separate design-system spec. Confirm, or fold them in here.
-3. **Start over.** Deleting a session on request touches sessions (here) and the screen 19 flow (Plaid Connection). I put it in Plaid Connection and kept only the 24-hour expiry here.
+3. **Start over.** Deleting a session on request touches sessions (here) and the screen 3.8 flow (Plaid Connection). I put it in Plaid Connection and kept only the 24-hour expiry here.
 4. **The client-date rule (B10)** and the contrast, arrow-key and raw-hex fixes (B7 to B9) are screen behavior, so they are not here. I'd carry them into the Reviews, Dashboard and design-system specs.
 5. **Your walkthrough changes to Foundations.** None are applied yet. Anything about the approved fields, sessions or `DATA_SOURCE` should come in now, since it ripples into every journey spec.

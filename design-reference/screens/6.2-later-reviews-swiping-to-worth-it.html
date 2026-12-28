@@ -1,15 +1,15 @@
 <!doctype html>
 <!--
-  Screen 39: First review swipe
+  6.2 Later reviews: Swiping to worth it
   Build the look from this page: copy its layout, styles, icons and drawings into your components.
   What it does and where each button goes: ../screens.md
-  Picture: 39-first-review-swipe.png
+  Picture: 6.2-later-reviews-swiping-to-worth-it.png
 -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=390">
-  <title>First review swipe</title>
+  <title>6.2 Later reviews: Swiping to worth it</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&amp;display=swap">
   <link rel="stylesheet" href="../tokens.css">
   <link rel="stylesheet" href="../motion.css">
@@ -27,30 +27,16 @@
               </svg>
             </button>
           </div>
-          <div role="img" aria-label="Purchase 2 of 5" style="flex: 1; display: flex; align-items: center; gap: 6px; margin: 0 14px">
-            <span style="flex: 1; height: 8px; border-radius: var(--radius-full); background: var(--track); overflow: hidden">
-              <span style="display: block; height: 8px; width: 100%; border-radius: var(--radius-full); background: var(--ink); transition: width 0.35s cubic-bezier(0.2, 0.8, 0.2, 1)"></span>
-            </span>
-            <span style="flex: 1; height: 8px; border-radius: var(--radius-full); background: var(--track); overflow: hidden">
-              <span style="display: block; height: 8px; width: 50%; border-radius: var(--radius-full); background: var(--ink); transition: width 0.35s cubic-bezier(0.2, 0.8, 0.2, 1)"></span>
-            </span>
-            <span style="flex: 1; height: 8px; border-radius: var(--radius-full); background: var(--track); overflow: hidden">
-              <span style="display: block; height: 8px; width: 0%; border-radius: var(--radius-full); background: var(--ink); transition: width 0.35s cubic-bezier(0.2, 0.8, 0.2, 1)"></span>
-            </span>
-            <span style="flex: 1; height: 8px; border-radius: var(--radius-full); background: var(--track); overflow: hidden">
-              <span style="display: block; height: 8px; width: 0%; border-radius: var(--radius-full); background: var(--ink); transition: width 0.35s cubic-bezier(0.2, 0.8, 0.2, 1)"></span>
-            </span>
-            <span style="flex: 1; height: 8px; border-radius: var(--radius-full); background: var(--track); overflow: hidden">
-              <span style="display: block; height: 8px; width: 0%; border-radius: var(--radius-full); background: var(--ink); transition: width 0.35s cubic-bezier(0.2, 0.8, 0.2, 1)"></span>
-            </span>
+          <div role="progressbar" aria-label="Purchases reviewed" aria-valuemin="0" aria-valuemax="17" aria-valuenow="2" aria-valuetext="2 of 17 reviewed" style="flex: 1; height: 8px; margin: 0 14px; border-radius: var(--radius-full); background: var(--track); overflow: hidden">
+            <span style="display: block; height: 8px; width: 14.7%; border-radius: var(--radius-full); background: var(--ink); transition: width 0.35s cubic-bezier(0.2, 0.8, 0.2, 1)"></span>
           </div>
-          <span aria-hidden="true" style="font-weight: 600; font-size: 15px; padding-right: 8px">2 of 5</span>
+          <button class="button" type="button" style="flex: none; min-height: 44px; padding: 0 20px; border-radius: var(--radius-full); background: var(--fill); color: var(--ink); font-weight: 600; font-size: 15px">Done</button>
         </div>
         <h1 style="margin: 0; font-size: 32px; line-height: 1.08; font-weight: 600; letter-spacing: -0.02em; white-space: nowrap">Would you buy it again?</h1>
-        <p style="margin: 0; color: var(--ink-muted); font-size: 16px; line-height: 1.4">Swipe the card, or use the buttons</p>
+        <p aria-live="polite" style="margin: 0; color: var(--ink-muted); font-size: 16px; line-height: 1.4">December · 3 of 17</p>
       </div>
       <div style="position: relative; flex: 1; min-height: 0">
-        <div aria-hidden="true" style="position: absolute; inset: 0; box-sizing: border-box; border-radius: var(--radius-32); padding: 22px 24px 26px; display: flex; flex-direction: column; overflow: hidden; background: var(--category-rides); color: var(--ink); transform: scale(0.94) translateY(28px); transition: none">
+        <div aria-hidden="true" style="position: absolute; inset: 0; box-sizing: border-box; border-radius: var(--radius-32); padding: 22px 24px 26px; display: flex; flex-direction: column; overflow: hidden; background: var(--category-shopping); color: var(--ink); transform: scale(0.94) translateY(28px); transition: none">
           <span aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: var(--streak), linear-gradient(rgb(255 255 255 / 20%), rgb(255 255 255 / 0%) 40%); border-radius: var(--radius-32); box-shadow: rgb(255 255 255 / 60%) 0 1.5px 0 inset"></span>
           <svg aria-hidden="true" viewBox="0 0 100 100" style="position: absolute; right: -14px; top: 36px; width: 178px; height: 178px; overflow: visible">
             <defs>
@@ -59,23 +45,23 @@
                 <stop offset="1" stop-color="#FFFFFF" stop-opacity=".32"></stop>
               </linearGradient>
             </defs>
-            <use href="#shape-rides" fill="var(--category-rides)"></use>
-            <use href="#shape-rides" fill="url(#nxtG)"></use>
+            <use href="#shape-shopping" fill="var(--category-shopping)"></use>
+            <use href="#shape-shopping" fill="url(#nxtG)"></use>
             <g transform="translate(29.0 29.0) scale(1.75)">
-              <use href="#icon-rides" fill="none" stroke="var(--ink)" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"></use>
+              <use href="#icon-shopping" fill="none" stroke="var(--ink)" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"></use>
             </g>
           </svg>
           <div style="position: relative; display: flex">
-            <span style="display: flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: var(--radius-full); background: rgb(18 20 19 / 92%); color: var(--surface); font-weight: 600; font-size: 15px">Rides</span>
+            <span style="display: flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: var(--radius-full); background: rgb(18 20 19 / 92%); color: var(--surface); font-weight: 600; font-size: 15px">Shopping</span>
           </div>
           <div style="flex: 1"></div>
           <div style="position: relative; display: flex; flex-direction: column; gap: 6px">
-            <span style="font-size: 27px; line-height: 1.1; font-weight: 600">Rideline</span>
-            <span style="font-size: 68px; line-height: 1; font-weight: 700; letter-spacing: -0.045em">$38.75</span>
-            <span style="font-weight: 500; margin-top: 6px">Sat, Dec 19 · Card ••17</span>
+            <span style="font-size: 27px; line-height: 1.1; font-weight: 600">Paper &amp; Pine</span>
+            <span style="font-size: 68px; line-height: 1; font-weight: 700; letter-spacing: -0.045em">$52.40</span>
+            <span style="font-weight: 500; margin-top: 6px">Sun, Dec 6 · Card ••17</span>
           </div>
         </div>
-        <div tabindex="0" role="group" aria-label="Purchase. Right arrow for worth it, left arrow for not worth it, down arrow to leave out." style="position: absolute; inset: 0; box-sizing: border-box; border-radius: var(--radius-32); padding: 22px 24px 26px; display: flex; flex-direction: column; overflow: hidden; background: var(--category-dining); color: var(--ink); transform: translate(96px, 0px) rotate(5.33333deg); transition: none; opacity: 1; touch-action: none; user-select: none; cursor: grab; box-shadow: var(--raise-card), var(--surface) 0 0 0 4px">
+        <div tabindex="0" role="group" aria-label="Purchase. Right arrow for worth it, left arrow for not worth it, down arrow to leave out." style="position: absolute; inset: 0; box-sizing: border-box; border-radius: var(--radius-32); padding: 22px 24px 26px; display: flex; flex-direction: column; overflow: hidden; background: var(--category-subscriptions); color: var(--surface); transform: translate(96px, 0px) rotate(5.33333deg); transition: none; opacity: 1; touch-action: none; user-select: none; cursor: grab; box-shadow: var(--raise-card), var(--surface) 0 0 0 4px">
           <span aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: var(--streak), linear-gradient(rgb(255 255 255 / 20%), rgb(255 255 255 / 0%) 40%); border-radius: var(--radius-32); box-shadow: rgb(255 255 255 / 60%) 0 1.5px 0 inset"></span>
           <span aria-hidden="true" style="position: absolute; right: -14px; top: 36px; width: 178px; height: 178px; transform: rotate(19.2deg) scale(1.192); transition: transform 0.3s cubic-bezier(0.3, 0.7, 0.3, 1)">
             <span class="motion-once" style="display: block; animation: shape-pop-in 0.5s var(--ease-settle) both, shape-breathe 2s ease-in-out 0.6s 2">
@@ -86,22 +72,22 @@
                     <stop offset="1" stop-color="#FFFFFF" stop-opacity=".32"></stop>
                   </linearGradient>
                 </defs>
-                <use href="#shape-dining" fill="var(--category-dining)"></use>
-                <use href="#shape-dining" fill="url(#curG)"></use>
+                <use href="#shape-subscriptions" fill="var(--category-subscriptions)"></use>
+                <use href="#shape-subscriptions" fill="url(#curG)"></use>
                 <g transform="translate(29.0 29.0) scale(1.75)">
-                  <use href="#icon-dining" fill="none" stroke="var(--ink)" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"></use>
+                  <use href="#icon-subscriptions" fill="none" stroke="var(--ink)" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"></use>
                 </g>
               </svg>
             </span>
           </span>
           <div style="position: relative; display: flex">
-            <span style="display: flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: var(--radius-full); background: rgb(18 20 19 / 92%); color: var(--surface); font-weight: 600; font-size: 15px">Dining out</span>
+            <span style="display: flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: var(--radius-full); background: rgb(18 20 19 / 92%); color: var(--surface); font-weight: 600; font-size: 15px">Subscriptions</span>
           </div>
           <div style="flex: 1"></div>
           <div style="position: relative; display: flex; flex-direction: column; gap: 6px">
-            <span style="font-size: 27px; line-height: 1.1; font-weight: 600">Night Owl Ramen</span>
-            <span style="font-size: 68px; line-height: 1; font-weight: 700; letter-spacing: -0.045em">$64.20</span>
-            <span style="font-weight: 500; margin-top: 6px">Sat, Dec 19 · Card ••17</span>
+            <span style="font-size: 27px; line-height: 1.1; font-weight: 600">Streamhouse</span>
+            <span style="font-size: 68px; line-height: 1; font-weight: 700; letter-spacing: -0.045em">$18.99</span>
+            <span style="font-weight: 500; margin-top: 6px">Tue, Dec 8 · Card ••17</span>
           </div>
           <span aria-hidden="true" style="position: absolute; left: 24px; top: 46%; opacity: 1; display: flex; align-items: center; gap: 8px; padding: 10px 18px 10px 14px; border-radius: var(--radius-full); background: var(--worth-it); color: var(--ink); font-weight: 700; font-size: 22px; white-space: nowrap"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M20 6 9 17l-5-5"></path></svg>Worth it</span>
           <span aria-hidden="true" style="position: absolute; right: 24px; top: 46%; opacity: 0; display: flex; align-items: center; gap: 8px; padding: 10px 18px 10px 14px; border-radius: var(--radius-full); background: var(--not-worth-it); color: var(--ink); font-weight: 700; font-size: 22px; white-space: nowrap"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M18 6 6 18M6 6l12 12"></path></svg>Not worth it</span>
@@ -143,11 +129,12 @@
 
   <!-- Icons and category shapes used on this screen -->
   <svg width="0" height="0" style="position: absolute" aria-hidden="true">
-    <path id="icon-dining" d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/>
-    <path id="icon-rides" d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11M3 11h18v6H3zM6 17v2M18 17v2M7 14h.01M17 14h.01"/>
+    <path id="icon-shopping" d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/>
+    <path id="icon-subscriptions" d="m17 2 4 4-4 4M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v1a4 4 0 0 1-4 4H3"/>
     <path id="shape-dining" d="M50.0 3.0L54.0 3.8L57.8 6.0L61.1 8.7L64.2 11.0L67.6 12.4L71.4 13.0L75.6 13.4L79.8 14.5L83.2 16.8L85.5 20.2L86.6 24.4L87.0 28.6L87.6 32.4L89.0 35.8L91.3 38.9L94.0 42.2L96.2 46.0L97.0 50.0L96.2 54.0L94.0 57.8L91.3 61.1L89.0 64.2L87.6 67.6L87.0 71.4L86.6 75.6L85.5 79.8L83.2 83.2L79.8 85.5L75.6 86.6L71.4 87.0L67.6 87.6L64.2 89.0L61.1 91.3L57.8 94.0L54.0 96.2L50.0 97.0L46.0 96.2L42.2 94.0L38.9 91.3L35.8 89.0L32.4 87.6L28.6 87.0L24.4 86.6L20.2 85.5L16.8 83.2L14.5 79.8L13.4 75.6L13.0 71.4L12.4 67.6L11.0 64.2L8.7 61.1L6.0 57.8L3.8 54.0L3.0 50.0L3.8 46.0L6.0 42.2L8.7 38.9L11.0 35.8L12.4 32.4L13.0 28.6L13.4 24.4L14.5 20.2L16.8 16.8L20.2 14.5L24.4 13.4L28.6 13.0L32.4 12.4L35.8 11.0L38.9 8.7L42.2 6.0L46.0 3.8L50.0 3.0Z"/>
     <path id="shape-other" d="M50.0 3.0L54.0 3.8L57.8 5.8L61.1 8.6L64.1 11.3L67.1 13.4L70.4 14.6L74.3 15.3L78.5 16.1L82.6 17.4L86.0 19.8L88.2 23.2L89.3 27.3L89.4 31.6L89.1 35.8L89.2 39.5L90.0 42.9L91.7 46.4L93.7 50.0L95.4 54.0L96.1 58.1L95.3 62.1L93.1 65.7L89.9 68.6L86.4 71.0L83.4 73.4L81.0 76.0L79.3 79.3L77.7 83.0L75.9 86.9L73.3 90.3L69.9 92.6L65.8 93.4L61.5 93.0L57.4 91.9L53.6 90.9L50.0 90.4L46.4 90.9L42.6 91.9L38.5 93.0L34.2 93.4L30.1 92.6L26.7 90.3L24.1 86.9L22.3 83.0L20.7 79.3L19.0 76.0L16.6 73.4L13.6 71.0L10.1 68.6L6.9 65.7L4.7 62.1L3.9 58.1L4.6 54.0L6.3 50.0L8.3 46.4L10.0 42.9L10.8 39.5L10.9 35.8L10.6 31.6L10.7 27.3L11.8 23.2L14.0 19.8L17.4 17.4L21.5 16.1L25.7 15.3L29.6 14.6L32.9 13.4L35.9 11.3L38.9 8.6L42.2 5.8L46.0 3.8L50.0 3.0Z"/>
-    <path id="shape-rides" d="M50.0 3.0L54.1 3.3L58.1 4.3L61.8 5.9L65.3 8.0L68.4 10.6L71.1 13.4L73.6 16.3L75.7 19.4L77.6 22.4L79.3 25.4L80.9 28.3L82.6 31.2L84.2 34.0L85.9 36.9L87.6 39.9L89.3 43.1L90.9 46.4L92.3 50.0L93.4 53.8L94.0 57.8L94.1 61.8L93.6 65.9L92.5 69.8L90.7 73.5L88.4 76.9L85.5 79.8L82.3 82.3L78.7 84.2L75.0 85.6L71.1 86.6L67.4 87.2L63.7 87.5L60.1 87.6L56.6 87.6L53.3 87.6L50.0 87.6L46.7 87.6L43.4 87.6L39.9 87.6L36.3 87.5L32.6 87.2L28.8 86.6L25.0 85.6L21.3 84.2L17.7 82.3L14.5 79.8L11.6 76.9L9.3 73.5L7.5 69.8L6.4 65.9L5.9 61.8L6.0 57.8L6.6 53.8L7.7 50.0L9.1 46.4L10.7 43.1L12.4 39.9L14.1 36.9L15.8 34.0L17.4 31.2L19.1 28.3L20.7 25.4L22.4 22.4L24.3 19.4L26.4 16.3L28.8 13.4L31.6 10.6L34.7 8.0L38.2 5.9L41.9 4.3L45.9 3.3L50.0 3.0Z"/>
+    <path id="shape-shopping" d="M50.0 3.0L54.1 3.4L58.0 4.7L61.6 6.6L64.9 9.1L67.8 11.9L70.3 14.8L72.7 17.6L74.9 20.3L77.3 22.7L79.7 25.1L82.4 27.3L85.2 29.7L88.1 32.2L90.9 35.1L93.4 38.4L95.3 42.0L96.6 45.9L97.0 50.0L96.6 54.1L95.3 58.0L93.4 61.6L90.9 64.9L88.1 67.8L85.2 70.3L82.4 72.7L79.7 74.9L77.3 77.3L74.9 79.7L72.7 82.4L70.3 85.2L67.8 88.1L64.9 90.9L61.6 93.4L58.0 95.3L54.1 96.6L50.0 97.0L45.9 96.6L42.0 95.3L38.4 93.4L35.1 90.9L32.2 88.1L29.7 85.2L27.3 82.4L25.1 79.7L22.7 77.3L20.3 74.9L17.6 72.7L14.8 70.3L11.9 67.8L9.1 64.9L6.6 61.6L4.7 58.0L3.4 54.1L3.0 50.0L3.4 45.9L4.7 42.0L6.6 38.4L9.1 35.1L11.9 32.2L14.8 29.7L17.6 27.3L20.3 25.1L22.7 22.7L25.1 20.3L27.3 17.6L29.7 14.8L32.2 11.9L35.1 9.1L38.4 6.6L42.0 4.7L45.9 3.4L50.0 3.0Z"/>
+    <path id="shape-subscriptions" d="M50.0 3.0L54.0 4.0L57.7 6.4L61.0 8.8L64.5 10.1L68.5 10.3L72.9 10.3L76.9 11.5L79.9 14.4L81.6 18.4L82.8 22.5L84.7 25.7L87.7 28.3L91.2 30.8L94.0 34.0L95.1 37.9L94.4 42.2L93.0 46.2L92.3 50.0L93.0 53.8L94.4 57.8L95.1 62.1L94.0 66.0L91.2 69.2L87.7 71.7L84.7 74.3L82.8 77.5L81.6 81.6L79.9 85.6L76.9 88.5L72.9 89.7L68.5 89.7L64.5 89.9L61.0 91.2L57.7 93.6L54.0 96.0L50.0 97.0L46.0 96.0L42.3 93.6L39.0 91.2L35.5 89.9L31.5 89.7L27.1 89.7L23.1 88.5L20.1 85.6L18.4 81.6L17.2 77.5L15.3 74.3L12.3 71.7L8.8 69.2L6.0 66.0L4.9 62.1L5.6 57.8L7.0 53.8L7.7 50.0L7.0 46.2L5.6 42.2L4.9 37.9L6.0 34.0L8.8 30.8L12.3 28.3L15.3 25.7L17.2 22.5L18.4 18.4L20.1 14.4L23.1 11.5L27.1 10.3L31.5 10.3L35.5 10.1L39.0 8.8L42.3 6.4L46.0 4.0L50.0 3.0Z"/>
   </svg>
 </body>
 </html>

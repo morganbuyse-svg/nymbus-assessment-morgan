@@ -20,8 +20,8 @@ This is the design for the app: the rules, the values, and all the screens. It w
 | `design-reference/motion.css` | The code for those animations, under the same names |
 | `design-reference/helpers.js` | The maths: category shapes, readable colors, swipe distances, the pieces of the ring |
 | `design-reference/sample-data.json` | The made-up purchases in the pictures, and the totals they should add up to |
-| `design-reference/screens/NN-name.png` | What the screen looks like, finished, at 390 x 844. 12, 29 and 40 are taller, because they show the whole page |
-| `design-reference/screens/NN-name.html` | The same screen as a still page, to build the look from |
+| `design-reference/screens/N.N-journey-name.png` | What the screen looks like, finished, at 390 x 844. 5.1, 5.2 and 5.3 are taller, because they show the whole page |
+| `design-reference/screens/N.N-journey-name.html` | The same screen as a still page, to build the look from |
 | `design-reference/motion/` | Pictures, frame by frame, of the four hardest animations, in order: the lock closing and the count landing, the shredder, the first review's finish turning into the dashboard, and the later reviews' finish |
 | `design-reference/system/` | The colors, type, components and buttons, made from the final screens on December 27. Each one is a picture and a still HTML page to copy styles from. `design-considerations.png` is older, so ignore the screens it names |
 
@@ -39,4 +39,8 @@ Follow the approved spec first, then `design-system.md`, then `screens.md`, then
 - **A value,** such as a color or a corner: change one line in `tokens.css`.
 - **A rule:** change `design-system.md`.
 - **An animation:** change `motion.css`, and its row in `animations.md`.
-- **One screen:** replace its picture and HTML file, and edit its section in `screens.md`. Numbers never change, and a new screen takes the next free number.
+- **One screen:** replace its picture and HTML file, and edit its section in `screens.md`. A new screen takes the next free number in its journey.
+
+## Talking about a screen
+
+Use its label, such as "5.4 Dashboard: Purchase details". The first number is the journey, and the second is the screen's place in it. `screens.md` starts with the full list, with the old numbers.

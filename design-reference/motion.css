@@ -750,7 +750,7 @@
   }
 }
 
-/* ---------- Importing, earlier version: replaced by the softer lock above. Delete this section once screen 08 no longer uses it ---------- */
+/* ---------- Importing, earlier version: replaced by the softer lock above. Delete this section once screen 4.1 no longer uses it ---------- */
 
 @keyframes lock-shackle {
   0% {
@@ -1244,7 +1244,7 @@
 
 /* ---------- Added December 26: shorter start, lock, finish ---------- */
 
-/* No longer used by 04, which follows 02 again. Use ring-speed-up-transform there. */
+/* No longer used by 1.3, which follows 1.2 again. Use ring-speed-up-transform there. */
 @keyframes ring-gather {
   from {
     transform: rotate(-64deg);
@@ -1252,7 +1252,7 @@
   }
 }
 
-/* Older version of 08 to 09. The running app may still use these, so remove them once the new 08 is built. */
+/* Older version of 4.1 to 4.2. The running app may still use these, so remove them once the new 4.1 is built. */
 .is-ready .lock-loop {
   animation: none;
 }
@@ -1273,7 +1273,7 @@
   }
 }
 
-/* 09: the number lands on the lock once it is shut. Use 0.6s, 0.4s delay, cubic-bezier(0.3, 1.4, 0.5, 1). */
+/* 4.2: the number lands on the lock once it is shut. Use 0.6s, 0.4s delay, cubic-bezier(0.3, 1.4, 0.5, 1). */
 @keyframes count-land {
   from {
     transform: scale(0.4);
@@ -1281,7 +1281,7 @@
   }
 }
 
-/* 10 to 11: the violet picture opens over the review. Use 0.7s, cubic-bezier(0.4, 0, 0.2, 1). */
+/* 4.3 to 4.6: the violet picture opens over the review. Use 0.7s, cubic-bezier(0.4, 0, 0.2, 1). */
 @keyframes finish-open {
   from {
     clip-path: circle(0% at 50% 50%);
@@ -1291,7 +1291,7 @@
   }
 }
 
-/* 11 to 12: the violet picture closes into the gauge. Use 0.6s, cubic-bezier(0.5, 0, 0.3, 1). */
+/* 4.6 to 5.1: the violet picture closes into the gauge. Use 0.6s, cubic-bezier(0.5, 0, 0.3, 1). */
 /* Closes into the middle of the ring on the dashboard, about 34% down an 844px screen */
 @keyframes finish-close {
   from {
@@ -1311,7 +1311,7 @@
 
 /* ---------- Added December 26, later: intro is back, new sorting animation, purchase details ---------- */
 
-/* 12 and 29: the next cards rise a little under the pointer. */
+/* 5.1 and 5.3: the next cards rise a little under the pointer. */
 .next-card {
   transition: top 0.25s var(--ease-settle);
 }
@@ -1319,7 +1319,7 @@
   top: 20px;
 }
 
-/* 08: category shapes circle the badge and stay upright. */
+/* 4.1: category shapes circle the badge and stay upright. */
 .sort-orbit {
   position: absolute;
   inset: 0 auto auto 0;
@@ -1335,7 +1335,7 @@
   }
 }
 
-/* 08: one shape pops out from behind the badge. --shape-angle is its place on the circle, --shape-turn undoes that turn. */
+/* 4.1: one shape pops out from behind the badge. --shape-angle is its place on the circle, --shape-turn undoes that turn. */
 .sort-shape {
   position: absolute;
   inset: -46px auto auto -46px;
@@ -1348,7 +1348,7 @@
   }
 }
 
-/* 08: a purchase card drops into the lock. Three cards share the 2.7s loop, 0.9s apart. */
+/* 4.1: a purchase card drops into the lock. Three cards share the 2.7s loop, 0.9s apart. */
 .sort-card {
   position: absolute;
   inset: -52px auto auto -40px;
@@ -1380,7 +1380,7 @@
   }
 }
 
-/* 08: the lock swells as each card lands, and its open shackle bobs. */
+/* 4.1: the lock swells as each card lands, and its open shackle bobs. */
 .sort-lock {
   animation: sort-lock-swell 0.9s 0.1s ease-in-out infinite;
 }
@@ -1405,7 +1405,7 @@
   }
 }
 
-/* 08 to 09: add .is-sorted when the purchases are ready. The shackle shuts, then the lock shrinks away. */
+/* 4.1 to 4.2: add .is-sorted when the purchases are ready. The shackle shuts, then the lock shrinks away. */
 .sort-lock.is-sorted {
   opacity: 0;
   animation: sort-lock-done 0.9s cubic-bezier(0.4, 0, 0.4, 1) both;
@@ -1437,7 +1437,7 @@
   }
 }
 
-/* 31: purchase details slide in from the right. Use 0.28s, ease-settle. */
+/* 5.4: purchase details slide in from the right. Use 0.28s, ease-settle. */
 @keyframes page-slide-in {
   from {
     transform: translateX(32px);
@@ -1460,7 +1460,7 @@
 
 /* ---------- Added December 27: later reviews end in a sequence, and the little cards hover ---------- */
 
-/* 12, 29 and 40: the three little cards above the bank. Use 2.4s, 2.2s and 2.3s, ease-in-out, played 2 times, with delays of 0s, 0.4s and 0.2s, so everything is still after 5 seconds. */
+/* 5.1, 5.2 and 5.3: the three little cards above the bank. Use 2.4s, 2.2s and 2.3s, ease-in-out, played 2 times, with delays of 0s, 0.4s and 0.2s, so everything is still after 5 seconds. */
 @keyframes card-hover {
   25% {
     transform: translateY(-3px);
@@ -1470,7 +1470,7 @@
   }
 }
 
-/* Later reviews: 38, then 42, then 41. Each time, the old words shrink away in 0.2s, and the new number lands in their place: 0.5s, after a 0.16s delay. The badge swells a little. */
+/* Later reviews: 6.4, then 6.5, then 6.6. Each time, the old words shrink away in 0.2s, and the new number lands in their place: 0.5s, after a 0.16s delay. The badge swells a little. */
 @keyframes finish-count-out {
   to {
     transform: scale(0.72);
@@ -1488,14 +1488,14 @@
     transform: scale(1.07);
   }
 }
-/* The same swell again for 41. It needs its own name, or the browser would not play it a second time. */
+/* The same swell again for 6.6. It needs its own name, or the browser would not play it a second time. */
 @keyframes finish-badge-glide-2 {
   45% {
     transform: scale(1.07);
   }
 }
 
-/* 41 to 12: the picture sits on top of the dashboard and leaves. --by is how far the badge moves to reach the middle of the ring. */
+/* 6.6 to 5.1: the picture sits on top of the dashboard and leaves. --by is how far the badge moves to reach the middle of the ring. */
 /* The badge and its words: 0.85s, 0.15s delay, cubic-bezier(0.45, 0, 0.2, 1). The background: 0.6s, 0.32s delay, ease-in-out. */
 @keyframes finish-fade-out {
   to {
