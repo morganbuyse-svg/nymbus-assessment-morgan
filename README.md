@@ -11,7 +11,7 @@ A personal finance app that asks one question about each purchase: **was it wort
 
 *These are the designs the app is built to match.*
 
-- **Live demo:** TODO: add the link
+- **Live demo:** https://nymbus-assessment-morgan-production.up.railway.app
 - **See how it was made:** the specs are in [`.kiro/specs/`](.kiro/specs/), and my prompts and decisions are in [`docs/ai-log/`](docs/ai-log/)
 
 ## The problem, and who it's for
