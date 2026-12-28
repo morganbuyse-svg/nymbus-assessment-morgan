@@ -11,7 +11,7 @@ A personal finance app that asks one question about each purchase: **was it wort
 
 *These are the designs the app is built to match.*
 
-- **Live demo:** https://nymbus-assessment-morgan-production.up.railway.app
+- **Live demo:** https://nymbus-assessment-morgan-production.up.railway.app. Choose **Try sample data**, or connect a test bank with the logins in [With a Plaid test bank](#with-a-plaid-test-bank).
 - **See how it was made:** the specs are in [`.kiro/specs/`](.kiro/specs/), and my prompts and decisions are in [`docs/ai-log/`](docs/ai-log/)
 
 ## The problem, and who it's for
@@ -80,7 +80,8 @@ This installs what's missing, builds the screens and starts one server at http:/
 1. Copy `.env.example` to `.env`. Never commit `.env`.
 2. Set `DATA_SOURCE=plaid`, `PLAID_ENV=sandbox`, and your own Sandbox `PLAID_CLIENT_ID` and `PLAID_SECRET`.
 3. Run `npm start`, and choose **Choose my bank** on the Connect screen.
-4. In Plaid's window, pick **First Platypus Bank** and log in as `user_yuppie` with the password `pass_good`. These are Plaid's [public test logins](https://plaid.com/docs/sandbox/test-credentials/), not secrets.
+4. In Plaid's window, skip the phone number step if it lets you. If it needs one, use the test number `415-555-0010` and the code `123456`.
+5. Pick **First Platypus Bank** and log in as `user_yuppie` with the password `pass_good`. These are Plaid's [public test logins](https://plaid.com/docs/sandbox/test-credentials/), not secrets.
 
 Only Sandbox is supported. The server won't start with any other Plaid environment.
 
@@ -161,7 +162,7 @@ Text in quotes comes from my prompts and answers in the [AI log](docs/ai-log/).
 - Purchases without a clear category are left out of reviews.
 - What people find rewarding is saved and shown on the dashboard, but it isn't used in any numbers yet.
 - To change spending types or values, people start over.
-- "All transactions" on the dashboard is a preview. Its arrow shows where the full list will open, but tapping it does nothing yet.
+- Two things on the dashboard are previews of what's next, so tapping them does nothing yet: the arrow on "All transactions" and the "Update my values" button.
 - "Worth It" is a working name.
 
 ## What's next

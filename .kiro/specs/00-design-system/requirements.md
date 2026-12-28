@@ -196,7 +196,7 @@ Not in this spec: any screen's own words, pictures and flow, the drawings and co
 18. THE System SHALL draw category shapes with `categoryShape` and `CATEGORY_SHAPES` in `design-reference/helpers.js`, never as a plain square or circle. On the dashboard ring and list, every category SHALL use the same wavy shape with 7 points.
 19. THE System SHALL draw icons on a 24px grid with a 2px line and rounded ends.
 20. THE System SHALL include a conformance test for each Part that checks its sizes, corners, Token use, the states drawn on the Reference_Pages, and the `aria` attributes drawn there.
-21. THE System SHALL NOT show an "Update my values" button in the values section.
+21. THE System SHALL show the large secondary "Update my values" button at the bottom of the values section as a preview only: it SHALL look normal, SHALL have `aria-disabled="true"`, and SHALL do nothing on tap.
 
 *Carried from: steering "Components" and "Everything else", and `design-reference/system/`. Widened from my second draft, which built only the parts the whole app shares. Criteria 3 and 4 respond to the audit of the Reference_Pages, which draw some raw radii and some values that differ from the steering file.*
 

@@ -70,7 +70,9 @@ describe("Dashboard (Requirement 1)", () => {
     const section = screen.getByRole("heading", { name: "Your values" }).closest("section")!;
     expect(within(section).getByText("Good food")).toBeInTheDocument();
     expect(within(section).getByText("Travel")).toBeInTheDocument();
-    expect(within(section).queryByRole("button")).toBeNull();
+    const buttons = within(section).getAllByRole("button");
+    expect(buttons.map((b) => b.textContent)).toEqual(["Update my values"]);
+    expect(buttons[0]).toHaveAttribute("aria-disabled", "true");
   });
   it("keeps the view in screen state and clears the selection when the Switch changes", async () => {
     show(state, list);

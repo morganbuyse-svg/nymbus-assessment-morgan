@@ -27,14 +27,24 @@ describe("FreshLoginCard", () => {
   });
 });
 describe("ValuesSection", () => {
-  it("is a labelled section with the heading, one piece per value and no button", () => {
+  it("is a labelled section with the heading, one piece per value and a preview-only Update my values button", () => {
     render(<ValuesSection values={values} />);
     const section = screen.getByRole("region", { name: "Your values" });
     expect(section).toHaveTextContent("What feels the most rewarding");
     expect(screen.getAllByRole("listitem").map((i) => i.textContent)).toEqual(["Travel", "Friends and family"]);
-    expect(section.querySelector("button")).toBeNull();
-    expect(screen.queryByRole("button")).toBeNull();
-    expect(section).not.toHaveTextContent("Update my values");
+    const buttons = section.querySelectorAll("button");
+    expect(buttons).toHaveLength(1);
+    const update = screen.getByRole("button", { name: "Update my values" });
+    expect(update).toHaveClass("button-large-secondary");
+    expect(update).toHaveAttribute("aria-disabled", "true");
+    expect(update).not.toBeDisabled();
+  });
+  it("does nothing when Update my values is tapped, and keeps its normal look", () => {
+    const { container } = render(<ValuesSection values={values} />);
+    const before = container.innerHTML;
+    fireEvent.click(screen.getByRole("button", { name: "Update my values" }));
+    expect(container.innerHTML).toBe(before);
+    expect(valuesCss).toMatch(/\.values-section__update \{[^}]*margin-top: calc\(var\(--space-24\) \+ var\(--space-4\) \/ 2\)/);
   });
   it("hides shapes from screen readers and colors them from tokens", () => {
     const { container } = render(<ValuesSection values={values} />);

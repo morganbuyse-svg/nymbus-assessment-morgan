@@ -268,10 +268,10 @@ Where the owner's brief and `design-reference/screens.md` disagreed, the brief w
 
 1. THE Values_Section SHALL be the last section, full width on `values-purple`, with the heading "Your values" and under it the line "What feels the most rewarding".
 2. THE Values_Section SHALL show each of the Values_Answers as a white tag with its icon, using `raise-piece`.
-3. THE Values_Section SHALL NOT contain a button, including "Update my values".
+3. THE Values_Section SHALL end with the large secondary button "Update my values", 26px under the Values_Answers, as on screen 3.7. THE button SHALL be a preview of what is next: it SHALL look normal, SHALL have `aria-disabled="true"`, and SHALL do nothing on tap.
 4. THE Values_Section SHALL NOT show a details page link, or any sign of whether spending matches the values.
 5. IF no Values_Answers are saved, THEN THE Dashboard SHALL NOT show the Values_Section.
-6. THE shared Values_Section part SHALL have no button inside it, and its conformance test SHALL check that.
+6. THE shared Values_Section part SHALL have exactly one button, "Update my values", with `aria-disabled="true"` and no action, and its conformance test SHALL check that.
 
 *Criterion 5 was a suggested item and the owner accepted it. Criteria 3 and 6 change the shared part and not a copy.*
 
