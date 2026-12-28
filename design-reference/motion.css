@@ -1231,10 +1231,10 @@
 /* Closes into the middle of the ring on the dashboard, about 34% down an 844px screen */
 @keyframes finish-close {
   from {
-    clip-path: circle(125% at 50% 34%);
+    clip-path: circle(125% at 50% var(--ring-middle, 34%));
   }
   to {
-    clip-path: circle(0% at 50% 34%);
+    clip-path: circle(0% at 50% var(--ring-middle, 34%));
   }
 }
 

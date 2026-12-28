@@ -119,11 +119,13 @@ Smaller choices Kiro made, such as time limits, one bank connection per visitor 
 
 ## What's next
 
-- Spending tab (ring chart by category) and All tab (every purchase, grouped by week)
-- Changing a purchase's category, and asking once for "Needs a category"
-- Manage bank (18) and the "needs a fresh login" state (23)
-- Custom categories, and CSV export
-- Showing how worth-it spending lines up with your values
+- The full list of purchases behind "All transactions" (every purchase, grouped by week)
+- Changing spending types or values after onboarding. For now, people change them by starting over
+- A details page for "Your values" showing whether your spending matches them
+- A Spending page (ring chart by category), or bottom tabs to reach it
+- Changing a purchase's category, making custom categories, and asking once for "Needs a category"
+- Managing connected banks (18), including the "needs a fresh login" state (23)
+- CSV export
 - Leaving out every purchase from a store
 - Final app name and icon set
 

@@ -18,12 +18,13 @@ describe("Banner", () => {
     await userEvent.click(b);
     expect(onClick).toHaveBeenCalledOnce();
   });
-  it("styles: 72px, radius-24, sheen-worth-it with streak-banner, ink arrow, 44px target", () => {
+  it("styles: 72px, radius-24, sheen-worth-it with streak-banner, 44px ink circle with a white arrow", () => {
     const r = rule(".banner");
     expect(r).toMatch(/height: 72px/);
     expect(r).toMatch(/border-radius: var\(--radius-24\)/);
     expect(r).toMatch(/background: var\(--streak-banner\), var\(--sheen-worth-it\)/);
-    expect(rule(".banner__arrow")).toMatch(/color: var\(--ink\)/);
+    expect(rule(".banner__arrow")).toMatch(/background: var\(--ink\)/);
+    expect(rule(".banner__arrow")).toMatch(/color: var\(--surface\)/);
     expect(rule(".banner__arrow")).toMatch(/min-height: 44px/);
   });
 });
@@ -56,13 +57,13 @@ describe("MoneyCard", () => {
 });
 
 describe("AllTransactionsCard", () => {
-  it("is one named button with the visible count and month", async () => {
-    const onClick = vi.fn();
-    render(<AllTransactionsCard count={19} month="December" onClick={onClick} />);
-    expect(screen.getAllByRole("button")).toHaveLength(1);
-    await userEvent.click(screen.getByRole("button", { name: "All transactions, 19 so far in December" }));
-    expect(onClick).toHaveBeenCalledOnce();
-    expect(document.body.textContent).toContain("19 in December");
+  it("holds no button or arrow, and reads as text with the count and month", () => {
+    const { container } = render(<AllTransactionsCard count={19} month="December" />);
+    expect(container.querySelector("button, a, [tabindex]")).toBeNull();
+    expect(screen.queryByRole("button")).toBeNull();
+    expect(container.querySelector(".all-tx__arrow")).toBeNull();
+    expect(container.querySelector(".all-tx")).toHaveTextContent("19 in December");
+    expect(container.querySelector(".all-tx")).toHaveTextContent("All transactions");
   });
   it("styles: white card, 132px, radius-24, raise-panel; hover animates transform only and stops", () => {
     const r = rule(".all-tx");

@@ -104,13 +104,13 @@ The design-system parts (`MenuRow`, `ProgressBar`, `ChoiceTile`, the buttons) al
 - [x] 7. Checkpoint
   - Run `npm test` and `npm run build`. Confirm the property and example tests pass, nothing imports a deleted file, and the design-system scans (literals, tokens, motion) pass. Ask the user if questions arise.
 
-- [-] 8. Match the reference pages
+- [x] 8. Match the reference pages
   - Extend the visual check: in `scripts/visual-check.mjs`, add 2.1 and 2.2, reached by tapping through the app from a clear record, as the welcome check does. Do not set the record first, because the start over rule would open a different screen. On 2.1 the Default_Types are picked. On 2.2, tap Good food, Entertainment and Learning. Also check 2.1 at 320 and 430 widths for wrapped names and no sideways scroll
   - Match the drawings: compare each screen with its page at 390 x 844 and fix what differs: icons, gloss, sizes, margins, the heading's lines. Use tokens for raw page colors, and ask the owner before adding any new one. Use `--category-housing` for the Housing tile's `#826BE9`
   - Run the check and report: run `npm run visual`, record each screen's percentage and diff image in the task notes, and fix any above 2%
   - _Requirements: 7.6, 12.1, 12.2, 12.3, 12.4, 12.5, 12.6_
 
-- [ ] 9. Checkpoint for the visuals
+- [x] 9. Checkpoint for the visuals
   - Run `npm test`, `npm run build` and `npm run visual`. Report each screen's percentage and diff image, and that the behavior tests still pass. Ask the owner to compare both screens by eye too
   - _Requirements: 12.6_
 

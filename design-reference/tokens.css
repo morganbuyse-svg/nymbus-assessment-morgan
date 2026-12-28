@@ -79,6 +79,24 @@
   --card-green: #009419;        /* the green subscriptions card in the ring and the bloom */
   --badge-shade: #F4F0FF;       /* the lavender end of the white badge gradient on 1.3 */
 
+  /* Color: Plaid screens 3.1 to 3.5 and the 3.8 sheet. Pairs are the light and dark end of a 3.2 to 3.5 picture shape gradient (top-left to bottom-right) */
+  --plaid-bank-sky: #8FC4FF;      /* light blue: start of the bank card gradient on 3.1, and the light end of the sky shape on 3.2 to 3.5 */
+  --plaid-bank-blue-light: #7DB6F7; /* 3.1 bank card gradient, a lighter blue band at 46% */
+  --plaid-sky-dark: #3D8FEA;      /* dark end of the sky shape on 3.2 to 3.5 */
+  --plaid-blue-light: #5AA6F5;    /* light end of the blue shape on 3.2 to 3.5 */
+  --plaid-blue-dark: #1F72D2;     /* dark end of the blue shape on 3.2 to 3.5 */
+  --plaid-lime-light: #E3F87E;    /* light end of the lime shape on 3.2 to 3.5 */
+  --plaid-lime-dark: #C2E04A;     /* dark end of the lime shape on 3.2 to 3.5 */
+  --plaid-orange-light: #FA935B;  /* light end of the orange shape on 3.2 to 3.5 */
+  --plaid-orange-dark: #EC6420;   /* dark end of the orange shape on 3.2 to 3.5, and the clock hands on 3.4 */
+  --plaid-pink-light: #F5A3C3;    /* not used now: the 3.2 to 3.5 pages define this pink gradient but draw nothing with it */
+  --plaid-pink-dark: #E96C9F;     /* not used now: see --plaid-pink-light */
+  --plaid-amber-light: #FFC247;   /* light end of the amber shape on 3.2 to 3.5 */
+  --plaid-amber-dark: #EE9E00;    /* dark end of the amber shape on 3.2 to 3.5 */
+  --plaid-white-shade: #F3F1FA;   /* lavender end of the white shape gradient on 3.2 to 3.5 (starts at --canvas) */
+  --plaid-empty-shape: #E5E1F2;   /* the pale empty shapes in the grid on 3.5 */
+  --sheet-scrim: rgb(8 12 20 / 60%); /* dark overlay behind the delete-my-data sheet on 3.8 */
+
   /* Sheen: the glossy finish */
   --sheen-lime: #D9F553;
   --sheen-mint: #86E6C0;

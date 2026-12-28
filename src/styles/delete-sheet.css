@@ -1,0 +1,12 @@
+/* Delete my data sheet (3.8). Values come from design-reference/tokens.css. */
+.delete-sheet__text {
+  color: var(--ink-muted);
+  font: var(--body);
+}
+.delete-sheet__error {
+  padding: var(--space-16);
+  border-radius: var(--radius-22);
+  background: var(--fill);
+  color: var(--ink);
+  font: var(--body);
+}

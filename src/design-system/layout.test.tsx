@@ -14,7 +14,7 @@ import { initialState } from "../domain/storage";
 import type { Purchase } from "../domain/types";
 import { AppFrame } from "../screens/AppFrame";
 import { LoadState } from "../screens/LoadState";
-import { NiceJobScreen } from "../screens/NiceJobScreen";
+import { ReviewEnding } from "../screens/ReviewEnding";
 import { ReviewScreen } from "../screens/ReviewScreen";
 import { SETUP_SCREENS } from "../screens/setup/registry";
 import type { SetupScreenId, SetupScreenProps } from "../screens/setup/types";
@@ -104,6 +104,16 @@ describe("one screen heading size (4.3)", () => {
   });
 
   const breaksRule = (rule: Rule) => {
+    // "Nice job!" on the endings is the one larger heading, heading-finish (46px, as on the 4.6 page).
+    if (rule.file.endsWith("review-ending.css")) {
+      const spacing = decl(rule.body, "letter-spacing");
+      const font = decl(rule.body, "font");
+      return (
+        (font !== undefined && font !== "var(--heading-finish)") ||
+        decl(rule.body, "font-size") !== undefined ||
+        (spacing !== undefined && spacing !== "var(--heading-finish-spacing)")
+      );
+    }
     if (/:focus/.test(rule.selector) && !decl(rule.body, "font")) return false; // focus outline rules
     const spacing = decl(rule.body, "letter-spacing");
     return (
@@ -133,8 +143,9 @@ describe("one screen heading size (4.3)", () => {
 // 4.6: the three picture heights
 // ---------------------------------------------------------------------------------------------
 describe("picture heights (4.6)", () => {
-  // The fresh login card's picture is a small illustration inside a card, not a screen picture.
-  const CARD_PICTURES = [".fresh-login-card__picture"];
+  // These pictures sit inside a card or a sheet, not on a screen, so the three screen heights do not apply:
+  // the fresh login card's illustration, and the picture on the Delete my data sheet (3.8) with its menu and drawing.
+  const CARD_PICTURES = [".fresh-login-card__picture", ".sheet__picture", ".sheet__picture-menu", ".shredder-picture__svg"];
   const pictureRules = allRules.filter(
     (r) =>
       !r.file.endsWith("tokens.css") &&
@@ -145,23 +156,22 @@ describe("picture heights (4.6)", () => {
   const ALLOWED = ["var(--picture-full)", "var(--picture-xl)", "var(--picture-standard)"];
 
   it("finds the picture rules, so the scan is not empty", () => {
-    expect(pictureRules.length).toBeGreaterThanOrEqual(3);
+    // The ending's picture has no height rule: it covers the screen (picture-full).
+    expect(pictureRules.length).toBeGreaterThanOrEqual(2);
   });
 
   /**
    * Known violations that belong to other specs, so this spec does not fix them. The list can only shrink:
    * each entry must still break the rule, and the test fails as soon as one conforms, until it is deleted.
    * Do not add to it.
-   * - .connect__picture: picture-poster (welcome-and-introduction spec, screen 3.1)
+   * Empty now: screen 3.1 was rebuilt and its old picture height is gone.
    */
-  const HEIGHT_PENDING: ReadonlySet<string> = new Set([
-    "src/styles/screen-07.css: .connect__picture", // picture-poster
-  ]);
+  const HEIGHT_PENDING: ReadonlySet<string> = new Set([]);
   /**
    * Group violations, same rules as HEIGHT_PENDING (shrink only, fails when one conforms).
-   * - .nice-job__picture: picture-xl, due picture-full for 4.6 (journey spec)
+   * Empty now: the 4.6 picture is drawn by the ending, which covers the screen.
    */
-  const GROUP_PENDING: ReadonlySet<string> = new Set([".nice-job__picture"]);
+  const GROUP_PENDING: ReadonlySet<string> = new Set([]);
 
   it.each(pictureRules.map((r) => [`${r.file}: ${r.selector}`, r] as const))(
     "%s uses one of the three heights",
@@ -176,7 +186,6 @@ describe("picture heights (4.6)", () => {
   const GROUPS: [string, string, string][] = [
     [".intro__picture", "var(--picture-xl)", "welcome screens 1.1 to 1.3"],
     [".problem__picture", "var(--picture-standard)", "problem screens"],
-    [".nice-job__picture", "var(--picture-full)", "nice job, the end of the first review (4.6)"],
   ];
   it.each(GROUPS)("%s is %s (%s)", (selector, token) => {
     const heights = rulesFor(selector).map((r) => decl(r.body, "height")).filter(Boolean);
@@ -200,7 +209,7 @@ describe("picture heights (4.6)", () => {
   });
 
   it("the problem picture is rendered with the standard part marker", () => {
-    const Problem = SETUP_SCREENS["20"] as ComponentType<SetupScreenProps>;
+    const Problem = SETUP_SCREENS["3.2"] as ComponentType<SetupScreenProps>;
     const { container } = render(<Problem {...makeProps()} />);
     expect(container.querySelector('[data-part="picture-standard"]')).not.toBeNull();
   });
@@ -293,15 +302,15 @@ function ReviewHarness() {
   const [state, dispatch] = useReducer(createReviewReducer(purchases), { ...initialState(), review: { ids, kind: "first", cursor: 0 } });
   return <ReviewScreen state={state} purchases={purchases} dispatch={dispatch} />;
 }
-function NiceJobHarness() {
+function EndingHarness() {
   const ids = purchases.map((p) => p.id);
   const state = {
     ...initialState(),
     ratings: Object.fromEntries(ids.map((id) => [id, "worth-it" as const])),
     review: { ids, kind: "first" as const, cursor: ids.length, rated: ids },
-    niceJobPending: true,
+    ending: "first" as const,
   };
-  return <NiceJobScreen state={state} dispatch={vi.fn()} purchases={purchases} />;
+  return <ReviewEnding state={state} dispatch={vi.fn()} purchases={purchases} />;
 }
 const setupCase = (id: SetupScreenId): [string, () => ReactElement] => {
   const C = SETUP_SCREENS[id] as ComponentType<SetupScreenProps>;
@@ -313,21 +322,21 @@ const JOURNEY: [string, () => ReactElement][] = [
   setupCase("1.1"),
   setupCase("2.2"),
   setupCase("2.1"),
-  setupCase("07"),
-  setupCase("08"),
-  setupCase("09"),
-  setupCase("20"),
-  setupCase("21"),
-  setupCase("22"),
-  setupCase("25"),
-  setupCase("26"),
+  setupCase("3.1"),
+  setupCase("4.1"),
+  setupCase("4.2"),
+  setupCase("3.2"),
+  setupCase("3.3"),
+  setupCase("3.4"),
+  setupCase("3.5"),
+  setupCase("3.6"),
   ["review screen", () => <ReviewHarness />],
-  ["nice job screen", () => <NiceJobHarness />],
+  ["review ending", () => <EndingHarness />],
   ["load state", () => <LoadState status="loading" onRetry={() => {}} />],
 ];
 
 /** Sheets rise over a screen. Screen 19 is one, so it has a head with Close instead of a menu row. */
-const SHEETS: [string, () => ReactElement][] = [setupCase("19")];
+const SHEETS: [string, () => ReactElement][] = [setupCase("3.8")];
 
 // ---------------------------------------------------------------------------------------------
 // 4.2: order
@@ -338,7 +347,8 @@ describe("order: menu row, heading, supporting text (4.2)", () => {
   it.each(JOURNEY)("%s: menu row, then the heading, then the first supporting paragraph", (_n, make) => {
     const { container } = render(make());
     const row = container.querySelector('[data-part="menu-row"], .menu-row');
-    const h1 = container.querySelector("h1");
+    // 4.2's heading is the badge's words, drawn as a level-1 heading.
+    const h1 = container.querySelector('h1, [role="heading"][aria-level="1"]');
     expect(row, "menu row").not.toBeNull();
     expect(h1, "heading").not.toBeNull();
     expect(before(row!, h1!)).toBe(true);
@@ -347,9 +357,11 @@ describe("order: menu row, heading, supporting text (4.2)", () => {
   });
 
   it.each(SHEETS)("%s (a sheet): the heading comes before the supporting text", (_n, make) => {
-    const { container } = render(make());
-    const head = container.querySelector("h1, h2, h3");
-    const support = container.querySelector("p");
+    render(make());
+    // A sheet is drawn in a portal on the document body, outside the render container.
+    const sheet = document.body.querySelector('[role="dialog"]') ?? document.body;
+    const head = sheet.querySelector("h1, h2, h3");
+    const support = sheet.querySelector("p");
     expect(head).not.toBeNull();
     expect(support).not.toBeNull();
     expect(before(head!, support!)).toBe(true);
@@ -375,16 +387,9 @@ describe("order: menu row, heading, supporting text (4.2)", () => {
  * Screens that have not been moved to the menu-row progress yet, and still render a `Tag`.
  * Each entry must still render a tag. When a screen is moved, the test below fails until the entry is
  * deleted, so this list can only shrink. Do not add to it.
- *
- * - screen 07: "Step 3 of 3"
- * - review screen: "1 of 5"
- * - nice job screen: "5 of 5"
+ * Empty now: the ending has no step tag.
  */
-const STEP_TAG_ALLOWLIST: ReadonlySet<string> = new Set([
-  "screen 07",
-  "review screen",
-  "nice job screen",
-]);
+const STEP_TAG_ALLOWLIST: ReadonlySet<string> = new Set<string>([]);
 /** A tag pill, or a "Step N of M" label that is not the progress bar's own words. */
 function rendersStepTag(container: HTMLElement): boolean {
   if (container.querySelector(".tag")) return true;
@@ -410,11 +415,7 @@ describe("no step tag above a heading (5.3)", () => {
   });
 
   it("only allowlisted files import the Tag part", () => {
-    const ALLOWED_FILES = new Set([
-      "src/screens/ReviewScreen.tsx",
-      "src/screens/NiceJobScreen.tsx",
-      "src/screens/setup/Screen07.tsx",
-    ]);
+    const ALLOWED_FILES = new Set<string>([]);
     const importers = walk("src")
       .filter((f) => /\.tsx?$/.test(f) && !/\.test\./.test(f))
       .filter((f) => /from\s+["'][./]*(?:ui\/)?Tag["']/.test(readFileSync(f, "utf8")));

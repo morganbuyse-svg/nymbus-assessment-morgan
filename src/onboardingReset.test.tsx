@@ -54,7 +54,7 @@ describe("Delete everything and onboarding memory (Requirement 10.8)", () => {
     await screen.findByRole("heading", { name: "Would you buy it again?" });
     await user.click(screen.getByRole("button", { name: "Worth it" }));
     await user.click(screen.getByRole("button", { name: "Worth it" }));
-    await user.click(await screen.findByRole("button", { name: "See my dashboard" }));
+    await user.click(await screen.findByRole("button", { name: "Skip" }));
     expect(getVisitPicks("2.1")).toEqual(["pets"]);
     expect(peekArrivalFromLaunch()).toBe(true);
     await user.click(screen.getByRole("button", { name: "Settings" }));

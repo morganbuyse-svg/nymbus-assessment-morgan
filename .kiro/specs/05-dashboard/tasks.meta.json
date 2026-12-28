@@ -1,0 +1,513 @@
+{
+  "pbtResults": {
+    "2.3 Write property test for clearing": {
+      "status": "passed",
+      "lastRunTimestamp": 1798445176600
+    },
+    "1.5 Write property test for counted purchases only": {
+      "status": "passed",
+      "lastRunTimestamp": 1798445213615
+    },
+    "1.6 Write property test for the rate": {
+      "status": "passed",
+      "lastRunTimestamp": 1798445313662
+    },
+    "1.7 Write property test for the Ring pieces": {
+      "status": "passed",
+      "lastRunTimestamp": 1798445331536
+    }
+  },
+  "executionHistory": {
+    "1.1 Move the money helpers to `src/domain/money.ts`": [
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445060297
+      },
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445065165
+      },
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445119416
+      }
+    ],
+    "1.2 Write `buildDashboard` and `ringTotals` in `src/domain/dashboard.ts`": [
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445060389
+      },
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445124901
+      },
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445184426
+      }
+    ],
+    "1.3 Write the hand-worked example tests": [
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445060554
+      },
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445189784
+      },
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445286112
+      }
+    ],
+    "1.4 Write the 24-category and recent-list example tests": [
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445060595
+      },
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445193621
+      },
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445287007
+      }
+    ],
+    "1.5 Write property test for counted purchases only": [
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445060629
+      },
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445196285
+      },
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445288037
+      }
+    ],
+    "1.6 Write property test for the rate": [
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445060664
+      },
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445294854
+      },
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445337946
+      }
+    ],
+    "1.7 Write property test for the Ring pieces": [
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445060728
+      },
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445297511
+      },
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445338927
+      }
+    ],
+    "2.1 Add `ratingOrder`, `clearRating` and the `changeRating` fix": [
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445060782
+      },
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445068040
+      },
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445120130
+      }
+    ],
+    "2.2 Write property test for saving": [
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445060822
+      },
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445126737
+      },
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445182890
+      }
+    ],
+    "2.3 Write property test for clearing": [
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445060856
+      },
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445129596
+      },
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445183590
+      }
+    ],
+    "3.1 Rebuild the Ring on category totals": [
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445060895
+      },
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445199719
+      },
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445289137
+      }
+    ],
+    "3.2 Take the button out of `AllTransactionsCard` and `ValuesSection`": [
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445060933
+      },
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445202422
+      },
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445290055
+      }
+    ],
+    "3.3 Compare the shared parts with their reference pages": [
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445060972
+      },
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445343163
+      },
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445656812
+      }
+    ],
+    "4.1 Rebuild `Dashboard.tsx` in the order of Requirement 1": [
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445061013
+      },
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445347302
+      },
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445657844
+      }
+    ],
+    "4.2 Wire the Banner and the Recent_List": [
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445061049
+      },
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445663315
+      },
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445887393
+      }
+    ],
+    "4.3 Build the no-ratings state (5.3)": [
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445061099
+      },
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445666460
+      },
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445888385
+      }
+    ],
+    "4.4 Host the Fresh_Login_Card and receive the endings": [
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445061132
+      },
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445669484
+      },
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445889310
+      }
+    ],
+    "4.5 Write the Dashboard tests and compare with 5.1, 5.2 and 5.3": [
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445061172
+      },
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445894506
+      },
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798446218980
+      }
+    ],
+    "5.1 Rebuild the screen on the shared parts": [
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445061214
+      },
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445898729
+      },
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798446217920
+      }
+    ],
+    "5.2 Write the integration tests and compare with 5.4": [
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445061254
+      },
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798446223219
+      },
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798446628970
+      }
+    ],
+    "6.1 Cut the Settings sheet to one row": [
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445061289
+      },
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445901175
+      },
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798446216946
+      }
+    ],
+    "6.2 Edit the README's \"What's next\" section": [
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445061328
+      },
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798446225201
+      },
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798446629999
+      }
+    ],
+    "6.3 Update `.kiro/specs/handoffs.md`": [
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445061374
+      },
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798446227088
+      },
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798446631080
+      }
+    ],
+    "7.1 Write the accessibility and token checks": [
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445061448
+      },
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798446635321
+      },
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798448420335
+      }
+    ],
+    "7.2 Run the visual check": [
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445061489
+      },
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798446637710
+      },
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798448421084
+      }
+    ],
+    "7.3 Run everything once": [
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445061525
+      },
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798448425267
+      },
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798448552900
+      }
+    ],
+    "2. Save the rating order and add clearing": [
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445183657
+      }
+    ],
+    "1. Build the pure dashboard module": [
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445338983
+      }
+    ],
+    "3. Change the shared parts": [
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798445656908
+      }
+    ],
+    "4. Assemble the Dashboard (5.1, 5.2, 5.3)": [
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798446219031
+      }
+    ],
+    "5. Rework Purchase_Details (5.4)": [
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798446629038
+      }
+    ],
+    "6. Settings (5.5) and the docs": [
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798446631132
+      }
+    ],
+    "7. Final checks": [
+      {
+        "executionId": "aee68d7b-7141-4f23-bc99-b4262a38ae29",
+        "chatSessionId": "sess_088b9c00-492e-409f-8ce7-9806b263f717",
+        "timestamp": 1798448552957
+      }
+    ]
+  }
+}

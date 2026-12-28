@@ -1,10 +1,9 @@
 import type { ComponentType } from "react";
 import { IntroScene, IntroScreen } from "./IntroScene";
 import { RewardsScreen, SpendingTypesScreen } from "./PicksScreen";
-import { Screen07 } from "./Screen07";
-import { Screen08 } from "./Screen08";
-import { Screen09 } from "./Screen09";
-import { Screen19 } from "./Screen19";
+import { Screen3_1 } from "./Screen3_1";
+import { ReviewIntro } from "../review/ReviewIntro";
+import { DeleteSheet } from "./DeleteSheet";
 import { Screen20 } from "./Screen20";
 import { Screen21 } from "./Screen21";
 import { Screen22 } from "./Screen22";
@@ -24,14 +23,15 @@ export const SETUP_SCREENS: Record<SetupScreenId, ComponentType<SetupScreenProps
   "1.3": IntroAtWhy,
   "2.1": SpendingTypesScreen,
   "2.2": RewardsScreen,
-  "07": Screen07,
-  "08": Screen08,
-  "09": Screen09,
-  "19": Screen19,
-  "20": Screen20,
-  "21": Screen21,
-  "22": Screen22,
-  "25": Screen25,
-  "26": Screen26,
+  "3.1": Screen3_1,
+  // 4.1 and 4.2 are one component, so the badge stays mounted when 4.1 turns into 4.2.
+  "4.1": ReviewIntro,
+  "4.2": ReviewIntro,
+  "3.8": DeleteSheet,
+  "3.2": Screen20,
+  "3.3": Screen21,
+  "3.4": Screen22,
+  "3.5": Screen25,
+  "3.6": Screen26,
   settings: SettingsScreen,
 };

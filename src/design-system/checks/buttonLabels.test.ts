@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { problemContent } from "../../setup/problems";
 import { INTRO_COPY } from "../../screens/setup/IntroScene";
+import { introCopy } from "../../setup/reviewIntro";
 import { countWords } from "./countWords";
 
 /**
@@ -80,8 +81,10 @@ const tableLabels: Found[] = [
       .buttons.filter((b) => b.style !== "tertiary")
       .map((b) => ({ where: `problemContent(${kind})`, label: b.label })),
   ),
+  // 4.2 shows one of these two, chosen by the size of the First review.
+  ...[1, 0].map((size) => ({ where: `introCopy(${size})`, label: introCopy(3, size).button })),
   // reviewButton() in src/domain/screen.ts returns only these labels, shown on the Dashboard button.
-  ...["Review 5 more", "Continue review"].map((label) => ({ where: "reviewButton", label })),
+  ...["Keep rating"].map((label) => ({ where: "reviewButton", label })),
 ];
 
 describe("primary and secondary button labels (requirement 6.8)", () => {
@@ -89,8 +92,8 @@ describe("primary and secondary button labels (requirement 6.8)", () => {
     const labels = jsxLabels.map((f) => f.label);
     expect(labels).toContain("Yes, delete my data");
     expect(labels).toContain("Keep my data");
-    expect(labels).toContain("Change my spending types");
-    expect(labels.length).toBeGreaterThanOrEqual(10);
+    expect(labels.length).toBeGreaterThanOrEqual(6);
+    expect(tableLabels.map((f) => f.label)).toEqual(expect.arrayContaining(["Start my review", "See my dashboard"]));
     expect(tableLabels.map((f) => f.label)).toContain("Connect a different bank");
   });
 

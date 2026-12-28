@@ -26,8 +26,17 @@ function RatingMark({ rating }: { rating: Rating }) {
 /** One purchase. The whole row is one button: icon tile, store, date and category, amount, rating icon, arrow. */
 export function PurchaseRow({ purchase, rating, onOpen }: PurchaseRowProps) {
   const meta = `${formatShortDate(purchase.date)} · ${purchaseCategoryLabel(purchase)}${purchase.pending ? " · Pending" : ""}`;
+  // "Rideline, $38.75, Dec 19, Rides, not worth it. See details"
+  const spoken = [
+    purchase.store,
+    formatListAmount(purchase),
+    formatShortDate(purchase.date),
+    purchaseCategoryLabel(purchase),
+    ...(purchase.pending ? ["pending"] : []),
+    ...(rating ? [RATING_COPY[rating].toLowerCase()] : []),
+  ].join(", ");
   return (
-    <button type="button" className="purchase-row" onClick={onOpen}>
+    <button type="button" className="purchase-row" data-purchase-id={purchase.id} onClick={onOpen} aria-label={`${spoken}. See details`}>
       <span className="purchase-row__tile">
         <CategoryShape category={purchase.category} size={46} />
       </span>

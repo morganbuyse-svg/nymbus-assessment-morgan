@@ -34,16 +34,28 @@ describe("RatingButton", () => {
     expect(chosen.className).toContain("rate-btn--chosen");
   });
 
-  it("marks the dragged-toward button and calls onClick", async () => {
+  it("sets --pull from the pull prop (clamped), and calls onClick", async () => {
     const onClick = vi.fn();
-    render(<RatingButton rating="worth-it" dragged onClick={onClick} />);
+    render(<RatingButton rating="worth-it" pull={0.5} onClick={onClick} />);
     const b = screen.getByRole("button", { name: "Worth it" });
-    expect(b.className).toContain("rate-btn--dragged");
+    expect(b.style.getPropertyValue("--pull")).toBe("0.5");
     await userEvent.click(b);
     expect(onClick).toHaveBeenCalledOnce();
   });
 });
 
+describe("RatingButton pull", () => {
+  it("sets no variable at rest and clamps a pull above 1", () => {
+    render(
+      <>
+        <RatingButton rating="not-worth-it" />
+        <RatingButton rating="worth-it" pull={3} />
+      </>,
+    );
+    expect(screen.getByRole("button", { name: "Not worth it" }).style.getPropertyValue("--pull")).toBe("");
+    expect(screen.getByRole("button", { name: "Worth it" }).style.getPropertyValue("--pull")).toBe("1");
+  });
+});
 describe("LeaveOutPill", () => {
   it("is a named button that can be clicked", async () => {
     const onClick = vi.fn();
@@ -62,7 +74,9 @@ describe("rating button styles", () => {
     expect(css).toContain("var(--worth-it-fill)");
     expect(css).toContain("var(--not-worth-it-fill)");
     expect(css).toMatch(/\.rate-btn--chosen \{[^}]*outline: 3px solid var\(--ink\)/);
-    expect(css).toMatch(/\.rate-btn--dragged[^{]*\{[^}]*scale\(1\.07\)/);
+    expect(css).not.toContain("rate-btn--dragged");
+    expect(css).toContain("scale(calc(1 + 0.06 * var(--pull, 0)))");
+    expect(css).toContain("rotate(calc(24deg * var(--pull, 0))) scale(calc(1 + 0.14 * var(--pull, 0)))");
     expect(css).toMatch(/\.leave-pill \{[^}]*min-height: 44px/);
   });
 });

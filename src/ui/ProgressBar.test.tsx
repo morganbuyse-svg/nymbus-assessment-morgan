@@ -22,4 +22,20 @@ describe("ProgressBar", () => {
     expect(bar).toHaveAttribute("aria-valuenow", "40");
     expect(bar).toHaveAttribute("aria-valuetext", "8 reviewed");
   });
+  it("draws half of the current step with currentFill", () => {
+    const { container } = render(<ProgressBar steps={3} current={2} currentFill={0.5} />);
+    const fills = [...container.querySelectorAll<HTMLElement>(".progress-bar__step-fill")].map((f) => f.style.transform);
+    expect(fills).toEqual(["scaleX(1)", "scaleX(0.5)", "scaleX(0)"]);
+    expect(done(container)).toBe(1);
+  });
+  it("leaves a setup bar unchanged when currentFill is not passed", () => {
+    const { container } = render(<ProgressBar steps={3} current={2} />);
+    const fills = [...container.querySelectorAll<HTMLElement>(".progress-bar__step-fill")].map((f) => f.style.transform);
+    expect(fills).toEqual(["scaleX(1)", "scaleX(1)", "scaleX(0)"]);
+    expect(done(container)).toBe(2);
+  });
+  it("continuous speaks the passed words", () => {
+    render(<ProgressBar steps="continuous" current={12} label="2 of 17 reviewed" />);
+    expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuetext", "2 of 17 reviewed");
+  });
 });

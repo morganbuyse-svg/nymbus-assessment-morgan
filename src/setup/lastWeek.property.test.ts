@@ -45,7 +45,7 @@ describe("Feature: getting-started, Property 7", () => {
           const count = lastWeekCount(purchases, iso(todayDay));
           expect(count).toBe(expected);
           const heading = lastWeekHeading(count);
-          expect(heading.includes("1 purchase in")).toBe(count === 1);
+          expect(heading.startsWith("1 purchase last week")).toBe(count === 1);
           expect(/\bpurchases\b/.test(heading)).toBe(count !== 1);
         },
       ),

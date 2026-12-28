@@ -39,7 +39,7 @@ describe("App", () => {
     expect(await screen.findByRole("heading", { name: "Would you buy it again?" })).toBeInTheDocument();
   });
 
-  it("goes through the first review with buttons, then nice job, then the dashboard", async () => {
+  it("goes through the first review with buttons, then the ending, then the dashboard", async () => {
     const mk = (id: string, amount: number, category: string, day: string) => ({
       id, store: `Store ${id}`, amount, date: `2026-01-${day}`, category,
       isRefund: false, needsCategory: false, pending: false, account: "••42",
@@ -57,13 +57,15 @@ describe("App", () => {
     await user.click(screen.getByRole("button", { name: "Leave out" }));
     await user.click(screen.getByRole("button", { name: "Worth it" }));
     await user.click(screen.getByRole("button", { name: "Worth it" }));
-    expect(await screen.findByRole("heading", { level: 1 })).toHaveTextContent("Nice job! $100 went to things you value.");
-    expect(screen.getByText("5 of 5")).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "See my dashboard" }));
+    // 4.6 plays over the Dashboard, which stays mounted but hidden and inert underneath.
+    expect(await screen.findByTestId("review-ending")).toHaveAttribute("data-step", "first");
+    expect(screen.getByTestId("dashboard").parentElement).toHaveAttribute("aria-hidden", "true");
+    await user.click(screen.getByRole("button", { name: "Skip" }));
+    expect(screen.queryByTestId("review-ending")).toBeNull();
     expect(screen.getByTestId("dashboard")).toBeInTheDocument();
-    expect(screen.getByText("1 more rating to see your rate")).toBeInTheDocument();
-    expect(screen.getByText("$100")).toBeInTheDocument();
-    expect(screen.getByText("You're all caught up.")).toBeInTheDocument();
+    expect(screen.getByText(/worth-it rate/)).toBeInTheDocument();
+    expect(screen.getAllByText("$100.00").length).toBeGreaterThan(0);
+    expect(screen.queryByRole("button", { name: /^Keep rating/ })).toBeNull();
   });
 
   it("opens Settings from the dashboard and has no row that opens screen 2.1 or 2.2 (onboarding Requirement 6 is benched)", async () => {
@@ -78,7 +80,7 @@ describe("App", () => {
     await screen.findByRole("heading", { name: "Would you buy it again?" });
     await user.click(screen.getByRole("button", { name: "Worth it" }));
     await user.click(screen.getByRole("button", { name: "Worth it" }));
-    await user.click(await screen.findByRole("button", { name: "See my dashboard" }));
+    await user.click(await screen.findByRole("button", { name: "Skip" }));
     expect(screen.getByTestId("dashboard")).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: "Settings" }));
@@ -94,7 +96,7 @@ describe("App", () => {
     render(<App firstReviewOpen />);
     expect(screen.getByText("Getting your purchases")).toBeInTheDocument();
     expect(screen.queryByTestId("review-screen")).toBeNull();
-    expect(screen.queryByTestId("nice-job-screen")).toBeNull();
+    expect(screen.queryByTestId("review-ending")).toBeNull();
     expect(screen.queryByTestId("dashboard")).toBeNull();
     expect(screen.queryByRole("button")).toBeNull();
   });
@@ -108,33 +110,30 @@ describe("App", () => {
 
     const first = render(<App firstReviewOpen />);
     await screen.findByRole("heading", { name: "Would you buy it again?" });
-    expect(currentStore()).toBe("Hulu");
-    await user.click(screen.getByRole("button", { name: "Worth it" }));
     expect(currentStore()).toBe("Amazon");
-    await user.keyboard("{ArrowLeft}");
+    await user.click(screen.getByRole("button", { name: "Worth it" }));
     expect(currentStore()).toBe("Uber");
-    await user.keyboard("{ArrowDown}");
+    await user.keyboard("{ArrowLeft}");
     expect(currentStore()).toBe("Dead Rabbit");
-
+    await user.keyboard("{ArrowDown}");
+    expect(currentStore()).toBe("Starbucks");
     // Reload partway through: a fresh App reads the saved state and resumes at the same card.
     first.unmount();
     render(<App firstReviewOpen />);
     await screen.findByRole("heading", { name: "Would you buy it again?" });
-    expect(currentStore()).toBe("Dead Rabbit");
+    expect(currentStore()).toBe("Starbucks");
     expect(screen.getByText("4 of 5")).toBeInTheDocument();
     await user.keyboard("{ArrowRight}");
-    expect(currentStore()).toBe("Shake Shack");
+    expect(currentStore()).toBe("Blue Bottle Coffee");
     await user.click(screen.getByRole("button", { name: "Worth it" }));
-
-    expect(await screen.findByTestId("nice-job-screen")).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "See my dashboard" }));
+    expect(await screen.findByTestId("review-ending")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Skip" }));
     expect(screen.getByTestId("dashboard")).toBeInTheDocument();
-    expect(screen.getByText("1 more rating to see your rate")).toBeInTheDocument();
-
-    await user.click(screen.getByRole("button", { name: "Review 5 more" }));
+    expect(screen.getByText(/worth-it rate/)).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /^Keep rating/ }));
     expect(await screen.findByTestId("review-screen")).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Back to dashboard" }));
     expect(screen.getByTestId("dashboard")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Continue review" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: /^Keep rating/ })).toBeEnabled();
   });
 });

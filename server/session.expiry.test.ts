@@ -48,7 +48,7 @@ describe("B1: idle sessions (Requirements 1.1, 1.2, 1.3)", () => {
     const plaid = new FakePlaid();
     const store = createSessionStore(plaid, Date.now);
     const s = store.create()!;
-    s.connection = { accessToken: "access-fake-one", cursor: null };
+    s.connection = { accessToken: "access-fake-one", cursor: null, needsLogin: false };
     expect(typeof startSweeper).toBe("function"); // fails today: no timer exists
     const sweeper = startSweeper!(store, 60_000, Date.now);
     await vi.advanceTimersByTimeAsync(IDLE_MS + 10 * 60_000);
@@ -62,7 +62,7 @@ describe("B1: idle sessions (Requirements 1.1, 1.2, 1.3)", () => {
     plaid.fail("removeItem", new PlaidError("API_ERROR", "INTERNAL_SERVER_ERROR"), 1);
     const store = createSessionStore(plaid, Date.now);
     const s = store.create()!;
-    s.connection = { accessToken: "access-fake-two", cursor: null };
+    s.connection = { accessToken: "access-fake-two", cursor: null, needsLogin: false };
     expect(typeof startSweeper).toBe("function"); // fails today: no timer exists
     const sweeper = startSweeper!(store, 60_000, Date.now);
     await vi.advanceTimersByTimeAsync(IDLE_MS + 10 * 60_000); // first removal fails and is parked

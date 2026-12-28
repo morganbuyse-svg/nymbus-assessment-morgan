@@ -34,6 +34,52 @@ describe("Source_Code has no color or shadow literals", () => {
     expect(files).not.toContain("design-reference/tokens.css");
   });
 
+  // Files added by the connect-with-plaid spec (Requirement 15.9), and the CSS they use.
+  // Named here so a move or rename can't quietly drop one from the scan.
+  const CONNECT_WITH_PLAID = [
+    "src/screens/setup/ConnectPicture.tsx",
+    "src/screens/setup/ProblemPictures.tsx",
+    "src/ui/ShredderPicture.tsx",
+    "src/screens/setup/DeleteSheet.tsx",
+    "src/screens/setup/Screen3_1.tsx",
+    "src/setup/deleteRunner.ts",
+    "src/setup/clearDevice.ts",
+    "src/setup/freshLogin.ts",
+    "src/screens/useFreshLogin.ts",
+    "src/styles/connect.css",
+    "src/styles/problem-screen.css",
+    "src/styles/shredder-picture.css",
+    "src/styles/delete-sheet.css",
+    "src/styles/sheet.css",
+    "src/styles/fresh-login-card.css",
+  ];
+  it("scans every file the connect-with-plaid spec added", () => {
+    expect(CONNECT_WITH_PLAID.filter((f) => !files.includes(f))).toEqual([]);
+    const hits = CONNECT_WITH_PLAID.flatMap((f) => scanLiterals(f, readFileSync(f, "utf8")));
+    expect(hits.map((h) => `${h.file}:${h.line} ${h.kind} ${h.text}`)).toEqual([]);
+  });
+  // Files added by the reviews spec (Requirement 17.2), and the CSS they use.
+  const REVIEWS = [
+    "src/screens/review/ReviewIntro.tsx",
+    "src/screens/ReviewEnding.tsx",
+    "src/screens/review/useCardDrag.ts",
+    "src/screens/review/LeavingCard.tsx",
+    "src/screens/review/useSwipeHint.ts",
+    "src/screens/review/useEndingTimeline.ts",
+    "src/domain/ending.ts",
+    "src/domain/endingTarget.ts",
+    "src/domain/reviewPosition.ts",
+    "src/setup/reviewIntro.ts",
+    "src/screens/review/review-intro.css",
+    "src/styles/review-ending.css",
+    "src/styles/review.css",
+    "src/styles/rating-buttons.css",
+  ];
+  it("scans every file the reviews spec added", () => {
+    expect(REVIEWS.filter((f) => !files.includes(f))).toEqual([]);
+    const hits = REVIEWS.flatMap((f) => scanLiterals(f, readFileSync(f, "utf8")));
+    expect(hits.map((h) => `${h.file}:${h.line} ${h.kind} ${h.text}`)).toEqual([]);
+  });
   it("finds no literals", () => {
     const hits = files.flatMap((f) => scanLiterals(f, readFileSync(f, "utf8")));
     expect(hits.map((h) => `${h.file}:${h.line} ${h.kind} ${h.text}`)).toEqual([]);

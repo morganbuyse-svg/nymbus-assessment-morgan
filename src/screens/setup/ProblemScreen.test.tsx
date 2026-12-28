@@ -75,7 +75,7 @@ describe("ProblemScreen wrappers", () => {
     const p = props();
     const { unmount } = render(<Screen21 {...p} />);
     fireEvent.click(screen.getByRole("button", { name: "Back to connect" }));
-    expect(p.navigate).toHaveBeenCalledWith("07");
+    expect(p.navigate).toHaveBeenCalledWith("3.1");
     unmount();
     render(<Screen22 {...props()} />);
     expect(screen.queryByRole("button", { name: "Back to connect" })).toBeNull();

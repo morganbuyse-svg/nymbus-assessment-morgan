@@ -1,5 +1,5 @@
 /**
- * Accessibility, motion and tone checks across every setup screen (01 to 09, 19, 20, 21, 22, 25, 26),
+ * Accessibility, motion and tone checks across every setup screen (1.1 to 4.2, 3.x, 20, 21, 22, 25, 26),
  * the Settings sheet and Edit_Mode (screens 05 and 06 opened from Settings).
  * Validates: Requirements 18.1, 18.2, 18.3, 18.4, 18.5, 18.6, 18.7, 18.8, 18.9, 18.10
  *
@@ -17,12 +17,11 @@ import { initialImportState, type ImportState } from "../setup/importMachine";
 import { emptySetup, type SetupRecord } from "../setup/record";
 import { SettingsSheet } from "../screens/SettingsSheet";
 import { SETUP_SCREENS } from "../screens/setup/registry";
-import { Screen08 } from "../screens/setup/Screen08";
-import { Screen09 } from "../screens/setup/Screen09";
-import { Screen19 } from "../screens/setup/Screen19";
+import { DeleteSheet } from "../screens/setup/DeleteSheet";
 import type { SetupScreenId, SetupScreenProps } from "../screens/setup/types";
 
 const Intro = SETUP_SCREENS["1.1"];
+const SETUP_SCREENS_4_1 = SETUP_SCREENS["4.1"];
 function mockReduced(on: boolean) {
   vi.stubGlobal("matchMedia", (q: string) => ({
     matches: on && q.includes("reduce"), media: q, addEventListener: () => {}, removeEventListener: () => {},
@@ -50,14 +49,14 @@ function makeProps(over: Partial<SetupScreenProps> = {}): SetupScreenProps {
 }
 /** Every setup screen as it is rendered by the app, plus the Settings sheet and Edit_Mode. */
 const CASES: [string, () => React.ReactElement][] = [
-  ...(["1.1", "2.1", "2.2", "07", "08", "09", "19", "20", "21", "22", "25", "26"] as SetupScreenId[]).map(
+  ...(["1.1", "2.1", "2.2", "3.1", "4.1", "4.2", "3.8", "3.2", "3.3", "3.4", "3.5", "3.6"] as SetupScreenId[]).map(
     (id): [string, () => React.ReactElement] => {
       const C = SETUP_SCREENS[id] as ComponentType<SetupScreenProps>;
       return [`screen ${id}`, () => <C {...makeProps()} />];
     },
   ),
-  ["screen 08 mid-import", () => <Screen08 {...makeProps({ importState: { tag: "importing", ready: 3 } as ImportState })} />],
-  ["screen 09 no purchases", () => <Screen09 {...makeProps({ record: { ...emptySetup(), ...FULL, lastWeekCount: 0 } })} />],
+  ["screen 4.1 mid-import", () => <SETUP_SCREENS_4_1 {...makeProps({ record: { ...emptySetup(), ...FULL, importDone: false }, importState: { tag: "importing", ready: 3 } as ImportState })} />],
+  ["screen 4.2 no purchases", () => <SETUP_SCREENS_4_1 {...makeProps({ record: { ...emptySetup(), ...FULL, lastWeekCount: 0 }, firstReviewSize: 0 })} />],
   ["Settings sheet", () => <SettingsSheet onChoose={() => {}} onClose={() => {}} />],
 ];
 
@@ -104,21 +103,24 @@ describe("spoken labels, focus order and one heading (18.1, 18.3)", () => {
 });
 
 describe("loading state (18.2)", () => {
-  it("screen 19 sets aria-busy and a new label while deleting", async () => {
+  it("screen 3.8 sets aria-busy and a new label while deleting", async () => {
     vi.stubGlobal("fetch", vi.fn(() => new Promise(() => {})));
-    render(<Screen19 {...makeProps()} />);
+    render(<DeleteSheet {...makeProps()} />);
     fireEvent.click(screen.getByRole("button", { name: "Yes, delete my data" }));
     const busy = await screen.findByRole("button", { name: "Deleting…" });
     expect(busy).toHaveAttribute("aria-busy", "true");
   });
-  it("screen 08 announces progress in a polite live region", () => {
-    render(<Screen08 {...makeProps({ importState: { tag: "importing" } as ImportState })} />);
-    expect(screen.getByTestId("importing-status")).toHaveAttribute("aria-live", "polite");
+  it("screen 4.1 speaks progress in a hidden progressbar, and 4.2 announces its heading in a polite live region", () => {
+    const { unmount } = render(<SETUP_SCREENS_4_1 {...makeProps({ record: { ...emptySetup(), ...FULL, importDone: false }, importState: { tag: "importing" } as ImportState })} />);
+    expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuetext", "Getting your purchases");
+    unmount();
+    render(<SETUP_SCREENS_4_1 {...makeProps()} />);
+    expect(screen.getByTestId("review-intro-live")).toHaveAttribute("aria-live", "polite");
   });
 });
 
 describe("reduced motion shows finished states (18.7)", () => {
-  it.each(["1.1", "08", "09"] as SetupScreenId[])("screen %s has no pause button, no motion-once and no animation", (id) => {
+  it.each(["1.1", "4.1", "4.2"] as SetupScreenId[])("screen %s has no pause button, no motion-once and no animation", (id) => {
     mockReduced(true);
     const C = SETUP_SCREENS[id] as ComponentType<SetupScreenProps>;
     const { container } = render(<C {...makeProps()} />);
@@ -133,7 +135,7 @@ describe("reduced motion shows finished states (18.7)", () => {
     expect(css).toMatch(/transition:\s*none\s*!important/);
   });
   it("every screen with a moving picture has a 44px pause and play button", () => {
-    for (const id of ["08", "09"] as SetupScreenId[]) {
+    for (const id of ["4.1", "4.2"] as SetupScreenId[]) {
       const C = SETUP_SCREENS[id] as ComponentType<SetupScreenProps>;
       const { unmount } = render(<C {...makeProps()} />);
       const pause = screen.getByRole("button", { name: "Pause background motion" });
@@ -217,9 +219,9 @@ describe("color never works alone (18.5)", () => {
     expect(picked.length).toBeGreaterThan(0);
     for (const b of picked) expect(b.textContent?.trim().length).toBeGreaterThan(0);
   });
-  it("import steps carry a spoken status word, not just an icon color", () => {
-    render(<Screen08 {...makeProps({ importState: { tag: "importing" } as ImportState })} />);
-    for (const li of screen.getAllByRole("listitem")) expect(li.textContent).toMatch(/Done|In progress|Waiting/);
+  it("4.1 speaks each step in words, not just in the picture", () => {
+    render(<SETUP_SCREENS_4_1 {...makeProps({ record: { ...emptySetup(), ...FULL, importDone: false }, importState: { tag: "importing" } as ImportState })} />);
+    expect(screen.getByRole("progressbar").getAttribute("aria-valuetext")).toMatch(/Connecting your bank|Getting your purchases|Sorting them into types/);
   });
 });
 
@@ -230,7 +232,7 @@ describe("layouts at 320, 390, 430 and 1280px (18.10, CSS text only)", () => {
     expect(frame).toMatch(/overflow-x:\s*hidden/);
   });
   it("fixed 390px pictures are absolutely positioned and clipped, so they never widen the page", () => {
-    for (const [file, sel] of [["src/styles/import-screens.css", ".import-screen__stage"], ["src/screens/setup/intro.css", ".intro__scene"], ["src/styles/nice-job.css", ".nice-job__stage"]]) {
+    for (const [file, sel] of [["src/screens/review/review-intro.css", ".review-intro__stage"], ["src/screens/setup/intro.css", ".intro__scene"]]) {
       const css = readFileSync(file, "utf8");
       const block = css.match(new RegExp(`${sel.replace(".", "\\.")}\\s*\\{([^}]*)\\}`))?.[1] ?? "";
       expect(block, `${file} ${sel}`).toMatch(/position:\s*absolute/);
@@ -240,7 +242,7 @@ describe("layouts at 320, 390, 430 and 1280px (18.10, CSS text only)", () => {
     const wide: string[] = [];
     for (const r of rules) {
       for (const m of r.body.matchAll(/(?:^|[;\s])(?:min-)?width\s*:\s*(\d+)px/g)) {
-        if (Number(m[1]) > 280 && !/position:\s*absolute/.test(r.body) && !/max-width/.test(r.body) && !/\.gauge-frame|\.last-week__badge svg|\.ring\s*$|\.white-badge\s*$/.test(r.sel)) wide.push(`${r.sel}: ${m[1]}px`);
+        if (Number(m[1]) > 280 && !/position:\s*absolute/.test(r.body) && !/max-width/.test(r.body) && !/\.gauge-frame|\.last-week__badge svg|\.ring\s*$|\.white-badge\s*$|\.ending__swell\s*$/.test(r.sel)) wide.push(`${r.sel}: ${m[1]}px`);
       }
     }
     expect(wide).toEqual([]);

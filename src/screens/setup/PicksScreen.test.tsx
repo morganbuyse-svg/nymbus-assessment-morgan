@@ -163,7 +163,7 @@ describe("picking, and the message (Requirements 3.1 to 3.7, 4.1 to 4.7)", () =>
 describe("setup steps and Back (Requirements 5.1 to 5.9)", () => {
   it.each([
     ["2.1", 1, "1 of 3", "2.2", "1.3"],
-    ["2.2", 2, "2 of 3", "07", "2.1"],
+    ["2.2", 2, "2 of 3", "3.1", "2.1"],
   ] as const)("%s: step %i of 3, words '%s', Next goes to %s and Back to %s", async (id, step, words, next, back) => {
     const { navigate, container } = open(id, { spendingTypes: ["coffee"], values: ["home"] });
     const bar = screen.getByRole("img", { name: `Step ${step} of 3` });
@@ -260,7 +260,7 @@ describe("start over when left, and Delete everything (Requirements 10.6 to 10.8
     stub();
     saveSetup({ ...emptySetup(), introDone: true, spendingTypes: ["coffee"], values: ["home"] });
     render(<App launcher={new FakeLauncher()} />);
-    expect(await screen.findByTestId("setup-screen-07")).toBeInTheDocument();
+    expect(await screen.findByTestId("setup-screen-3.1")).toBeInTheDocument();
   });
 });
 describe("keyboard, screen reader, privacy and ids (Requirements 10.5, 11.1 to 11.7)", () => {

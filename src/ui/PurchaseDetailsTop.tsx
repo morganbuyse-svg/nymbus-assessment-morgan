@@ -29,7 +29,7 @@ export function PurchaseDetailsTop({ purchase, onBack }: PurchaseDetailsTopProps
       </div>
       <div className="details-top__body">
         <span className="details-top__shape">
-          <CategoryShape category={purchase.category} size={112} />
+          <CategoryShape category={purchase.category} size={112} sheen="soft" />
         </span>
         <h1 className="details-top__store">{purchase.store}</h1>
         <span className="details-top__amount">{formatListAmount(purchase)}</span>

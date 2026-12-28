@@ -1,6 +1,6 @@
 import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
-import { formatDollars, formatMoney } from "./stats";
+import { formatDollars, formatMoney } from "./money";
 
 // Feature: design-system, Property 5: Dollar formats have the right number of decimals
 // **Validates: Requirements 12.2**

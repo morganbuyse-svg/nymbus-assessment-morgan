@@ -28,7 +28,7 @@ export const ONBOARDING_SCREENS: Record<OnboardingScreenId, OnboardingScreenCopy
     listLabel: "Rewards",
     words: "2 of 3",
     step: 2,
-    next: "07",
+    next: "3.1",
     back: "2.1",
   },
 };

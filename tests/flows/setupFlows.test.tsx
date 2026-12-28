@@ -2,7 +2,7 @@
  * Whole-flow tests: the real server (`createApp`) on a local port, the real browser
  * API client, and the real `App`, with `FakePlaid` as the bank and `FakeLauncher` as
  * Plaid's window. Screens 01 to 06 are covered by their own tests, so each flow starts
- * from a saved setup record that sends the person to screen 07.
+ * from a saved setup record that sends the person to screen 3.1.
  * Never contacts Plaid and never reads `.env`.
  */
 import { act, cleanup, render, screen } from "@testing-library/react";
@@ -19,6 +19,7 @@ import {
   onScreen,
   present,
   rateAllWorthIt,
+  skipEnding,
   savedRatings,
   sampleOnlyConfig,
   seedReadyForSource,
@@ -59,7 +60,7 @@ async function waitForConfig() {
 async function open(plaid: FakePlaid | null, config?: Parameters<typeof startBackend>[1]) {
   backend = await startBackend(plaid, config);
   const view = render(<App launcher={launcher} />);
-  await until(onScreen("07"), "screen 07");
+  await until(onScreen("3.1"), "screen 3.1");
   await waitForConfig();
   return view;
 }
@@ -87,13 +88,12 @@ describe("sample path", () => {
     const plaid = FakePlaid.success();
     await open(plaid);
     await click("Try sample data");
-    await until(onScreen("08"), "screen 08");
-    await until(onScreen("09"), "screen 09");
+    await until(onScreen("4.1"), "screen 4.1");
+    await until(onScreen("4.2"), "screen 4.2");
     expect(loadSetup()).toMatchObject({ source: "sample", importDone: true });
-    await click("Classify my choices");
+    await click("Start my review");
     await rateAllWorthIt();
-    await until(() => screen.queryByRole("button", { name: "See my dashboard" }) !== null, "nice job");
-    await click("See my dashboard");
+    await skipEnding();
     await until(present("dashboard"), "the dashboard");
     expect(Object.keys(savedRatings())).toHaveLength(5);
     expect(plaid.totalCalls).toBe(0);
@@ -110,7 +110,7 @@ describe("sample path", () => {
     expect(launcher.openCalls).toBe(0);
     expect(plaid.totalCalls).toBe(0);
     await click("Try sample data");
-    await until(onScreen("09"), "screen 09");
+    await until(onScreen("4.2"), "screen 4.2");
   });
 });
 
@@ -119,15 +119,15 @@ describe("bank path", () => {
     const plaid = FakePlaid.success();
     await open(plaid);
     await connectBank();
-    await until(onScreen("09"), "screen 09");
-    expect(screen.getByTestId("last-week-heading")).toHaveTextContent("2 purchases in the last week");
+    await until(onScreen("4.2"), "screen 4.2");
+    expect(screen.getByTestId("review-intro-live")).toHaveTextContent("2 purchases last week");
     expect(plaid.count("createLinkToken")).toBe(1);
     expect(plaid.count("exchangePublicToken")).toBe(1);
     expect(plaid.connectedTokens).toHaveLength(1);
     expect(launcher.windowsOpened).toBe(1);
     expect(loadSetup()).toMatchObject({ source: "bank", importDone: true, lastWeekCount: 2 });
 
-    await click("Classify my choices");
+    await click("Start my review");
     await rateAllWorthIt();
     expect(Object.keys(savedRatings())).toHaveLength(2);
 
@@ -145,80 +145,80 @@ describe("bank path", () => {
 });
 
 describe("closed early and errors", () => {
-  it("closing Plaid's window early shows screen 20, and Try again opens a fresh window with nothing imported (12.8)", async () => {
+  it("closing Plaid's window early shows screen 3.2, and Try again opens a fresh window with nothing imported (12.8)", async () => {
     const plaid = FakePlaid.success();
     await open(plaid);
     await click("Choose my bank");
     await until(() => launcher.isOpen, "Plaid's window");
     act(() => launcher.closeEarly());
-    await until(onScreen("20"), "screen 20");
+    await until(onScreen("3.2"), "screen 3.2");
     expect(plaid.count("exchangePublicToken")).toBe(0);
     expect(loadSetup().source).toBeNull();
     await click("Try again");
     await until(() => launcher.isOpen, "a second window");
     expect(launcher.windowsOpened).toBe(2);
     act(() => launcher.succeed("public-sandbox-2"));
-    await until(onScreen("09"), "screen 09");
+    await until(onScreen("4.2"), "screen 4.2");
     expect(plaid.count("exchangePublicToken")).toBe(1);
     expectUnique(await backend.purchases());
   });
 
-  it("an error in Plaid's window shows screen 21 and can try again or fall back to sample data (12.9)", async () => {
+  it("an error in Plaid's window shows screen 3.3 and can try again or fall back to sample data (12.9)", async () => {
     const plaid = FakePlaid.success();
     await open(plaid);
     await click("Choose my bank");
     await until(() => launcher.isOpen, "Plaid's window");
     act(() => launcher.closeWithError());
-    await until(onScreen("21"), "screen 21");
+    await until(onScreen("3.3"), "screen 3.3");
     await click("Try again");
     await until(() => launcher.isOpen, "a second window");
     act(() => launcher.failToLoad());
-    await until(onScreen("21"), "screen 21 again");
+    await until(onScreen("3.3"), "screen 3.3 again");
     await click("Try sample data");
-    await until(onScreen("09"), "screen 09");
+    await until(onScreen("4.2"), "screen 4.2");
     expect(loadSetup().source).toBe("sample");
     expect(plaid.count("exchangePublicToken")).toBe(0);
   });
 
-  it("a failed exchange shows screen 21, then Try again connects once with no duplicate purchases", async () => {
+  it("a failed exchange shows screen 3.3, then Try again connects once with no duplicate purchases", async () => {
     const plaid = FakePlaid.success().fail("exchangePublicToken");
     await open(plaid);
     await connectBank("public-sandbox-1");
-    await until(onScreen("21"), "screen 21");
+    await until(onScreen("3.3"), "screen 3.3");
     expect(plaid.connectedTokens).toHaveLength(0);
     plaid.heal("exchangePublicToken");
     await click("Try again");
     await until(() => launcher.isOpen, "a second window");
     act(() => launcher.succeed("public-sandbox-2"));
-    await until(onScreen("09"), "screen 09");
+    await until(onScreen("4.2"), "screen 4.2");
     expect(plaid.connectedTokens).toHaveLength(1);
     const list = await backend.purchases();
     expect(list).toHaveLength(2);
     expectUnique(list);
   });
 
-  it("a failed link token shows screen 21 and a retry works (13.1)", async () => {
+  it("a failed link token shows screen 3.3 and a retry works (13.1)", async () => {
     const plaid = FakePlaid.success().fail("createLinkToken");
     await open(plaid);
     await click("Choose my bank");
-    await until(onScreen("21"), "screen 21");
+    await until(onScreen("3.3"), "screen 3.3");
     expect(launcher.openCalls).toBe(0);
     plaid.heal("createLinkToken");
     await click("Try again");
     await until(() => launcher.isOpen, "Plaid's window");
     act(() => launcher.succeed());
-    await until(onScreen("09"), "screen 09");
+    await until(onScreen("4.2"), "screen 4.2");
   });
 });
 
 describe("a slow bank", () => {
-  it("shows screen 22 after 30 seconds, then Try again checks the same connection with no new login (12.10)", async () => {
+  it("shows screen 3.4 after 30 seconds, then Try again checks the same connection with no new login (12.10)", async () => {
     const plaid = FakePlaid.notReady(11);
     await open(plaid);
     await connectBank();
-    await until(onScreen("22"), "screen 22");
+    await until(onScreen("3.4"), "screen 3.4");
     expect(screen.getByRole("heading", { name: "Your bank is taking its time" })).toBeInTheDocument();
-    await tryAgainUntil("09");
+    await tryAgainUntil("4.2");
     expect(launcher.windowsOpened).toBe(1);
     expect(plaid.count("exchangePublicToken")).toBe(1);
     expect(plaid.count("createLinkToken")).toBe(1);
@@ -230,18 +230,18 @@ describe("a slow bank", () => {
 });
 
 describe("an empty week and only old purchases", () => {
-  it("shows screen 25 when nothing is from this week, and Try again picks up new purchases once (12.11)", async () => {
+  it("shows screen 3.5 when nothing is from this week, and Try again picks up new purchases once (12.11)", async () => {
     const plaid = FakePlaid.noPurchases();
     await open(plaid);
     await connectBank();
-    await until(onScreen("25"), "screen 25");
+    await until(onScreen("3.5"), "screen 3.5");
     await click("Try again");
-    await until(onScreen("25"), "screen 25 again");
+    await until(onScreen("3.5"), "screen 3.5 again");
     // A purchase arrives at the bank.
     plaid.setRounds([[{ added: [] }], [{ added: [txn("fresh")] }]]);
     await click("Try again");
-    await until(onScreen("09"), "screen 09");
-    expect(screen.getByTestId("last-week-heading")).toHaveTextContent("1 purchase in the last week");
+    await until(onScreen("4.2"), "screen 4.2");
+    expect(screen.getByTestId("review-intro-live")).toHaveTextContent("1 purchase last week");
     const list = await backend.purchases();
     expect(list).toHaveLength(1);
     expectUnique(list);
@@ -249,14 +249,14 @@ describe("an empty week and only old purchases", () => {
     expect(launcher.windowsOpened).toBe(1);
   });
 
-  it("only old purchases also lead to screen 25, and sample data is a way out", async () => {
+  it("only old purchases also lead to screen 3.5, and sample data is a way out", async () => {
     const plaid = FakePlaid.onlyOld();
     await open(plaid);
     await connectBank();
-    await until(onScreen("25"), "screen 25");
+    await until(onScreen("3.5"), "screen 3.5");
     expect(screen.getByRole("heading", { name: "Nothing from this week yet" })).toBeInTheDocument();
     await click("Try sample data");
-    await until(onScreen("09"), "screen 09");
+    await until(onScreen("4.2"), "screen 4.2");
     expect(loadSetup().source).toBe("sample");
     // Choosing sample data removed the bank connection at Plaid.
     expect(plaid.count("removeItem")).toBe(1);
@@ -271,13 +271,13 @@ describe("an empty week and only old purchases", () => {
     const plaid = FakePlaid.noPurchases();
     await open(plaid);
     await connectBank("public-sandbox-1");
-    await until(onScreen("25"), "screen 25");
+    await until(onScreen("3.5"), "screen 3.5");
     const first = plaid.connectedTokens[0];
     plaid.setRounds([[{ added: [txn("b1"), txn("b2")] }]]);
     await click("Connect a different bank");
     await until(() => launcher.isOpen, "a second window");
     act(() => launcher.succeed("public-sandbox-2"));
-    await until(onScreen("09"), "screen 09");
+    await until(onScreen("4.2"), "screen 4.2");
     expect(plaid.connectedTokens).toHaveLength(1);
     expect(plaid.connectedTokens[0]).not.toBe(first);
     expect(plaid.count("removeItem")).toBe(1);
@@ -288,29 +288,29 @@ describe("an empty week and only old purchases", () => {
 });
 
 describe("our server not answering", () => {
-  it("shows screen 26 when the link token can't be asked for, and Try again carries on (13.2)", async () => {
+  it("shows screen 3.6 when the link token can't be asked for, and Try again carries on (13.2)", async () => {
     const plaid = FakePlaid.success();
     await open(plaid);
     backend.down = true;
     await click("Choose my bank");
-    await until(onScreen("26"), "screen 26");
+    await until(onScreen("3.6"), "screen 3.6");
     expect(screen.getByRole("heading", { name: "We couldn't reach the app" })).toBeInTheDocument();
     expect(launcher.openCalls).toBe(0);
     backend.down = false;
     await click("Try again");
     await until(() => launcher.isOpen, "Plaid's window");
     act(() => launcher.succeed());
-    await until(onScreen("09"), "screen 09");
+    await until(onScreen("4.2"), "screen 4.2");
   });
 
   it("repeats the sample choice after the server comes back", async () => {
     await open(FakePlaid.success());
     backend.down = true;
     await click("Try sample data");
-    await until(onScreen("26"), "screen 26");
+    await until(onScreen("3.6"), "screen 3.6");
     backend.down = false;
     await click("Try again");
-    await until(onScreen("09"), "screen 09");
+    await until(onScreen("4.2"), "screen 4.2");
     expect(loadSetup()).toMatchObject({ source: "sample", importDone: true });
   });
 
@@ -321,10 +321,10 @@ describe("our server not answering", () => {
     await until(() => plaid.count("exchangePublicToken") === 1, "the exchange");
     await flush();
     backend.down = true;
-    await until(onScreen("26"), "screen 26");
+    await until(onScreen("3.6"), "screen 3.6");
     backend.down = false;
     await click("Try again");
-    await until(onScreen("09"), "screen 09");
+    await until(onScreen("4.2"), "screen 4.2");
     expect(launcher.windowsOpened).toBe(1);
     expect(plaid.count("exchangePublicToken")).toBe(1);
     const list = await backend.purchases();
@@ -338,8 +338,8 @@ describe("retries from every problem screen keep ratings and purchases (13.9, 13
     const first = FakePlaid.success();
     const view = await open(first);
     await connectBank();
-    await until(onScreen("09"), "screen 09");
-    await click("Classify my choices");
+    await until(onScreen("4.2"), "screen 4.2");
+    await click("Start my review");
     await rateAllWorthIt();
     const before = savedRatings();
     expect(Object.keys(before)).toHaveLength(2);
@@ -352,41 +352,40 @@ describe("retries from every problem screen keep ratings and purchases (13.9, 13
     });
     backend.restart(second);
     render(<App launcher={launcher} />);
-    await until(onScreen("07"), "screen 07 after the restart");
+    await until(onScreen("3.1"), "screen 3.1 after the restart");
     expect(savedRatings()).toEqual(before);
 
     await click("Choose my bank");
     await until(() => launcher.isOpen, "a window");
     act(() => launcher.closeEarly());
-    await until(onScreen("20"), "screen 20");
+    await until(onScreen("3.2"), "screen 3.2");
 
     await click("Try again");
     await until(() => launcher.isOpen, "a window");
     act(() => launcher.closeWithError());
-    await until(onScreen("21"), "screen 21");
+    await until(onScreen("3.3"), "screen 3.3");
 
     backend.down = true;
     await click("Try again");
-    await until(onScreen("26"), "screen 26");
+    await until(onScreen("3.6"), "screen 3.6");
     backend.down = false;
 
     await click("Try again");
     await until(() => launcher.isOpen, "a window");
     act(() => launcher.succeed("public-sandbox-9"));
-    await until(onScreen("22"), "screen 22");
+    await until(onScreen("3.4"), "screen 3.4");
 
     // The slow bank answers, with nothing from this week.
     await until(async () => {
-      if (onScreen("25")()) return true;
-      if (onScreen("22")()) await click("Try again");
+      if (onScreen("3.5")()) return true;
+      if (onScreen("3.4")()) await click("Try again");
       return false;
-    }, "screen 25");
+    }, "screen 3.5");
     expect(savedRatings()).toEqual(before);
 
     // A purchase arrives. Retrying on the same connection adds it once.
     await click("Try again");
-    // The earlier first review left "nice job" pending, so that comes first.
-    await until(() => present("dashboard")() || present("nice-job-screen")(), "nice job or the dashboard");
+    await until(present("dashboard"), "the dashboard");
     expect(savedRatings()).toEqual(before);
     const list = await backend.purchases();
     expect(list).toHaveLength(2);
@@ -397,17 +396,17 @@ describe("retries from every problem screen keep ratings and purchases (13.9, 13
 });
 
 describe("a server restart", () => {
-  it("before the first review: shows screen 07 with the notice and sample data still offered (12.17)", async () => {
+  it("before the first review: shows screen 3.1 with the notice and sample data still offered (12.17)", async () => {
     const plaid = FakePlaid.success();
     const first = await open(plaid);
     await connectBank();
-    await until(onScreen("09"), "screen 09");
+    await until(onScreen("4.2"), "screen 4.2");
     first.unmount();
     backend.restart(plaid);
     render(<App launcher={launcher} />);
-    await until(onScreen("07"), "screen 07");
+    await until(onScreen("3.1"), "screen 3.1");
     expect(screen.getByTestId("connect-notice")).toHaveTextContent(
-      "Your session ended, so the bank connection closed. Your picks and ratings are safe. Choose your bank again, or try sample data.",
+      "Your bank connection ended, so you'll need to connect and rate again. Your picks are safe.",
     );
     expect(screen.getByRole("button", { name: "Try sample data" })).toBeInTheDocument();
     expect(loadSetup()).toMatchObject({ source: null, importDone: false });
@@ -418,19 +417,18 @@ describe("a server restart", () => {
     const plaid = FakePlaid.success();
     const first = await open(plaid);
     await connectBank();
-    await until(onScreen("09"), "screen 09");
-    await click("Classify my choices");
+    await until(onScreen("4.2"), "screen 4.2");
+    await click("Start my review");
     await rateAllWorthIt();
-    await until(() => screen.queryByRole("button", { name: "See my dashboard" }) !== null, "nice job");
-    await click("See my dashboard");
+    await skipEnding();
     await until(present("dashboard"), "the dashboard");
     const before = savedRatings();
     first.unmount();
     backend.restart(plaid);
     render(<App launcher={launcher} />);
-    await until(onScreen("07"), "screen 07");
+    await until(onScreen("3.1"), "screen 3.1");
     expect(screen.getByTestId("connect-notice")).toHaveTextContent(
-      "Your session ended, so the bank connection closed. Your picks and ratings are safe. Choose your bank again.",
+      "Your bank connection ended, so you'll need to connect and rate again. Your picks are safe.",
     );
     expect(screen.getByTestId("connect-notice")).not.toHaveTextContent("try sample data");
     expect(screen.queryByRole("button", { name: "Try sample data" })).toBeNull();
@@ -444,14 +442,14 @@ describe("a server restart", () => {
     const plaid = FakePlaid.success();
     const first = await open(plaid);
     await connectBank();
-    await until(onScreen("09"), "screen 09");
-    await click("Classify my choices");
+    await until(onScreen("4.2"), "screen 4.2");
+    await click("Start my review");
     await rateAllWorthIt();
     first.unmount();
     backend.restart(null, sampleOnlyConfig);
     render(<App launcher={launcher} />);
-    await until(onScreen("07"), "screen 07");
-    expect(screen.getByTestId("connect-notice")).toHaveTextContent("or try sample data");
+    await until(onScreen("3.1"), "screen 3.1");
+    expect(screen.getByTestId("connect-notice")).toHaveTextContent("Your bank connection ended");
     expect(screen.getByRole("button", { name: "Try sample data" })).toBeInTheDocument();
   });
 
@@ -459,7 +457,7 @@ describe("a server restart", () => {
     const plaid = FakePlaid.success();
     const first = await open(plaid);
     await click("Try sample data");
-    await until(onScreen("09"), "screen 09");
+    await until(onScreen("4.2"), "screen 4.2");
     first.unmount();
     backend.restart(plaid);
     render(<App launcher={launcher} />);
@@ -468,7 +466,7 @@ describe("a server restart", () => {
       "the sample choice made again",
     );
     expect(screen.queryByTestId("connect-notice")).toBeNull();
-    expect(onScreen("09")()).toBe(true);
+    expect(onScreen("4.2")()).toBe(true);
     // The request is logged when it arrives. Wait for the server to finish recording the choice.
     let status = 0;
     await until(async () => {
@@ -484,15 +482,14 @@ describe("replacing one bank with another and starting over", () => {
     const plaid = FakePlaid.success();
     await open(plaid);
     await connectBank();
-    await until(onScreen("09"), "screen 09");
-    await click("Classify my choices");
+    await until(onScreen("4.2"), "screen 4.2");
+    await click("Start my review");
     await rateAllWorthIt();
-    await until(() => screen.queryByRole("button", { name: "See my dashboard" }) !== null, "nice job");
-    await click("See my dashboard");
+    await skipEnding();
     await until(present("dashboard"), "the dashboard");
     await click("Settings");
     await click("Start over");
-    await until(onScreen("19"), "screen 19");
+    await until(onScreen("3.8"), "screen 3.8");
     await click("Yes, delete my data");
     await until(onScreen("1.1"), "screen 1.1");
     expect(plaid.count("removeItem")).toBe(1);
@@ -508,17 +505,16 @@ describe("replacing one bank with another and starting over", () => {
     const plaid = FakePlaid.success();
     await open(plaid);
     await connectBank();
-    await until(onScreen("09"), "screen 09");
-    await click("Classify my choices");
+    await until(onScreen("4.2"), "screen 4.2");
+    await click("Start my review");
     await rateAllWorthIt();
-    await until(() => screen.queryByRole("button", { name: "See my dashboard" }) !== null, "nice job");
-    await click("See my dashboard");
+    await skipEnding();
     await until(present("dashboard"), "the dashboard");
     const before = savedRatings();
     plaid.fail("removeItem");
     await click("Settings");
     await click("Start over");
-    await until(onScreen("19"), "screen 19");
+    await until(onScreen("3.8"), "screen 3.8");
     await click("Yes, delete my data");
     await until(() => screen.queryByRole("alert") !== null, "the failure message");
     expect(savedRatings()).toEqual(before);

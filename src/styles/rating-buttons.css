@@ -40,10 +40,12 @@
   outline: 3px solid var(--ink);
   outline-offset: -3px;
 }
-/* Dragged toward: grows 7%, inside the 6 to 8% range. */
-.rate-btn--dragged,
-.rate-btn--dragged:active:not(:disabled) {
-  transform: scale(1.07);
+/* Pulled by a drag: --pull runs 0 to 1 and the tile grows up to 6%. */
+.rate-btn {
+  transform: scale(calc(1 + 0.06 * var(--pull, 0)));
+}
+.rate-btn:active:not(:disabled) {
+  transform: scale(0.97);
 }
 .rate-btn__label {
   position: relative;
@@ -58,8 +60,9 @@
   height: 92px;
   transition: transform var(--time-press) var(--ease-settle);
 }
-.rate-btn--dragged .rate-btn__corner {
-  transform: rotate(24deg) scale(1.14);
+/* The corner turns up to 24 degrees and grows up to 14%, from the same --pull. */
+.rate-btn__corner {
+  transform: rotate(calc(24deg * var(--pull, 0))) scale(calc(1 + 0.14 * var(--pull, 0)));
 }
 .rate-btn__shape {
   display: block;

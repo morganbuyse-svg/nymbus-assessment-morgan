@@ -10,6 +10,10 @@ interface SheetProps {
   title: string;
   /** Called on Escape, the close button, or the overlay. The parent unmounts the sheet. */
   onClose(): void;
+  /** An optional picture above the heading. The close button then sits over the picture. */
+  picture?: ReactNode;
+  /** Optional test id for the dialog. */
+  testId?: string;
   children?: ReactNode;
 }
 
@@ -19,7 +23,7 @@ const FOCUSABLE = "button:not(:disabled), [href], input:not(:disabled), select:n
  * A modal sheet. Focus moves in on open, stays inside, and returns to the opener on close.
  * The page behind is made inert and hidden from screen readers while the sheet is open.
  */
-export function Sheet({ title, onClose, children }: SheetProps) {
+export function Sheet({ title, onClose, picture, testId, children }: SheetProps) {
   const titleId = useId();
   const sheetRef = useRef<HTMLDivElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
@@ -70,24 +74,46 @@ export function Sheet({ title, onClose, children }: SheetProps) {
   };
 
   return createPortal(
-    <div className="sheet-overlay" data-part="sheet-overlay" ref={overlayRef} onKeyDown={onKeyDown}>
+    <div className={picture ? "sheet-overlay sheet-overlay--picture" : "sheet-overlay"} data-part="sheet-overlay" ref={overlayRef} onKeyDown={onKeyDown}>
       <div
-        className={reduced ? "sheet sheet--static" : "sheet"}
+        className={["sheet", reduced ? "sheet--static" : "", picture ? "sheet--picture" : ""].filter(Boolean).join(" ")}
         data-part="sheet"
+        data-testid={testId}
         ref={sheetRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
       >
-        <div className="sheet__head">
-          <h2 className="sheet__title" id={titleId}>
-            {title}
-          </h2>
-          <button type="button" className="icon-button" aria-label="Close" ref={closeRef} onClick={onClose}>
-            <CrossIcon size={20} />
-          </button>
-        </div>
-        {children}
+        {picture ? (
+          <>
+            <div className="sheet__picture" data-part="sheet-picture">
+              {picture}
+              <div className="sheet__picture-menu">
+                <button type="button" className="icon-button" aria-label="Close" ref={closeRef} onClick={onClose}>
+                  <CrossIcon size={20} />
+                </button>
+              </div>
+            </div>
+            <div className="sheet__body">
+              <h2 className="sheet__title sheet__title--large" id={titleId}>
+                {title}
+              </h2>
+              {children}
+            </div>
+          </>
+        ) : (
+          <>
+            <div className="sheet__head">
+              <h2 className="sheet__title" id={titleId}>
+                {title}
+              </h2>
+              <button type="button" className="icon-button" aria-label="Close" ref={closeRef} onClick={onClose}>
+                <CrossIcon size={20} />
+              </button>
+            </div>
+            {children}
+          </>
+        )}
       </div>
     </div>,
     document.body,

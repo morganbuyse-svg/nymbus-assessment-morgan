@@ -2,119 +2,159 @@ import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useReducer } from "react";
 import { describe, expect, it } from "vitest";
-import { createReviewReducer } from "../domain/reducer";
+import { reviewReducer } from "../domain/reducer";
 import { initialState } from "../domain/storage";
 import type { Purchase, Rating, ReviewState } from "../domain/types";
 import { Dashboard } from "./Dashboard";
-
-const mk = (id: string, store: string, amount: number, category: string): Purchase => ({
-  id, store, amount, date: "2026-12-20", category,
+const mk = (id: string, amount: number, category = "dining", date = "2025-12-19"): Purchase => ({
+  id, store: `Store ${id}`, amount, date, category,
   isRefund: false, needsCategory: false, pending: false, account: "••42",
 });
-// Gauge order: worth it largest first (a, b, c, e), then not worth it (f, d).
-const list = [
-  mk("a", "Alpha Coats", 100, "shopping"),
-  mk("b", "Bravo Cafe", 50, "coffee"),
-  mk("c", "Charlie Ride", 30, "rides"),
-  mk("d", "Delta Dinner", 20, "dining"),
-  mk("e", "Echo Cafe", 10, "coffee"),
-  mk("f", "Foxtrot Shoes", 40, "shopping"),
-];
-const rated: Rating[] = ["worth-it", "worth-it", "worth-it", "not-worth-it", "worth-it", "not-worth-it"];
-
-function start(): ReviewState {
-  const ids = list.map((p) => p.id);
-  return {
-    ...initialState(),
-    firstReviewDone: true,
-    ratings: Object.fromEntries(ids.map((id, i) => [id, rated[i]])),
-    review: { ids, kind: "first", cursor: ids.length, rated: ids },
-  };
+const list = [mk("a", 10), mk("b", 20, "coffee"), mk("c", 5, "rides")];
+function start(ratings: Record<string, Rating>, extra: Partial<ReviewState> = {}): ReviewState {
+  return { ...initialState(), firstReviewDone: true, ratings, ratingOrder: Object.keys(ratings), ...extra };
 }
-
-const reducer = createReviewReducer(list);
-function Harness() {
-  const [state, dispatch] = useReducer(reducer, undefined, start);
-  return <Dashboard state={state} dispatch={dispatch} purchases={list} />;
+function Harness({ initial, purchases = list }: { initial: ReviewState; purchases?: Purchase[] }) {
+  const [state, dispatch] = useReducer(reviewReducer, initial);
+  return <Dashboard state={state} dispatch={dispatch} purchases={purchases} today="2025-12-27" values={[]} />;
 }
+const open = async (name: RegExp) => {
+  const user = userEvent.setup();
+  await user.click(screen.getByRole("button", { name }));
+  return { user, dlg: screen.getByRole("dialog", { name: "Purchase details" }) };
+};
+describe("PurchaseDetails (screen 5.4)", () => {
+  it("shows the chosen tile, the detail rows with only the last two card digits, and no category control", async () => {
+    render(<Harness initial={start({ a: "worth-it", b: "not-worth-it" })} />);
+    const { dlg } = await open(/^Store a,/);
+    expect(within(dlg).getByRole("button", { name: "Worth it" })).toHaveAttribute("aria-pressed", "true");
+    expect(within(dlg).getByRole("button", { name: "Not worth it" })).toHaveAttribute("aria-pressed", "false");
+    expect(within(dlg).getByText("Fri, Dec 19")).toBeInTheDocument();
+    expect(within(dlg).getByText("••42")).toBeInTheDocument();
+    expect(within(dlg).getByText("Cleared")).toBeInTheDocument();
+    expect(within(dlg).queryByRole("combobox")).toBeNull();
+    expect(dlg).toHaveClass("motion-once");
+  });
+  it("changes, clears and re-rates, announcing each change and staying open", async () => {
+    render(<Harness initial={start({ a: "worth-it", b: "not-worth-it" })} />);
+    const { user, dlg } = await open(/^Store a,/);
+    const live = within(dlg).getByRole("status");
+    await user.click(within(dlg).getByRole("button", { name: "Not worth it" }));
+    expect(within(dlg).getByRole("button", { name: "Not worth it" })).toHaveAttribute("aria-pressed", "true");
+    expect(live).toHaveTextContent("Changed to not worth it");
+    await user.click(within(dlg).getByRole("button", { name: "Not worth it" }));
+    expect(live).toHaveTextContent(/cleared/i);
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    for (const n of ["Worth it", "Not worth it"]) {
+      expect(within(dlg).getByRole("button", { name: n })).toHaveAttribute("aria-pressed", "false");
+    }
+    await user.click(within(dlg).getByRole("button", { name: "Worth it" }));
+    expect(within(dlg).getByRole("button", { name: "Worth it" })).toHaveAttribute("aria-pressed", "true");
+  });
+  it("Leave out sets Left out, stays open, and a tile tap rates again", async () => {
+    render(<Harness initial={start({ a: "worth-it", b: "not-worth-it" })} />);
+    const { user, dlg } = await open(/^Store a,/);
+    await user.click(within(dlg).getByRole("button", { name: "Leave out" }));
+    expect(within(dlg).getByRole("status")).toHaveTextContent(/left out/i);
+    expect(within(dlg).getByRole("button", { name: "Leave out" })).toHaveAttribute("aria-pressed", "true");
+    await user.click(within(dlg).getByRole("button", { name: "Not worth it" }));
+    expect(within(dlg).getByRole("button", { name: "Not worth it" })).toHaveAttribute("aria-pressed", "true");
+    expect(within(dlg).getByRole("button", { name: "Leave out" })).toHaveAttribute("aria-pressed", "false");
+  });
+  it("Back restores scroll and focuses the same row; the changed rating is already on the page", async () => {
+    render(<Harness initial={start({ a: "worth-it", b: "not-worth-it" })} />);
+    const scrolled: number[] = [];
+    window.scrollTo = ((_x: number, y: number) => void scrolled.push(y)) as unknown as typeof window.scrollTo;
+    Object.defineProperty(window, "scrollY", { value: 321, configurable: true });
+    const { user, dlg } = await open(/^Store b,/);
+    await user.click(within(dlg).getByRole("button", { name: "Worth it" }));
+    await user.click(within(dlg).getByRole("button", { name: "Back to dashboard" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(scrolled).toContain(321);
+    const row = screen.getByRole("button", { name: /^Store b,.*worth it/ });
+    expect(row.getAttribute("aria-label")).toMatch(/, worth it\. See details$/);
+    expect(row).toHaveFocus();
+  });
+  it("a cleared purchase leaves the list; Back then focuses the first row", async () => {
+    render(<Harness initial={start({ a: "worth-it", b: "not-worth-it" })} />);
+    const { user, dlg } = await open(/^Store b,/);
+    await user.click(within(dlg).getByRole("button", { name: "Not worth it" }));
+    await user.click(within(dlg).getByRole("button", { name: "Back to dashboard" }));
+    expect(screen.queryByRole("button", { name: /^Store b,/ })).toBeNull();
+    expect(screen.getByRole("button", { name: /^Store a,/ })).toHaveFocus();
+  });
+  it("closes when the purchase no longer exists", () => {
+    const view = render(<Harness initial={start({ a: "worth-it" }, { selectedId: "a" })} purchases={list} />);
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    view.unmount();
+    render(<Harness initial={start({ a: "worth-it" }, { selectedId: "gone" })} />);
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+});
 
-const toggle = () => screen.getByRole("button", { name: "Purchase details" });
-const slider = () => screen.getByRole("slider");
+// Task 5.2: the whole Dashboard, with the real reducer, reacts to changes made on 5.4.
+describe("PurchaseDetails changes reach the Dashboard (Requirements 6.6, 6.7, 8.3 to 8.8, 9.1)", () => {
+  const figures = (c: HTMLElement) => ({
+    middle: c.querySelector(".ring__middle")?.textContent ?? "",
+    cards: [...c.querySelectorAll(".money-card")].map((m) => m.textContent ?? ""),
+    banner: screen.queryByRole("button", { name: /^(Keep|Start) rating/ })?.getAttribute("aria-label") ?? null,
+    rows: screen.queryAllByRole("button", { name: /^Store .*See details$/ }).length,
+  });
+  const seed = () => start({ a: "worth-it", b: "not-worth-it" });
 
-describe("Purchase details", () => {
-  it("is closed until opened, with aria-expanded false (12.1)", () => {
-    render(<Harness />);
-    expect(toggle()).toHaveAttribute("aria-expanded", "false");
-    expect(screen.queryByRole("button", { name: "Next purchase" })).toBeNull();
+  it("a change updates the Ring, Money cards, rate, Banner and list once Back is pressed", async () => {
+    const { container } = render(<Harness initial={seed()} />);
+    const first = figures(container);
+    expect(first.middle).toContain("33%");
+    expect(first.banner).toBe("Keep rating, 1 purchase is ready");
+    const { user, dlg } = await open(/^Store b,/);
+    await user.click(within(dlg).getByRole("button", { name: "Worth it" }));
+    await user.click(within(dlg).getByRole("button", { name: "Back to dashboard" }));
+    const next = figures(container);
+    expect(next.middle).toContain("100%");
+    expect(next.cards).not.toEqual(first.cards);
+    expect(next.cards.join(" ")).toContain("$30.00");
+    expect(next.rows).toBe(2);
+    expect(screen.getByRole("button", { name: /^Store b,.*, worth it\. See details$/ })).toHaveFocus();
   });
 
-  it("opens from the button and closes from it again (12.3, 12.8)", async () => {
-    const user = userEvent.setup();
-    render(<Harness />);
-    await user.click(toggle());
-    expect(toggle()).toHaveAttribute("aria-expanded", "true");
-    expect(screen.getByText("Alpha Coats")).toBeInTheDocument();
-    expect(screen.getByText("$100.00 · worth it")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Previous purchase" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Next purchase" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Mark not worth it" })).toBeInTheDocument();
-    await user.click(toggle());
-    expect(toggle()).toHaveAttribute("aria-expanded", "false");
-    expect(screen.queryByRole("button", { name: "Next purchase" })).toBeNull();
+  it("clearing raises the Banner count and drops the row; a tile tap brings the row back", async () => {
+    const { container } = render(<Harness initial={seed()} />);
+    const { user, dlg } = await open(/^Store b,/);
+    await user.click(within(dlg).getByRole("button", { name: "Not worth it" }));
+    await user.click(within(dlg).getByRole("button", { name: "Back to dashboard" }));
+    expect(figures(container).banner).toBe("Keep rating, 2 purchases are ready");
+    expect(screen.queryByRole("button", { name: /^Store b,/ })).toBeNull();
+    expect(figures(container).middle).toContain("100%");
+    // Rate b again from the Banner's list? It is not listed, so reopen it through a still-listed row instead.
+    await user.click(screen.getByRole("button", { name: /^Store a,/ }));
+    const again = screen.getByRole("dialog", { name: "Purchase details" });
+    await user.click(within(again).getByRole("button", { name: "Not worth it" }));
+    await user.click(within(again).getByRole("button", { name: "Back to dashboard" }));
+    expect(screen.getByRole("button", { name: /^Store a,.*not worth it\. See details$/ })).toBeInTheDocument();
+    expect(figures(container).banner).toBe("Keep rating, 2 purchases are ready");
   });
 
-  it("closes on Escape (12.8)", async () => {
-    const user = userEvent.setup();
-    render(<Harness />);
-    await user.click(toggle());
-    await user.keyboard("{Escape}");
-    expect(toggle()).toHaveAttribute("aria-expanded", "false");
+  it("a tile tap after a clear puts the row back in the list", async () => {
+    const { container } = render(<Harness initial={seed()} />);
+    const { user, dlg } = await open(/^Store b,/);
+    await user.click(within(dlg).getByRole("button", { name: "Not worth it" })); // clear
+    await user.click(within(dlg).getByRole("button", { name: "Worth it" })); // rate again
+    await user.click(within(dlg).getByRole("button", { name: "Back to dashboard" }));
+    expect(screen.getByRole("button", { name: /^Store b,.*, worth it\. See details$/ })).toHaveFocus();
+    expect(figures(container).banner).toBe("Keep rating, 1 purchase is ready");
   });
 
-  it("opens when the gauge is moved with an arrow key (12.2)", async () => {
-    const user = userEvent.setup();
-    render(<Harness />);
-    slider().focus();
-    await user.keyboard("{ArrowRight}");
-    expect(toggle()).toHaveAttribute("aria-expanded", "true");
-    expect(slider()).toHaveAttribute("aria-valuetext", "Alpha Coats, $100.00, worth it");
-  });
-
-  it("moves to the neighboring piece with previous and next, wrapping at the ends (12.5)", async () => {
-    const user = userEvent.setup();
-    render(<Harness />);
-    await user.click(toggle());
-    await user.click(screen.getByRole("button", { name: "Next purchase" }));
-    expect(screen.getByText("Bravo Cafe")).toBeInTheDocument();
-    expect(slider()).toHaveAttribute("aria-valuetext", "Bravo Cafe, $50.00, worth it");
-    await user.click(screen.getByRole("button", { name: "Previous purchase" }));
-    expect(screen.getByText("Alpha Coats")).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Previous purchase" }));
-    expect(screen.getByText("Delta Dinner")).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Next purchase" }));
-    expect(screen.getByText("Alpha Coats")).toBeInTheDocument();
-  });
-
-  it("changing a rating updates the rate, total, gauge order and category rows (12.7)", async () => {
-    const user = userEvent.setup();
-    render(<Harness />);
-    // Worth it 190 of 250 rated = 76%.
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("76% worth-it rate");
-    expect(screen.getByText("$190")).toBeInTheDocument();
-    const shopping = () => screen.getByText("Shopping").closest("li") as HTMLElement;
-    expect(within(shopping()).getByText("71%")).toBeInTheDocument(); // 100 of 140
-
-    await user.click(toggle());
-    await user.click(screen.getByRole("button", { name: "Mark not worth it" }));
-
-    // Worth it 90 of 250 = 36%.
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("36% worth-it rate");
-    expect(screen.getByText("$90")).toBeInTheDocument();
-    expect(within(shopping()).getByText("0%")).toBeInTheDocument();
-    // The sheet follows the new rating: the button flips and the text says not worth it.
-    expect(screen.getByRole("button", { name: "Mark worth it" })).toBeInTheDocument();
-    expect(screen.getByText("$100.00 · not worth it")).toBeInTheDocument();
-    // The gauge re-sorts: Alpha is now the largest not worth it piece, after the three worth it ones.
-    expect(slider().getAttribute("aria-valuenow")).toBe("4");
+  it("Leave out counts nowhere: not in the totals, the list or the ready count", async () => {
+    const { container } = render(<Harness initial={seed()} />);
+    const { user, dlg } = await open(/^Store b,/);
+    await user.click(within(dlg).getByRole("button", { name: "Leave out" }));
+    await user.click(within(dlg).getByRole("button", { name: "Back to dashboard" }));
+    const f = figures(container);
+    expect(f.middle).toContain("100%");
+    expect(f.cards.join(" ")).toContain("$10.00");
+    expect(f.cards.join(" ")).not.toContain("$20.00");
+    expect(screen.queryByRole("button", { name: /^Store b,/ })).toBeNull();
+    expect(f.banner).toBe("Keep rating, 1 purchase is ready");
   });
 });

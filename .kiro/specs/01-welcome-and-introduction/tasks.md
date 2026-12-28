@@ -156,7 +156,7 @@ The plan starts with the pure logic (the reducer and the record helpers), rename
     - Use `visual-results/1.2-diff.png` (7.28% different) and `visual-results/1.3-diff.png` (9.57% different) to find the differences. Fix the drawing, using tokens and the shared parts, until both screens are at or under 2%. Keep 1.1 passing. Run the affected tests and `npm run visual`
     - _Requirements: 10.1, 10.6, 10.7, 10.8_
 
-- [-] 10. Checkpoint for the visuals
+- [x] 10. Checkpoint for the visuals
   - Run `npm test`, `npm run build` and `npm run visual`. Report each screen's percentage and diff image, and that the earlier behavior tests still pass. Ask the owner to compare the screens by eye too
   - _Requirements: 10.8, 10.9_
 

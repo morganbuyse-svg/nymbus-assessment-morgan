@@ -56,7 +56,7 @@ export function Banner({ title, detail, onClick }: BannerProps) {
         <span className="banner__detail">{detail}</span>
       </span>
       <span className="banner__arrow" aria-hidden="true">
-        <Arrow size={24} />
+        <Arrow size={21} />
       </span>
     </button>
   );
@@ -104,7 +104,6 @@ export interface AllTransactionsCardProps {
   count: number;
   /** The month, such as "December". */
   month: string;
-  onClick?: () => void;
 }
 
 /** One little falling card in the picture: a category-colored rectangle with a streak, a dot and two bars. */
@@ -128,17 +127,12 @@ function MiniCard({ x, y, rot, scale, fill, hover }: { x: number; y: number; rot
   );
 }
 
-/** A white card, 132px tall, with the bank picture. The whole card is one button. */
-export function AllTransactionsCard({ count, month, onClick }: AllTransactionsCardProps) {
+/** A white card, 132px tall, with the bank picture. Plain text: no button, no arrow, not focusable. */
+export function AllTransactionsCard({ count, month }: AllTransactionsCardProps) {
   const gid = `all-tx-${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
   const fill = `url(#${gid})`;
   return (
-    <button
-      type="button"
-      className="all-tx"
-      aria-label={`All transactions, ${count} so far in ${month}`}
-      onClick={onClick}
-    >
+    <div className="all-tx">
       <svg aria-hidden="true" className="all-tx__picture" viewBox="0 0 350 124" width={350} height={124}>
         <defs>
           <linearGradient id={gid} gradientUnits="userSpaceOnUse" x1="20" y1="90" x2="190" y2="260">
@@ -163,21 +157,18 @@ export function AllTransactionsCard({ count, month, onClick }: AllTransactionsCa
           <rect x="22" y="242" width="172" height="18" rx="6" fill="var(--ink)" />
         </g>
       </svg>
-      <span className="all-tx__text" aria-hidden="true">
+      <span className="all-tx__text">
         <span className="all-tx__title">
-          All
+          All{" "}
           <br />
           transactions
         </span>
         <span className="all-tx__meta">
-          <span className="all-tx__arrow">
-            <Arrow size={17} />
-          </span>
           <span>
             {count} in {month}
           </span>
         </span>
       </span>
-    </button>
+    </div>
   );
 }

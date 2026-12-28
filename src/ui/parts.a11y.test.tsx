@@ -10,7 +10,6 @@ import { DetailRows } from "./DetailRows";
 import { EmptyList } from "./EmptyList";
 import { FACT_ICON_PATHS, FactsList } from "./FactsList";
 import { FreshLoginCard } from "./FreshLoginCard";
-import { Gauge, GaugeLegend } from "./Gauge";
 import { BackIcon } from "./icons";
 import { MenuRow } from "./MenuRow";
 import { ProgressBar } from "./ProgressBar";
@@ -38,8 +37,8 @@ const p = (over: Partial<Purchase> = {}): Purchase => ({
   isRefund: false, needsCategory: false, pending: false, account: "••42", ...over,
 });
 const ringData = [
-  { id: "dining", worthIt: 40, notWorthIt: 10 },
-  { id: "coffee", worthIt: 5, notWorthIt: 20 },
+  { category: "dining", label: "Dining out", worthCents: 4000, notWorthCents: 1000 },
+  { category: "coffee", label: "Coffee", worthCents: 500, notWorthCents: 2000 },
 ];
 const values = [
   { label: "Good food", colorToken: "--category-coffee", iconPath: VALUE_ICON_PATHS.friendsAndFamily },
@@ -119,15 +118,9 @@ const cases: Array<[string, () => React.ReactElement]> = [
   )],
   ["Ring, both views, empty and selected", () => (
     <main>
-      <Ring view="worth-it" categories={ringData} selectedId={null} onSelect={noop} />
-      <Ring view="categories" categories={ringData} selectedId="dining" onSelect={noop} />
-      <Ring view="worth-it" categories={[]} selectedId={null} onSelect={noop} waiting={["dining", "coffee"]} />
-    </main>
-  )],
-  ["Gauge", () => (
-    <main>
-      <Gauge pieces={[]} rate={0} purchases={new Map()} selectedId={null} onSelect={noop} />
-      <GaugeLegend />
+      <Ring view="worth-it" ringTotals={ringData} categoryCount={ringData.length} selectedId={null} onSelect={noop} />
+      <Ring view="categories" ringTotals={ringData} categoryCount={ringData.length} selectedId="dining" onSelect={noop} />
+      <Ring view="worth-it" ringTotals={[]} categoryCount={0} selectedId={null} onSelect={noop} waiting={["dining", "coffee"]} />
     </main>
   )],
   ["DashboardParts, Banner, MoneyCards, AllTransactionsCard", () => (
@@ -137,7 +130,7 @@ const cases: Array<[string, () => React.ReactElement]> = [
         <MoneyCard amount="$408" rating="worth-it" />
         <MoneyCard amount="$120" rating="not-worth-it" />
       </MoneyCards>
-      <AllTransactionsCard count={12} month="December" onClick={noop} />
+      <AllTransactionsCard count={12} month="December" />
     </main>
   )],
   ["PurchaseRow and RecentRatings", () => (
@@ -159,7 +152,7 @@ const cases: Array<[string, () => React.ReactElement]> = [
     </main>
   )],
   ["FreshLoginCard", () => <main><FreshLoginCard onLogin={noop} /></main>],
-  ["ValuesSection", () => <main><ValuesSection values={values} onUpdate={noop} /></main>],
+  ["ValuesSection", () => <main><ValuesSection values={values} /></main>],
 ];
 describe("axe scan of every part in src/ui (3.4)", () => {
   it.each(cases)("%s has no violations", async (_name, make) => {
@@ -206,7 +199,7 @@ describe("color is never the only sign (3.4, 2.2)", () => {
     expect(screen.getByRole("img", { name: "Step 2 of 5" })).toBeTruthy();
   });
   it("ring categories are buttons with a spoken label", () => {
-    render(<Ring view="worth-it" categories={ringData} selectedId="dining" onSelect={noop} />);
+    render(<Ring view="worth-it" ringTotals={ringData} categoryCount={ringData.length} selectedId="dining" onSelect={noop} />);
     const buttons = screen.getAllByRole("button");
     expect(buttons.length).toBeGreaterThan(0);
     for (const b of buttons) expect(b.getAttribute("aria-label") ?? b.textContent).toBeTruthy();

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { PlaidError, type PlaidApi } from "../../server/plaid/api";
-import { FakePlaid } from "./fakePlaid";
+import { FakePlaid, NEW_TYPE_DETAILED, loanDisbursementTxn, newTypeTxn } from "./fakePlaid";
 
 async function connect(fake: FakePlaid) {
   const { accessToken } = await fake.exchangePublicToken("public-1");
@@ -84,5 +84,28 @@ describe("FakePlaid", () => {
     expect(page.added.length).toBeGreaterThan(0);
     const cutoff = new Date(Date.now() - 300 * 864e5).toISOString().slice(0, 10);
     expect(page.added.every((t) => t.date < cutoff)).toBe(true);
+  });
+  it("fails sync with ITEM_LOGIN_REQUIRED until the login is fixed", async () => {
+    const fake = FakePlaid.loginRequired();
+    const token = await connect(fake);
+    await expect(fake.syncPage(token, null)).rejects.toMatchObject({ code: "ITEM_LOGIN_REQUIRED" });
+    await expect(fake.syncPage(token, null)).rejects.toMatchObject({ code: "ITEM_LOGIN_REQUIRED" });
+    fake.fixLogin();
+    expect((await walk(fake, token)).added).toEqual(["t1", "t2"]);
+  });
+  it("records whether a link token was made in update mode", async () => {
+    const fake = FakePlaid.success();
+    await fake.createLinkToken("u");
+    expect(fake.updateTokens).toEqual([]);
+    await fake.createLinkToken("u", { accessToken: "a-1" });
+    expect(fake.updateTokens).toEqual([{ userRef: "u", accessToken: "a-1" }]);
+    expect(fake.calls[1].args).toEqual(["u", { accessToken: "a-1" }]);
+  });
+  it("makes one transaction for each new type and a loan disbursement row", () => {
+    expect(Object.keys(NEW_TYPE_DETAILED)).toHaveLength(11);
+    for (const type of Object.keys(NEW_TYPE_DETAILED)) {
+      expect(newTypeTxn(type, `x-${type}`).personal_finance_category?.detailed).toBe(NEW_TYPE_DETAILED[type].detailed);
+    }
+    expect(loanDisbursementTxn("l1").personal_finance_category?.primary).toBe("LOAN_DISBURSEMENTS");
   });
 });

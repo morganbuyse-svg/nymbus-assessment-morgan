@@ -2,7 +2,7 @@
  * What to do when the server says it has no Source for this visitor, for example
  * after a restart or an idle expiry. Pure: no React, no storage, no network.
  * Sample: set the Source again, silently. Bank (or nothing chosen): send the person
- * back to screen 07 by clearing the source and `importDone`. Picks and ratings are kept.
+ * back to screen 3.1 by clearing the source and `importDone`. Picks and ratings are kept.
  */
 import type { SetupRecord } from "./record";
 
@@ -16,22 +16,19 @@ export function resolveNoSource(rec: SetupRecord): NoSourceOutcome {
 }
 
 export interface NoSourceNotice {
-  /** The exact words for the notice on screen 07. */
+  /** The exact words for the notice on screen 3.1. */
   text: string;
   /** False only when the first review has started and a bank is offered (criterion 19). */
   showSample: boolean;
 }
 
-const SESSION_ENDED = "Your session ended, so the bank connection closed. Your picks and ratings are safe.";
+const SESSION_ENDED = "Your bank connection ended, so you'll need to connect and rate again. Your picks are safe.";
 
 /**
- * The notice on screen 07 after the server forgets a Bank connection.
- * Criterion 17: first review not started. Criterion 19: started and a bank is offered,
- * no "Try sample data". Criterion 20: started and no bank is offered, the criterion 17 words.
+ * The notice on screen 3.1 after the server forgets a Bank connection (Requirement 11).
+ * The words are the same in every case, because the buttons are on the screen.
+ * "Try sample data" is hidden only when the first review has started and a bank is offered.
  */
 export function noSourceNotice(args: { reviewStarted: boolean; bankAvailable: boolean }): NoSourceNotice {
-  if (args.reviewStarted && args.bankAvailable) {
-    return { text: `${SESSION_ENDED} Choose your bank again.`, showSample: false };
-  }
-  return { text: `${SESSION_ENDED} Choose your bank again, or try sample data.`, showSample: true };
+  return { text: SESSION_ENDED, showSample: !(args.reviewStarted && args.bankAvailable) };
 }

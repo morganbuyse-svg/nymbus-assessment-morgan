@@ -52,12 +52,12 @@ describe("swipe parity on the review screen (9.1)", () => {
     expect(rated(viaButton)).toEqual(rated(viaKey));
   });
 
-  it("undo has a button, and Back has a button", async () => {
+  it("taking back a rating has a button, and Back has a button", async () => {
     const spy = vi.fn();
     render(<Harness spy={spy} />);
     await userEvent.click(screen.getByRole("button", { name: "Worth it" }));
-    await userEvent.click(screen.getByRole("button", { name: /Undo last/ }));
-    expect(spy.mock.calls.map(([x]) => x.type)).toContain("undo");
+    await userEvent.click(screen.getByRole("button", { name: "Back to the last purchase" }));
+    expect(spy.mock.calls.map(([x]) => x.type)).toEqual(["rate", "back"]);
     await userEvent.click(screen.getByRole("button", { name: "Back to dashboard" }));
     expect(spy.mock.calls.map(([x]) => x.type)).toContain("back");
   });
@@ -167,12 +167,12 @@ describe("live-region announcements (7.6)", () => {
     expect(live).toHaveTextContent("Corner Espresso, worth it");
     key(document.body, "ArrowDown");
     expect(live).toHaveTextContent("Pizza Place, left out");
-    await userEvent.click(screen.getByRole("button", { name: /Undo last/ }));
+    await userEvent.click(screen.getByRole("button", { name: "Back to the last purchase" }));
     expect(live).toHaveTextContent("Pizza Place, rating undone");
   });
 });
 
-describe("return focus after Back from a later review (7.4)", () => {
+describe("Back from the first later card (7.4)", () => {
   beforeEach(() => {
     window.localStorage.clear();
     clearSetupMemory();
@@ -183,7 +183,7 @@ describe("return focus after Back from a later review (7.4)", () => {
     window.localStorage.clear();
   });
 
-  it("puts focus back on the control that opened the review", async () => {
+  it("throws the review away and lands on the dashboard with Keep rating still enabled", async () => {
     const cats = Array.from(DISCRETIONARY);
     const list = ["a", "b", "c", "d", "e", "f", "g"].map((id, i) => mk(id, `Store ${id}`, cats[i % cats.length], 10 + i));
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: async () => ({ purchases: list }) }));
@@ -191,12 +191,13 @@ describe("return focus after Back from a later review (7.4)", () => {
     render(<App firstReviewOpen />);
     await screen.findByRole("heading", { name: "Would you buy it again?" });
     for (let i = 0; i < 5; i++) await user.click(screen.getByRole("button", { name: "Worth it" }));
-    await user.click(await screen.findByRole("button", { name: "See my dashboard" }));
-    const opener = screen.getByRole("button", { name: "Review 5 more" });
+    await user.click(await screen.findByRole("button", { name: "Skip" }));
+    const opener = screen.getByRole("button", { name: /^Keep rating/ });
     await user.click(opener);
     await user.click(await screen.findByRole("button", { name: "Back to dashboard" }));
     expect(screen.getByTestId("dashboard")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Continue review" })).toHaveFocus();
+    // Back from the first later card throws the review away; the button stays and is not disabled.
+    expect(screen.getByRole("button", { name: /^Keep rating/ })).toBeEnabled();
   });
 });
 void fireEvent;

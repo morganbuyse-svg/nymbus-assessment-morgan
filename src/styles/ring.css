@@ -52,8 +52,13 @@
 .ring__empty-title {
   font: var(--heading-section);
   letter-spacing: var(--heading-section-spacing);
+  max-width: 8ch;
+  margin-inline: auto;
+  text-wrap: balance;
 }
 .ring__empty-note {
+  max-width: 20ch;
+  margin-inline: auto;
   margin-top: var(--space-8);
   font: var(--support);
   color: var(--ink-muted);

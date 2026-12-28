@@ -1,0 +1,208 @@
+{
+  "pbtResults": {
+    "4. Show the fresh-login card on the dashboard": {
+      "status": "passed",
+      "lastRunTimestamp": 1798440571318
+    },
+    "8. Rebuild the problem screens (3.2 to 3.6)": {
+      "status": "passed",
+      "lastRunTimestamp": 1798440776592
+    }
+  },
+  "executionHistory": {
+    "1. Add the missing color tokens": [
+      {
+        "executionId": "a94dd818-6b79-4696-8a28-987b9b869cea",
+        "chatSessionId": "sess_49c47cb8-5e9a-4c7b-8c62-a5d6c212b33c",
+        "timestamp": 1798440059659
+      },
+      {
+        "executionId": "a94dd818-6b79-4696-8a28-987b9b869cea",
+        "chatSessionId": "sess_49c47cb8-5e9a-4c7b-8c62-a5d6c212b33c",
+        "timestamp": 1798440064980
+      },
+      {
+        "executionId": "a94dd818-6b79-4696-8a28-987b9b869cea",
+        "chatSessionId": "sess_49c47cb8-5e9a-4c7b-8c62-a5d6c212b33c",
+        "timestamp": 1798440478812
+      }
+    ],
+    "2. Sort Plaid's categories into the 24 types": [
+      {
+        "executionId": "a94dd818-6b79-4696-8a28-987b9b869cea",
+        "chatSessionId": "sess_49c47cb8-5e9a-4c7b-8c62-a5d6c212b33c",
+        "timestamp": 1798440059693
+      },
+      {
+        "executionId": "a94dd818-6b79-4696-8a28-987b9b869cea",
+        "chatSessionId": "sess_49c47cb8-5e9a-4c7b-8c62-a5d6c212b33c",
+        "timestamp": 1798440067591
+      },
+      {
+        "executionId": "a94dd818-6b79-4696-8a28-987b9b869cea",
+        "chatSessionId": "sess_49c47cb8-5e9a-4c7b-8c62-a5d6c212b33c",
+        "timestamp": 1798440479587
+      }
+    ],
+    "3. Let the server and the fake Plaid know a bank needs a login": [
+      {
+        "executionId": "a94dd818-6b79-4696-8a28-987b9b869cea",
+        "chatSessionId": "sess_49c47cb8-5e9a-4c7b-8c62-a5d6c212b33c",
+        "timestamp": 1798440059726
+      },
+      {
+        "executionId": "a94dd818-6b79-4696-8a28-987b9b869cea",
+        "chatSessionId": "sess_49c47cb8-5e9a-4c7b-8c62-a5d6c212b33c",
+        "timestamp": 1798440070243
+      },
+      {
+        "executionId": "a94dd818-6b79-4696-8a28-987b9b869cea",
+        "chatSessionId": "sess_49c47cb8-5e9a-4c7b-8c62-a5d6c212b33c",
+        "timestamp": 1798440480636
+      }
+    ],
+    "4. Show the fresh-login card on the dashboard": [
+      {
+        "executionId": "a94dd818-6b79-4696-8a28-987b9b869cea",
+        "chatSessionId": "sess_49c47cb8-5e9a-4c7b-8c62-a5d6c212b33c",
+        "timestamp": 1798440059763
+      },
+      {
+        "executionId": "a94dd818-6b79-4696-8a28-987b9b869cea",
+        "chatSessionId": "sess_49c47cb8-5e9a-4c7b-8c62-a5d6c212b33c",
+        "timestamp": 1798440486291
+      },
+      {
+        "executionId": "a94dd818-6b79-4696-8a28-987b9b869cea",
+        "chatSessionId": "sess_49c47cb8-5e9a-4c7b-8c62-a5d6c212b33c",
+        "timestamp": 1798440581371
+      }
+    ],
+    "5. Rename the screen ids": [
+      {
+        "executionId": "a94dd818-6b79-4696-8a28-987b9b869cea",
+        "chatSessionId": "sess_49c47cb8-5e9a-4c7b-8c62-a5d6c212b33c",
+        "timestamp": 1798440059879
+      },
+      {
+        "executionId": "a94dd818-6b79-4696-8a28-987b9b869cea",
+        "chatSessionId": "sess_49c47cb8-5e9a-4c7b-8c62-a5d6c212b33c",
+        "timestamp": 1798440072684
+      },
+      {
+        "executionId": "a94dd818-6b79-4696-8a28-987b9b869cea",
+        "chatSessionId": "sess_49c47cb8-5e9a-4c7b-8c62-a5d6c212b33c",
+        "timestamp": 1798440481434
+      }
+    ],
+    "6. Rebuild Delete my data (3.8)": [
+      {
+        "executionId": "a94dd818-6b79-4696-8a28-987b9b869cea",
+        "chatSessionId": "sess_49c47cb8-5e9a-4c7b-8c62-a5d6c212b33c",
+        "timestamp": 1798440059921
+      },
+      {
+        "executionId": "a94dd818-6b79-4696-8a28-987b9b869cea",
+        "chatSessionId": "sess_49c47cb8-5e9a-4c7b-8c62-a5d6c212b33c",
+        "timestamp": 1798440585571
+      },
+      {
+        "executionId": "a94dd818-6b79-4696-8a28-987b9b869cea",
+        "chatSessionId": "sess_49c47cb8-5e9a-4c7b-8c62-a5d6c212b33c",
+        "timestamp": 1798440824701
+      }
+    ],
+    "7. Rebuild the Connect screen (3.1)": [
+      {
+        "executionId": "a94dd818-6b79-4696-8a28-987b9b869cea",
+        "chatSessionId": "sess_49c47cb8-5e9a-4c7b-8c62-a5d6c212b33c",
+        "timestamp": 1798440059962
+      },
+      {
+        "executionId": "a94dd818-6b79-4696-8a28-987b9b869cea",
+        "chatSessionId": "sess_49c47cb8-5e9a-4c7b-8c62-a5d6c212b33c",
+        "timestamp": 1798440831064
+      },
+      {
+        "executionId": "a94dd818-6b79-4696-8a28-987b9b869cea",
+        "chatSessionId": "sess_49c47cb8-5e9a-4c7b-8c62-a5d6c212b33c",
+        "timestamp": 1798441027757
+      }
+    ],
+    "8. Rebuild the problem screens (3.2 to 3.6)": [
+      {
+        "executionId": "a94dd818-6b79-4696-8a28-987b9b869cea",
+        "chatSessionId": "sess_49c47cb8-5e9a-4c7b-8c62-a5d6c212b33c",
+        "timestamp": 1798440060001
+      },
+      {
+        "executionId": "a94dd818-6b79-4696-8a28-987b9b869cea",
+        "chatSessionId": "sess_49c47cb8-5e9a-4c7b-8c62-a5d6c212b33c",
+        "timestamp": 1798440588441
+      },
+      {
+        "executionId": "a94dd818-6b79-4696-8a28-987b9b869cea",
+        "chatSessionId": "sess_49c47cb8-5e9a-4c7b-8c62-a5d6c212b33c",
+        "timestamp": 1798440825465
+      }
+    ],
+    "9. Check isolation and secrets": [
+      {
+        "executionId": "a94dd818-6b79-4696-8a28-987b9b869cea",
+        "chatSessionId": "sess_49c47cb8-5e9a-4c7b-8c62-a5d6c212b33c",
+        "timestamp": 1798440060062
+      },
+      {
+        "executionId": "a94dd818-6b79-4696-8a28-987b9b869cea",
+        "chatSessionId": "sess_49c47cb8-5e9a-4c7b-8c62-a5d6c212b33c",
+        "timestamp": 1798440590802
+      },
+      {
+        "executionId": "a94dd818-6b79-4696-8a28-987b9b869cea",
+        "chatSessionId": "sess_49c47cb8-5e9a-4c7b-8c62-a5d6c212b33c",
+        "timestamp": 1798440826369
+      }
+    ],
+    "10. Update the docs and the shared rules": [
+      {
+        "executionId": "a94dd818-6b79-4696-8a28-987b9b869cea",
+        "chatSessionId": "sess_49c47cb8-5e9a-4c7b-8c62-a5d6c212b33c",
+        "timestamp": 1798440060167
+      },
+      {
+        "executionId": "a94dd818-6b79-4696-8a28-987b9b869cea",
+        "chatSessionId": "sess_49c47cb8-5e9a-4c7b-8c62-a5d6c212b33c",
+        "timestamp": 1798440075558
+      },
+      {
+        "executionId": "a94dd818-6b79-4696-8a28-987b9b869cea",
+        "chatSessionId": "sess_49c47cb8-5e9a-4c7b-8c62-a5d6c212b33c",
+        "timestamp": 1798440482333
+      }
+    ],
+    "11. Check the pictures": [
+      {
+        "executionId": "a94dd818-6b79-4696-8a28-987b9b869cea",
+        "chatSessionId": "sess_49c47cb8-5e9a-4c7b-8c62-a5d6c212b33c",
+        "timestamp": 1798440060211
+      },
+      {
+        "executionId": "a94dd818-6b79-4696-8a28-987b9b869cea",
+        "chatSessionId": "sess_49c47cb8-5e9a-4c7b-8c62-a5d6c212b33c",
+        "timestamp": 1798441032297
+      },
+      {
+        "executionId": "dc8b56fd-dfd7-495d-8296-16cc30be5624",
+        "chatSessionId": "sess_3351fd63-c99b-4de4-8e5d-5256c91fd208",
+        "timestamp": 1798450331804
+      }
+    ],
+    "12. Checkpoint: run everything and connect the test bank": [
+      {
+        "executionId": "a94dd818-6b79-4696-8a28-987b9b869cea",
+        "chatSessionId": "sess_49c47cb8-5e9a-4c7b-8c62-a5d6c212b33c",
+        "timestamp": 1798440060253
+      }
+    ]
+  }
+}

@@ -35,3 +35,5 @@
   margin: var(--space-8) 0 var(--space-16);
   font: var(--support);
 }
+/* The button fits its words, as on 3.7, rather than filling the card. */
+.fresh-login-card .button-secondary { width: auto; }

@@ -18,8 +18,8 @@ describe("PurchaseRow", () => {
   it("is one button with store, date, category, amount and a labelled rating", async () => {
     const onOpen = vi.fn();
     render(<PurchaseRow purchase={mk()} rating="not-worth-it" onOpen={onOpen} />);
-    const row = screen.getByRole("button", { name: /Corner Espresso.*Dec 21 · Coffee.*\$7\.25.*Not worth it/ });
-    expect(within(row).getByRole("img", { name: "Not worth it" })).toBeInTheDocument();
+    const row = screen.getByRole("button", { name: "Corner Espresso, $7.25, Dec 21, Coffee, not worth it. See details" });
+    expect(within(row).getByText("Dec 21 · Coffee")).toBeInTheDocument();
     await userEvent.click(row);
     expect(onOpen).toHaveBeenCalledTimes(1);
   });

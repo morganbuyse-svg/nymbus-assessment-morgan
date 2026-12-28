@@ -57,8 +57,8 @@ describe("App shell routing", () => {
     expect(loadSetup()).toMatchObject({ introDone: false, spendingTypes: [], values: [], motionPaused: true });
   });
   it.each([
-    ["07", { introDone: true, values: ["a"], spendingTypes: ["coffee"] }],
-    ["09", { ...finished }],
+    ["3.1", { introDone: true, values: ["a"], spendingTypes: ["coffee"] }],
+    ["4.2", { ...finished }],
   ])("opens screen %s from the record", async (id, patch) => {
     saveSetup({ ...emptySetup(), ...patch });
     stubServer({
@@ -69,7 +69,7 @@ describe("App shell routing", () => {
     expect(await screen.findByTestId(`setup-screen-${id}`)).toBeInTheDocument();
   });
 
-  it("resumes an unfinished sample import on screen 08 and moves to 09 when it ends", async () => {
+  it("resumes an unfinished sample import on 4.1 and moves to 4.2 when it ends", async () => {
     vi.useFakeTimers();
     saveSetup({ ...finished, importDone: false, lastWeekCount: null });
     stubServer({
@@ -80,20 +80,20 @@ describe("App shell routing", () => {
     });
     render(<App launcher={new FakeLauncher()} />);
     await act(async () => { await vi.advanceTimersByTimeAsync(0); });
-    expect(screen.getByTestId("setup-screen-08")).toBeInTheDocument();
+    expect(screen.getByTestId("setup-screen-4.1")).toBeInTheDocument();
     await act(async () => { await vi.advanceTimersByTimeAsync(3000); });
-    expect(screen.getByTestId("setup-screen-09")).toBeInTheDocument();
+    expect(screen.getByTestId("setup-screen-4.2")).toBeInTheDocument();
     expect(loadSetup()).toMatchObject({ importDone: true, lastWeekCount: 2, source: "sample" });
   });
 
-  it("sends a Bank record back to screen 07 on no-source, keeping picks", async () => {
+  it("sends a Bank record back to screen 3.1 on no-source, keeping picks", async () => {
     saveSetup({ ...finished, source: "bank" });
     stubServer({
       "/api/config": () => json({ bankAvailable: true }),
       "/api/purchases": () => json({ reason: "no-source" }, 409),
     });
     render(<App launcher={new FakeLauncher()} />);
-    expect(await screen.findByTestId("setup-screen-07")).toBeInTheDocument();
+    expect(await screen.findByTestId("setup-screen-3.1")).toBeInTheDocument();
     expect(loadSetup()).toMatchObject({ source: null, importDone: false, values: ["a"], spendingTypes: ["coffee"] });
   });
 
@@ -106,7 +106,7 @@ describe("App shell routing", () => {
       "/api/purchases": () => (sampleSet ? json({ purchases: [] }) : json({ reason: "no-source" }, 409)),
     });
     render(<App launcher={new FakeLauncher()} />);
-    expect(await screen.findByTestId("setup-screen-09")).toBeInTheDocument();
+    expect(await screen.findByTestId("setup-screen-4.2")).toBeInTheDocument();
     expect(loadSetup().source).toBe("sample");
   });
 });

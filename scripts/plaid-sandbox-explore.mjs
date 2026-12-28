@@ -104,6 +104,23 @@ console.log('Pending linked to a posted one (pending_transaction_id):', added.fi
 // category is null for "Needs a category".
 // The app's version lives in server/plaid/classify.ts (same rules, different result shape).
 // This copy stays because a plain .mjs script can't import TypeScript. Keep the two in step.
+const DETAILED_RULES = {
+  FOOD_AND_DRINK_FAST_FOOD: 'fast-food',
+  FOOD_AND_DRINK_VENDING_MACHINES: 'fast-food',
+  GENERAL_MERCHANDISE_CLOTHING_AND_ACCESSORIES: 'clothes',
+  GENERAL_MERCHANDISE_ELECTRONICS: 'electronics',
+  GENERAL_MERCHANDISE_BOOKSTORES_AND_NEWSSTANDS: 'books',
+  ENTERTAINMENT_VIDEO_GAMES: 'games',
+  PERSONAL_CARE_GYMS_AND_FITNESS_CENTERS: 'fitness',
+  GENERAL_MERCHANDISE_SPORTING_GOODS: 'fitness',
+  TRANSPORTATION_GAS: 'gas-and-parking',
+  TRANSPORTATION_PARKING: 'gas-and-parking',
+  TRANSPORTATION_TOLLS: 'gas-and-parking',
+  GENERAL_MERCHANDISE_PET_SUPPLIES: 'pets',
+  MEDICAL_VETERINARY_SERVICES: 'pets',
+  GENERAL_MERCHANDISE_GIFTS_AND_NOVELTIES: 'gifts',
+  GOVERNMENT_AND_NON_PROFIT_DONATIONS: 'gifts',
+};
 function classify(t) {
   const pfc = t.personal_finance_category;
   const p = pfc?.primary;
@@ -112,7 +129,11 @@ function classify(t) {
   if (!p || confidence === 'LOW' || confidence === 'UNKNOWN') return { category: null, why: !p ? 'no category' : `confidence ${confidence}` };
   if (p === 'INCOME') return { leftOut: 'income' };
   if (p === 'TRANSFER_IN' || p === 'TRANSFER_OUT') return { leftOut: 'transfer' };
+  if (p === 'LOAN_DISBURSEMENTS' || d.startsWith('LOAN_DISBURSEMENTS_')) return { leftOut: 'loan disbursement' };
   if (d === 'LOAN_PAYMENTS_CREDIT_CARD_PAYMENT') return { leftOut: 'credit card payment' };
+  if (Object.hasOwn(DETAILED_RULES, d)) return { category: DETAILED_RULES[d] };
+  if (d.startsWith('PERSONAL_CARE_')) return { category: 'personal-care' };
+  if (d.startsWith('HOME_IMPROVEMENT_')) return { category: 'home-goods' };
   if (p === 'MEDICAL' || p === 'PERSONAL_CARE') return { category: 'health' };
   if (p === 'TRAVEL') return { category: 'travel' };
   if (p === 'GENERAL_SERVICES' || p === 'GOVERNMENT_AND_NON_PROFIT' || p === 'BANK_FEES' || p === 'LOAN_PAYMENTS') return { category: 'everything-else' };

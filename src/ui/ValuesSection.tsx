@@ -1,5 +1,4 @@
 import { useId } from "react";
-import { LargeSecondaryButton } from "./Buttons";
 import { softSheen } from "./color";
 import { shapePath } from "./shapes";
 import "../styles/values-section.css";
@@ -65,19 +64,14 @@ export function YourValues({ values, label = "Your values" }: { values: readonly
 }
 interface ValuesSectionProps {
   values: readonly ValuePiece[];
-  /** Runs when the person taps "Update my values". */
-  onUpdate: () => void;
   heading?: string;
   lead?: string;
-  buttonLabel?: string;
 }
-/** The last dashboard section: full width on values-purple, with the person's values and one button. */
+/** The last dashboard section: full width on values-purple, with the person's values. No button. */
 export function ValuesSection({
   values,
-  onUpdate,
   heading = "Your values",
   lead = "What feels the most rewarding",
-  buttonLabel = "Update my values",
 }: ValuesSectionProps) {
   const headingId = useId();
   return (
@@ -86,9 +80,6 @@ export function ValuesSection({
       <h2 id={headingId} className="values-section__heading">{heading}</h2>
       <p className="values-section__lead">{lead}</p>
       <YourValues values={values} label={heading} />
-      <div className="values-section__action">
-        <LargeSecondaryButton onClick={onUpdate}>{buttonLabel}</LargeSecondaryButton>
-      </div>
     </section>
   );
 }

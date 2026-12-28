@@ -8,7 +8,7 @@
   gap: var(--space-16);
   width: 100%;
   height: 72px;
-  padding: 0 var(--space-16);
+  padding: 0 14px 0 18px;
   box-sizing: border-box;
   border-radius: var(--radius-24);
   overflow: hidden;
@@ -44,9 +44,13 @@
   flex: none;
   display: grid;
   place-items: center;
+  width: 44px;
+  height: 44px;
   min-width: 44px;
   min-height: 44px;
-  color: var(--ink);
+  border-radius: var(--radius-full);
+  background: var(--ink);
+  color: var(--surface);
 }
 
 /* Money cards. */
@@ -92,7 +96,7 @@
   background: var(--streak-banner), var(--sheen-not-worth-it-soft);
 }
 
-/* All transactions card: white, 132px, one button. */
+/* All transactions card: white, 132px, plain text (no button, no arrow). */
 .all-tx {
   position: relative;
   display: block;
@@ -106,10 +110,6 @@
   box-shadow: var(--raise-panel);
   color: var(--ink);
   text-align: left;
-  transition: transform var(--time-press) var(--ease-settle);
-}
-.all-tx:active {
-  transform: scale(0.99);
 }
 .all-tx__picture {
   position: absolute;
@@ -135,15 +135,6 @@
   align-items: center;
   gap: var(--space-8);
   font: var(--support);
-}
-.all-tx__arrow {
-  width: 32px;
-  height: 32px;
-  border-radius: var(--radius-full);
-  background: var(--ink);
-  color: var(--surface);
-  display: grid;
-  place-items: center;
 }
 
 /* The three little cards hover for about 5 seconds, then stay still. Transform only. */

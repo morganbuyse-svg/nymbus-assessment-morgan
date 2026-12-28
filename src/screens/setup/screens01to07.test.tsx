@@ -21,7 +21,7 @@ function mockReduced(on: boolean) {
   }));
 }
 
-function Harness({ id, initial, navigate = vi.fn() }: { id: "1.1" | "2.1" | "2.2" | "07"; initial?: Partial<SetupRecord>; navigate?: SetupScreenProps["navigate"] }) {
+function Harness({ id, initial, navigate = vi.fn() }: { id: "1.1" | "2.1" | "2.2" | "3.1"; initial?: Partial<SetupRecord>; navigate?: SetupScreenProps["navigate"] }) {
   const [record, setRecord] = useState<SetupRecord>({ ...emptySetup(), ...initial });
   const Screen = SETUP_SCREENS[id];
   const props: SetupScreenProps = {
@@ -44,7 +44,7 @@ const json = (body: unknown) => ({ ok: true, status: 200, json: async () => body
 
 describe("screens 01 to 07 in the app", () => {
   it.each([
-    ["07", { introDone: true, values: ["home"], spendingTypes: ["coffee"] }],
+    ["3.1", { introDone: true, values: ["home"], spendingTypes: ["coffee"] }],
   ])("screen %s shows no tab bar", async (id, patch) => {
     mockReduced(false);
     saveSetup({ ...emptySetup(), ...patch });
@@ -104,23 +104,23 @@ describe("intro screens", () => {
 
 describe("screen 07 privacy and notices", () => {
   it("has no field that asks for a bank login", () => {
-    const { container } = render(<Harness id="07" />);
+    const { container } = render(<Harness id="3.1" />);
     expect(container.querySelector("input, textarea, select, form")).toBeNull();
     expect(screen.queryByLabelText(/password|username|login/i)).toBeNull();
-    expect(screen.getByText(/bank login never reaches this app/i)).toBeInTheDocument();
+    expect(screen.getByText(/we never see your login/i)).toBeInTheDocument();
   });
 
   it("announces the no-bank notice in a live region and moves focus to sample data", () => {
-    render(<Harness id="07" />);
+    render(<Harness id="3.1" />);
     fireEvent.click(screen.getByRole("button", { name: "Choose my bank" }));
     expect(screen.getByTestId("no-bank-notice")).toHaveAttribute("role", "status");
     expect(screen.getByRole("button", { name: "Try sample data" })).toHaveFocus();
   });
 
-  it("keeps the menu row space and heading order: tag, heading, text", () => {
-    render(<Harness id="07" />);
-    const tag = screen.getByText("Step 3 of 3");
+  it("keeps the menu row space and heading order: progress, heading, text", () => {
+    render(<Harness id="3.1" />);
+    const bar = screen.getByLabelText("Step 3 of 3");
     const h1 = screen.getByRole("heading", { level: 1 });
-    expect(tag.compareDocumentPosition(h1) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(bar.compareDocumentPosition(h1) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 });

@@ -26,11 +26,11 @@ describe("importMachine", () => {
     expect(again.state).toMatchObject({ tag: "importing", waitingSince: 40000 });
     expect(again.effects).toEqual(["check-after-3s"]);
   });
-  it("sample import holds 1.5s before done", () => {
+  it("a sample import holds 4.1 for 2.5s before done", () => {
     const s = run([{ t: "choose-sample", now: 0 }, { t: "check", result: { ready: 2 }, now: 500 }]);
     expect(s.effects).toEqual(["wait-for-hold"]);
-    expect(r(s.state, { t: "tick", now: 1499 }).state.tag).toBe("importing");
-    expect(r(s.state, { t: "tick", now: 1500 }).state).toEqual({ tag: "done", lastWeekCount: 2 });
+    expect(r(s.state, { t: "tick", now: 2499 }).state.tag).toBe("importing");
+    expect(r(s.state, { t: "tick", now: 2500 }).state).toEqual({ tag: "done", lastWeekCount: 2 });
   });
   it("ready with zero is no-recent", () => {
     const s = run([{ t: "choose-sample", now: 0 }, { t: "check", result: { ready: 0 }, now: 3000 }]);
@@ -46,6 +46,7 @@ describe("importMachine", () => {
   it("reason failure and failed check give error; bad shape gives server-down", () => {
     const imp = run([{ t: "choose-sample", now: 0 }]).state;
     expect(r(imp, { t: "check", result: "failed", now: 1 }).state).toMatchObject({ kind: "error" });
+    expect(r(imp, { t: "check", result: "needs-login", now: 1 }).state).toMatchObject({ kind: "error" });
     expect(r(imp, { t: "check", result: { ready: -1 }, now: 1 }).state).toMatchObject({ kind: "server-down" });
     expect(run([{ t: "choose-bank" }, { t: "failure", kind: "reason" }]).state).toMatchObject({ kind: "error" });
   });

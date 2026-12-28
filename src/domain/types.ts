@@ -15,7 +15,7 @@ export type Rating = "worth-it" | "not-worth-it" | "left-out";
 /** Ratings keyed by the stable, opaque purchase `id`. */
 export type Ratings = Record<string, Rating>;
 
-/** Which kind of review a set belongs to. The first review has its own selection rule and a nice job screen. */
+/** Which kind of review a set belongs to. The first review has its own selection rule. */
 export type ReviewKind = "first" | "later";
 
 /** The set of purchases chosen for one review, saved when the review starts. */
@@ -26,7 +26,7 @@ export interface Review {
   /** Index into `ids` of the card being shown. Equals `ids.length` once every card has been gone through. */
   cursor: number;
   /**
-   * Ids rated in this review, oldest first, so undo removes the right rating
+   * Ids rated in this review, oldest first, so back removes the right rating
    * even when saved ids carry earlier ratings or are missing from the list.
    * Absent when empty, so fresh states stay equal to saved ones.
    */
@@ -38,42 +38,47 @@ export interface ReviewState {
   /** True once the first review has been finished and left. */
   firstReviewDone: boolean;
   ratings: Ratings;
+  /**
+   * Purchase ids with a Rating, most recently rated or changed first.
+   * Absent when empty, so fresh states stay equal to saved ones.
+   */
+  ratingOrder?: string[];
   /** The review in progress or just finished, or null when none has started. */
   review: Review | null;
+  /** True once the Swipe_Hint has played or been stopped. Saved. Absent when not set. */
+  hintSeen?: true;
   /**
-   * True while the nice job screen is showing: the first review's last card
-   * has been gone through and the person hasn't left that screen yet.
-   * Set once per first review, so the nice job screen is reached only once.
+   * Set when a Review has just been finished (or stopped with Done), while its ending plays.
+   * Never saved, so a reload goes to the dashboard and the ending does not replay.
    */
-  niceJobPending: boolean;
-  /**
-   * True while a later review is open but the person has gone back to the dashboard.
-   * Absent (not false) when not paused, so older saved states and fixtures stay equal.
-   */
-  paused?: true;
+  ending?: ReviewKind;
   /** The purchase open in the details sheet, or null when it is closed. */
   selectedId: string | null;
 }
 
 /** Which screen to show. See `currentScreen`. */
-export type Screen = "review" | "nice-job" | "dashboard";
+export type Screen = "review" | "dashboard";
 
 /** Actions the reducer accepts. */
 export type Action =
   /** Rate the current card, and move on to the next. */
   | { type: "rate"; rating: Rating }
-  /** Take back the last rating in the current review. Unavailable when it has none. */
-  | { type: "undo" }
-  /** Back from the nice job screen. Gives the same state as `undo`. */
+  /** Take back the last rating in this review, or throw the review away when it has none. Ignored during an ending. */
   | { type: "back" }
+  /** Stop a later review: keep what was rated and end it, or throw it away when nothing was rated. */
+  | { type: "done" }
+  /** The ending has finished or was skipped. */
+  | { type: "endEnding" }
+  /** The swipe hint has played or been stopped. */
+  | { type: "hintSeen" }
   /** Start a review with the given set of ids. Selection happens outside the reducer. */
   | { type: "startReview"; ids: string[]; kind: ReviewKind }
-  /** Return to the unfinished later review. */
-  | { type: "continueReview" }
-  /** Change the rating of one purchase from the details sheet. */
+  /** Set or flip the rating of one purchase from the details sheet. Works on a purchase with no rating or a Left out one. */
   | { type: "changeRating"; id: string; rating: Rating }
-  /** Leave the nice job screen for the dashboard. */
-  | { type: "finishNiceJob" }
+  /** Remove the rating of one purchase, so it waits for review again. */
+  | { type: "clearRating"; id: string }
+  /** Set one purchase to Left out from the details screen. It leaves every total and the recent list. */
+  | { type: "leaveOut"; id: string }
   /** Open the details sheet for one purchase. */
   | { type: "select"; id: string }
   /** Close the details sheet. */

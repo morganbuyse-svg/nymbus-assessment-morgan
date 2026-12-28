@@ -8,14 +8,14 @@ The language is TypeScript, tested with vitest, fast-check and Testing Library, 
 
 ## Tasks
 
-- [ ] 1. Add the missing color tokens
+- [x] 1. Add the missing color tokens
   - Open `design-reference/screens/3.1` to `3.5` `.html` and the sheet part of the `3.8` page (not the retired bank page behind it). List every color the pictures really use
   - For each color, reuse an existing token in `design-reference/tokens.css` when the same color is already there. Otherwise add a new token with a comment saying what it is for. Do not ask the owner first
   - Check the shades named in the details file (`#8FC4FF`, `#7DB6F7`, `#FA935B`, `#EC6420`, `#C2E04A`, `#E3F87E`) and any others the pages use
   - At the end, list the new tokens for the owner, each with its value and where it is used
   - _Requirements: 15.3_
 
-- [ ] 2. Sort Plaid's categories into the 24 types
+- [x] 2. Sort Plaid's categories into the 24 types
   - In `server/plaid/classify.ts`, add `DETAILED_RULES` (the table in the design), `PERSONAL_CARE_*` to `personal-care`, `HOME_IMPROVEMENT_*` to `home-goods`, and a skip with `leftOut: "loan disbursement"` for `LOAN_DISBURSEMENTS`. Keep the order in the design, with low confidence first. Make the same change in `scripts/plaid-sandbox-explore.mjs`. Make sure `shared/categories.ts` holds the 24 ids (`everything-else` is one of them), adding any Onboarding has not added
   - Work out `category` again for each row of `data/sample-transactions.json` that already has one, from its `plaidCategory`. Leave the 14 rows that have no category empty, even though they have a `plaidCategory`. Do not add a `games` row. Change nothing else in the file
   - Update `docs/plaid-category-rules.md`: add the 11 new types, move the changed rows (Home improvement, Gas, Parking, Tolls and the others in the table) out of their old types, add the `LOAN_DISBURSEMENTS` rule, and note that Plaid v2 categories use the same names
@@ -29,7 +29,7 @@ The language is TypeScript, tested with vitest, fast-check and Testing Library, 
   - **Validates: Requirements 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8, 5.9, 5.10, 5.11, 5.12, 5.13, 5.14, 6.1, 6.2, 6.3, 14.5**
   - _Requirements: 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8, 5.9, 5.10, 5.11, 5.12, 5.13, 5.14, 6.1, 6.2, 6.3, 14.5_
 
-- [ ] 3. Let the server and the fake Plaid know a bank needs a login
+- [x] 3. Let the server and the fake Plaid know a bank needs a login
   - In `server/plaid/api.ts`, change the interface to `createLinkToken(userRef, update?: { accessToken: string })`. With `update`, send `access_token` and no `products`. Never send `days_requested`. Update every caller's types to match
   - In `server/session.ts`, add `needsLogin: false` to a new connection. In `server/app.ts`, make `POST /api/import/check` answer `{ status: "needs-login" }` and set the flag when sync fails with `ITEM_LOGIN_REQUIRED`, and clear the flag on a good sync. Other failures still answer `failed`. Send no Plaid text
   - Add `POST /api/plaid/update-link-token`: 404 `not-configured`, 409 `no-source` (no session, no bank source or no connection), 502 `link-token-failed`, or `{ linkToken }`. Read no body, use the same link-token limiter, and use only `req.session.connection.accessToken`. Add no route that causes the needs-login state
@@ -37,7 +37,7 @@ The language is TypeScript, tested with vitest, fast-check and Testing Library, 
   - Write server tests with the fake Plaid: the check answers `needs-login` and the body has no Plaid text, a good check clears it, the update token request has `access_token` and no `products`, a body naming another token is ignored, the first import maps to a failure the screens show as 3.3, and the route list has no way to trigger the state
   - _Requirements: 2.2, 2.8, 7.16, 9.2, 9.4, 9.5, 9.6, 9.12, 12.1, 12.3, 14.1_
 
-- [ ] 4. Show the fresh-login card on the dashboard
+- [x] 4. Show the fresh-login card on the dashboard
   - In `src/api/client.ts`, add `{ status: "needs-login" }` to `ImportCheck` and its parser, and `updateLinkToken(signal?)`. In `src/setup/importMachine.ts`, treat `needs-login` as the same event as `failed`, so the first import shows 3.3
   - Write `src/setup/freshLogin.ts`: the pure reducer with the events `checked`, `login-start`, `login-closed`, `login-failed` and `login-success`, and `checkStatus`, which maps `ready` and `waiting` to ok, `needs-login` to needs-login and `failed` to unknown
   - Add `refresh()` to `src/data/usePurchases.ts`: it loads purchases again without setting `status` to `loading`, replaces them on success, and changes nothing on failure
@@ -49,12 +49,12 @@ The language is TypeScript, tested with vitest, fast-check and Testing Library, 
   - **Validates: Requirements 9.3, 9.7, 9.8, 9.9, 9.10, 9.11, 9.14**
   - _Requirements: 7.16, 9.1, 9.3, 9.4, 9.7, 9.8, 9.9, 9.10, 9.11, 9.13, 9.14_
 
-- [ ] 5. Rename the screen ids
+- [x] 5. Rename the screen ids
   - Change `"07"` to `"3.1"`, `"20"` to `"3.2"`, `"21"` to `"3.3"`, `"22"` to `"3.4"`, `"25"` to `"3.5"`, `"26"` to `"3.6"` and `"19"` to `"3.8"` in `types.ts`, `registry.ts`, `route.ts`, `App.tsx`, `importMachine.ts`, the settings sheet and every test. Leave `"08"` and `"09"` alone
   - Run the whole suite to check nothing else names the old ids
   - _Requirements: 1.5, 7.1, 7.2, 7.3, 7.4, 7.5, 10.1_
 
-- [ ] 6. Rebuild Delete my data (3.8)
+- [x] 6. Rebuild Delete my data (3.8)
   - Write `src/setup/deleteRunner.ts` as in the design: it runs the server step, then the browser step, and returns `done`, `server-failed` or `device-failed`. Extra calls while running are ignored
   - Move `clearDeviceData` to `src/setup/clearDevice.ts`. It reads `motionPaused` with `loadSetup()`, removes every `worth-it/` key, calls `clearSetupMemory()` and, where they exist, `clearVisitPicks()` and `clearArrival()`, then saves `{ ...emptySetup(), motionPaused }`. Check `src/setup/record.ts` again before starting, in case the storage keys have changed
   - If the shared `Sheet` has no place for a picture above the heading, add an optional `picture` prop with its own class and tokens. Draw the shredder in `src/ui/ShredderPicture.tsx` from the `3.8` page, ignoring the retired bank page behind the sheet. Update `Sheet.test.tsx`
@@ -66,7 +66,7 @@ The language is TypeScript, tested with vitest, fast-check and Testing Library, 
   - **Validates: Requirements 10.4, 10.6, 10.7, 10.8, 10.9, 10.10**
   - _Requirements: 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.7, 10.8, 10.9, 10.10, 10.11, 10.12, 15.2_
 
-- [ ] 7. Rebuild the Connect screen (3.1)
+- [x] 7. Rebuild the Connect screen (3.1)
   - Replace `Screen07.tsx` with `Screen3_1.tsx`: `MenuRow` with Back ("Back to step 2") and `ProgressBar` ("3 of 3"), the heading above the picture, the text, the three-point list, "Choose my bank", "Try sample data", the no-keys notice with focus on "Try sample data", and the restart notice
   - Draw the bank and four cards in `src/screens/setup/ConnectPicture.tsx`. The cards stream out first (`card-from-bank`), then the three points pop in after them (`shape-pop-in`), as in the 3.1 rows of `animations.md`. Under reduced motion show the finished picture and the three points. Remove `screen-07.css` and `Tag` use once nothing needs them
   - In `src/setup/noSource.ts`, set the notice to "Your bank connection ended, so you'll need to connect and rate again. Your picks are safe." and keep the `showSample` rule. Update the tests that name the old words
@@ -77,7 +77,7 @@ The language is TypeScript, tested with vitest, fast-check and Testing Library, 
   - **Validates: Requirements 11.1, 11.2, 11.3, 11.4**
   - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.10, 3.1, 3.2, 3.3, 11.1, 11.2, 11.3, 11.4, 15.2, 15.3, 15.6_
 
-- [ ] 8. Rebuild the problem screens (3.2 to 3.6)
+- [x] 8. Rebuild the problem screens (3.2 to 3.6)
   - Draw the pictures in `src/screens/setup/ProblemPictures.tsx`: the pulled plug (3.2), the torn card (3.3), the snail (3.4) and the calendar (3.5). Each is one drawing on `light-purple`, hidden from screen readers, with colors from `tokens.css`. Screen 3.6 uses the 3.3 drawing
   - In `src/setup/problems.ts`, make "Try sample data" `secondary` on `closed`, `error` and `slow`, and keep it `tertiary` on `no-recent`. Add a flag so 3.4 has no Back button. In `ProblemScreen.tsx` use the new pictures at `picture-standard` height, the picture reaching both edges, and the buttons at the bottom
   - Write tests:
@@ -86,7 +86,7 @@ The language is TypeScript, tested with vitest, fast-check and Testing Library, 
   - **Validates: Requirements 7.17**
   - _Requirements: 4.4, 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 7.7, 7.8, 7.9, 7.10, 7.11, 7.12, 7.13, 7.14, 7.15, 7.16, 7.17, 7.18, 7.19, 7.20, 8.2, 8.7, 14.2, 14.3, 14.4, 15.7, 15.8_
 
-- [ ] 9. Check isolation and secrets
+- [x] 9. Check isolation and secrets
   - Extend `server/isolation.property.test.ts` to run every route this spec adds or changes, with two sessions and a request that names the other's connection
   - Make `tests/support/secretScan.ts` and `server/secrets.property.test.ts` also check the update route and a full needs-login flow: no link token, public token or access token in any response, cookie, log line or browser code
   - Write tests:
@@ -95,13 +95,13 @@ The language is TypeScript, tested with vitest, fast-check and Testing Library, 
   - **Validates: Requirements 9.5, 13.2, 13.3**
   - _Requirements: 2.7, 9.5, 12.1, 12.5, 13.2, 13.3_
 
-- [ ] 10. Update the docs and the shared rules
+- [x] 10. Update the docs and the shared rules
   - In `.kiro/steering/architecture.md`, change the Hosting part: the hosted link offers the Plaid Sandbox test bank as well as sample data when `DATA_SOURCE=plaid`, keys go in the host's settings page and never in the repo, and a restart ends bank connections and the app says so. Keep every other section unchanged
   - Add `TRUST_PROXY` and `HOSTED` to `.env.example`, each blank with a one-line comment, and update `server/env-example.test.ts` if it lists the variables
   - In `.kiro/specs/foundations/requirements.md`, change R9.2.2 so an unfinished onboarding starts at 1.1 (picks and intro flag cleared, pause kept), and R9.4 to match Requirement 11.1 here. In `.kiro/specs/handoffs.md`, mark rows 1 to 6, 8, 9, 30 and 31 and the 3.1 part of row 25 as picked up by this spec
   - _Requirements: 1.1, 11.1, 13.1, 13.4, 13.5, 13.6_
 
-- [ ] 11. Check the pictures
+- [x] 11. Check the pictures
   - Add 3.1 to 3.5 to `scripts/visual-check.mjs`, compare only the card for 3.7 and only the sheet for 3.8. Open each beside its reference page at 390 x 844, and list every difference. Fix it, or ask the owner. Check pressed, loading, error and reduced-motion states too
   - Add every file this spec adds (`ConnectPicture.tsx`, `ProblemPictures.tsx`, `ShredderPicture.tsx`, `DeleteSheet.tsx`, `Screen3_1.tsx`, `deleteRunner.ts`, `clearDevice.ts`, `freshLogin.ts`, `useFreshLogin.ts` and their CSS) to `src/design-system/checks/noLiterals.test.ts`, and fix any raw value it finds
   - _Requirements: 15.1, 15.3, 15.4, 15.5, 15.8, 15.9, 15.10_
