@@ -140,7 +140,9 @@
   }
   .button {
     transition: none !important;
-    transform: none !important;
+  }
+  .button:active {
+    transform: none;
   }
 }
 
@@ -1290,12 +1292,13 @@
 }
 
 /* 11 to 12: the violet picture closes into the gauge. Use 0.6s, cubic-bezier(0.5, 0, 0.3, 1). */
+/* Closes into the middle of the ring on the dashboard, about 34% down an 844px screen */
 @keyframes finish-close {
   from {
-    clip-path: circle(125% at 50% 68%);
+    clip-path: circle(125% at 50% 34%);
   }
   to {
-    clip-path: circle(0% at 50% 68%);
+    clip-path: circle(0% at 50% 34%);
   }
 }
 
@@ -1452,5 +1455,89 @@
   }
   .sort-card {
     display: none;
+  }
+}
+
+/* ---------- Added December 27: later reviews end in a sequence, and the little cards hover ---------- */
+
+/* 12, 29 and 40: the three little cards above the bank. Use 2.4s, 2.2s and 2.3s, ease-in-out, played 2 times, with delays of 0s, 0.4s and 0.2s, so everything is still after 5 seconds. */
+@keyframes card-hover {
+  25% {
+    transform: translateY(-3px);
+  }
+  75% {
+    transform: translateY(2px);
+  }
+}
+
+/* Later reviews: 38, then 42, then 41. Each time, the old words shrink away in 0.2s, and the new number lands in their place: 0.5s, after a 0.16s delay. The badge swells a little. */
+@keyframes finish-count-out {
+  to {
+    transform: scale(0.72);
+    opacity: 0;
+  }
+}
+@keyframes finish-count-in {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+}
+@keyframes finish-badge-glide {
+  45% {
+    transform: scale(1.07);
+  }
+}
+/* The same swell again for 41. It needs its own name, or the browser would not play it a second time. */
+@keyframes finish-badge-glide-2 {
+  45% {
+    transform: scale(1.07);
+  }
+}
+
+/* 41 to 12: the picture sits on top of the dashboard and leaves. --by is how far the badge moves to reach the middle of the ring. */
+/* The badge and its words: 0.85s, 0.15s delay, cubic-bezier(0.45, 0, 0.2, 1). The background: 0.6s, 0.32s delay, ease-in-out. */
+@keyframes finish-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes finish-shape-out {
+  to {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+}
+@keyframes finish-badge-out {
+  55% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(var(--by));
+    opacity: 0;
+  }
+}
+@keyframes finish-text-out {
+  0% {
+    opacity: 1;
+  }
+  55% {
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(var(--by));
+    opacity: 0;
+  }
+}
+@keyframes finish-heading-out {
+  to {
+    transform: translateY(-16px);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [style*="card-hover"] {
+    animation: none !important;
   }
 }

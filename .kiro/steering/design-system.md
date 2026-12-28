@@ -6,12 +6,16 @@ inclusion: always
 
 The rules every screen follows. Values live in one place, the tokens file, so this page names tokens and doesn't repeat their values.
 
-- Tokens: #[[file:design-reference/tokens.css]]
+- Tokens: #[[file:design-reference/tokens.css]]. Ignore any token marked "not used now".
 - What each screen says and does: `design-reference/screens.md`. Read the section for the screen you are building.
 - Animations: `design-reference/motion.css`. Maths: `design-reference/helpers.js`. Sample purchases: `design-reference/sample-data.json`.
 - Pictures: `design-reference/screens/` and `design-reference/system/`.
 
-The feel is white, clean and vibrant, with chunky, rounded, glossy shapes. It rewards people and never scolds them.
+The feel is white, clean and vibrant, with chunky, rounded, glossy shapes. Every page is white. Color comes from the category shapes, the cards and the lime.
+
+The big moments, such as welcome and nice job, sit on `light-purple` with white badges and `ink` text. The problem screens use `light-purple` for their picture too, but no badge and no confetti. Never use a full violet, pink or green screen.
+
+It rewards people and never scolds them.
 
 ## Always
 
@@ -26,14 +30,14 @@ The feel is white, clean and vibrant, with chunky, rounded, glossy shapes. It re
 
 ## Layout
 
-- Mobile first, 390 x 844. **One screen layout, shared by every screen:** 20px side margins, 24px from a picture to the text below it, 40px under the last button, and one heading size, `heading-1`. Set these once in the layout, never screen by screen.
+- Mobile first, 390 x 844. **One screen layout, shared by every screen:** 20px side margins, 24px from a picture to the text below it, 40px under the last button, and one screen heading size, `heading-1`. Set these once in the layout, never screen by screen.
 - Every screen and sheet is built in this order:
   1. **Menu row**, 56px tall. Back is on the left. Close, skip, pause or manage are on the right. Keep the space even when it is empty.
-  2. **Tag**, such as "1 of 5". Always above the heading, never below or beside it. Setup steps have no tag: their progress bar sits in the menu row.
+  2. **Progress bar**, in the menu row, for setup and reviews.
   3. **Heading**
   4. **Supporting text**, if needed
-- On picture screens, the menu row sits over the picture with translucent white buttons. The tag and heading go below the picture.
-- Pictures come in four heights, and every screen in a group uses the same one: `picture-full`, `picture-poster`, `picture-xl`, `picture-standard`. All but full have `radius-36` bottom corners.
+- On picture screens, the menu row sits over the picture with translucent white buttons. The heading goes below the picture.
+- Pictures come in three heights, and every screen in a group uses the same one: `picture-full` (08, 09, 11, 38, 42, 41), `picture-xl` (01, 02, 04) and `picture-standard` (every problem screen). All but full have `radius-36` bottom corners.
 
 ## Components
 
@@ -47,34 +51,49 @@ Pictures of all of these are in `design-reference/system/`.
 | Secondary | At least 50px tall, `radius-full`, 1.5px `line-strong` outline | Four words at most. On a bright card, outline and text are `ink` |
 | Tertiary | Underlined 15px text, at least 44px tall | Small optional actions. Leave 16px (`space-16`) between it and the button above |
 | Icon | 44 x 44px with a 20px icon | Always has a spoken label |
+| Quiet pill | At least 44px tall, `radius-full`, `fill`, 15px, weight 600 | Leave out, Done and Skip |
+| Rating | 92px tall, `radius-24`, `not-worth-it-fill` or `worth-it-fill`, with a cross or check in the corner | Screens 10, 24, 31, 35 to 37 and 39. Chosen (31): 3px `ink` edge and an `ink` corner. While a card is dragged, the one it moves toward grows by 6 to 8% |
+| Banner | 72px tall, `sheen-worth-it`, an `ink` arrow on the right | Keep rating and Start rating. The whole banner is one button |
+| All transactions | White card, 132px tall, with the bank picture | The whole card is one button. Don't connect it yet, see screen 12 |
+| Switch | Two choices, 46px tall each, the chosen one `ink` with white text | Worth it or not, and Categories |
+| Choice tile | 66px tall, `radius-22` | See below |
+| Purchase row | At least 68px tall | The whole row is one button |
+| Category on the ring | 44px, the 7-point shape. Tapped, it fills with `ink` | Always has a spoken label |
+| On a picture | Pause, Back and Skip. `ink` at 8% on light purple, white at 55% on a bright color | Same sizes as Icon and Quiet pill |
+| Large secondary | 54px tall, 20px bold, 2px `ink` edge | Only "Update my values" |
 
 Every button has default, hover, focus, pressed and disabled states. Primary and secondary also have loading, which changes the label and sets `aria-busy`. The focus ring is 3px `ink`, 3px outside the button.
 
 ### Everything else
 
-- **Tag:** `radius-full`, 15px, weight 600, 4px by 14px padding, `sheen-worth-it`.
+- **White card:** `surface`, `radius-24`, `raise-panel`. The dashboard is made of these. Small white pieces, such as the values, use `raise-piece`.
 - **Review card:** `radius-32`, category color, `streak` on top. Category tag top left, category shape top right, and store, amount and date bottom left. It fills the space between the header and the rating buttons.
-- **Rating buttons:** two large tiles, Not worth it and Worth it, 92px tall and 12px apart, with a small Leave out pill below. See screen 10.
-- **Progress bar:** one bar for each step, 8px tall, 6px apart. `ink` for finished and current steps, `track` for the rest. Always with words, such as "1 of 3".
+- **Rating buttons:** two large tiles, Not worth it and Worth it, 92px tall, `radius-24` and 12px apart, with a small Leave out pill below. See screen 10.
+- **Progress bar:** in the menu row, after Back. 8px tall, `ink` on `track`. Setup and the first review have one bar for each step, 6px apart, with words such as "1 of 3". Later reviews have one continuous bar, because there is no set number of steps.
 - **Purchase row:** icon tile, store, date and category, amount, a small rating icon, then an arrow. The whole row opens the purchase. See screens 12 and 31.
-- **Empty table:** gray placeholder rows in the shape of the list, a short heading, one line on what comes next, and at most one button. Every list has one. See screen 29.
-- **Gauge:** a half circle that shows the worth-it rate. See screen 12.
-- **Panel:** `surface`, `radius-22`, no shadow.
+- **Empty list:** one short line on what will show up there. See screen 29.
+- **Ring:** a full circle that shows the worth-it rate by category. Always flat. See screen 12.
+- **Banner:** the main action on the dashboard. `sheen-worth-it` with `streak-banner`. It sits under the two money cards and above All transactions. See screen 12.
+- **Choice tile:** 66px tall, `radius-22`, `line-tile` edge. A picked one has a 2.5px `ink` edge and an `ink` check on its top right corner. See screens 05 and 06.
+- **Money card:** a white card with `number-small` and a small rating icon with its label. See screen 12.
+- **Detail rows:** label on the left, value on the right, `line` between them. See screen 31.
 - **Sheet:** rises from the bottom over a dark overlay, with rounded top corners and a close button.
 - **Icons:** 24px grid, 2px line, rounded ends. The ones in the pictures are placeholders.
-- **Category shapes:** a circle with a wavy edge, one for each category. Use `categoryShape` and `CATEGORY_SHAPES` in `helpers.js`.
-- **Sheen:** a two-color gradient at 135deg, with a soft white diagonal streak at 112deg on top. For tags, rating buttons, review cards and pictures. Never on panels or rows.
+- **Category shapes:** a circle with a wavy edge, one for each category. Never a plain square or circle. On the dashboard ring and list, every category uses the same wavy shape with 7 points. Use `categoryShape` and `CATEGORY_SHAPES` in `helpers.js`.
+- **Sheen:** a two-color gradient at 135deg, with a soft white diagonal streak at 112deg on top. For the banner, rating buttons, review cards, pictures and the top of Purchase details, where it uses `streak-tint`. Never on white cards or rows. Small icons, checks and crosses use the quieter `streak-soft`.
 
 ## Motion
 
+Every animation, with its length, delay, curve and reduced motion rule, is in `design-reference/animations.md`.
+
 1. Motion follows an action: a swipe, a rating, or opening a screen.
-2. Anything that moves by itself for more than 5 seconds needs a 44px pause and play button (WCAG 2.2, 2.2.2). That covers the three intro screens and importing. The choice carries across the intro screens.
+2. Anything that moves by itself for more than 5 seconds needs a 44px pause and play button (WCAG 2.2, 2.2.2). That covers the three intro screens and importing. The endings (11, 38, 42 and 41) have Skip instead. The choice carries across the intro screens.
 3. Animate only transform and opacity, with no exceptions for masks, filters or blurs. The circle that opens setup, and opens and closes the finish, uses `clip-path`, once each.
 4. Default curve: `ease-settle`. The other curves and lengths are in the tokens.
 5. A new card's shape pops in: scale 0.4 to 1.1 to 1, rotate -40 to 6 to 0 degrees, over `time-enter`. It then swells to 1.05 and back twice, and stops.
 6. While dragging, the shape follows the finger. Use `shapeTransform` in `helpers.js`.
 7. On release, `ratingFromDrag` in `helpers.js` decides the rating. A short drag springs back.
-8. The last rating can be undone.
+8. The last rating can be undone with Back.
 
 ## Data
 

@@ -6,20 +6,20 @@
   /* Color: text and surfaces */
   --ink: #121413;               /* text, primary button, outlines */
   --ink-muted: #586059;         /* supporting text */
-  --canvas: #F4F6F3;            /* screen background */
+  --canvas: #FFFFFF;            /* screen background. White on every screen */
   --surface: #FFFFFF;           /* panels, rows, sheets, dashboard page */
   --fill: #E8ECE6;              /* icon buttons, chips, tags */
   --line: #DFE4DD;              /* dividers */
-  --line-tile: #D3DAD1;         /* outline of an unpicked tile */
+  --line-tile: #868F87;         /* 1.5px outline of an unpicked tile */
   --line-strong: #6B746E;       /* secondary button outline */
   --track: #C3CBC2;             /* unfilled steps and switches */
 
   /* Color: ratings. Never red, and always with a label or icon */
-  --worth-it: #D7F25C;          /* worth it button and badge */
-  --worth-it-data: #6E9A00;     /* worth it in small charts and progress steps */
-  --not-worth-it: #D5CCFF;      /* not worth it button and badge */
-  --not-worth-it-data: #8F7BE8; /* not worth it in the gauge */
-  --needs-you: #FFE7B8;         /* "needs a category" tag */
+  --worth-it: #D7F25C;          /* small lime details, such as the tick on the intro card */
+  --worth-it-data: #6E9A00;     /* not used now */
+  --not-worth-it: #D5CCFF;      /* not used now: use sheen-not-worth-it-soft */
+  --not-worth-it-data: #8F7BE8; /* not used now */
+  --needs-you: #FFE7B8;         /* not used now */
 
   /* Color: categories. Text on them is ink, except where marked */
   --category-dining: #267EE0;   /* also the system blue */
@@ -29,7 +29,7 @@
   --category-coffee: #EE7FAC;
   --category-subscriptions: #008A17; /* white text */
   --category-fast-food: #E2483D;
-  --category-clothes: #7A3E9D;      /* white text */
+  --category-clothes: #985ABE;      /* white text */
   --category-electronics: #16B5D8;
   --category-books: #2F8F83;
   --category-games: #57C785;
@@ -37,11 +37,11 @@
   --category-gas-and-parking: #9C5468; /* white text */
   --category-personal-care: #F59B86;
   --category-home-goods: #A0633A;   /* white text */
-  --category-pets: #4A5BA8;         /* white text */
+  --category-pets: #5D70BE;         /* white text */
   --category-gifts: #C2347E;        /* white text */
   --category-health: #C06BD6;
   --category-travel: #4E9CB8;
-  --category-housing: #7C64E8;
+  --category-housing: #826BE9;
   --category-groceries: #8DB32A;
   --category-utilities: #E6D02A;
   --category-transit: #D9606A;
@@ -49,76 +49,102 @@
   --category-none: #B1B8B2;      /* needs a category */
 
   /* Color: pictures */
-  --brand-violet: #7C64E8;      /* welcome and nice job pictures */
+  --brand-violet: #7C64E8;      /* outline of a chosen icon, and the purple outlines in graphs */
   --brand-sky: #5FB0FF;         /* cards in the intro pictures */
-  --import-top: #FFFFFF;        /* importing background, top to bottom */
+  --import-top: #FFFFFF;        /* not used now: the five import values */
   --import-bottom: #D6EAFF;
-  --picture-torn-card: #FFE27A;        /* torn card in the problem pictures */
-  --import-middle: #F3F9FF;            /* importing background, middle stop */
-  --import-control: #E3EEF9;           /* pause and play button on importing */
-  --import-step-active: #CFC2FF;       /* icon background of the active import step */
-  --picture-yellow-card: #FFC93D;      /* yellow card base in the last week picture */
+  --picture-torn-card: #FFE27A;        /* not used now. The torn card on 21 is orange */
+  --import-middle: #F3F9FF;            /* not used now */
+  --import-control: #E3EEF9;           /* not used now */
+  --import-step-active: #CFC2FF;       /* not used now */
+  --picture-yellow-card: #FFC93D;      /* not used now */
+
+  /* Color: added December 27. Light purple, cards and graphs */
+  --light-purple: linear-gradient(180deg, #FFFFFF 0%, #F1ECFF 45%, #CFC3FF 100%); /* the big moments: 01, 02, 04, 08, 09, 11, 20, 21, 22, 25, 38, 42, 41 */
+  --values-purple: linear-gradient(180deg, #F5F1FF, #DDD3FF); /* the values section on the dashboard */
+  --line-card: #E1E6DF;             /* thin edge of every white card */
+  --worth-it-fill: linear-gradient(180deg, #D9F553, #86E6C0);     /* worth it bars and ring pieces */
+  --worth-it-edge: #00AB3A;         /* outline of a worth it bar or ring piece */
+  --not-worth-it-fill: linear-gradient(180deg, #D9CEFF, #B3A1FF); /* not worth it bars and ring pieces */
+  --not-worth-it-edge: #7C64E8;     /* outline of a not worth it bar or ring piece */
+  --left-out-dot: #868F87;          /* gray icons */
+  --graph-blue: #267EE0;            /* every piece in the Categories view of the ring */
+  --empty-ring: #F4F6F3;            /* the ring before any ratings */
+  --empty-ring-edge: #C9CFC8;
 
   /* Sheen: the glossy finish */
   --sheen-lime: #D9F553;
   --sheen-mint: #86E6C0;
-  --sheen-worth-it: linear-gradient(135deg, #D9F553, #86E6C0);  /* tags, total card, gauge */
+  --sheen-worth-it: linear-gradient(135deg, #D9F553, #86E6C0);  /* the banner, Worth it button and its small icon */
   --sheen-sky: linear-gradient(135deg, #A5D3FF, #CFC2FF);
   --sheen-pink: linear-gradient(135deg, #D9CEFF, #FFBFD9);
-  --sheen-not-worth-it: linear-gradient(135deg, #B7A6FF, #8F7BE8); /* gauge */
-  --streak: linear-gradient(112deg, rgb(255 255 255 / 0%) 22%, rgb(255 255 255 / 26%) 40%, rgb(255 255 255 / 5%) 52%, rgb(255 255 255 / 0%) 53%); /* laid over review cards and pictures */
+  --sheen-not-worth-it: linear-gradient(135deg, #B7A6FF, #8F7BE8); /* not used now */
+  --streak: linear-gradient(112deg, rgb(255 255 255 / 0%) 22%, rgb(255 255 255 / 26%) 40%, rgb(255 255 255 / 5%) 52%, rgb(255 255 255 / 0%) 53%); /* review cards and pictures */
 
   --streak-small: linear-gradient(112deg, rgb(255 255 255 / 0%) 26%, rgb(255 255 255 / 42%) 42%, rgb(255 255 255 / 0%) 56%); /* small cards in the intro ring */
-  --streak-tag: linear-gradient(112deg, rgb(255 255 255 / 0%) 26%, rgb(255 255 255 / 62%) 42%, rgb(255 255 255 / 14%) 53%, rgb(255 255 255 / 0%) 54%); /* tags and the total card */
+  --streak-tag: linear-gradient(112deg, rgb(255 255 255 / 0%) 26%, rgb(255 255 255 / 62%) 42%, rgb(255 255 255 / 14%) 53%, rgb(255 255 255 / 0%) 54%); /* the Worth it button */
+
+  --sheen-not-worth-it-soft: linear-gradient(135deg, #D9CEFF, #B3A1FF); /* the Not worth it button and its small icon */
+  --streak-soft: linear-gradient(112deg, rgb(255 255 255 / 0%) 28%, rgb(255 255 255 / 34%) 50%, rgb(255 255 255 / 0%) 66%); /* icons, checks and crosses */
+  --streak-tint: linear-gradient(112deg, rgb(255 255 255 / 0%) 22%, rgb(255 255 255 / 80%) 40%, rgb(255 255 255 / 18%) 52%, rgb(255 255 255 / 0%) 53%); /* over a pale category tint, the top of Purchase details */
+  --streak-banner: linear-gradient(118deg, rgb(255 255 255 / 0%) 28%, rgb(255 255 255 / 30%) 54%, rgb(255 255 255 / 0%) 64%); /* the Keep rating banner */
 
   /* Type: size / line height. Weight and letter spacing follow */
   --font: "Bricolage Grotesque", "Avenir Next", sans-serif;
   --number-badge: 700 132px/0.86 var(--font);  --number-badge-spacing: -0.06em;  /* count on a badge */
-  --number-hero: 700 76px/0.95 var(--font);       --number-hero-spacing: -0.05em;   /* worth-it rate */
+  --number-hero: 700 72px/1 var(--font);       --number-hero-spacing: -0.045em;  /* worth-it rate in the ring */
   --number-card: 700 68px/1 var(--font);       --number-card-spacing: -0.045em;  /* amount on a review card */
-  --number-total: 700 64px/1 var(--font);      --number-total-spacing: -0.045em; /* total on the dashboard */
-  --number-chart: 700 46px/1.1 var(--font);    --number-chart-spacing: -0.04em;  /* total in the spending ring */
+  --number-total: 700 64px/1 var(--font);      --number-total-spacing: -0.045em; /* amount on purchase details */
+  --number-chart: 700 44px/1 var(--font);      --number-chart-spacing: -0.045em; /* total in the ring, Categories view */
+  --number-small: 700 28px/1 var(--font);      --number-small-spacing: -0.035em; /* the two money cards */
+  --heading-finish: 700 46px/1.05 var(--font); --heading-finish-spacing: -0.03em; /* "Nice job!" */
   --heading-1: 600 32px/1.08 var(--font);      --heading-1-spacing: -0.02em;     /* screen heading, the same size on every screen */
+  --heading-section: 600 28px/1.1 var(--font); --heading-section-spacing: -0.02em; /* "Your values" */
   --title-card: 600 27px/1.1 var(--font);      /* store name on a review card */
-  --heading-2: 600 24px/1.1 var(--font);       --heading-2-spacing: -0.01em;     /* sheet heading */
+  --heading-2: 600 24px/1.1 var(--font);       --heading-2-spacing: -0.01em;     /* heading of a part of a screen */
+  --title-banner: 600 20px/1.1 var(--font);    --title-banner-spacing: -0.01em;  /* banner title, words on a badge */
   --heading-3: 600 17px/1.35 var(--font);      /* heading in a panel or list */
   --button-text: 600 17px/1.35 var(--font);    /* primary button. Secondary is 16px */
   --body: 400 16px/1.35 var(--font);           /* reading text */
-  --label: 600 15px/1.35 var(--font);          /* tags, chips, legends */
-  --support: 400 15px/1.35 var(--font);        /* second line under a label */
+  --label: 600 15px/1.35 var(--font);          /* chips, counts, small buttons */
+  --support: 400 15px/1.35 var(--font);        /* second line in a card */
   --caption: 400 14px/1.35 var(--font);        /* dates, status, counts */
-  --tab-label: 600 13px/1.35 var(--font);      /* tab bar */
+  --tab-label: 600 13px/1.35 var(--font);      /* not used now */
 
   /* Spacing */
   --space-4: 4px;    /* label to detail */
   --space-8: 8px;    /* icon to text, chips */
   --space-12: 12px;  /* buttons side by side */
-  --space-16: 16px;  /* tag to heading, inside panels, above a tertiary button */
+  --space-16: 16px;  /* above a tertiary button, inside cards */
   --space-20: 20px;  /* screen margins */
-  --space-24: 24px;  /* below a picture, and under the last button when the tab bar shows */
-  --space-28: 28px;  /* sections on the review screen */
-  --space-40: 40px;  /* under the last button on every other screen */
+  --space-24: 24px;  /* below a picture */
+  --space-28: 28px;  /* between the parts of the dashboard */
+  --space-40: 40px;  /* under the last button, on every screen */
 
   /* Corners */
-  --radius-14: 14px;    /* icon tiles */
-  --radius-22: 22px;    /* panels, rating buttons, sheets */
-  --radius-26: 26px;    /* total card */
+  --radius-14: 14px;    /* not used now */
+  --radius-22: 22px;    /* choice tiles, detail rows */
+  --radius-24: 24px;    /* white cards, the banner, rating buttons */
+  --radius-26: 26px;    /* fresh login card */
   --radius-32: 32px;    /* review card */
-  --radius-36: 36px;    /* bottom corners of a picture */
+  --radius-36: 36px;    /* pictures, sheets, the values section */
   --radius-full: 999px; /* buttons, tags, chips */
 
   /* Picture heights on a 390 x 844 screen */
-  --picture-full: 844px;     /* importing, last week */
-  --picture-poster: 616px;   /* welcome, intro, look back, transform */
-  --picture-xl: 560px;       /* nice job */
+  --picture-full: 844px;     /* categorizing, last week, nice job */
+  --picture-poster: 616px;   /* not used now */
+  --picture-xl: 560px;       /* welcome, intro, transform */
   --picture-standard: 460px; /* every problem screen */
 
   /* Depth */
   --raise-card: 0 18px 30px -20px rgb(18 20 19 / 55%);
-  --raise-counter: 0 14px 26px -16px rgb(70 140 90 / 75%);  /* total card */
-  --gloss-edge: inset 0 1.5px 0 rgb(255 255 255 / 85%), inset 0 -10px 18px -12px rgb(255 255 255 / 70%); /* add to raise-counter on lime sheen */
+  --raise-counter: 0 14px 26px -16px rgb(70 140 90 / 75%);  /* not used now */
+  --gloss-edge: inset 0 1.5px 0 rgb(255 255 255 / 85%), inset 0 -10px 18px -12px rgb(255 255 255 / 70%); /* not used now */
   --raise-small: 0 10px 18px -8px rgb(18 20 19 / 50%);    /* small cards in the intro ring */
-  --raise-picked: 0 14px 20px -10px rgb(37 125 224 / 70%);  /* not used now: was for picked spending cards */
+  --raise-picked: 0 14px 20px -10px rgb(37 125 224 / 70%);  /* not used now */
+
+  --raise-panel: 0 0 0 1px #E1E6DF, 0 10px 20px -12px rgb(18 20 19 / 24%); /* every white card, with radius-24 */
+  --raise-piece: 0 0 0 1px #E1E6DF, 0 5px 10px -6px rgb(18 20 19 / 24%);   /* small white pieces, such as the values */
 
   /* Motion: curves and lengths. The keyframes are in motion.css */
   --ease-settle: cubic-bezier(0.3, 0.8, 0.3, 1);  /* default for shapes, bars and entrances */
@@ -140,6 +166,11 @@
   --time-carry: 1.6s;     /* ring speeds up between intro screens */
   --time-welcome: 2.7s;   /* spiral opens */
   --time-finish: 3.2s;    /* nice job plays, then closes into the dashboard */
+  --time-finish-short: 2.2s; /* older name for time-finish-count. Not used now */
+  --time-finish-count: 2.2s; /* later reviews: the total they went through, screen 38 */
+  --time-finish-worth: 2.4s; /* then how many were worth it, screen 42 */
+  --time-finish-stats: 3.8s; /* then the dollars well spent, screen 41 */
+  --time-finish-leave: 1.1s; /* then the badge glides into the ring on the dashboard */
 }
 
 /* Base styles the screens rely on */

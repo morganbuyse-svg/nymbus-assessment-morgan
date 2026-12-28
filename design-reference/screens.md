@@ -8,15 +8,20 @@ The app has five parts, and each part has its own spec.
 |---|---|
 | Welcome and introduction | 01, 02, 04 |
 | Onboarding | 05, 06 |
-| Plaid connection | 07, 19, 20, 21, 22, 25, 26 |
-| Reviews, first and later ones | 08, 09, 10, 11, 24 |
-| Dashboard | 12, 29, 30, 31, Settings sheet |
+| Plaid connection | 07, 19, 20, 21, 22, 25, 26, 34 |
+| Reviews, first | 08, 09, 10, 11, 24, 39 |
+| Reviews, later ones | 35, 36, 37, 38, 42, 41 |
+| Dashboard | 12, 29, 31, 40, Settings sheet |
+
+The key requirements and edge cases for each part are in `requirements-and-edge-cases.md`. Every animation, with its length and curve, is in `animations.md`.
 
 The usual path is 01, 02, 04, 05, 06, 07, Plaid's window, 08, 09, 10, 11, 12.
 
 **The first version is small on purpose.** After setup and the first review, the app is the dashboard, plus a details page for each rated purchase. There is no Spending page and there are no bottom tabs.
 
-**Retired:** 03, 13 to 18, 23, 27, 28, 32 and 33. Their files are gone. Don't build them, and don't use their numbers again. 05 and 06 traded places on December 26, so `05-choose-values`, `05-what-feels-rewarding` and `06-choose-categories` are old file names. So is `09-last-week`.
+**Colors, December 27:** every page is white. The big moments (01, 02, 04, 08, 09, 11, 38, 42 and 41) use `light-purple`, with white badges and `ink` text. There are no full violet screens and no lime badges.
+
+**Retired:** 03, 13 to 18, 23, 27, 28, 30, 32 and 33. If their files are still there, ignore them. Don't build them, and don't use their numbers again. 05 and 06 traded places on December 26, so `05-choose-values`, `05-what-feels-rewarding` and `06-choose-categories` are old file names. So is `09-last-week`.
 
 ---
 
@@ -35,7 +40,7 @@ These rules cover 01, 02 and 04.
 - **For:** saying what the app believes.
 - **Words:** "There's so much in the world. What matters is what's worth it to you."
 - **Button:** "Get started" goes to 02.
-- **Picture:** violet. Purchase cards spiral out from the center once over `time-welcome`, then keep turning.
+- **Picture:** `light-purple`. Purchase cards spiral out from the center once over `time-welcome`, then keep turning.
 
 ### 02 Intro
 
@@ -43,8 +48,8 @@ These rules cover 01, 02 and 04.
 - **Words:** "Sort last week's purchases by what was worth it to you."
 - **Button:** "Show me how" goes to 04. Back goes to 01.
 - **Picture, in order:**
-  1. The violet of 01 fades to pink. The ring speeds up a little (`ring-speed-up-intro`), and fades to 42% so it sits behind.
-  2. One large orange card lands in the middle (`card-land`), then turns slowly the other way.
+  1. The `light-purple` of 01 stays. The ring speeds up a little (`ring-speed-up-intro`), and fades to 42% so it sits behind.
+  2. One large blue card lands in the middle (`card-land`), then turns slowly the other way.
   3. A lime check pops onto its corner (`shape-pop-in`).
 
 ### 04 Transform
@@ -53,12 +58,12 @@ These rules cover 01, 02 and 04.
 - **Words:** "Knowing what you value can change how you spend and live."
 - **Button:** "Let's go" goes to 05. Back goes to 02.
 - **Picture, in order:**
-  1. The pink of 02 fades to green while the ring keeps turning (`ring-speed-up-transform`). The orange card fades out with the pink. Only the ring's own cards move into the badge.
+  1. The `light-purple` stays while the ring keeps turning (`ring-speed-up-transform`). The blue card fades out. Only the ring's own cards move into the badge.
   2. The ring cards fly into the center, one after another (`time-gather`).
-  3. A lime badge with a solid ink heart lands there. The heart is always `ink` on a lime badge.
+  3. A white badge with a solid `ink` heart lands there.
   4. Eight cards fan out behind the badge. They are all 78 x 120px and exactly 45 degrees apart, so the shape is symmetrical. This bloom turns slowly, once every 48 seconds.
   5. A light runs once around the badge.
-- **On tap:** the badge winds back, then grows until it fills the screen (`time-launch`). 05 opens from the center in a circle and its tiles rise in turn. Skip and reduced motion go straight to 05.
+- **On tap:** the badge winds back, then grows until it fills the screen in white (`time-launch`). 05 opens from the center in a circle and its tiles rise in turn. Skip and reduced motion go straight to 05.
 
 ---
 
@@ -112,8 +117,8 @@ Plaid has 104 detailed categories. The rest keep the type they have today, and I
 ### 07 Connect
 
 - **For:** bringing in purchases safely.
-- **Words:** "Connect with Plaid". Then "Bring in your purchases. Your bank login goes to Plaid, never to us."
-- **Three points on the picture:** "Read-only", "Masked accounts", "Yours to delete". They are real text, read as a list.
+- **Words:** "Connect with Plaid". Then "See what you bought and decide what was worth it. Plaid links your bank securely, and we never see your login."
+- **Three points on the picture:** "Read-only", "Masked accounts", "Disconnect anytime". They are real text, read as a list. "Disconnect anytime" is true because of 19, which ends the bank connection, so 19 has to work before this text ships.
 - **Buttons:** "Choose my bank" opens Plaid's window. If that works, go to 08. If not, go to 20 or 21. "Try sample data" (tertiary) loads the sample purchases and goes to 08.
 - **Picture:** mostly white. Four purchase cards stream out of a blue bank once, growing as they go.
 
@@ -127,8 +132,8 @@ Plaid has 104 detailed categories. The rest keep the type they have today, and I
 - **Words:** "Categorizing your spending", centered. Nothing else is written on the screen.
 - **Progress:** no bars and no text. The animation shows the wait. A hidden `progressbar` still speaks each step to screen readers: "Connecting your bank", "Getting your purchases", then "Sorting them into types".
 - **Buttons:** pause only. As soon as the purchases are ready, show 09 in place, with no change of screen. Show 08 for at least 2.5 seconds, so it never flashes. If the bank is slow, go to 22. If nothing came in, go to 25.
-- **Picture:** `picture-full` in violet, with the same lime badge as 04 and 11. The words sit on top of it in white, near the bottom, and the violet gets a little darker behind them.
-  1. The badge spins in (`badge-spin-in`) with an open `ink` lock on it. It is the same size and in the same place as the count badge on 09 (224px, scaled 1.22).
+- **Picture:** `picture-full` in `light-purple`, with the same white badge as 04 and 11. The words sit on top of it in `ink`, near the bottom.
+  1. The badge spins in (`badge-spin-in`) with an open `ink` lock on it. The keyhole is white, with no lime. It is the same size and in the same place as the count badge on 09 (224px, scaled 1.22).
   2. White purchase cards drop into the lock, one every 0.9 seconds (`sort-card-in`). The lock swells a little as each one lands (`sort-lock-swell`).
   3. Category shapes pop out from behind the badge, one every 0.4 seconds (`sort-shape-out`), then circle it slowly and stay upright, once every 44 seconds (`sort-orbit`).
   4. Cards keep dropping until the purchases are ready.
@@ -139,9 +144,9 @@ Plaid has 104 detailed categories. The rest keep the type they have today, and I
 - **Frames in order:** `motion/08-to-09-lock.png`
 - **For:** giving people one fact, then getting them to their own purchases. This is the end of 08, not a separate screen.
 - **What happens, in order:** the cards stop. The lock clicks shut and shrinks away (`sort-lock-done`). The badge stays the same size. The number lands on it (`count-land`, after 0.85 seconds) with three small sparkles. Then the words and button rise.
-- **Words on the badge:** "6 purchases last week". This is the screen's heading. Don't say that people chose them, because they haven't said so yet. **Below, centered:** "Which ones were worth it to you?" Then "We'll start by sorting five and see where your money feels well spent.", which explains the "1 of 5" on 10. The number is live, and the line is left out when there is only one.
+- **Words on the badge:** "6 purchases last week", in `ink` on white. This is the screen's heading. Don't say that people chose them, because they haven't said so yet. **Below, centered:** "Ready for your first review?" Then "See five purchases, one at a time, and decide if you'd buy them again.", which explains the "1 of 5" on 10. The number is live. For one purchase: "See one purchase, and decide if you'd buy it again." With nothing to review: "Nothing to review yet", then "New purchases will show up on your dashboard."
 - **Number:** every purchase from the last 7 days, except refunds.
-- **Button:** "Start sorting" goes to 10. If there is nothing to review, it says "See my dashboard" and goes to 12.
+- **Button:** "Start my review" goes to 10. If there is nothing to review, it says "See my dashboard" and goes to 12.
 - **Reduced motion:** the finished picture shows straight away.
 
 ---
@@ -151,12 +156,13 @@ Plaid has 104 detailed categories. The rest keep the type they have today, and I
 ### 10 First review
 
 - **For:** judging one purchase at a time.
-- **Tag:** "1 of 5", with five progress steps below the heading.
-- **Words:** "Would you buy it again?"
+- **Menu row:** Back, five progress steps, then "1 of 5", like setup. Finished steps are full, and the current one is half full. There is no tag.
+- **Back** takes back the last rating and shows that purchase again. On the first card it goes to 09. There is no Undo button.
+- **Words:** "Would you buy it again?" Then "Swipe the card, or use the buttons".
 - **What's in it:** the five most recent discretionary purchases, newest first, kept varied: one per store, at most two from one category, and subscriptions only when nothing else is left. If that gives fewer than five, relax the rules in reverse order. No pending purchases, refunds or uncategorized ones. With fewer than five purchases, use however many there are. Later reviews follow the same rules.
-- **Teaching the swipe:** there's no practice screen. On the first card of the first review, the real card sways right with the "Worth it" label showing, then left with "Not worth it" (`practice-card-sway`, once, 4.2 seconds, after half a second). The matching button grows 5%. It stops as soon as the person touches the card, a button or a key, and it never plays again. With reduced motion, the card stays still and one line says "Swipe the card, or use the buttons".
-- **Rating buttons:** two tiles side by side, 92px tall, `radius-26`. "Not worth it" is lavender with a cross, and "Worth it" is `sheen-worth-it` with a check. Each has a category-style shape in its top right corner that runs off the edge. As the card is dragged toward a tile, the tile grows up to 6%, and its shape turns up to 24 degrees and grows up to 14%.
-- **"Leave out":** a small pill centered below the tiles, 44px tall. "Undo" sits to its left after the first rating.
+- **Teaching the swipe:** there's no practice screen. On the first card of the first review, the real card sways right with the "Worth it" label showing, then left with "Not worth it" (`practice-card-sway`, once, 4.2 seconds, after half a second). The matching button grows 5%. It stops as soon as the person touches the card, a button or a key, and it never plays again. With reduced motion, the card stays still.
+- **Rating buttons:** two tiles side by side, 92px tall, `radius-24`. "Not worth it" is `sheen-not-worth-it-soft` with a cross, and "Worth it" is `sheen-worth-it` with a check. Each has a category-style shape in its top right corner that runs off the edge. As the card is dragged toward a tile, the tile grows up to 6%, and its shape turns up to 24 degrees and grows up to 14%.
+- **"Leave out":** a small pill centered below the tiles, 44px tall.
 - **Rating:**
 
 | Rating | Swipe | Key | Button |
@@ -168,24 +174,25 @@ Plaid has 104 detailed categories. The rest keep the type they have today, and I
 - **Category tag:** a label, not a button. There is no Skip.
 - **After the last card:** go to 11.
 - **Motion:** a rated card leaves toward its choice (`time-exit`, `ease-exit`). Leave out is screen 24.
-- **Spacing:** 24px between the header, steps and card, and 40px under "Leave out". The next card peeks out behind, at least 28px clear of the buttons.
-- **Later reviews** are the same, with a Back button in the menu row that returns to 12. Ratings already given are kept.
+- **Spacing:** 16px between the words and the card, and 40px under "Leave out". The card fills the space that is left. The next card peeks out under it by about 8px.
+- **Swiping right:** see picture 39.
+- **Later reviews** are 35 to 38, 42 and 41.
 
 ### 11 Nice job
 
 - **Frames in order:** `motion/11-to-12-finish.png`
-- **For:** a reward, shown once, after the first review only. It plays by itself.
-- **Words:** "Nice job!" above a badge that says "3 of 5 worth it to you". There is no other text and no main button.
+- **For:** a reward. It plays by itself after the first review, and again in later reviews when nothing is left to rate.
+- **Words:** "Nice job!" above a badge that says "3 of 5 were worth it" ("1 of 5 was worth it" for one). Later, the numbers are for that session, such as "11 of 17 were worth it". There is no other text and no main button.
 - **Button:** only "Skip", top right, which goes to 12 straight away.
-- **Timing:** it eases in. When the last card has left, the violet opens as a circle from the middle in 0.7 seconds (`finish-open`), the badge spins in, and the confetti bursts at 0.55 seconds. Then after `time-finish` the violet closes in a circle into the gauge on 12 (`finish-close`).
+- **Timing:** it eases in. When the last card has left, `light-purple` opens as a circle from the middle in 0.7 seconds (`finish-open`), the badge spins in, and the confetti bursts at 0.55 seconds. Then after `time-finish` it closes in a circle into the middle of the ring on 12 (`finish-close`). That is about 34% down the screen.
 - **State:** if nothing was worth it, the badge counts purchases reviewed instead, such as "5 purchases reviewed".
-- **Changing your mind:** any rating can be changed later, from the table on 12.
+- **Changing your mind:** any rating can be changed later, from 31.
 - **Reduced motion:** skip this screen. Go to 12, and say "Nice job. 5 purchases reviewed. This is your dashboard."
-- **Picture:** `picture-full` in violet, with a lime badge. The shapes of the worth-it categories sit around it, and confetti bursts once.
+- **Picture:** `picture-full` in `light-purple`, with a white badge. The shapes of the worth-it categories sit around it, and confetti bursts once.
 
 ### 24 Leave out, with the shredder
 
-- **Frames in order:** `motion/24-leave-out.png`. They still show a small arrow on the category tags. Leave it off.
+- **Frames in order:** `motion/24-leave-out.png`
 - **For:** making "this one doesn't count" quick and satisfying. This is screen 10 while a card is dragged down.
 - **What happens:**
   1. Over the first 70px of the drag, the card turns grey and cuts open near its bottom edge. A "Leave out" label shows on the card.
@@ -196,49 +203,119 @@ Plaid has 104 detailed categories. The rest keep the type they have today, and I
 
 ---
 
+## Later reviews
+
+People open these from "Keep rating" on 12. There is no limit: they can go through every purchase that is ready to rate, and stop when they like.
+
+### 35 Keep rating
+
+- **For:** rating more purchases, at any pace. It is screen 10 with these differences, so build it from the same parts.
+- **Menu row:** Back, one continuous progress bar, then a "Done" pill, 44px tall. There are no steps and no graph.
+- **Progress bar:** 8px tall, `radius-full`, `ink` on `track`. The width is (reviewed + half a purchase) divided by everything that was ready when the session started. It grows over 0.35 seconds. It's a `progressbar`, spoken as "2 of 17 reviewed".
+- **Words:** "Would you buy it again?" Then where they are: "December · 1 of 17".
+- **What's in it:** every purchase that isn't rated, in the types people picked, newest first. No pending purchases, refunds or uncategorized ones. A purchase that was left out doesn't come back.
+- **Back** takes back the last rating. On the first card it goes to 12.
+- **"Done"** goes to 38. If nothing was rated yet, it goes to 12.
+- **After the last purchase:** go to 38, then 42, then 41, then 12.
+- **There is no swipe hint** and no sway. People have done this before.
+- **Reduced motion:** the bar jumps to its new width.
+
+### 36 Keep rating, swiping right
+
+- 35 while a card is dragged. It works exactly like 10.
+
+### 37 Further back
+
+- **When:** everything from this month is reviewed. The next purchase is from the month before, and only the month in the line changes: "November · 7 of 17". There is no break or extra screen.
+
+### 38 Session done
+
+- **Frames in order:** `motion/38-to-12-later-finish.png`
+- **When:** someone taps "Done", or rates the last purchase. 38, 42, 41 and 12 play as one sequence, and nobody has to tap.
+- **Look:** built from the same parts as 11.
+- **Words:** only the badge, which says how many they went through: "10 purchases reviewed". There is no "Nice job!" heading here. Left-out purchases count.
+- **Timing:** it opens like 11 and stays for `time-finish-count`. The five category shapes circle the badge the whole time, like on 08: evenly spaced, 160px from its middle, one turn in 16 seconds (`ring-turn`), and each icon stays upright (`counter-turn`). Then the total shrinks away, and it becomes 42.
+- **Button:** only "Skip", top right. It goes straight to the move into the dashboard described in 41, from any of the three.
+- **Reduced motion:** skip 38, 42 and 41. Go to 12, and say "10 purchases reviewed. 6 were worth it. $278.39 was well spent. This is your dashboard."
+
+### 42 Session worth it
+
+- **When:** right after 38. If nothing in this session was worth it, skip 42 and 41, and go from 38 to 12.
+- **Words:** "Nice job!", and the badge says "6 were worth it" ("1 was worth it" for one). The total from 38 is gone. Left-out purchases don't count.
+- **Coming in:** the badge and confetti stay where they are, and the shapes keep circling without a jump. The total and its words shrink away over 0.2 seconds (`finish-count-out`). Then the new number lands in the middle (`finish-count-in`), its words rise in, and the heading rises in. The number is the same size as on 38.
+- **Timing:** it stays for `time-finish-worth`. Then it becomes 41.
+
+### 41 Session stats
+
+- **When:** right after 42. It is the last step of the ending.
+- **Words:** "Nice job!" stays where it is, and the badge says "$278.39", then "was well spent" below. The amount adds up every purchase rated worth it in this session, always with cents. Left-out purchases don't count.
+- **Coming in:** the same swap as on 42. Only the badge's words change.
+- **Size:** the amount is 60px. It drops to 52px and then 46px for longer amounts, so it always fits inside the badge.
+- **Timing:** it stays for `time-finish-stats`, long enough to read.
+- **Into the dashboard:** 12 is already there, underneath. Over `time-finish-leave`, the shapes and confetti fade, the badge glides up to the middle of the ring (`finish-badge-out`), and it dissolves as the dashboard shows through. Measure the ring's middle and set `--by` to the distance, because a card above the ring, such as 34, moves it. The rate and the ring are already updated, and the banner lower down shows how many are left. After the last purchase there is no banner.
+- **Only here:** the first review still ends the way 11 describes.
+
+---
+
 ## Dashboard
 
-These rules cover 12, 29 and 30. Screen 31 opens from 12. There is one layout, whatever the number of ratings. It shows the rate from the first rating on.
+These rules cover 12, 29 and 40. Screen 31 opens from 12. The rate shows from the first rating on.
 
 ### 12 Dashboard
 
-- **For:** inviting the next rating, then showing what was worth it.
-- **Three parts, top to bottom, and nothing else:**
-  1. **The next cards, with "Review 5 more":** the main action, so it comes first. The front card is the real next purchase, drawn like a review card: category color, a large category shape top right, then the store, amount and date bottom left. It is 320px tall and as wide as the page allows, with `radius-32`. Two more cards peek out above it by 13px each. All three tuck behind the primary button. Tapping the cards or the button starts another review. For screen readers and the keyboard, the button does it alone and the cards are decoration
-  2. **Gauge:** "90% worth-it rate", with a legend, "Worth it" and "Not worth it"
-  3. **"Your rated purchases":** a table of the discretionary purchases people rated, newest first
-- **Gauge:**
-  - Each piece is one rated purchase, sized by amount, and never smaller than 4% so it can be seen. Worth it comes first, largest first. Draw it with `gaugePiece`.
-  - Pieces are 36px thick with 10px corners. Worth it is `sheen-worth-it`, not worth it is `sheen-not-worth-it`. A white knob marks the rate.
-  - It is a picture with a spoken label, such as "90% worth-it rate". It can't be dragged or tapped.
-- **Table row:** at least 68px tall, on `canvas` with `radius-22` corners and thin lines between rows. It has the category's icon tile, the store, the date and category ("Dec 19 · Dining out"), the amount, the rating icon and an arrow. Long store names end in "…".
-- **Rating icon:** a 24px circle, for looks only. A check on `sheen-worth-it`, or a cross on lavender.
-- **Tapping a row:** the whole row is one button and opens 31. The 18px arrow at the end says so. The spoken label is "Rideline, $38.75, Dec 19, Rides, not worth it. See details".
-- **After a change on 31:** the rate, the gauge and the icon are already updated when people come back, and the page is where they left it.
-- **Not in the table:** purchases nobody rated yet, and ones that were left out.
-- **Motion:** the knob sweeps to the rate (`time-gauge`), and the cards rise 14px and fade in.
-- **Background:** plain `surface`, and the page scrolls, with 40px under the table.
+- **For:** showing what was worth it, then inviting the next rating.
+- **Background:** white, and the page scrolls. The pictures of 12, 29 and 40 show the whole page. Nothing on it has a full-width color block except the values section.
+- **Six parts, top to bottom:**
+  1. **Switch:** "Worth it or not" and "Categories", in a white pill with `raise-panel`. The chosen side is `ink` with white text. It's a radio group, "Color the graph by".
+  2. **Ring:** see below.
+  3. **Two cards:** "$408.20 Worth it" and "$138.50 Not worth it", each with a small check or cross. They are totals, not buttons.
+  4. **"Keep rating" banner:** `sheen-worth-it` with `streak-banner`, `radius-24`, 72px tall. An icon of stacked cards, "Keep rating", "17 purchases are ready", and a 44px `ink` circle with a white arrow. The whole banner is one button and opens 35. When nothing is left to rate, it isn't there.
+  5. **"All transactions":** a white card, 132px tall, with "19 in December" and the bank picture from 07. The three little cards above the bank hover up and down by about 5px, slowly and out of step, when the dashboard opens. They stop after 5 seconds (`card-hover`, played twice). It doesn't open anything in this version. See "Out of scope for now" at the end of this file.
+  6. **"Your recent ratings":** the four newest ratings, in one white card
+- **"Your values":** the last section, full width on `values-purple`. "What feels the most rewarding", then their answers from 06 as white tags with an icon, then "Update my values" (secondary), which opens 06 with "Done".
+- **Cards:** white, `radius-24`, `raise-panel`. The space between them is 12 to 16px.
+
+**The ring**
+
+- One piece for each category with a rating, biggest first, clockwise from the top. `ringPieces` in `helpers.js` works out the pieces.
+- The size is the money rated in that category. A piece is never shorter than 8%, so very small ones look bigger than they are. The label always says the real numbers.
+- Each piece starts with its category's icon, 44px, white, on a wavy shape. The outline is `worth-it-edge` when anything in the category was worth it, and `not-worth-it-edge` when nothing was.
+- After the icon comes the worth it part (`worth-it-fill`), then the not worth it part (`not-worth-it-fill`). Each has a 2px outline in its edge color. The green part always comes first.
+- **Middle:** "75%", "worth-it rate", "Tap a category to learn more". It is money rated worth it, divided by money rated.
+- **Tapping an icon:** the middle shows that category's rate, its name, and "$248.00 of $312.00 worth it". The icon turns `ink` with a white symbol, and its piece gets thicker. A second tap goes back.
+- Each icon is a button, spoken as "Shopping: $312.00, 79% worth it".
+- It is flat: no shadow under the ring.
+
+**The list**
+
+- Each row is at least 68px tall: the category's icon, the store, the date and category ("Dec 19 · Dining out"), the amount, the rating icon and an arrow. Long store names end in "…".
+- **Rating icon:** a 24px circle. A check on `sheen-worth-it`, or a cross on `sheen-not-worth-it-soft`.
+- The whole row is one button and opens 31. The spoken label is "Rideline, $38.75, Dec 19, Rides, not worth it. See details".
+- **After a change on 31:** the rate, the ring and the icon are already updated when people come back, and the page is where they left it.
+- Left-out purchases and ones nobody rated yet aren't in the list.
+- **The numbers in the pictures** come from a few more ratings than the first review gives, so they don't match `sample-data.json`.
+
+### 40 Dashboard, Categories view
+
+- 12 with "Categories" chosen. Every piece is one color, `graph-blue`, and there is no worth it split.
+- **Middle:** "$546.70", "rated spending", "5 categories". Tapping an icon shows that category's money, its name, and "57% of rated spending".
 
 ### 29 No ratings yet
 
-- **When:** someone left out every purchase, so there is no rate to show.
-- **Words:** "No ratings yet" inside an empty gauge.
-- **Button:** "Review 5 purchases", with the next cards tucked behind it at the top, as on 12. The empty gauge is second.
-- **"Your rated purchases":** an empty table. Two gray placeholder rows, then "Nothing rated yet" and "Rate your first five and they'll land here." The gray rows are decoration, so screen readers skip them.
-
-### 30 All caught up
-
-- **When:** every purchase in the chosen types is rated.
-- **Words:** "You're all caught up", between the legend and the button. With no cards to show, the gauge comes first here.
-- **Button:** "Add more spending" opens 05, so nobody is stuck. The table stays.
+- **When:** nothing is rated. This happens when someone left out every purchase.
+- **Ring:** it comes first here. It is empty, in `empty-ring` with an `empty-ring-edge` outline, and gray icons for up to five categories that are waiting. The middle says "No ratings yet", then "Rate a purchase to see your worth-it rate".
+- **Banner:** right under the ring, because the money cards are hidden. "Start rating", with "12 purchases are ready". It opens 35. After the first rating, it says "Keep rating", as on 12.
+- **Hidden:** the switch and the two money cards. They appear with the first rating.
+- **"Your recent ratings":** one line, "Your ratings will show up here".
+- "All transactions" and "Your values" stay.
 
 ### 31 Purchase details
 
 - **For:** seeing one rated purchase, and changing its rating.
-- **Opens from:** a row in the table on 12. It slides in over the dashboard (`page-slide-in`). Back returns to 12, and the focus goes back to the same row.
-- **Top:** a pale tint of the category color, with the category shape, the store, the amount and the category name. The category can't be changed.
+- **Opens from:** a row in the list on 12. It slides in over the dashboard (`page-slide-in`). Back returns to 12, and the focus goes back to the same row.
+- **Top:** a pale tint of the category color with a white sheen across it (`streak-tint`), with the category shape, the store, the amount and the category name. The category can't be changed.
 - **Words:** "Would you buy it again?", with the same two rating tiles as 10. The rating now has a 3px `ink` outline, a solid corner shape and `aria-pressed`.
-- **"Leave out":** a small pill below the tiles. A purchase that is left out drops off the table on 12.
+- **"Leave out":** a small pill below the tiles. A purchase that is left out drops off the list on 12.
 - **A tap** changes the rating straight away and says so out loud. Tapping the current rating again clears it, and the purchase goes back to the cards waiting to be rated.
 - **List:** Date, Card (masked, last two digits only) and Status.
 - **Reduced motion:** no slide.
@@ -257,9 +334,10 @@ These rules cover 12, 29 and 30. Screen 31 opens from 12. There is one layout, w
 
 ## When something goes wrong
 
-These rules cover 20, 21, 22, 25 and 26.
+These rules cover 20, 21, 22, 25 and 26. 34 is different: it sits on the dashboard.
 
-- The picture is `picture-standard`. The words say what happened, and the primary button always says "Try again".
+- The picture is `picture-standard` on `light-purple`, with nothing behind it and no confetti, because these aren't celebrations. The short lines around a break are plain `ink`. 20 is a plug pulled from its socket, 21 is a torn card, 22 is a snail with a wavy shell and a slightly jagged spiral, and 25 is a calendar with one shape filled in. Each is one drawing in its HTML file, hidden from screen readers. 26 isn't drawn here, so match it to these.
+- The words say what happened, and the primary button always says "Try again".
 - Buttons stay at the bottom, whatever the length of the text.
 - "Try sample data" is offered on every screen except 26.
 
@@ -294,23 +372,40 @@ These rules cover 20, 21, 22, 25 and 26.
 - **Picture:** none of its own yet. It reuses the picture from screen 21.
 - **Buttons:** only "Try again", which repeats the action that failed. There is no "Try sample data", because sample data also comes from the server.
 
+### 34 Needs a fresh login
+
+- **When:** the bank asks people to log in again, so new purchases stop coming in.
+- **Where:** an amber card (`category-rides`, `radius-24`) at the top of 12, above the switch. The rest of the dashboard works as usual.
+- **Words:** "Your bank needs a fresh login". Then "New purchases are paused. Your ratings are safe."
+- **Button:** "Log in with Plaid" (secondary) opens Plaid's window for the same connection. When that works, the card goes away.
+
 ---
 
 ## Settings sheet
 
 - **For:** changing answers from setup, and starting over.
-- **Opens from:** the Settings button (44 x 44px, spoken label "Settings") in the dashboard's menu row.
+- **Opens from:** the Settings button (44 x 44px, spoken label "Settings") in the dashboard's menu row, top right. The pictures leave it out.
 - **Sheet:** a close button and three rows: "Change what feels rewarding", "Change my spending types" and "Start over".
 - **Rows:** "Change what feels rewarding" opens 06 and "Change my spending types" opens 05, each with the saved picks already chosen and no progress bar. The button says "Done". "Start over" opens 19.
 
 ---
+
+## Out of scope for now
+
+These come from the dashboard but aren't in this version. Don't build them.
+
+- **All transactions:** the card shows how many there are, but it doesn't open a list yet. Show it without its arrow, and don't make it a button.
+- **Your values:** there is no details page, and nothing shows whether spending matches the values. "Update my values" does work.
+- **A Spending page or bottom tabs**
+- **Changing a purchase's category,** or making new categories
+- **Managing banks,** or adding a second one. "Start over" in Settings ends the connection
 
 ## Not designed yet
 
 Ask before building any of these.
 
 - The app's name, and the final icon set
-- What the app does with the answers from 06, beyond saving them
+- What the app does with the answers from 06, beyond saving them and showing them on 12
 - Whether leaving out covers one purchase, or every one from that store
 - Accounts or a login for the app itself
 - Desktop and tablet layouts
