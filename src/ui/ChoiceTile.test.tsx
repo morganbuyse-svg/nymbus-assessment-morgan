@@ -26,6 +26,28 @@ describe("ChoiceTile", () => {
     expect(onToggle).toHaveBeenCalledTimes(1);
   });
 
+  it("draws a Reward from its own look, and a category from the category", () => {
+    const look = { shape: "coffee" as const, color: "var(--reward-learning)", icon: "M1 1" };
+    const { container, rerender } = render(<ChoiceTile label="Learning" look={look} picked={false} onToggle={() => {}} />);
+    expect(container.querySelector("path[d=\"M1 1\"]")).not.toBeNull();
+    expect(container.querySelector("path")?.getAttribute("style")).toContain("--reward-learning");
+    rerender(<ChoiceTile label="Books" category="books" picked={false} onToggle={() => {}} />);
+    expect(container.querySelector("path[d=\"M1 1\"]")).toBeNull();
+    expect(container.querySelector("path")?.getAttribute("style")).toContain("--category-books");
+  });
+  it("draws the shape as the pages do: 40px, gloss stops .6 and 0, icon at translate(23 23) scale(2.25)", () => {
+    const { container } = render(<ChoiceTile label="Coffee" category="coffee" picked={false} onToggle={() => {}} />);
+    const svg = container.querySelector("svg")!;
+    expect(svg.style.width).toBe("40px");
+    expect(svg.style.height).toBe("40px");
+    expect(svg).toHaveAttribute("aria-hidden", "true");
+    const stops = [...container.querySelectorAll("stop")].map((s) => s.getAttribute("stop-opacity"));
+    expect(stops).toEqual([".6", "0"]);
+    expect(container.querySelector("g")).toHaveAttribute("transform", "translate(23 23) scale(2.25)");
+  });
+  it("grows with the tile-grow tokens", () => {
+    expect(css).toMatch(/\.choice-tile \{[^}]*transition: transform var\(--time-tile-grow\) var\(--ease-tile-grow\), opacity var\(--time-press\) var\(--ease-settle\)/);
+  });
   it("styles: 66px, radius-22, line-tile edge, 2.5px ink edge when picked, check top right", () => {
     expect(css).toMatch(/\.choice-tile \{[^}]*height: 66px/);
     expect(css).toMatch(/\.choice-tile \{[^}]*border-radius: var\(--radius-22\)/);

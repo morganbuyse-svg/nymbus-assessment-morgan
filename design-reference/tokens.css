@@ -51,6 +51,7 @@
   /* Color: pictures */
   --brand-violet: #7C64E8;      /* outline of a chosen icon, and the purple outlines in graphs */
   --brand-sky: #5FB0FF;         /* cards in the intro pictures */
+  --reward-learning: #B9A8FF;   /* the Learning tile's shape on 2.2 (a light violet, added for onboarding) */
   --import-top: #FFFFFF;        /* not used now: the five import values */
   --import-bottom: #D6EAFF;
   --picture-torn-card: #FFE27A;        /* not used now. The torn card on 3.3 is orange */
@@ -178,6 +179,10 @@
   --ease-gather: cubic-bezier(0.55, 0, 0.75, 0.4);
   --ease-launch: cubic-bezier(0.6, -0.2, 0.75, 0.6);
   --ease-carry: cubic-bezier(0.45, 0, 0.4, 1);
+  --ease-tile-grow: cubic-bezier(0.3, 1.6, 0.5, 1);  /* a choice tile growing 3% when picked, 2.1 and 2.2 */
+  --time-tile-grow: 0.35s;   /* a choice tile growing when picked */
+  --ease-tile-rise: cubic-bezier(0.3, 1.5, 0.5, 1);  /* the tiles rising in on 2.1 after the intro */
+  --time-tile-rise: 0.45s;   /* each tile rising in on 2.1, 0.035s after the one before */
   --time-press: 0.15s;    /* button press */
   --time-exit: 0.3s;      /* rated card leaves */
   --time-enter: 0.5s;     /* shapes pop in */
